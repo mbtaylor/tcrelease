@@ -19,7 +19,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.35 2005/03/15 18:10:05 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.36 2005/03/16 13:34:02 mbt Exp $</px></version></history>
 <docdate>March 2005</docdate>
 
 <contactlist>
@@ -3549,10 +3549,80 @@ so if you wish to compile it yourself you will need a 1.4 version of the JDK.
 <p>An attempt is made to keep backwardly-incompatible changes to 
 the public API of this library to a minimum.
 However, rewrites and improvements may to lead
-to API-level incompatibilities in some cases, as described below.
+to API-level incompatibilities in some cases, as described in 
+<ref id="history"/>.
 The author would be happy to advise people who have used previous versions
 and want help adapting their code to the current STIL release.
 </p>
+
+<subsect id="depends">
+<subhead><title>Package Dependencies</title></subhead>
+
+<p>STIL is currently available in several forms; you may have the
+<code>stil.jar</code> file which contains most of the important classes,
+or a full starjava installation, or a standalone TOPCAT
+jar file, or in some other form.  None of these is definitive;
+different packages are required for different usages.
+If you are keen to prepare a small class library you can identify
+functionality you are not going to need and prepare a class library
+omitting those classes.  In most cases, STIL classes
+will cope with absence of such packages without falling over.
+</p>
+
+<p>The following is a list of what packages are required for what
+functions:
+<dl>
+
+<dt><code>uk.ac.starlink.table</code></dt>
+<dt><code>uk.ac.starlink.table.formats</code></dt>
+<dt><code>uk.ac.starlink.table.jdbc</code></dt>
+<dt><code>uk.ac.starlink.table.storage</code></dt>
+<dt><code>uk.ac.starlink.table.text</code></dt>
+<dt><code>uk.ac.starlink.table.util</code></dt>
+<dd><p>Core table processing.</p></dd>
+
+<dt><code>uk.ac.starlink.fits</code></dt>
+<dt><code>nom.tam.*</code></dt>
+<dd><p>FITS table processing.</p></dd>
+
+<dt><code>uk.ac.starlink.votable</code></dt>
+<dt><code>uk.ac.starlink.votable.dom</code></dt>
+<dd><p>VOTable processing.</p></dd>
+
+<dt><code>org.apache.tools.bzip2</code></dt>
+<dd><p>Decompressing streams in BZIP2 format</p></dd>
+
+<dt><code>uk.ac.starlink.mirage</code></dt>
+<dd><p>Mirage-format table output</p></dd>
+
+<dt><code>uk.ac.starlink.table.join</code></dt>
+<dt><code>edu.jhu.*</code></dt>
+<dd><p>Cross matching (not fully documented).</p></dd>
+
+<dt><code>uk.ac.starlink.ttools.*</code></dt>
+<dt><code>gnu.jel.*</code></dt>
+<dd><p>Table tools including <code>tpipe</code> (experimental).</p></dd>
+
+<dt><code>uk.ac.starlink.table.gui</code></dt>
+<dd><p>Graphical components for tables, mainly load/save dialogues.</p></dd>
+
+<dt><code>uk.ac.starlink.connect</code></dt>
+<dt><code>org.apache.axis.*</code></dt>
+<dd><p>Generic code for browsing remote filespaces in load/save dialogues.
+    </p></dd>
+
+<dt><code>uk.ac.starlink.astrogrid</code></dt>
+<dt><code>org.astrogrid.*</code></dt>
+<dd><p>Browsing MySpace remote filesystems in load/save dialogues.</p></dd>
+
+<dt><code>uk.ac.starlink.srb</code></dt>
+<dt><code>edu.sdsc.grid.*</code></dt>
+<dd><p>Browsing SRB remote filesystems in load/save dialogues.</p></dd>
+
+</dl>
+</p>
+
+</subsect>
 
 <subsect id="history">
 <subhead><title>Version History</title></subhead>
