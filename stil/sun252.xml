@@ -19,7 +19,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.33 2005/02/10 18:28:16 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.34 2005/02/16 10:28:36 mbt Exp $</px></version></history>
 <docdate>February 2005</docdate>
 
 <contactlist>
@@ -2302,6 +2302,32 @@ the following subsections go through these mappings in detail.
 </p>
 
 <subsubsect>
+<subhead><title>Structure</title></subhead>
+
+<p>It is important to understand that when STIL reads in a table from
+a VOTable document, 
+it creates a <ref id="starTable">StarTable</ref> from 
+one of the TABLE elements and then discards the document.
+This means that information in the document's structure which does not
+map naturally onto the StarTable model may be lost.
+Such information currently includes COOSYS elements, 
+GROUPing of PARAMETERs and FIELDs, and the hierarchical relationship
+between tables arranged in RESOURCE elements.
+It is possible that some of these will be stored in some way in 
+VOTable-type StarTables
+in the future, but some loss of information is an inevitable consequence
+of the fact that STIL's model of a table is designed to provide a
+generic rather than a VOTable-specific way of describing tabular data.
+</p>
+
+<p>If you want to avoid this kind of data loss, you should use
+the custom VOTable document parser described in <ref id="votableDom"/>,
+which retains the entire structure of the document.
+</p>
+
+</subsubsect>
+
+<subsubsect>
 <subhead><title>Parameters</title></subhead>
 
 <p>When a <code>StarTable</code> is created by reading a TABLE element,
@@ -2595,7 +2621,7 @@ method.
 
 </subsubsect>
 
-<subsubsect>
+<subsubsect id="votableDom">
 <subhead><title>Read VOTable document structure</title></subhead>
 
 <p>If you are interested in the structure of the VOTable document
@@ -3875,6 +3901,7 @@ and want help adapting their code to the current STIL release.
         scalar character fields</li>
     <li>VOTable BINARY input handler refuses to attempt reading assumed-size
         character fields</li>
+    <li>Bugfix in JDBC output handler for writing new SQL tables</li>
     </ul>
     </p></dd>
 
