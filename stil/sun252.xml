@@ -58,6 +58,7 @@ import uk.ac.starlink.table.ColumnInfo;
 import uk.ac.starlink.table.ColumnStarTable;
 import uk.ac.starlink.table.JoinStarTable;
 import uk.ac.starlink.table.RandomStarTable;
+import uk.ac.starlink.table.RowListStarTable;
 import uk.ac.starlink.table.RowPermutedStarTable;
 import uk.ac.starlink.table.RowSequence;
 import uk.ac.starlink.table.StarTable;
@@ -682,7 +683,7 @@ character to give additional information about where in that stream
 the table is located.
 </p>
 
-<subsubsect>
+<subsubsect id="inFits">
 <subhead><title>FITS</title></subhead>
 
 <p>The <javadoc class="uk.ac.starlink.fits.FitsTableBuilder"/> class
@@ -713,7 +714,7 @@ and it reads it all into memory at once.
 </p>
 </subsubsect>
 
-<subsubsect>
+<subsubsect id="inVotable">
 <subhead><title>VOTable</title></subhead>
 
 <p>The <javadoc class="uk.ac.starlink.votable.VOTableBuilder"/> class
@@ -752,7 +753,7 @@ this section, are described in <ref id="votable"/>.
 </p>
 </subsubsect>
 
-<subsubsect>
+<subsubsect id="inAscii">
 <subhead><title>ASCII</title></subhead>
 
 <p>In many cases tables are stored in some sort of unstructured plain
@@ -865,7 +866,7 @@ Alternatively, you could write a new input handler as explained in
 </subsubsect>
 
 
-<subsubsect>
+<subsubsect id="inWdc">
 <subhead><title>WDC</title></subhead>
 
 <p>Some support is provided for files produced by the
@@ -947,7 +948,7 @@ between them is to make it easy to switch between output formats,
 especially if this is being done by the user at runtime.
 </p>
 
-<subsubsect>
+<subsubsect id="outFits">
 <subhead><title>FITS</title></subhead>
 
 <p>The FITS handler,
@@ -972,7 +973,7 @@ the destination string ends in ".fits".
 
 </subsubsect>
 
-<subsubsect>
+<subsubsect id="outVotable">
 <subhead><title>VOTable</title></subhead>
 
 <p>The VOTable handler, 
@@ -1431,7 +1432,77 @@ for writing them.
 
 <p>The <javadoc class="uk.ac.starlink.table."/> package provides
 many generic facilities for table processing.
-These make heavy use of the "pull-model" of processing, in which
+The most straightforward one to use is the 
+<javadoc class="uk.ac.starlink.table.RowListStarTable"/>, described in the
+<ref id="scratchTable">next subsection</ref>, which gives you a 
+<code>StarTable</code> whose data are stored in memory, so
+you can set and get cells or rows somewhat like a tabular version of an
+<javadoc class="java.util.ArrayList" docset="&coredocs;"/>.
+</p>
+
+<p>For more flexible and efficient table processing, 
+you may want to look at the latter subsections below, which make
+use of "pull-model" processing.
+</p>
+
+<p>If all you want to do is to read tables in or write them out however,
+you may not need to read the information in this section at all.
+</p>
+
+<subsect id="scratchTable">
+<subhead><title>Writable Table</title></subhead>
+
+<p>If you want to store tabular data in memory,
+possibly to output it using STIL's output facilities, 
+the easiest way to do it is to use a 
+<javadoc class="uk.ac.starlink.table.RowListStarTable"/> object.
+You construct it with information about the kind of value which
+will be in each column, and then populate it with data by adding rows. 
+Normal read/write access is provided via a number of methods,
+so you can insert and delete rows, set and get table cells, 
+and so on.
+</p>
+
+<p>The following code creates and populates a table containing some 
+information about some astronomical objects:
+<blockcode>
+<hidden>RowListStarTable getAstroTable() {</hidden>
+    // Set up information about the columns.
+    ColumnInfo[] colInfos = new ColumnInfo[ 3 ];
+    colInfos[ 0 ] = new ColumnInfo( "Name", String.class, "Object name" );
+    colInfos[ 1 ] = new ColumnInfo( "RA", Double.class, "Right Ascension" );
+    colInfos[ 2 ] = new ColumnInfo( "Dec", Double.class, "Declination" );
+
+    // Construct a new, empty table with these columns.
+    RowListStarTable astro = new RowListStarTable( colInfos );
+
+    // Populate the rows of the table with actual data.
+    astro.addRow( new Object[] { "Owl nebula", 
+                                 new Double( 168.63 ), new Double( 55.03 ) } );
+    astro.addRow( new Object[] { "Whirlpool galaxy", 
+                                 new Double( 202.43 ), new Double( 47.22 ) } );
+    astro.addRow( new Object[] { "M108",
+                                 new Double( 167.83 ), new Double( 55.68 ) } );
+<hidden>return astro;}</hidden>
+</blockcode>
+</p>
+
+</subsect>
+
+
+<subsect>
+<subhead><title>Wrap It Up</title></subhead>
+
+<p>The <javadoc class="uk.ac.starlink.table.RowListStarTable"/>
+described in the <ref id="scratchTable">previous section</ref>
+is adequate for many table processing purposes, but since it controls
+how storage is done (in a <code>List</code> of rows) it imposes a
+number of restrictions - an obvious one is that all the data have
+to fit in memory at once.
+</p>
+
+<p>A number of other classes are provided for more flexible table handling,
+which make heavy use of the "pull-model" of processing, in which
 the work of turning one table to another is not done at the time
 such a transformation is specified, but only when the transformed table data
 is actually required, for instance to write it out to disk as a new
@@ -1441,13 +1512,6 @@ never need to be done.  Another is that in many cases it means you
 can process large tables without having to allocate large amounts of
 memory.  For multi-step processes, it is also often faster.
 </p>
-
-<p>If all you want to do is to read tables in or write them out however,
-you may not need to read the information in this section.
-</p>
-
-<subsect>
-<subhead><title>Wrap It Up</title></subhead>
 
 <p>The central idea to get used to is that of a "wrapper" table.
 This is a table which wraps itself round another one (its "base" table), 
@@ -1498,10 +1562,10 @@ to produce a third one which draws data and/or metadata from both.
 These can be useful in implementing wrapper tables.
 </p>
 
-<p>It is a good idea to follow this model when writing your own
-processing routines rather than, for instance, doing a calculation
+<p>Working with wrappers can often be more efficient than, 
+for instance, doing a calculation
 which goes through all the rows of a table calculating new values
-and writing them to arrays, then creates a new table based on the arrays.
+and storing them in a <code>RowListStarTable</code>.
 If you familiarise yourself with the set of wrapper tables supplied
 by STIL, hopefully you will often find there are ones there which
 you can use or adapt to do much of the work for you.
@@ -2499,7 +2563,7 @@ as listed below.  More will be made available in the future,
 either bundled with STIL or in separate application packages.
 </p>
 
-<subsect>
+<subsect id="tablecopy">
 <subhead><title>Tablecopy</title></subhead>
 
 <p>Tablecopy copies a table from any of the (input-) supported formats
@@ -2554,7 +2618,7 @@ to a FITS binary table:
 
 </subsect>
 
-<subsect>
+<subsect id="topcat">
 <subhead><title>TOPCAT</title></subhead>
 
 <p><webref url="http://www.starlink.ac.uk/topcat/">TOPCAT</webref>
@@ -2576,6 +2640,7 @@ document and the STIL software, including:
 <ul>
 <li>Alasdair Allan (Starlink, Exeter)</li>
 <li>Clive Davenhall (AstroGrid, RoE)</li>
+<li>Pierre Didelon (CEA)</li>
 <li>Peter Draper (Starlink, Durham)</li>
 <li>David Giaretta (Starlink, RAL)</li>
 <li>Jonathan Irwin (IoA)</li>
@@ -2612,6 +2677,28 @@ releases will provide a much better degree of API-level backward
 compatibility, but no guarantee is offered that no incompatible
 changes will be made in the future.
 </p>
+
+<subsect>
+<subhead><title>Version History</title></subhead>
+
+<p>
+<dl>
+
+<dt>Version 1.0 (30 Jan 2004)</dt>
+<dd><p>
+  Initial public release.
+</p></dd>
+
+<dt>Version 1.0-2 (11 Feb 2004)</dt>
+<dd><p>
+  <ul>
+    <li>Added <javadoc class="uk.ac.starlink.table.RowListStarTable"/>.</li>
+  </ul>
+</p></dd>
+
+</dl>
+</p>
+</subsect>
 
 <p>STIL is released under the terms of the 
 <webref url="http://www.gnu.org/copyleft/gpl.html"

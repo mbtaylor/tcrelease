@@ -80,19 +80,23 @@ public class CheckLinks {
             try {
                 URL url = new URL( context, href );
                 URLConnection conn = url.openConnection();
-                conn.getInputStream().close();
                 if ( conn instanceof HttpURLConnection ) {
-                    int response = ((HttpURLConnection) conn)
-                                  .getResponseCode();
+                    HttpURLConnection hconn = (HttpURLConnection) conn;
+                    hconn.setRequestMethod( "HEAD" );
+                    int response = hconn.getResponseCode();
                     if ( response != HttpURLConnection.HTTP_OK ) {
                         System.out.println( "Response " + response +
                                             ": " + href );
                         failures++;
                     }
+                    hconn.disconnect();
+                }
+                else {
+                    conn.getInputStream().close();
                 }
             }
             catch ( Exception e ) {
-                System.out.println( "Bad link: " + href );
+                System.out.println( "Bad link: " + href +"\t" );
                 failures++;
             }
         }
