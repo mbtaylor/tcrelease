@@ -18,7 +18,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.15 2004/10/08 12:50:22 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.16 2004/10/08 18:53:56 mbt Exp $</px></version></history>
 <docdate>October 2004</docdate>
 
 <contactlist>
@@ -945,9 +945,9 @@ Alternatively, you could write a new input handler as explained in
 
 <p>The <javadoc class="uk.ac.starlink.table.formats.CsvTableBuilder"/>
 handler can read data in the semi-standard CSV format.
-The intention is that it understands the version of that dialect
+The intention is that it understands the version of that format
 spoken by MS Excel, though the documentation on which it is based
-was not obtained directly from MicroSoft.
+was not obtained directly from Microsoft.
 </p>
 
 <p>The rules for data which it understands are as follows:
