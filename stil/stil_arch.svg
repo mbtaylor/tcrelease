@@ -108,8 +108,8 @@
       <text y="-240">VOTable</text>
       <text y="-160">FITS</text>
       <text y="-80">SQL table</text>
-      <text y="0">CSV</text>
-      <text y="80">ASCII</text>
+      <text y="0">ASCII</text>
+      <text y="80">CSV</text>
       <text y="160">HTML</text>
       <text y="240">...</text>
 
