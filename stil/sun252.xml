@@ -19,8 +19,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.34 2005/02/16 10:28:36 mbt Exp $</px></version></history>
-<docdate>February 2005</docdate>
+<history><version><px>$Id: sun252.xml,v 1.35 2005/03/15 18:10:05 mbt Exp $</px></version></history>
+<docdate>March 2005</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -67,6 +67,7 @@ import uk.ac.starlink.table.RandomStarTable;
 import uk.ac.starlink.table.RowListStarTable;
 import uk.ac.starlink.table.RowPermutedStarTable;
 import uk.ac.starlink.table.RowSequence;
+import uk.ac.starlink.table.RowStore;
 import uk.ac.starlink.table.StarTable;
 import uk.ac.starlink.table.StarTableFactory;
 import uk.ac.starlink.table.StarTableOutput;
@@ -77,7 +78,8 @@ import uk.ac.starlink.table.Tables;
 import uk.ac.starlink.table.URLValueInfo;
 import uk.ac.starlink.table.WrapperRowSequence;
 import uk.ac.starlink.table.WrapperStarTable;
-import uk.ac.starlink.table.gui.StarTableChooser;
+import uk.ac.starlink.table.gui.TableLoadChooser;
+import uk.ac.starlink.table.gui.TableSaveChooser;
 import uk.ac.starlink.util.DataSource;
 import uk.ac.starlink.util.FileDataSource;
 import uk.ac.starlink.votable.DataFormat;
@@ -1301,6 +1303,59 @@ class can write tables in this format.
 </subsubsect>
 </subsect>
 
+<subsect id="streamInput">
+<subhead><title>Streamed Input</title></subhead>
+
+<p>The generic table input mechanism described in <ref id="genericInput"/>
+provides various ways of reading a table from inputs which can
+be read multiple times - e.g. files, URLs and
+<javadoc class="uk.ac.starlink.util.DataSource"/>s.
+The reason for this is that in general reading a table may be a
+multiple-pass process; when reading a CSV table for instance the 
+parser goes through it once to find out what kinds of values are
+in each column and a second time to populate the data structures.
+So in the general case it is not possible to read from an 
+<javadoc class="java.io.InputStream" docset="&coredocs;"/>, 
+which can only be read once
+from start to finish.
+</p>
+
+<p>However, some of the input handlers only need one pass of the
+byte stream, and these may offer streamed reading.  To make use
+of this facility, you must identify the 
+<javadoc class="uk.ac.starlink.table.TableBuilder"/> corresponding
+to the format of data in the stream, and then use its
+<code>streamStarTable</code> method as follows:
+<blockcode>
+    public StarTable streamVOTable( InputStream in ) throws IOException {
+        RowStore rowStore = StoragePolicy.getDefaultPolicy().makeRowStore();
+        new VOTableBuilder().streamStarTable( in, rowStore, "" );
+        return rowStore.getStarTable();
+    }
+</blockcode>
+</p>
+
+<p>This requires some explanation.  The <code>streamStarTable</code>
+method (if it works) goes through each row of the table it reads
+from the input stream and writes it to a 
+<javadoc class="uk.ac.starlink.table.TableSink"/>.
+A <code>TableSink</code> is just defined as an object which can accept
+rows one at a time, and do anything it likes with them.
+A <javadoc class="uk.ac.starlink.table.RowStore"/> is a <code>TableSink</code>
+which stores each row somewhere or other in such a way that once it's
+got all the rows it can supply a <code>StarTable</code>
+object containing the data that it has accepted.
+So what we are doing here is to make sure the streaming goes somewhere
+we can pick up the results later in the form of a <code>StarTable</code>.
+Exactly how the rows are stored (probably in memory or on disk in some
+format or other) depends on the particular <code>RowStore</code> instance - 
+here we have got a default one which depends on the system configuration,
+but you can supply your own 
+(see <javadoc class="uk.ac.starlink.table.StoragePolicy"/>).
+</p>
+
+</subsect>
+
 <subsect id="jdbc">
 <subhead><title>I/O using SQL databases</title></subhead>
 
@@ -1603,7 +1658,7 @@ is an example; you can drag tables off of or onto the Table List in the
 
 </subsect>
 
-<subsect>
+<subsect id="guiChoosers">
 <subhead><title>Table Chooser Components</title></subhead>
 
 <p>Some graphical components exist to make it easier to load or save tables.
@@ -1611,7 +1666,7 @@ They are effectively table-friendly alternatives to using a
 <javadoc class="javax.swing.JFileChooser" docset="&coredocs;"/>.
 </p>
 
-<p><javadoc class="uk.ac.starlink.table.gui.StarTableChooser"/>
+<p><javadoc class="uk.ac.starlink.table.gui.TableLoadChooser"/>
 is for use when you want the user to select an existing table to load.
 Depending on how it's set up, it may offer the user a range of
 ways of selecting a table.  In the simplest instance the user can
@@ -1620,7 +1675,13 @@ sub-dialogues which offer alternative ways to get a table.
 </p>
 
 <p>By default the only one visible is a button allowing you to choose
-a table using a standard <code>JFileChooser</code> component.
+a table using a <javadoc class="uk.ac.starlink.connect.FilestoreChooser"/>
+component; this allows browsing of files on local disk or on 
+remote filesystems such as MySpace or SRB
+(the classes required to access these remote filesystems are not
+included in the standard STIL distribution, but are part of the
+full Starlink java set - 
+see the <javadoc class="uk.ac.starlink.connect.ConnectorManager"/> class).
 However, others are supplied, and you can write your own.
 Any implementation of the 
 <javadoc class="uk.ac.starlink.table.gui.TableLoadDialog"/>
@@ -1629,10 +1690,15 @@ The following classes are available within STIL itself to provide
 different ways of importing tables:
 <dl>
 
-<dt><javadoc class="uk.ac.starlink.table.gui.FileChooserLoader"
-          codetext="uk.ac.starlink.table.gui.FileChooserLoader"/>
+<dt><javadoc class="uk.ac.starlink.table.gui.FilestoreTableLoadDialog"
+          codetext="uk.ac.starlink.table.gui.FilestoreTableLoadDialog"/>
     <em>(visible by default)</em></dt>
-    <dd><p>allows selection of files using a normal file chooser component.
+    <dd><p>browses local and remote filesystems.
+    </p></dd>
+
+<dt><javadoc class="uk.ac.starlink.table.gui.FileChooserLoader"
+          codetext="uk.ac.starlink.table.gui.FileChooserLoader"/></dt>
+    <dd><p>allows selection of files using a standard JFileChooser component.
     </p></dd>
 
 <dt><javadoc class="uk.ac.starlink.table.gui.SQLDialog"
@@ -1676,12 +1742,6 @@ these, or contact the author (or you can find them in a full
     in that region.
     </p></dd>
 
-<dt><javadoc class="uk.ac.starlink.astrogrid.MyspaceTableLoadDialog"
-          codetext="uk.ac.starlink.astrogrid.MyspaceTableLoadDialog"
-          docset="&starjavadocs;"/></dt>
-    <dd><p>browses MySpace for table files.
-    </p></dd>
-
 </dl>
 More may be made available in the future, and you can provide your
 own by implementing the 
@@ -1699,10 +1759,10 @@ For instance you could add a dialogue which would get the user to
 interact with a web service to obtain a table result.
 </p>
 
-<p>Using a <code>StarTableChooser</code> can be as simple as:
+<p>Using a <code>TableLoadChooser</code> can be as simple as:
 <blockcode>
 <hidden>void dummy3() throws IOException {</hidden>
-    StarTable table = new StarTableChooser().showTableDialog( null );
+    StarTable table = new TableLoadChooser().showTableDialog( null );
 <hidden>}</hidden>
 </blockcode>
 which pops up a modal dialogue and only returns when the user has obtained
@@ -1712,18 +1772,20 @@ that the chooser's factory has its <code>requireRandom</code> flag
 set true, for instance like this:
 <blockcode>
 <hidden>void dummy2() throws IOException {</hidden>
-    StarTable table = new StarTableChooser( new StarTableFactory( true ) )
+    StarTable table = new TableLoadChooser( new StarTableFactory( true ) )
                      .showTableDialog( null );
 <hidden>}</hidden>
 </blockcode>
 </p>
 
-<p><javadoc class="uk.ac.starlink.table.gui.StarTableSaver"/>
+<p><javadoc class="uk.ac.starlink.table.gui.TableSaveChooser"/>
 is used for saving tables.
-As well as allowing the user to browse the filesystem and select a
-filename as usual, it also allows selection of the output file format
+As well as allowing the user to select the table's destination,
+it also allows selection of the output file format
 from the list of those which the <code>StarTableOutput</code> 
 knows about.
+Like the load dialogue, it provides special subdialogues for
+writing to SQL and browsing local and remote filesystems.
 </p>
 
 </subsect>
@@ -3184,15 +3246,6 @@ be possible to access system properties;
 in this case STIL will silently ignore any such settings.
 </p>
 
-<subsect id="property.jdbc">
-<subhead><title>jdbc.drivers</title></subhead>
-
-<p>The <code>jdbc.drivers</code> property is a standard JDBC property
-which names JDBC driver classes that can be used to talk to SQL databases.
-See <ref id="jdbcConfig"/> for more details.
-</p>
-</subsect>
-
 <subsect id="property.tmpdir">
 <subhead><title>java.io.tmpdir</title></subhead>
 
@@ -3205,6 +3258,29 @@ storage policy will be written (see <ref id="property.storage"/>).
 The default value is typically "<code>/tmp</code>" on Unix-like platforms.
 </p>
 
+</subsect>
+
+<subsect id="property.jdbc">
+<subhead><title>jdbc.drivers</title></subhead>
+
+<p>The <code>jdbc.drivers</code> property is a standard JDBC property
+which names JDBC driver classes that can be used to talk to SQL databases.
+See <ref id="jdbcConfig"/> for more details.
+</p>
+</subsect>
+
+<subsect id="property.connectors">
+<subhead><title>star.connectors</title></subhead>
+
+<p>The <code>star.connectors</code> property names additional 
+remote filestore implementations.  Its value is a colon-separated
+list of class names, where each element of the list must be
+the name of a class on the classpath which implements 
+the <javadoc class="uk.ac.starlink.connect.Connector"/> interface.
+It is used in the graphical filestore browsers in <ref id="guiChoosers"/>.
+See <javadoc class="uk.ac.starlink.connect.ConnectorManager"/> for
+more details.
+</p>
 </subsect>
 
 <subsect id="property.readers">
@@ -3288,14 +3364,14 @@ write to by giving its format name when performing the write.
 
 <p>The <code>startable.load.dialogs</code> property names additional
 load sub-dialogues which are made available from a 
-<javadoc class="uk.ac.starlink.table.gui.StarTableChooser"/>
+<javadoc class="uk.ac.starlink.table.gui.TableLoadChooser"/>
 dialogue.
 Its value is a colon-separated list of class names, where each 
 element of the list must be the name of a class on the classpath
 which implements the
 <javadoc class="uk.ac.starlink.table.gui.TableLoadDialog"/> interface
 and has a no-arg constructor.
-When a new <code>StarTableChooser</code> is constructed,
+When a new <code>TableLoadChooser</code> is constructed,
 an instance of each such named class is created and added to the 
 handler list.
 </p>
@@ -3787,7 +3863,7 @@ and want help adapting their code to the current STIL release.
     </p></dd>
 
     <dt>Table load dialogue</dt>
-    <dd><p>The <javadoc class="uk.ac.starlink.table.gui.StarTableChooser"/>
+    <dd><p>The <code>uk.ac.starlink.table.gui.StarTableChooser</code>
         table loader dialogue has been improved in several ways.
         Loading is now done asynchronously, so that the GUI does not
         lock up when a long load is taking place (a load cancel button can
@@ -3855,7 +3931,7 @@ and want help adapting their code to the current STIL release.
 </p></dd>
 
 
-<dt>Version 2.2</dt>
+<dt>Version 2.2 (15 March 2005)</dt>
 <dd><p>There have been changes to some of the main interfaces:
     <dl>
 
@@ -3892,16 +3968,33 @@ and want help adapting their code to the current STIL release.
           has been added to the <code>TableBuilder</code> interface 
           to provide improved support for table streaming.
           </p></dd>
+
+      <dt>GUI table choosers changed</dt>
+      <dd><p>There have been several changes in the 
+          <code>uk.ac.starlink.gui</code> package.
+          <code>StarTableChooser</code> and <code>StarTableSaver</code>
+          have been replaced by <code>TableLoadChooser</code> and
+          <code>TableSaveChooser</code>, and these both now use a
+          graphical widget which can view files in remote filestores
+          (such as MySpace and SRB) if the relevant classes are present.
+          </p></dd>
+
     </dl>
     </p>
     
     <p>Minor changes:
     <ul>
+    <li>Added <code>Tables.sortTable</code> method.</li>
+    <li>Added <code>ExplodedStarTable</code>.</li>
+    <li>Added <code>ConcatStarTable</code>.</li>
     <li>VOTables now write <code>arraysize="1"</code> explicitly for 
-        scalar character fields</li>
+        scalar character fields.</li>
     <li>VOTable BINARY input handler refuses to attempt reading assumed-size
-        character fields</li>
-    <li>Bugfix in JDBC output handler for writing new SQL tables</li>
+        character fields.</li>
+    <li>Several bugfixes in JDBC output handler for writing new SQL tables;
+        now writes String (VARCHAR) fields, better NULL value handling,
+        avoids some SQL reserved words for column names.</li>
+    <li>Better NULL value handling for some text-like output formats.</li>
     </ul>
     </p></dd>
 
