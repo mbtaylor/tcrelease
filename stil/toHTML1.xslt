@@ -88,6 +88,12 @@
     <pre><xsl:apply-templates/></pre>
   </xsl:template>
 
+  <xsl:template match="blockcode">
+    <pre><xsl:apply-templates select="text()"/></pre>
+  </xsl:template>
+
+  <xsl:template match="hidden"/>
+
   <xsl:template match="dt">
     <strong>
       <xsl:copy><xsl:apply-templates/></xsl:copy>
@@ -243,7 +249,7 @@
 
   <xsl:template mode="toc" match="docbody">
     <ul>
-      <xsl:apply-templates mode="toc"/>
+      <xsl:apply-templates mode="toc" select="abstract|sect"/>
     </ul>
   </xsl:template>
 

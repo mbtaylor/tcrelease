@@ -1,8 +1,9 @@
 <?xml version='1.0'?>
 <!DOCTYPE sun SYSTEM "docs.dtd" [
-  <!ENTITY coredocs "http://java.sun.com/j2se/1.4/docs/api/">
-  <!ENTITY j2se     "http://java.sun.com/j2se/1.4/docs/guide/">
-  <!ENTITY nbsp     "&#xA0;">
+  <!ENTITY coredocs       "http://java.sun.com/j2se/1.4/docs/api/">
+  <!ENTITY j2se           "http://java.sun.com/j2se/1.4/docs/guide/">
+  <!ENTITY nbsp           "&#xA0;">
+  <!ENTITY tablecopy.out  "tablecopy.out">
 ]>
 
 <sun>
@@ -32,6 +33,41 @@
 
 <!-- .......................................................... -->
 <docbody>
+
+<!-- Self test harness -->
+<blockcode>
+<imports>
+import java.awt.datatransfer.DataFlavor;
+import java.awt.datatransfer.Transferable;
+import java.io.BufferedWriter;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
+import javax.swing.JComponent;
+import javax.swing.TransferHandler;
+import uk.ac.starlink.table.AbstractStarTable;
+import uk.ac.starlink.table.ArrayColumn;
+import uk.ac.starlink.table.ColumnInfo;
+import uk.ac.starlink.table.ColumnStarTable;
+import uk.ac.starlink.table.JoinStarTable;
+import uk.ac.starlink.table.RandomStarTable;
+import uk.ac.starlink.table.RowSequence;
+import uk.ac.starlink.table.StarTable;
+import uk.ac.starlink.table.StarTableFactory;
+import uk.ac.starlink.table.StarTableOutput;
+import uk.ac.starlink.table.Tables;
+import uk.ac.starlink.table.WrapperRowSequence;
+import uk.ac.starlink.table.WrapperStarTable;
+import uk.ac.starlink.votable.DataFormat;
+import uk.ac.starlink.votable.VOSerializer;
+import uk.ac.starlink.votable.VOTableWriter;
+</imports>
+</blockcode>
+
+<!-- .......................................................... -->
+
 <abstract>
 
 <px>STIL is a set of Java class libraries which allow input,
@@ -284,7 +320,7 @@ before the first row is accessed.
 <p>Here is an example of how to sum the values in one of the numeric columns
 of a table.  Since only one value is required from each row,
 <code>getCell</code> is used:
-<verbatim><![CDATA[
+<blockcode><![CDATA[
     double sumColumn( StarTable table, int icol ) throws IOException {
 
         // Check that the column contains values that can be cast to Number.
@@ -303,10 +339,10 @@ of a table.  Since only one value is required from each row,
         }
         return sum;
     }
-]]></verbatim>
+]]></blockcode>
 The next example prints out every cell value.  Since it needs all the values
 in each cell, it uses <code>getRow</code>:
-<verbatim><![CDATA[
+<blockcode><![CDATA[
     void writeTable( StarTable table ) throws IOException {
         int nCol = table.getColumnCount();
         for ( RowSequence rseq = table.getRowSequence(); rseq.hasNext(); ) {
@@ -318,7 +354,7 @@ in each cell, it uses <code>getRow</code>:
             System.out.println();
         }
     }
-]]></verbatim>
+]]></blockcode>
 Note that a tidier representation of the values might be given by
 replacing the <code>print</code> call with: 
 <verbatim>
@@ -541,22 +577,22 @@ will be random-access; see <ref id="randomTable"/> for that.
 </p>
 
 <p>Here is a trivial example showing how to read a table file:
-<verbatim>
+<blockcode>
     public StarTable loadTable( File file ) throws IOException {
         return new StarTableFactory().makeStarTable( file.toString() );
     }
-</verbatim>
+</blockcode>
 If you want to ensure that the table you get provides random access,
 (see <ref id="tableData"/>)
 you should do something like this:
-<verbatim>
+<blockcode>
     public StarTable loadRandomTable( File file ) throws IOException {
         StarTableFactory factory = new StarTableFactory();
         factory.setWantRandom( true );
         StarTable table = factory.makeStarTable( file.toString() );
         return Tables.randomTable( table );
     }
-</verbatim>
+</blockcode>
 </p>
 
 <p>If you want detailed control over which kinds of tables can be loaded,
@@ -593,11 +629,11 @@ the registered output handlers, but can be other things
 </p>
 
 <p>Use is very straightforward:
-<verbatim>
+<blockcode>
     void writeTableAsFITS( StarTable table, File file ) throws IOException {
         new StarTableOutput().writeStarTable( table, file.toString(), "fits" );
     }
-</verbatim>
+</blockcode>
 If, as in this example, you know what format you want to write the table
 in, you could just as easily use the relevant 
 <javadoc class="uk.ac.starlink.table.StarTableWriter"/> object directly
@@ -1250,7 +1286,10 @@ and
                             java.awt.datatransfer.Transferable)"
          docset="&coredocs;"/>
 methods like this:
-<verbatim>
+<blockcode>
+<hidden>
+    void processDroppedTable( StarTable table ) {}
+</hidden>
     class TableDragTransferHandler extends TransferHandler {
         StarTableFactory factory = new StarTableFactory();
 
@@ -1270,7 +1309,7 @@ methods like this:
             }
         }
     }
-</verbatim>
+</blockcode>
 Then any time a table is dropped on that window, your
 <code>processDroppedTable</code> method will be called on it.
 </p>
@@ -1280,16 +1319,19 @@ Then any time a table is dropped on that window, your
          member="createTransferable(javax.swing.JComponent)"
          docset="&coredocs;"/>
 method like this:
-<verbatim>
+<blockcode>
+<hidden>
+    StarTable getMyTable() {return null;}
+</hidden>
     class TableDropTransferHandler extends TransferHandler {
         StarTableOutput writer = new StarTableOutput();
 
-        public int createTransferable( JComponent comp ) {
+        protected Transferable createTransferable( JComponent comp ) {
             StarTable table = getMyTable();
-            writer.transferStarTable( table );
+            return writer.transferStarTable( table );
         }
     }
-</verbatim>
+</blockcode>
 (you may want to override 
 <javadoc class="javax.swing.TransferHandler"
          member="getSourceActions(javax.swing.JComponent)"
@@ -1426,7 +1468,7 @@ Its subclasses generally leave most of the methods alone, but
 override those which relate to the behaviour they want to change.
 Here is an example of a very simple wrapper table, which simply
 capitalizes its base table's name:
-<verbatim>
+<blockcode>
     class CapitalizeStarTable extends WrapperStarTable {
         public CapitalizeStarTable( StarTable baseTable ) {
             super( baseTable );
@@ -1435,7 +1477,7 @@ capitalizes its base table's name:
             return getBaseTable().getName().toUpperCase();
         }
     }
-</verbatim>
+</blockcode>
 As you can see, this has a constructor which passes the base table to
 the <javadoc class="uk.ac.starlink.table.WrapperStarTable"
              member="WrapperStarTable(uk.ac.starlink.table.StarTable)"/>
@@ -1535,16 +1577,16 @@ Each added column is an instance of
 the <javadoc class="uk.ac.starlink.table.ArrayColumn"/> class
 provides a convenient implementation which wraps an array of objects
 or primitives (one element per row).
-<verbatim>
+<blockcode>
     StarTable makeTable( int[] index, double[] x, double[] y ) {
-        int nRow = new index.length;
-        ColumnStarTable table = new ColumnStarTable.makeTableWithRows( nRow );
+        int nRow = index.length;
+        ColumnStarTable table = ColumnStarTable.makeTableWithRows( nRow );
         table.addColumn( ArrayColumn.makeColumn( "Index", index ) );
         table.addColumn( ArrayColumn.makeColumn( "x", x ) );
         table.addColumn( ArrayColumn.makeColumn( "y", y ) );
         return table;
     }
-</verbatim>
+</blockcode>
 </p>
 
 <p>A more general way to approach this is to write a new implementation of
@@ -1555,7 +1597,7 @@ implementations, probably
 <javadoc class="uk.ac.starlink.table.RandomStarTable"/> or
 <javadoc class="uk.ac.starlink.table.WrapperStarTable"/>.
 Here is how it can be done:
-<verbatim>
+<blockcode>
     class PointsStarTable extends RandomStarTable {
 
         int[] index_;
@@ -1583,8 +1625,8 @@ Here is how it can be done:
             return nRow_;
         }
 
-        public Object getColumnInfo( int icol ) {
-            return colInfos[ icol ];
+        public ColumnInfo getColumnInfo( int icol ) {
+            return colInfos_[ icol ];
         }
 
         public Object getCell( long lrow, int icol ) {
@@ -1597,7 +1639,7 @@ Here is how it can be done:
             }
         }
     }
-</verbatim>
+</blockcode>
 In this case it is only necessary to implement the 
 <code>getCell</code>
 method; 
@@ -1618,7 +1660,7 @@ table in the same row.
 We subclass <javadoc class="uk.ac.starlink.table.AbstractStarTable"/>,
 implementing its abstract methods as well as the <code>getCell</code>
 method which may be required if the base table is random-access.
-<verbatim><![CDATA[
+<blockcode><![CDATA[
     class SumColumnStarTable extends AbstractStarTable {
 
         StarTable baseTable_;
@@ -1631,7 +1673,7 @@ method which may be required if the base table is random-access.
         }
 
         // Has a single column.
-        public getColumnCount() {
+        public int getColumnCount() {
             return 1;
         }
 
@@ -1642,7 +1684,7 @@ method which may be required if the base table is random-access.
         }
 
         // Has the same number of rows as the base table.
-        public getRowCount() {
+        public long getRowCount() {
             return baseTable_.getRowCount();
         }
 
@@ -1661,7 +1703,7 @@ method which may be required if the base table is random-access.
         // Wrapping a RowSequence is quite like wrapping the table itself;
         // we just need to override the methods which require new behaviour.
         public RowSequence getRowSequence() throws IOException {
-            final RowSequence baseSeq = baseTable.getRowSequence();
+            final RowSequence baseSeq = baseTable_.getRowSequence();
             return new WrapperRowSequence( baseSeq ) {
 
                 public Object getCell( int icol ) throws IOException {
@@ -1669,7 +1711,7 @@ method which may be required if the base table is random-access.
                     return calculateSum( baseSeq.getRow() );
                 }
 
-                public Object getRow() throws IOException {
+                public Object[] getRow() throws IOException {
                     return new Object[] { getCell( 0 ) };
                 }
             };
@@ -1689,13 +1731,13 @@ method which may be required if the base table is random-access.
             return new Double( sum );
         }
     }
-]]></verbatim>
+]]></blockcode>
 We could use this class on its own if we just wanted a 1-column table 
 containing summed values.
 The following snippet however combines an instance of this class with
 the table that it is summing from, resulting in an n+1 column table
 in which the last column is the sum of the others:
-<verbatim><![CDATA[
+<blockcode><![CDATA[
     StarTable getCombinedTable( StarTable inTable ) {
         StarTable[] tableSet = new StarTable[ 2 ];
         tableSet[ 0 ] = inTable;
@@ -1703,7 +1745,7 @@ in which the last column is the sum of the others:
         StarTable combinedTable = new JoinStarTable( tableSet );
         return combinedTable;
     }
-]]></verbatim>
+]]></blockcode>
 </p>
 </subsubsect>
 
@@ -2262,7 +2304,7 @@ with a name similar to that of the main XML output file.
 <p>Assuming that you already have your <code>StarTable</code>
 to output, here is how you could write it out in all the possible
 formats:
-<verbatim>
+<blockcode>
     void outputAllFormats( StarTable table ) throws IOException {
         VOTableWriter voWriter = new VOTableWriter( DataFormat.TABLEDATA, true );
         voWriter.writeStarTable( table, "tabledata-inline.xml" );
@@ -2278,9 +2320,9 @@ formats:
         voWriter.writeStarTable( table, "fits-href.xml" );
 
         voWriter.setDataFormat( DataFormat.BINARY );
-        woWriter.writeStarTable( table, "binary-href.xml" );
+        voWriter.writeStarTable( table, "binary-href.xml" );
     }
-</verbatim>
+</blockcode>
 </p>
 </subsubsect>
 
@@ -2319,7 +2361,7 @@ ensure that the href associated with it (written into the STREAM element's
 
 <p>Here is an example of how you could write two inline tables 
 in the same RESOURCE element:
-<verbatim><![CDATA[
+<blockcode><![CDATA[
     void writeTables( StarTable t1, StarTable t2 ) throws IOException {
         BufferedWriter out = 
             new BufferedWriter( new OutputStreamWriter( System.out ) );
@@ -2331,22 +2373,22 @@ in the same RESOURCE element:
         out.write( "<TABLE>\n" );
         VOSerializer ser1 = VOSerializer.makeSerializer( DataFormat.TABLEDATA, t1 );
         ser1.writeFields( out );
-        ser1.writeInlineDataElements( out );
-        out.write( "</TABLE>\n" ):
+        ser1.writeInlineDataElement( out );
+        out.write( "</TABLE>\n" );
 
         out.write( "<TABLE>\n" );
         VOSerializer ser2 = VOSerializer.makeSerializer( DataFormat.TABLEDATA, t2 );
         ser2.writeFields( out );
-        ser2.writeInlineDataElements( out );
-        outStream.write( "</TABLE>\n" );
-        outStream.write( "</RESOURCE>\n" );
-        outStream.write( "</VOTABLE>\n" );
+        ser2.writeInlineDataElement( out );
+        out.write( "</TABLE>\n" );
+        out.write( "</RESOURCE>\n" );
+        out.write( "</VOTABLE>\n" );
     }
-]]></verbatim>
+]]></blockcode>
 and here is how you could write a table with its data streamed to a 
 binary file with a given name (rather than the automatically chosen
 one selected by <code>VOTableWriter</code>):
-<verbatim><![CDATA[
+<blockcode><![CDATA[
     void writeTable( StarTable table, File binaryFile ) throws IOException {
         BufferedWriter out = 
             new BufferedWriter( new OutputStreamWriter( System.out ) );
@@ -2364,7 +2406,7 @@ one selected by <code>VOTableWriter</code>):
         out.write( "<RESOURCE>\n" );
         out.write( "<VOTABLE>\n" );
     }
-]]></verbatim>
+]]></blockcode>
 </p>
 
 </subsubsect>
@@ -2395,25 +2437,9 @@ generic I/O facilities described in <ref id="io"/>.
 moved in future releases.
 Invoking it with the "<code>-help</code>" flag will print a usage message.
 Assuming STIL is on your classpath:
-<verbatim><![CDATA[
-    java uk.ac.starlink.table.TableCopy -help
-       Usage: TableCopy [-ofmt <out-format>] <in-table> <out-table>
 
-       Known formats:
-          jdbc
-          fits
-          votable-tabledata
-          votable-binary-inline
-          votable-binary-href
-          votable-fits-inline
-          votable-fits-href
-          text
-          html
-          html-element
-          latex
-          latex-document
-          mirage
-]]></verbatim>
+<verbatim>&tablecopy.out;</verbatim>
+
 which should be fairly self-explanatory.
 According to how you have downloaded STIL you may also be able to
 invoke it using the "<code>tablecopy</code>" script.

@@ -6,24 +6,37 @@ PKG_VERS = 1.0
 STARJAVA = /mbt/starjava/java
 STARJAVA_SRC = $(STARJAVA)/source
 STARJAVA_LIB = $(STARJAVA)/lib
-TABLE_DOCS = $(STARJAVA)/source/table/src/docs
 INSTALL_DIR = /home/mbt/public_html/$(PKG_NAME)
 IMAGES = stil_large.gif stil_small.gif starlinklogo3.gif
+ENTITIES = tablecopy.out
 SUN_XSLT_ARGS = -stringparam VERSION $(PKG_VERS)
 
 BUILD_JAR = stil_build.jar
-JAVA_SRC_FILES = MultiHTML.java DocsTest.java
-CLASSPATH = $(STARJAVA_LIB)/util/util.jar:$(STARJAVA_LIB)/junit/junit.jar
-JAVA = java -classpath $(BUILD_JAR):$(CLASSPATH)
+BUILD_JSRC = MultiHTML.java 
+EXT_CLASSPATH = $(STARJAVA_LIB)/util/util.jar:$(STARJAVA_LIB)/junit/junit.jar
 
-$(BUILD_JAR): $(JAVA_SRC_FILES)
+$(BUILD_JAR): $(BUILD_JSRC)
 	rm -rf tmp
 	mkdir tmp
 	javac -sourcepath . \
               -d tmp \
               -classpath $(CLASSPATH) \
-              $(JAVA_SRC_FILES)
-	jar cf $(BUILD_JAR) -C tmp .
+              $(BUILD_JSRC)
+	jar cf $@ -C tmp .
+	rm -rf tmp
+
+CODE_TEST = CodeTest
+TEST_JAR = stil_test.jar
+TEST_JSRC = DocsTest.java $(CODE_TEST).java
+
+$(TEST_JAR): $(TEST_JSRC) stil.jar
+	rm -rf tmp
+	mkdir tmp
+	javac -sourcepath . \
+              -d tmp \
+              -classpath $(EXT_CLASSPATH):stil.jar \
+              $(TEST_JSRC)
+	jar cf $@ -C tmp .
 	rm -rf tmp
 
 BUILT_FILES = sun252.zip javadocs.zip stil_docs.zip stil.jar stil_src.zip \
@@ -38,36 +51,35 @@ install: build
 	cp stil_docs.zip stil.jar stil_src.zip $(INSTALL_DIR)
 	cd $(INSTALL_DIR); jar xf stil_docs.zip
 
-test: build
+test_local: build $(TEST_JAR)
+	xmllint -noout toHTML.xslt
+	xmllint -noout toHTML1.xslt
+	xmllint -noout toJava.xslt
 	xmllint -noout -valid sun252.xml
-	$(JAVA) DocsTest
+
+test: test_local
+	java -classpath $(TEST_JAR):$(EXT_CLASSPATH) DocsTest
 
 clean:
 	rm -rf javadocs sun252 stil_src tmp 
 	rm -f $(BUILT_FILES)
 	rm -f $(BUILD_JAR)
-
-sun252.xml: $(TABLE_DOCS)/sun252.xml
-	cp $? $@
-
-toHTML1.xslt: $(TABLE_DOCS)/toHTML1.xslt
-	cp $? $@
-
-docs.dtd: $(TABLE_DOCS)/docs.dtd
-	cp $? $@
+	rm -f $(TEST_JAR)
+	rm -f $(CODE_TEST).java
+	rm -f $(ENTITIES)
 
 index.html: stil.html
 	cp stil.html index.html
 
-sun252.html: sun252.xml toHTML1.xslt docs.dtd
+sun252.html: sun252.xml toHTML1.xslt docs.dtd $(ENTITIES)
 	xsltproc $(SUN_XSLT_ARGS) -stringparam JAVADOCS javadocs/ -o $@ \
                  toHTML1.xslt sun252.xml 
 
-sun252: sun252.xml toHTML.xslt $(BUILD_JAR) docs.dtd
+sun252: sun252.xml toHTML.xslt $(BUILD_JAR) docs.dtd $(ENTITIES)
 	rm -rf sun252
 	xsltproc $(SUN_XSLT_ARGS) -stringparam JAVADOCS ../javadocs/ \
                  toHTML.xslt sun252.xml \
-               | $(JAVA) MultiHTML - sun252
+               | java -classpath $(BUILD_JAR) MultiHTML - sun252
 
 sun252.zip: sun252
 	jar cMf sun252.zip sun252/
@@ -145,5 +157,11 @@ javadocs.zip: javadocs
 stil_docs.zip: index.html javadocs sun252 sun252.html sun252.xml $(IMAGES)
 	jar cMf $@ index.html javadocs sun252 sun252.html sun252.xml $(IMAGES)
            
+$(CODE_TEST).java: toJava.xslt sun252.xml $(ENTITIES)
+	xsltproc -o $@ \
+                 -stringparam CLASSNAME $(CODE_TEST) \
+                 toJava.xslt sun252.xml
 
+tablecopy.out: stil.jar
+	java -classpath stil.jar uk.ac.starlink.table.TableCopy -help >$@
 
