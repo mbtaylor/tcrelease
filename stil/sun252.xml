@@ -18,7 +18,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.24 2005/01/07 15:05:53 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.25 2005/01/17 20:30:02 mbt Exp $</px></version></history>
 <docdate>October 2004</docdate>
 
 <contactlist>
@@ -73,6 +73,7 @@ import uk.ac.starlink.table.StarTableWriter;
 import uk.ac.starlink.table.StoragePolicy;
 import uk.ac.starlink.table.TableSink;
 import uk.ac.starlink.table.Tables;
+import uk.ac.starlink.table.URLValueInfo;
 import uk.ac.starlink.table.WrapperRowSequence;
 import uk.ac.starlink.table.WrapperStarTable;
 import uk.ac.starlink.table.gui.StarTableChooser;
@@ -2280,7 +2281,7 @@ or determined (for writing) in a number of different ways:
     </li>
 <li><code>ID</code>, <code>utype</code>, <code>width</code>, 
     <code>precision</code> and <code>type</code>
-    are held as <em>auxiliary metadata</em> items in the 
+    are held as String-type <em>auxiliary metadata</em> items in the 
     <code>ColumnInfo</code> object, keyed by constants defined by
     the <code>VOStarTable</code> class
     (<javadoc class="uk.ac.starlink.votable.VOStarTable"
@@ -2294,6 +2295,10 @@ or determined (for writing) in a number of different ways:
      <javadoc class="uk.ac.starlink.votable.VOStarTable"
               member="TYPE_INFO"/> respectively).
      </li>
+<li>LINK elements are represented by URL-type <em>auxiliary metadata</em> 
+    items in the <code>ColumnInfo</code> object, keyed by their 
+    <code>title</code> or, if it doesn't have one, <code>ID</code> attribute.
+    </li>
 </ul>
 </p>
 
@@ -2314,12 +2319,15 @@ of the first column, you can do it like this:
 <p>And if you are preparing a table to be written 
 as a VOTable and want to set the 
 <code>name</code>, <code>ucd</code> and <code>ID</code> attributes
-of a certain column, you can set its <code>ColumnInfo</code> up like this:
+of a certain column, and have it contain an element
+<code>&lt;LINK title='docs' href='...'&gt;</code>"
+ you can set its <code>ColumnInfo</code> up like this:
 <blockcode>
-    ColumnInfo configureColumn(String name, String ucd, String id) {
+    ColumnInfo configureColumn(String name, String ucd, String id, URL docURL) {
         ColumnInfo info = new ColumnInfo(name);
         info.setUCD(ucd);
         info.setAuxDatum(new DescribedValue(VOStarTable.ID_INFO, id));
+        info.setAuxDatum(new DescribedValue(new URLValueInfo("docs",null), docURL));
         return info;
     }
 </blockcode>
@@ -3681,6 +3689,9 @@ and want help adapting their code to the current STIL release.
     <dt>Minor changes</dt>
     <dd><p>
       <ul>
+        <li>LINK elements can now be added to FIELDs in a VOTable on output
+            by adding a suitable URL-type metadatum to the corresponding
+            ColumnInfo.</li>
         <li>Temporary files are now deleted by finalizers (may lead to better 
             reclamation of temporary file space during operation).</li>
         <li>Fixed a bug in VOTable parsing when TD elements were empty.</li>
