@@ -5,7 +5,7 @@ WWW_DIR = /home/mbt/public_html/topcat
 
 
 LOCAL_WWW = topcat.jnlp topcat-demo.jnlp \
-            starlinklogo3.gif TopCat2.gif tc3.gif
+            starlinklogo3.gif TopCat2.gif tc3.gif activshot.gif
 BUILT_FILES = index.html screenshots.html topcat_src.zip
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.gif
 COPIED_LIBS = topcat-full.jar
