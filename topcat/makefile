@@ -91,7 +91,8 @@ LinkChecker.java: $(TOPCAT_SRC)/src/testcases/uk/ac/starlink/topcat/$@
 	sed 's/^package .*//' \
             $(TOPCAT_SRC)/src/testcases/uk/ac/starlink/topcat/$@ >$@
 
-index.html: topcat.xhtml xhtml.xslt $(COPIED_DOCS) $(COPIED_LIBS) $(PROC_JAR)
+index.html: topcat.xhtml xhtml.xslt $(COPIED_DOCS) $(COPIED_LIBS) $(PROC_JAR) \
+            $(COPIED_ARCHIVES) $(BUILT_ARCHIVES)
 	xmllint -noout topcat.xhtml
 	java -classpath $(PROC_JAR) XalanProc xhtml.xslt topcat.xhtml >$@
 
