@@ -20,7 +20,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.38 2005/03/17 14:09:25 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.39 2005/03/17 14:45:36 mbt Exp $</px></version></history>
 <docdate>March 2005</docdate>
 
 <contactlist>
@@ -3565,6 +3565,23 @@ from the input to the output is not a stream of bytes but the
 data and metadata of a table.
 </p>
 
+<p>As described in the following sections, its capabilities include
+selecting rows using algebraic expressions based on column values as
+well as other criteria; adding new columns defined in terms of
+other columns using algebraic expressions, rearranging existing
+columns, sorting the rows, displaying table data and metadata,
+calculating column statistics, and of course reading and writing
+tables using any of STIL's supported table formats.
+</p>
+
+<p>In most cases, processing is done in a stream-wise fashion,
+which means that arbitrarily large tables can be processed
+with minimal requirements of memory and usually quite fast.
+This is not always possible however; for instance a sort requires
+random access to the data values, so it might be necessary to
+read the whole input table before processing in that case.
+</p>
+
 <subsubsect>
 <subhead><title>Invocation</title></subhead>
 
@@ -3589,7 +3606,7 @@ The rest of this section just uses the <code>tpipe</code> form.
 
 </subsubsect>
 
-<subsubsect>
+<subsubsect id="tpipe.usage">
 <subhead><title>Help Flag</title></subhead>
 
 <p>Running <code>tpipe -help</code> will give the following usage message:
@@ -3813,6 +3830,55 @@ should be specified:
 
 </subsubsubsect>
 
+<subsubsubsect>
+<subhead><title>Miscellaneous Flags</title></subhead>
+
+<p>A few additional flags are also available:
+<dl>
+
+<dt>-disk</dt>
+<dd><p>Sets the default storage manager to a disk-based one.
+    This means that if the program needs to store table data in a
+    temporary cache it will use a temporary file on disk rather
+    than doing it in memory.  This is therefore a useful flag to specify
+    if you are getting <code>OutOfMemoryError</code>s reported.
+    Note however that in many cases <code>tpipe</code>'s processing is
+    stream-based, so that not much scratch space is required even for
+    processing very large tables.
+    </p>
+    <p>This is effectively the same as setting the system property
+    <code><![CDATA[-Dstartable.storage=disk]]></code>.
+    </p></dd>
+
+    <dt><code>-help</code></dt>
+    <dd><p>Prints an informative usage message, as shown in 
+        <ref id="tpipe.usage"/>.
+        </p></dd>
+
+    <dt><code>-verbose</code></dt>
+    <dd><p>Causes the program to print more description of what it's doing.
+        This includes a progress line of ASCII-art which indicates how
+        far it's got through reading the initial table.
+        </p></dd>
+
+    <dt><code>-debug</code></dt>
+    <dd><p>Used for debugging purposes.  Amongst other things, it causes
+        full stack traces to be printed rather than a less intimidating
+        one-line error message if something goes wrong.  
+        If you are reporting an error, please send the output with the
+        <code>-debug</code> flag specified.
+        </p></dd>
+
+</dl>
+</p>
+
+<p>In addition the various system properties described in
+<ref id="properties"/> can be set on the command line
+using the usual <code><![CDATA[-D<prop-name>=<value>]]></code> formulation.
+</p>
+
+</subsubsubsect>
+
 </subsubsect>
 
 <subsubsect>
@@ -3905,9 +3971,6 @@ In this example, every millionth row is sampled.
         >GNU General Public License</webref>.
 It has been developed and tested under Sun's Java J2SE1.4.1, 
 but is believed to run under other 1.4 or 1.5/5.0 versions of the J2SE.
-It is not currently <em>source</em>-compatible with Java 5.0 however
-(because of the expansion of the DOM interface to cover DOM level 3), 
-so if you wish to compile it yourself you will need a 1.4 version of the JDK.
 </p>
 
 <p>An attempt is made to keep backwardly-incompatible changes to 
