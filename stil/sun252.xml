@@ -1,6 +1,7 @@
 <?xml version='1.0'?>
 <!DOCTYPE sun SYSTEM "docs.dtd" [
   <!ENTITY coredocs       "http://java.sun.com/j2se/1.4.2/docs/api/">
+  <!ENTITY starjavadocs   "http://andromeda.star.bris.ac.uk/starjavadocs/">
   <!ENTITY j2se           "http://java.sun.com/j2se/1.4.2/docs/guide/">
 
   <!ENTITY tablecopy.out  SYSTEM   "tablecopy.out">
@@ -18,7 +19,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.29 2005/02/03 16:50:28 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.30 2005/02/04 12:23:13 mbt Exp $</px></version></history>
 <docdate>October 2004</docdate>
 
 <contactlist>
@@ -1626,8 +1627,8 @@ However, others are supplied, and you can write your own.
 Any implementation of the 
 <javadoc class="uk.ac.starlink.table.gui.TableLoadDialog"/>
 interface can be presented as a way of loading tables.
-The following classes are available within the starjava software set,
-providing different ways of importing tables into STIL: 
+The following classes are available within STIL itself to provide
+different ways of importing tables:
 <dl>
 
 <dt><javadoc class="uk.ac.starlink.table.gui.FileChooserLoader"
@@ -1642,8 +1643,19 @@ providing different ways of importing tables into STIL:
            relational database (see <ref id="jdbc"/>).
     </p></dd>
 
+</dl>
+</p>
+
+<p>The following load dialogue classes are available elsewhere 
+within the Starlink Java software set, but not contained in the
+standard STIL distribution.  Download the full Starjava set for
+these, or contact the author (or you can find them in a full
+<webref url="http://www.starlink.ac.uk/topcat/">TOPCAT</webref> distribution):
+<dl>
+
 <dt><javadoc class="uk.ac.starlink.datanode.tree.TreeTableLoadDialog"
-          codetext="uk.ac.starlink.datanode.tree.TreeTableLoadDialog"/></dt>
+          codetext="uk.ac.starlink.datanode.tree.TreeTableLoadDialog"
+          docset="&starjavadocs;"/></dt>
     <dd><p>gives you a 
     <webref url="http://www.starlink.ac.uk/treeview/">Treeview</webref>-like
     view of the hierarchical nature of a filespace,
@@ -1652,20 +1664,23 @@ providing different ways of importing tables into STIL:
     </p></dd>
 
 <dt><javadoc class="uk.ac.starlink.vo.RegistryTableLoadDialog"
-          codetext="uk.ac.starlink.vo.RegistryTableLoadDialog"/></dt>
+          codetext="uk.ac.starlink.vo.RegistryTableLoadDialog"
+          docset="&starjavadocs;"/></dt>
     <dd><p>lets you specify a registry query and import the resulting 
     list of known resources as a table.
     </p></dd>
 
 <dt><javadoc class="uk.ac.starlink.vo.ConeSearchDialog"
-          codetext="uk.ac.starlink.vo.ConeSearchDialog"/></dt>
+          codetext="uk.ac.starlink.vo.ConeSearchDialog"
+          docset="&starjavadocs;"/></dt>
     <dd><p>lets you enter a position on the sky and search radius and query 
     one of the listed servers for a catalogue containig sources known
     in that region.
     </p></dd>
 
 <dt><javadoc class="uk.ac.starlink.astrogrid.MyspaceTableLoadDialog"
-          codetext="uk.ac.starlink.astrogrid.MyspaceTableLoadDialog"/></dt>
+          codetext="uk.ac.starlink.astrogrid.MyspaceTableLoadDialog"
+          docset="&starjavadocs;"/></dt>
     <dd><p>browses MySpace for table files.
     </p></dd>
 
@@ -1675,9 +1690,6 @@ own by implementing the
 <javadoc class="uk.ac.starlink.table.gui.TableLoadDialog"/> interface
 (you may find the skeleton 
 <javadoc class="uk.ac.starlink.table.gui.BasicTableLoadDialog"/> useful).
-Note not all of these are supplied in the <code>stil.jar</code> STIL
-distribution jar file - in some cases you may need to obtain them
-from the full Starlink java distribution.
 </p>
 
 <p>Any of these sub-dialogues can be added by modifying the list of 
