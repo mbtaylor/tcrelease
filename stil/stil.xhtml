@@ -25,6 +25,9 @@
   <ul>
   <li><a href="#generic-features">Generic</a></li>
   <li><a href="#votable-features">VOTable</a></li>
+  <li><a href="#experimental-features">Experimental</a>
+      <em>(includes new command-line tool 
+           <a href="sun252/tpipe.html">tpipe</a>)</em></li>
   </ul>
 <li><a href="#formats">Supported Formats</a></li>
 <li><a href="#docs">Documentation</a></li>
@@ -97,12 +100,35 @@ One section of the user guide is dedicated to
 
 <h3><a name="experimental-features"/>Experimental and Future Features</h3>
 
-<p>STIL development is ongoing.  Some features, such as verstatile and
-efficient facilities for table joins based on exact or fuzzy coordinate
-matches, are present in the library but not fully documented.
-Others, such as command-line tools for access to its features,
-more I/O handlers, and better handling for astronomical coordinates
-are planned but not yet included.
+<p>STIL development is ongoing.  The following features are present
+in the library but not fully documented and subject to major changes:
+<dl>
+
+<dt><b>Command-line tools</b></dt>
+<dd>The <a href="sun252/tablecopy.html"><code>tablecopy</code></a> 
+    tool is provided for simple table format conversion.<br/>
+    <u>New</u> at release 2.2 is a 
+    general purpose command-line table processing
+    pipeline called <a href="sun252/tpipe.html"><code>tpipe</code></a> which 
+    can do row selection, sorting, column rearrangement, 
+    algebraic manipulations, and many other things.
+    More command-line tools, including a table-matching one,
+    are planned but not yet present.
+    </dd>
+
+<dt><b>Table matching</b></dt>
+<dd>Classes in the <code>uk.ac.starlink.table.join</code> package
+    provide efficient facilities for table joins based on 
+    exact or fuzzy coordinate matches, suitable for medium-sized
+    tables (&lt;= 10<sup>6</sup> rows or so).  These are not
+    well documented, but work, and are used in TOPCAT.
+    </dd>
+
+</dl>
+</p>
+
+<p>Other features, such as more I/O handlers and better handling for
+errors and astronomical co-ordinates, are planned but not yet included.
 </p>
 
 <p>If you have requests, or would like to see specific features in STIL 
