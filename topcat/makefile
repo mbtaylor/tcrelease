@@ -6,7 +6,7 @@ WWW_DIR = /home/mbt/public_html/topcat
 
 LOCAL_WWW = topcat.jnlp topcat-demo.jnlp \
             starlinklogo3.gif TopCat2.gif tc3.gif
-BUILT_FILES = index.html topcat_src.zip
+BUILT_FILES = index.html screenshots.html topcat_src.zip
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.gif
 COPIED_LIBS = topcat-full.jar
 COPIED_STIL = XalanProc.java xhtml.xslt
@@ -49,9 +49,11 @@ install: build
 
 test: build $(TEST_JAR)
 	xmllint -noout topcat.xhtml
+	xmllint -noout screenshots.xhtml
 	xmllint -noout topcat.jnlp
 	xmllint -noout topcat-demo.jnlp
 	java -classpath $(TEST_JAR) LinkChecker xhtml.xslt topcat.xhtml
+	java -classpath $(TEST_JAR) LinkChecker xhtml.xslt screenshots.xhtml
 
 clean:
 	rm -rf $(COPIED_DOCS) $(COPIED_LIBS) $(COPIED_STIL) LinkChecker.java
@@ -74,6 +76,10 @@ LinkChecker.java: $(TOPCAT_SRC)/src/testcases/uk/ac/starlink/topcat/$@
 index.html: topcat.xhtml xhtml.xslt $(COPIED_DOCS) $(PROC_JAR)
 	xmllint -noout topcat.xhtml
 	java -classpath $(PROC_JAR) XalanProc xhtml.xslt topcat.xhtml >$@
+
+screenshots.html: screenshots.xhtml xhtml.xslt $(COPIED_DOCS) $(PROC_JAR)
+	xmllint -noout screenshots.xhtml
+	java -classpath $(PROC_JAR) XalanProc xhtml.xslt screenshots.xhtml >$@
 
 topcat_src.zip:
 	rm -rf tmp

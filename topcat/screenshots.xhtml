@@ -1,0 +1,157 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE html [
+  <!ENTITY nbsp ' '>
+  <!ENTITY bullet '<img src="TopCat2.gif" alt="* "/>&nbsp;'>
+]>
+
+<html>
+<head>
+<title>Starlink TOPCAT Screenshots</title>
+</head>
+
+<body bgcolor="white">
+<hr/>
+<h1 align="center">
+<img src="http://andromeda.star.bris.ac.uk/~mbt/topcat/tc3.gif"
+     />&nbsp;&nbsp;TOPCAT Screenshots&nbsp;&nbsp;<a 
+       href="http://www.starlink.ac.uk/"
+      ><img src="starlinklogo3.gif" border="0"/></a></h1>
+
+<hr/>
+<h2>&bullet;Control Window</h2>
+
+<p>The main control window having loaded in some FITS and VOTable
+files.  The right hand panel describes the characteristics of the 
+current table, <code>SuperCOSMOS.FIT</code>.
+The buttons along the top allow launching of various other windows.
+</p>
+<div align="center">
+<img src="figures/ControlWindow.gif" alt="Control Window"/>
+</div>
+
+<hr/>
+<h2>&bullet;Data Window</h2>
+
+<p>The data window shows the cells which constitute the table's data.
+It's easy to scroll around the rows and columns rapidly, 
+even for very large tables.
+The rows displayed can be sorted, and some or all of the rows displayed.
+</p>
+<div align="center">
+<img src="figures/TableViewerWindow.gif" alt="Data Window"/>
+</div>
+
+<hr/>
+<h2>&bullet;Parameters Window</h2>
+
+<p>The parameters window displays some basic information about the 
+table as well as stored per-table metadata.  New parameters can be 
+defined and saved.
+</p>
+<div align="center">
+<img src="figures/ParameterWindow.gif" alt="Parameter Window"/>
+</div>
+
+<hr/>
+<h2>&bullet;Columns Window</h2>
+
+<p>The columns window displays what is known about each column:
+name, units, type, shape, description UCD etc.
+Columns can be hidden/revealed, and new ones added.
+</p>
+<div align="center">
+<img src="figures/ColumnInfoWindow.gif" alt="Columns Window"/>
+</div>
+
+<hr/>
+<h2>&bullet;Subsets Window</h2>
+
+<p>The subsets window allows you to see all the row subsets which have been
+defined, and to define more.  Row subsets are selections of the rows in
+a table, and can be defined using a powerful algebraic expression language,
+or graphically from the plot window, or in other ways.
+</p>
+<div align="center">
+<img src="figures/SubsetWindow.gif" alt="Subsets Window"/>
+</div>
+
+<hr/>
+<h2>&bullet;Statistics Window</h2>
+
+<p>The statistics window allows you to calculate statistics for all or
+a selection of rows in the table.  Various univariate quantities such
+as mean, variance, maximum, minimum, sum, number of good values etc 
+are calculated and displayed for each of the columns.
+</p>
+<div align="center">
+<img src="figures/StatsWindow.gif" alt="Statistics Window"/>
+</div>
+
+<hr/>
+<h2>&bullet;Plot Window</h2>
+
+<p>The plot window allows you to plot columns of a table against each other.
+Different row subsets which you have defined can be plotted using 
+different colours or symbols.  A range of plotting symbols is available,
+including translucent ones, useful when very many points are being plotted.
+You can zoom in and out easily.
+</p>
+<div align="center">
+<img src="figures/PlotWindow.gif" alt="Plot Window"/>
+</div>
+
+<p>Within the plot window you can trace out a region with the mouse to
+define a new subset of points.  This can be used in other contexts in
+the program, for instance calculating statistics on that set, matching
+points against it, or saving a table containing only those rows.  
+This screenshot demonstrates tracing out a blob-shaped region 
+corresponding to one branch of a magnitude-magnitude scatter plot.
+</p>
+<div align="center">
+<img src="figures/PlotWindow_blob.gif" alt="Plot Window with region selection"/>
+</div>
+
+<hr/>
+<h2>&bullet;Match Window</h2>
+
+<p>The match window allows you to specify a match operation which will
+join two tables.  A wide range of multivariate matches is possible.
+</p>
+<div align="center">
+<img src="figures/MatchWindow.gif" alt="MathchWindow.gif"/>
+</div>
+
+<hr/>
+<h2>&bullet;Available Functions Window</h2>
+
+<p>The available functions window displays the details of the 
+functions which can be used within the algebraic expression language
+used to define new columns and subsets.  The list of functions can
+be expanded at runtime with user-supplied java classes.
+</p>
+<div align="center">
+<img src="figures/MethodWindow.gif" alt="Available Functions Window"/>
+</div>
+
+<hr/>
+<h2>&bullet;Activation</h2>
+
+<p>You can 'activate' a row either by clicking on its row in the data
+window, or by clicking on its point in a plot.
+In this case the data window row will be highlighted and the 
+point will be marked with a visible cursor.
+Optionally, you can also configure some other action to take place when
+a point is activated, for instance display of a cutout from the sky
+corresponding to that row.  This screenshot shows that happening.
+</p>
+<div align="center">
+<img src="activshot.gif" alt="Row activation"/>
+</div>
+
+<hr/>
+Back to <a href="index.html">TOPCAT page</a>.
+
+
+</body>
+</html>
