@@ -1,5 +1,9 @@
 <?xml version="1.0"?>
 
+<!DOCTYPE html [
+  <!ENTITY stil_bullet "<img src='stil_small.gif'/>&#xa0;">
+]>
+
 <html>
 <head><title>STIL - Starlink Tables Infrastructure Library</title></head>
 
@@ -7,22 +11,27 @@
 <hr/>
 <h1 align="center"><img src="stil_large.gif"/>&#xa0;&#xa0;STIL&#xa0;&#xa0;<a href="http://www.starlink.ac.uk/"><img src="starlinklogo3.gif" border="0"/></a></h1>
 <h2 align="center"><u>S</u>tarlink <u>T</u>ables <u>I</u>nfrastructure <u>L</u>ibrary</h2>
+<h3 align="center">Generic Java Table Handling for Astronomy</h3>
 <hr/>
 
 <ul>
 <li><a href="#intro">What is STIL?</a></li>
 <li><a href="#features">Features</a></li>
-<li><a href="#votable-features">VOTable Features</a></li>
+  <ul>
+  <li><a href="#generic-features">Generic</a></li>
+  <li><a href="#votable-features">VOTable</a></li>
+  <li><a href="#future">Coming Soon</a></li>
+  </ul>
 <li><a href="#docs">Documentation</a></li>
 <li><a href="#download">How to obtain it</a></li>
 <li><a href="#contact">Further Information</a></li>
 </ul>
 
 <hr/>
-<h2><a name="intro"/><img src="stil_small.gif"/>&#xa0;What is STIL?</h2>
+<h2><a name="intro"/>&stil_bullet;What is STIL?</h2>
 
-<p>Starlink Tables Infrastructure Library is a set of Java classes
-which allow generic input, processing and output of tabular data.
+<p>STIL is a pure Java library for
+generic input, processing and output of tabular data.
 It presents to the application programmer a view of a table which
 looks the same regardless of whether it came from a FITS file,
 a VOTable, an ASCII text file, a query on a relational database,
@@ -38,14 +47,15 @@ in other fields as well.
 </p>
 
 <p>STIL comes with a large range of supported input and output formats,
-but can be extended to cope with new ones.
+and can be extended to cope with still others.
 </p>
 
 
 <hr/>
-<h2><a name="features"/><img src="stil_small.gif"/>&#xa0;Features</h2>
+<h2><a name="features"/>&stil_bullet;Features</h2>
 
-<p>The table I/O has the following features:
+<h3><a name="generic-features"/>Generic Features</h3>
+<p>The generic table I/O has the following features:
 <ul>
 <li>Many table serialization formats supported</li>
 <li>Pluggable architecture allows addition of new formats</li>
@@ -75,8 +85,27 @@ As well as the general features listed above this has the following features:
 </ul>
 </p>
 
+<h3><a name="future"/>Coming Soon</h3>
+
+<p>STIL development is ongoing.  Future development should include:
+<ul>
+<li>Verstatile and efficient facilities for table joins based on exact or fuzzy
+    coordinate matches
+    (actually this is already in the library, but not fully documented or
+     supported)</li>
+<li>Table sorting facilities</li>
+<li>A set of tools providing the facilities from the command line</li>
+<li>More I/O handlers</li>
+<li>Proper handling of astronomical coordinates</li>
+<li>VOTable 1.1 features (including GROUP elements)
+</ul>
+If you have requests, or would like to see specific features in STIL 
+sooner rather than later, please get in touch, and I may be able to 
+oblige.
+</p>
+
 <hr/>
-<h2><a name="docs"/><img src="stil_small.gif"/>&#xa0;Supported Formats</h2>
+<h2><a name="docs"/>&stil_bullet;Supported Formats</h2>
 
 <p>The following formats are currently supported for table input:
 <ul>
@@ -99,7 +128,7 @@ and the following for table output:
 </p>
 
 <hr/>
-<h2><a name="docs"/><img src="stil_small.gif"/>&#xa0;Documentation</h2>
+<h2><a name="docs"/>&stil_bullet;Documentation</h2>
 
 <p>There are two main sources of documentation for STIL:
 <ul>
@@ -122,18 +151,18 @@ plus javadocs) in the <a href="stil_docs.zip">documentation zip file</a>.
 </p>
 
 <hr/>
-<h2><a name="download"/><img src="stil_small.gif"/>&#xa0;How to obtain it</h2>
+<h2><a name="download"/>&stil_bullet;How to obtain it</h2>
 
 <p>You can get STIL in one of the following ways:
 <ul>
-<li>Get the <a href="http://www.starlink.ac.uk/Download/">Starlink CD</a>
-    (ISO image) containing all Starlink software</li>
+<li>Download the standalone jar file <a href="stil.jar">stil.jar</a></li>
+<li>Download <a href="http://www.starlink.ac.uk/topcat/">TOPCAT</a> 
+    (all the STIL libraries are contained in the TOPCAT installation)</li>
 <li>Download the 
     <a href="http://www.star.bris.ac.uk/~mbt/treeview/install.html">entire
     Starlink java set</a>, of which STIL forms part</li>
-<li>Download <a href="http://www.starlink.ac.uk/topcat/">TOPCAT</a> 
-    (all the STIL libraries are contained in the TOPCAT installation)</li>
-<li>Download the standalone jar file <a href="stil.jar">stil.jar</a></li>
+<li>Get the <a href="http://www.starlink.ac.uk/Download/">Starlink CD</a>
+    (ISO image) containing all Starlink software</li>
 </ul>
 
 The source code is also available:
@@ -150,7 +179,14 @@ etc, contact me.
 </p>
 
 <hr/>
-<h2><a name="contact"/><img src="stil_small.gif"/>&#xa0;Further Information</h2>
+<h2><a name="contact"/>&stil_bullet;Further Information</h2>
+
+<p>If you like STIL, you'll love 
+<a href="http://www.starlink.ac.uk/topcat/">TOPCAT</a>,
+a graphical tool for table browsing / plotting / analysis / editing
+which benefits from all STIL's features.
+</p>
+
 <p>If you have any comments, questions, requests, bugs etc, please contact me:
 <ul>
 <li>Author: <a href="http://www.star.bris.ac.uk/~mbt/">Mark Taylor</a>,
