@@ -1,19 +1,32 @@
 <?xml version="1.0"?>
+
 <!-- 
  !  This is a mostly-straightforward stylesheet for transforming from
  !  XHTML to HTML - elements are basically copied as they are found,
  !  but since the xsl:output method is "html" the output is browser-friendly
  !  HTML rather than well-formed XML.
  !
- !  The clever bit is that for "img" elements, if their
- !  "src" attribute corresponds to a file that can be turned into a 
- !  javax.swing.ImageIcon, the "width" and "height" attributes will be
- !  filled in with the correct values.  
+ !  There are a couple of extensions though, which will do something clever
+ !  if XAlan is used as the transformation processor (as it is in Sun's
+ !  J2SE 1.4 and 1.5).  If XAlan is not used, these clever bits are just
+ !  ignored.
  !
- !  This uses XALAN's java XSLT extension mechanism.  XALAN is the 
- !  XSLT processor used by J2SE1.4; if XALAN is not what's doing the 
- !  parsing, or the img src does not correspond to an available image, 
- !  this functionality will just be absent.
+ !  1. Any <img> element, if its "src" attribute corresponds to a file
+ !     that can be turned into a javax.swing.ImageIcon, is given "width" 
+ !     and "height" attributes which match the actual size of the image
+ !     file.  Most browsers are able to make use of these attributes to
+ !     give tidier loading of HTML pages with embedded images.
+ !
+ !  2. Any <a> element with a non-empty "reportfilesize" attribute will
+ !     have the size of the file referenced by its "href" attribute 
+ !     appended after the element's content.  So something like
+ !
+ !        <a href="archive.zip" reportfilesize="true">archive.zip</a>
+ !
+ !     might be transformed to
+ !
+ !        <a href="archive.zip">archive.zip</a> (1.5M)
+ !
  !-->
 
 <xsl:stylesheet version="1.0"
