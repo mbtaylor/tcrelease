@@ -7,12 +7,12 @@
   <!ENTITY mid.weight "lighter">
 ]>
 
-<svg version="1.1" width="15.5cm" height="10cm"
+<svg version="1.1" width="16.5cm" height="11cm"
      xmlns="http://www.w3.org/2000/svg"
      xmlns:xlink="http://www.w3.org/1999/xlink">
 
 <defs>
-  <marker id="arrow.head"
+  <marker id="arrowHead"
           viewBox="0 0 50 50" refX="20" refY="25" 
           markerUnits="strokeWidth"
           markerWidth="20" markerHeight="15"
@@ -22,7 +22,7 @@
 </defs>
 
 
-<g transform="scale(0.5)"
+<g transform="scale(0.4)"
    stroke="black"
    font-family="Helvetica" 
    font-size="32">
@@ -92,7 +92,7 @@
       <text y="120">CSV</text>
       <text y="200">...</text>
 
-      <g transform="translate(20,-10)" marker-end="url(#arrow.head)">
+      <g transform="translate(20,-10)" marker-end="url(#arrowHead)">
         <line x1="0" x2="80" y1="-200" y2="-150"/>
         <line x1="0" x2="80" y1="-120" y2="-90"/>
         <line x1="0" x2="80" y1="-40"  y2="-30"/>
@@ -113,7 +113,7 @@
       <text y="160">HTML</text>
       <text y="240">...</text>
 
-      <g transform="translate(-20,-10)" marker-end="url(#arrow.head)">
+      <g transform="translate(-20,-10)" marker-end="url(#arrowHead)">
         <line x1="0" x2="-80" y1="-240" y2="-180"/>
         <line x1="0" x2="-80" y1="-160" y2="-120"/>
         <line x1="0" x2="-80" y1="-80" y2="-60"/>
