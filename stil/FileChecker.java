@@ -3,7 +3,7 @@ import java.io.File;
 
 public class FileChecker {
 
-    private long getFileSize( String loc ) {
+    private static long getFileSize( String loc ) {
         File f = new File( loc );
         if ( ! f.exists() ) {
             System.err.println( "File " + loc + " does not exist" );
@@ -17,7 +17,7 @@ public class FileChecker {
         return leng;
     }
 
-    public String reportFileSize( String loc ) {
+    public static String reportFileSize( String loc ) {
         long size = getFileSize( loc );
         long mb10 = size * 10 / 1024 / 1024;
         float mb = (float) ( mb10 / 10.0 );
