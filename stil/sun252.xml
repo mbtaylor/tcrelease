@@ -19,8 +19,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.30 2005/02/04 12:23:13 mbt Exp $</px></version></history>
-<docdate>October 2004</docdate>
+<history><version><px>$Id: sun252.xml,v 1.31 2005/02/04 17:18:40 mbt Exp $</px></version></history>
+<docdate>February 2005</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -3735,7 +3735,7 @@ and want help adapting their code to the current STIL release.
   </ul>
 </p></dd>
 
-<dt>Version 2.1 (February 2005)</dt>
+<dt>Version 2.1 (4 February 2005)</dt>
 <dd>
   <p>Some of the public interfaces have been modified in backwardly 
   incompatible ways at this release.  However, it is not expected
