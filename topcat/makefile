@@ -8,7 +8,7 @@ LOCAL_WWW = topcat.jnlp topcat-demo.jnlp \
             starlinklogo3.gif TopCat2.gif tc3.gif \
             shot1.1c.gif shot1.1c-mini.gif
 BUILT_FILES = index.html topcat_src.zip
-COPIED_DOCS = figures images sun253
+COPIED_DOCS = figures images sun253 sun253.pdf
 COPIED_LIBS = topcat-full.jar
 COPIED_STIL = XalanProc.java xhtml.xslt
 PROC_JAR = proc.jar
@@ -68,7 +68,7 @@ $(COPIED_LIBS):
 $(COPIED_STIL):
 	cp $(STIL_SRC)/$@ .
 
-LinkChecker.java:
+LinkChecker.java: $(TOPCAT_SRC)/src/testcases/uk/ac/starlink/topcat/$@
 	sed 's/^package .*//' \
             $(TOPCAT_SRC)/src/testcases/uk/ac/starlink/topcat/$@ >$@
 
