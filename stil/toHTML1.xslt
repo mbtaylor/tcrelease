@@ -78,10 +78,22 @@
     <xsl:apply-templates/>
   </xsl:template>
 
-  <xsl:template match="ul|ol|li|dl|dd|strong|code|blockquote|em|strong">
+  <xsl:template match="ul|ol|li|dl|dd|blockquote|code|em|strong">
     <xsl:copy>
       <xsl:apply-templates/>
     </xsl:copy>
+  </xsl:template>
+
+  <xsl:template match="label">
+    <b><xsl:apply-templates/></b>
+  </xsl:template>
+
+  <xsl:template match="var">
+    <i><xsl:apply-templates/></i>
+  </xsl:template>
+
+  <xsl:template match="img">
+    <xsl:copy-of select="."/>
   </xsl:template>
 
   <xsl:template match="verbatim">
@@ -95,9 +107,11 @@
   <xsl:template match="hidden"/>
 
   <xsl:template match="dt">
-    <strong>
-      <xsl:copy><xsl:apply-templates/></xsl:copy>
-    </strong>
+    <xsl:copy>
+      <strong>
+        <xsl:apply-templates/>
+      </strong>
+    </xsl:copy>
   </xsl:template>
 
   <xsl:template match="ref">
@@ -244,6 +258,21 @@
     </h4>
   </xsl:template>
 
+  <xsl:template match="subsubsubsect/subhead/title">
+    <h5>
+      <xsl:element name="a">
+        <xsl:attribute name="name">
+          <xsl:call-template name="getId">
+            <xsl:with-param name="node" select="../.."/>
+          </xsl:call-template>
+        </xsl:attribute>
+        <xsl:apply-templates mode="ref" select="../.."/>
+        <xsl:text> </xsl:text>
+        <xsl:apply-templates/>
+      </xsl:element>
+    </h5>
+  </xsl:template>
+
 
   <!-- table of contents -->
 
@@ -311,6 +340,24 @@
         <xsl:apply-templates mode="toc" select="subhead/title"/>
       </xsl:element>
     </li>
+    <xsl:if test="subsubsubsect">
+      <ul>
+        <xsl:apply-templates mode="toc" select="subsubsubsect"/>
+      </ul>
+    </xsl:if>
+  </xsl:template>
+
+  <xsl:template mode="toc" match="subsubsubsect">
+    <li>
+      <xsl:element name="a">
+        <xsl:attribute name="href">
+          <xsl:call-template name="getRef"/>
+        </xsl:attribute>
+        <xsl:apply-templates mode="ref" select="."/>
+        <xsl:text> </xsl:text>
+        <xsl:apply-templates mode="toc" select="subhead/title"/>
+      </xsl:element>
+    </li>
   </xsl:template>
 
 
@@ -332,10 +379,16 @@
     <xsl:number count="subsubsect"/>
   </xsl:template>
 
+  <xsl:template mode="ref" match="subsubsubsect">
+    <xsl:apply-templates mode="ref" select=".."/>
+    <xsl:text> </xsl:text>
+    <xsl:number count="subsubsubsect"/>
+  </xsl:template>
+
 
   <!-- named section reference -->
 
-  <xsl:template mode="nameref" match="sect|subsect|subsubsect">
+  <xsl:template mode="nameref" match="sect|subsect|subsubsect|subsubsubsect">
     <xsl:apply-templates mode="nameref" select="subhead/title"/>
   </xsl:template>
 
@@ -380,11 +433,18 @@
         <xsl:value-of select="$node/@id"/>
       </xsl:when>
       <xsl:when test="name($node)='abstract'">
-        <text>abstract</text>
+        <xsl:text>abstract</xsl:text>
+      </xsl:when>
+      <xsl:when test="name($node)='sun' or
+                      name($node)='docinfo' or
+                      name($node)='docbody'">
+        <xsl:text>sun</xsl:text>
+        <xsl:value-of select="/sun/docinfo/docnumber"/>
       </xsl:when>
       <xsl:when test="name($node)='sect' or
                       name($node)='subsect' or
-                      name($node)='subsubsect'">
+                      name($node)='subsubsect' or
+                      name($node)='subsubsubsect'">
         <xsl:text>sec</xsl:text>
         <xsl:apply-templates mode="ref" select="$node"/>
       </xsl:when>

@@ -1008,16 +1008,18 @@ be read by humans.  Much of the metadata is ignored, and no reader
 exists for this format. 
 </p>
 
-<p>Here is an example of a short 3x4 table written in this format:
+<p>Here is an example of a short table written in this format:
 <verbatim>
-    +---------------+---------------+---------------+
-    | FLUX          | DELTAX        | DELTAY        |
-    +---------------+---------------+---------------+
-    | -7.859574E-4  | -7.0277805E-5 | -5.2222218E-5 |
-    | -7.4827415E-4 | 3.6666646E-5  | 3.5555564E-5  |
-    | 7.4292155E-4  | -4.7500023E-5 | 8.286507E-12  |
-    | -7.0536503E-4 | -7.0277805E-5 | -5.2222218E-5 |
-    +---------------+---------------+---------------+
+   +-------+----------+--------+------+--------+--------+
+   | index | Species  | Name   | Legs | Height | Mammal |
+   +-------+----------+--------+------+--------+--------+
+   | 1     | pig      | Bland  | 4    | 0.8    | true   |
+   | 2     | cow      | Daisy  | 4    | 2.0    | true   |
+   | 3     | goldfish | Dobbin | 0    | 0.05   | false  |
+   | 4     | ant      |        | 6    | 0.0010 | false  |
+   | 5     | ant      |        | 6    | 0.0010 | false  |
+   | 6     | human    | Mark   | 2    | 1.9    | true   |
+   +-------+----------+--------+------+--------+--------+
 </verbatim>
 </p>
 
@@ -2648,7 +2650,9 @@ document and the STIL software, including:
 </ul>
 </p>
 
-<p>The following non-Starlink libraries are used by (and distributed with) STIL:
+<p>STIL is written in <webref url="http://java.sun.com/">Java</webref>
+by <webref url="http://www.sun.com">Sun Microsysystems Inc.</webref>
+and contains code from the following non-Starlink libraries:
 <ul>
 <li><webref url="http://heasarc.gsfc.nasa.gov/docs/heasarc/fits/java/v0.9/"
             >nom.tam.fits</webref>
@@ -2693,6 +2697,14 @@ changes will be made in the future.
 <dd><p>
   <ul>
     <li>Added <javadoc class="uk.ac.starlink.table.RowListStarTable"/>.</li>
+  </ul>
+</p></dd>
+
+<dt>Version 1.0-3 (12 Feb 2004)</dt>
+<dd><p>
+  <ul>
+    <li>Considerably improved performance of inline (base64-encoded)
+        BINARY/FITS table parsing.</li>
   </ul>
 </p></dd>
 
