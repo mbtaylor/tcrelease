@@ -28,7 +28,8 @@ public class XalanProc {
         /* Process flags. */
         List argList = new ArrayList( Arrays.asList( args ) );
         Map params = new HashMap();
-        while ( ((String) argList.get( 0 )).startsWith( "-" ) ) {
+        while ( argList.size() > 0 &&
+                ((String) argList.get( 0 )).startsWith( "-" ) ) {
             String flag = (String) argList.remove( 0 );
             if ( flag.endsWith( "-param" ) && argList.size() >= 2 ) {
                 params.put( argList.remove( 0 ), argList.remove( 0 ) );
