@@ -24,7 +24,7 @@ CODE_TEST = CodeTest
 PROC_JAR = stil_proc.jar
 TEST_JAR = stil_test.jar
 TEST_JSRC = LinkChecker.java $(CODE_TEST).java 
-PROC_JSRC = XalanProc.java
+PROC_JSRC = XalanProc.java FileChecker.java
 
 $(TEST_JAR): $(TEST_JSRC) stil.jar
 	rm -rf tmp

@@ -21,7 +21,8 @@
                 xmlns:java="http://xml.apache.org/xalan/java"
                 xmlns:File="xalan://java.io.File"
                 xmlns:ImageIcon="xalan://javax.swing.ImageIcon"
-                exclude-result-prefixes="java File ImageIcon"
+                xmlns:FileChecker="xalan://FileChecker"
+                exclude-result-prefixes="java File ImageIcon FileChecker"
                 >
 
   <xsl:param name="BASEDIR" select="'.'"/>
@@ -61,6 +62,19 @@
         </xsl:if>
       </xsl:if>
     </xsl:element>
+  </xsl:template>
+
+  <xsl:template match="a">
+    <xsl:element name="a">
+      <xsl:apply-templates select="@name|@href|text()|*"/>
+    </xsl:element>
+    <xsl:if test="@reportfilesize">
+      <xsl:if test="function-available('FileChecker:reportFileSize')">
+        <xsl:text> (</xsl:text>
+        <xsl:value-of select="FileChecker:reportFileSize(string(@href))"/>
+        <xsl:text>)</xsl:text>
+      </xsl:if>
+    </xsl:if>
   </xsl:template>
 
 </xsl:stylesheet>
