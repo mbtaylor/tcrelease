@@ -18,7 +18,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.28 2005/02/02 19:43:48 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.29 2005/02/03 16:50:28 mbt Exp $</px></version></history>
 <docdate>October 2004</docdate>
 
 <contactlist>
@@ -1307,7 +1307,7 @@ class can write tables in this format.
 
 <p>With appropriate configuration, STIL can read and write
 tables from a relational database such as 
-<webref url="http://www.mysql.org/">MySQL</webref>.
+<webref url="http://www.mysql.com/">MySQL</webref>.
 You can obtain a <code>StarTable</code> which is the result 
 of a given SQL query on a database table, 
 or store a <code>StarTable</code> as a new table in an existing
@@ -1380,7 +1380,7 @@ If generic I/O is being used, you can use the
 <p>To the author's knowledge, STIL has so far been used
 with the following RDBMSs and drivers:
 <dl>
-<dt><webref url="http://www.mysql.org/">MySQL</webref></dt>
+<dt><webref url="http://www.mysql.com/">MySQL</webref></dt>
 <dd><p>MySQL 3.23.55 on Linux has been tested with the
     <webref url="http://www.mysql.com/products/connector/j/"
             >Connector/J</webref> driver
@@ -3723,7 +3723,7 @@ and want help adapting their code to the current STIL release.
   </ul>
 </p></dd>
 
-<dt>Version 2.1</dt>
+<dt>Version 2.1 (February 2005)</dt>
 <dd>
   <p>Some of the public interfaces have been modified in backwardly 
   incompatible ways at this release.  However, it is not expected
@@ -3805,10 +3805,14 @@ and want help adapting their code to the current STIL release.
             reclamation of temporary file space during operation).</li>
         <li>Fixed a bug in VOTable parsing when TD elements were empty.</li>
         <li>V1.1 VOTable tables written now contain the declaration
-<verbatim>xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.1
-                    http://www.ivoa.net/xml/VOTable/v1.1"</verbatim>
+            <verbatim>
+  xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.1
+                      http://www.ivoa.net/xml/VOTable/v1.1"
+            </verbatim>
             instead of
-<verbatim>xsi:noNamespaceSchemaLocation="http://www.ivoa.net/xml/VOTable/v1.1"</verbatim>
+            <verbatim>
+  xsi:noNamespaceSchemaLocation="http://www.ivoa.net/xml/VOTable/v1.1"
+            </verbatim>
             (thanks to Paul Harrison for suggesting this correction).</li>
       </ul>
     </p></dd>
