@@ -16,7 +16,7 @@ EXT_CLASSPATH = $(STARJAVA_LIB)/util/util.jar:$(STARJAVA_LIB)/junit/junit.jar
 
 CODE_TEST = CodeTest
 TEST_JAR = stil_test.jar
-TEST_JSRC = CheckLinks.java $(CODE_TEST).java 
+TEST_JSRC = LinkChecker.java $(CODE_TEST).java 
 
 $(TEST_JAR): $(TEST_JSRC) stil.jar
 	rm -rf tmp
@@ -32,10 +32,15 @@ $(TEST_JAR): $(TEST_JSRC) stil.jar
 BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_src.zip \
               sun252.html index.html
 
-COPIED_FILES = toHTML1.xslt toHTML.xslt docs.dtd
+COPIED_FILES = toHTML1.xslt toHTML.xslt docs.dtd \
+               LinkChecker.java
 
-$(COPIED_FILES):
+toHTML1.xslt toHTML.xslt docs.dtd:
 	cp $(XSLTSYS_DIR)/$@ .
+
+LinkChecker.java:
+	sed 's/^package .*//' \
+            $(XSLTSYS_DIR)/../testcases/uk/ac/starlink/topcat/$@ >$@
               
 build: $(BUILT_FILES) $(IMAGES)
 
@@ -53,8 +58,8 @@ test: build toHTML.xslt toHTML1.xslt docs.dtd $(TEST_JAR)
 	xmllint -noout -valid sun252.xml
 
 test_links: toHTML1.xslt
-	java -classpath $(TEST_JAR) CheckLinks xhtml.xslt stil.xhtml 
-	java -classpath $(TEST_JAR) CheckLinks toHTML1.xslt sun252.xml
+	java -classpath $(TEST_JAR) LinkChecker xhtml.xslt stil.xhtml 
+	java -classpath $(TEST_JAR) LinkChecker toHTML1.xslt sun252.xml
 
 clean:
 	rm -rf javadocs sun252 stil_src tmp
