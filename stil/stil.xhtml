@@ -1,7 +1,8 @@
 <?xml version="1.0"?>
 
 <!DOCTYPE html [
-  <!ENTITY stil_bullet "<img src='stil_small.gif'/>&#xa0;">
+  <!ENTITY nbsp " ">
+  <!ENTITY stil_bullet "<img src='stil_small.gif'/>&nbsp;">
 ]>
 
 <html>
@@ -9,7 +10,7 @@
 
 <body bgcolor="white">
 <hr/>
-<h1 align="center"><img src="stil_large.gif"/>&#xa0;&#xa0;STIL&#xa0;&#xa0;<a href="http://www.starlink.ac.uk/"><img src="starlinklogo3.gif" border="0"/></a></h1>
+<h1 align="center"><img src="stil_large.gif"/>&nbsp;&nbsp;STIL&nbsp;&nbsp;<a href="http://www.starlink.ac.uk/"><img src="starlinklogo3.gif" border="0"/></a></h1>
 <h2 align="center"><u>S</u>tarlink <u>T</u>ables <u>I</u>nfrastructure <u>L</u>ibrary</h2>
 <h3 align="center">Generic Java Table Handling for Astronomy</h3>
 <hr/>
@@ -23,7 +24,7 @@
   <li><a href="#future">Coming Soon</a></li>
   </ul>
 <li><a href="#docs">Documentation</a></li>
-<li><a href="#download">How to obtain it</a></li>
+<li><a href="#download">Downloads</a></li>
 <li><a href="#contact">Further Information</a></li>
 </ul>
 
@@ -31,7 +32,7 @@
 <h2><a name="intro"/>&stil_bullet;What is STIL?</h2>
 
 <p>STIL is a pure Java library for
-generic input, processing and output of tabular data.
+generic input, output and processing of tabular data.
 It presents to the application programmer a view of a table which
 looks the same regardless of whether it came from a FITS file,
 a VOTable, an ASCII text file, a query on a relational database,
@@ -46,7 +47,8 @@ This is well suited to astronomical data, though it can be of use
 in other fields as well.
 </p>
 
-<p>STIL comes with a large range of supported input and output formats,
+<p>STIL comes with a large range of supported input and output formats
+(including <b>VOTable</b>, <b>FITS</b>, <b>SQL</b>, <b>ASCII</b>) 
 and can be extended to cope with still others.
 </p>
 
@@ -61,7 +63,6 @@ and can be extended to cope with still others.
 <li>Pluggable architecture allows addition of new formats</li>
 <li>Any-to-any format conversion is trivial</li>
 <li>Access to large tables is possible (not constrained by memory)</li>
-<li>Additional methods for VOTable manipulation</li>
 <li>Full javadocs and programmer's overview documentation</li>
 <li>GUI components provided including full table drag and drop support</li>
 </ul>
@@ -75,8 +76,7 @@ which can, if desired, be used largely independently
 of the rest of the package.
 As well as the general features listed above this has the following features:
 <ul>
-<li>Reads all VOTable data formats (TABLEDATA, FITS, BINARY)</li>
-<li>Writes all VOTable data formats</li>
+<li>Reads and writes all VOTable data formats (TABLEDATA, FITS, BINARY)</li>
 <li>Full access to hierarchical document structure</li>
 <li>Flexible table output (you can construct hierarchical documents)</li>
 <li>Hybrid SAX/DOM parsing for efficient input</li>
@@ -135,9 +135,9 @@ and the following for table output:
 <li>The main programmer's overview document is <strong>SUN/252</strong>, 
 available as:</li>
   <ul>
-  <li><a href="sun252.html">Single HTML document</a></li>
   <li><a href="sun252/index.html">Multi-page HTML document</a></li>
-  <li><a href="sun252.xml">XML document</a></li>
+  <li><a href="sun252.html">Single HTML document</a></li>
+  <li><a href="sun252.xml">XML source</a></li>
   </ul>
 <li>The definitive API documentation is available in the javadocs:</li>
   <ul>
@@ -147,31 +147,37 @@ available as:</li>
 </p>
 
 <p>You can download the full documentation set (SUN/252 in various forms 
-plus javadocs) in the <a href="stil_docs.zip">documentation zip file</a>.
+plus javadocs) in the <a href="stil_doc.zip">documentation zip file</a>.
 </p>
 
 <hr/>
-<h2><a name="download"/>&stil_bullet;How to obtain it</h2>
+<h2><a name="download"/>&stil_bullet;Downloads</h2>
 
-<p>You can get STIL in one of the following ways:
+<p>The current release of STIL is 1.0, relased 30 January 2004.
+The main components are available here:
 <ul>
-<li>Download the standalone jar file <a href="stil.jar">stil.jar</a></li>
+<li><a href="stil.jar">Standalone jar file</a> (compiled classes)</li>
+<li><a href="stil_doc.zip">Documentation zip file</a></li>
+<li><a href="stil_src.zip">Source code zip file</a></li>
+</ul>
+</p>
+
+<p>There are alternative ways of obtaining the compiled classes:
+<ul>
 <li>Download <a href="http://www.starlink.ac.uk/topcat/">TOPCAT</a> 
     (all the STIL libraries are contained in the TOPCAT installation)</li>
 <li>Download the 
     <a href="http://www.star.bris.ac.uk/~mbt/treeview/install.html">entire
     Starlink java set</a>, of which STIL forms part</li>
 <li>Get the <a href="http://www.starlink.ac.uk/Download/">Starlink CD</a>
-    (ISO image) containing all Starlink software</li>
+    (ISO image) containing all Starlink software - but note the most
+    recent version of STIL is not on it yet</li>
 </ul>
+</p>
 
-The source code is also available:
-<ul>
-<li>STIL source code <a href="stil_src.zip">zip file</a></li>
-</ul>
-Note that while this archive contains most or all of the original
-code in STIL it may not suffice to build it.  If you need build files
-etc, contact me.
+<p>Note that while the source code archive above contains all the
+original code in STIL, it may not suffice to build it. 
+If you need build files etc, contact me.
 </p>
 
 <p>STIL has been developed using J2SE 1.4.1, but is expected to work with any
