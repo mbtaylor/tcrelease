@@ -1,7 +1,7 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = 1.1-1
+PKG_VERS = 2.0
 
 STARJAVA = /mbt/starjava/java
 STARJAVA_SRC = $(STARJAVA)/source
@@ -46,7 +46,7 @@ $(PROC_JAR): $(PROC_JSRC)
 	rm -rf tmp
 
 BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_src.zip \
-              sun252.html index.html sun252.pdf
+              sun252.html index.html sun252.pdf stil.version
 
 COPIED_FILES = toHTML1.xslt toHTML.xslt toFo.xslt docs.dtd \
                LinkChecker.java
@@ -86,7 +86,11 @@ clean:
 	rm -f $(CODE_TEST).java
 	rm -f $(ENTITIES)
 
-index.html: stil.xhtml xhtml.xslt $(PROC_JAR)
+stil.version: makefile
+	echo $(PKG_VERS) > $@
+	cp $@ $(STARJAVA_SRC)/table/src/resources/uk/ac/starlink/table/
+
+index.html: stil.xhtml xhtml.xslt $(PROC_JAR) stil.version
 	java -classpath $(PROC_JAR) XalanProc xhtml.xslt stil.xhtml >index.html
 
 sun252.html: sun252.xml toHTML1.xslt docs.dtd $(ENTITIES) $(PROC_JAR)
@@ -161,7 +165,7 @@ javadocs: stil.jar stil_src
                 -quiet \
                 -windowtitle STIL \
                 -doctitle "STIL<br>Starlink Tables Infrastructure Library" \
-                -link http://java.sun.com/j2se/1.4/docs/api \
+                -link http://java.sun.com/j2se/1.4.2/docs/api \
                 -link http://andromeda.star.bris.ac.uk/starjavadocs \
                 -source 1.4 \
                 -overview stil_overview.html \
@@ -197,6 +201,7 @@ $(CODE_TEST).java: toJava.xslt docs.dtd sun252.xml $(ENTITIES) $(PROC_JAR)
 
 tablecopy.out: stil.jar
 	echo "<![CDATA[" >$@
+	echo "% java uk.ac.starlink.table.TableCopy -help" >>$@
 	java -classpath stil.jar uk.ac.starlink.table.TableCopy -help >>$@
 	echo "]]>" >>$@
 

@@ -1,7 +1,7 @@
 <?xml version='1.0'?>
 <!DOCTYPE sun SYSTEM "docs.dtd" [
-  <!ENTITY coredocs       "http://java.sun.com/j2se/1.4/docs/api/">
-  <!ENTITY j2se           "http://java.sun.com/j2se/1.4/docs/guide/">
+  <!ENTITY coredocs       "http://java.sun.com/j2se/1.4.2/docs/api/">
+  <!ENTITY j2se           "http://java.sun.com/j2se/1.4.2/docs/guide/">
 
   <!ENTITY tablecopy.out  SYSTEM   "tablecopy.out">
 ]>
@@ -18,7 +18,8 @@
 
 <docnumber>252</docnumber>
 
-<docdate>11 May 2004</docdate>
+<history><version><px>$Revision: 1.12 $ $Date: 2004/09/30 14:41:23 $</px></version></history>
+<docdate>October 2004</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -50,6 +51,8 @@ import java.util.Arrays;
 import java.net.URL;
 import javax.swing.JComponent;
 import javax.swing.TransferHandler;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
 import org.xml.sax.SAXException;
 import uk.ac.starlink.fits.FitsTableBuilder;
 import uk.ac.starlink.table.AbstractStarTable;
@@ -64,6 +67,7 @@ import uk.ac.starlink.table.RowSequence;
 import uk.ac.starlink.table.StarTable;
 import uk.ac.starlink.table.StarTableFactory;
 import uk.ac.starlink.table.StarTableOutput;
+import uk.ac.starlink.table.StoragePolicy;
 import uk.ac.starlink.table.TableSink;
 import uk.ac.starlink.table.Tables;
 import uk.ac.starlink.table.WrapperRowSequence;
@@ -109,7 +113,7 @@ the format-independent parts of the library.
 <sect>
 <subhead><title>Introduction</title></subhead>
 
-<p>STIL is a set of class libraries which can do input, output
+<p>STIL is a set of class libraries for the input, output
 and manipulation of tables.  It has been developed for use with
 astronomical tables, though it could be used for any kind of
 tabular data.
@@ -182,7 +186,9 @@ The <javadoc class="uk.ac.starlink.table.StarTable" member="getParameters()"/>
 method returns a list of 
 <javadoc class="uk.ac.starlink.table.DescribedValue"/>
 objects which contain a scalar or array value and some metadata describing it
-(name, units, UCD).  This list can be read or altered as required.
+(name, units, UCD (<webref url="http://vizier.u-strasbg.fr/doc/UCD.htx"
+                           >Unified Content Descriptor</webref>)).
+This list can be read or altered as required.
 </p>
 
 <p>The <code>StarTable</code> interface also contains
@@ -192,7 +198,7 @@ and <javadoc class="uk.ac.starlink.table.StarTable" member="getRowCount()"/>
 to determine the shape of the table.  Note however that for tables
 with sequential-only access, it may not be possible to ascertain
 the number of rows - in this case <code>getRowCount</code> will return -1.
-Random-acess tables (see <ref id="tableData"/>) will always return
+Random-access tables (see <ref id="tableData"/>) will always return
 a positive row count.
 </p>
 </subsect>
@@ -234,18 +240,20 @@ this, but a table which doesn't follow this rule is considered broken,
 and application code is within its rights to behave unpredictably 
 in this case.
 Such a broken table might result from a bug in the I/O handler used
-to obtain the table in the first place, or a badly-formed table that
+to obtain the table in the first place, or a badly formed table that
 it has read, or a bug in one of the wrapper classes upstream from
 the table instance being used.
 Because of the extensible nature of the infrastructure, 
 such bugs are not necessarily STIL's fault.
 </p>
 
-<p>Any class can be used
-(with the exception the primitive types like <code>int.class</code>), 
+<p>Any (non-primitive) class can be used
 but most table I/O handlers can only
-cope with certain types of value - typically those corresponding to
-the java primitive classes (numeric and boolean ones) and 
+cope with certain types of value - typically the primitive wrapper classes
+(numeric ones like
+<javadoc class="java.lang.Integer" docset="&coredocs;"/>,
+<javadoc class="java.lang.Double" docset="&coredocs;"/> and 
+<javadoc class="java.lang.Boolean" docset="&coredocs;"/>) and 
 <javadoc class="java.lang.String" docset="&coredocs;"/>s, so these
 are the most important ones to deal with.  The contents of a table
 cell must always (as far as the access methods are concerned) be
@@ -289,12 +297,13 @@ is an <code>Object</code>, and information about its class
 </p>
 
 <p><code>StarTable</code>s come in two flavours, 
-random-acess and sequential-only;
+random-access and sequential-only;
 you can tell which one a given table is by using its 
 <javadoc class="uk.ac.starlink.table.StarTable" member="isRandom()"/>
 method, and how its data can be accessed is determined by this.
 In either case, most of the data access methods are declared to
-throw an <javadoc class="java.io.IOException" docset="&coredocs;"/>.
+throw an <javadoc class="java.io.IOException" docset="&coredocs;"/>
+to signal any data access error.
 </p>
 
 <subsubsect id="sequential">
@@ -344,11 +353,13 @@ of a table.  Since only one value is required from each row,
 
         // Iterate over rows accumulating the total.
         double sum = 0.0;
-        for ( RowSequence rseq = table.getRowSequence(); rseq.hasNext(); ) {
+        RowSequence rseq = table.getRowSequence();
+        while ( rseq.hasNext() ) {
             rseq.next();
             Number value = (Number) rseq.getCell( icol );
             sum += value.doubleValue();
         }
+        rseq.close();
         return sum;
     }
 ]]></blockcode>
@@ -357,7 +368,8 @@ in each cell, it uses <code>getRow</code>:
 <blockcode><![CDATA[
     void writeTable( StarTable table ) throws IOException {
         int nCol = table.getColumnCount();
-        for ( RowSequence rseq = table.getRowSequence(); rseq.hasNext(); ) {
+        RowSequence rseq = table.getRowSequence();
+        while ( rseq.hasNext() ) {
             rseq.next();
             Object[] row = rseq.getRow();
             for ( int icol = 0; icol < nCol; icol++ ) {
@@ -365,6 +377,7 @@ in each cell, it uses <code>getRow</code>:
             }
             System.out.println();
         }
+        rseq.close();
     }
 ]]></blockcode>
 Note that a tidier representation of the values might be given by
@@ -395,7 +408,9 @@ in <ref id="sequential">the previous section</ref>.
 </p>
 
 <p>If an attempt is made to call these random access methods 
-on a non-random table (one for which <code>isRandom()==false</code>), an
+on a non-random table 
+(one for which <code>isRandom()</code> returns <code>false</code>),
+an
 <javadoc class="java.lang.UnsupportedOperationException" docset="&coredocs;"/>
 is thrown.
 </p>
@@ -432,8 +447,37 @@ to random-access when they are called might result in this
 expensive process happening multiple times.
 </p>
 
-<p>Note also that this method may fail from lack of resources when 
-attempting to convert a large sequential table to random access.
+<p>Exactly what kind of random-access structure
+<code>Tables.randomTable</code> uses to store the data 
+(the two basic alternatives are in memory or on disk) is determined 
+by the default <javadoc class="uk.ac.starlink.table.StoragePolicy"/>;
+this can be set from outside the program by defining the 
+<code>tables.storage</code> system property.
+If you know you want to store the data in a particular way however,
+you can use one of the predefined storage policy instances.
+Here is how you can randomise a table by stashing its data in a
+temporary disk file:
+<blockcode>
+<hidden>void dummy6( StarTable table ) throws IOException {</hidden>
+    table = StoragePolicy.PREFER_DISK.randomTable( table );
+<hidden>}</hidden>
+</blockcode>
+You might want to do this if you know that its data size is likely to exceed 
+available RAM.  Note however that writing temporary disk files may
+be disabled in certain security contexts (e.g. running as an applet
+or under WebStart).
+</p>
+
+<p>Table input handlers use <code>StoragePolicy</code> objects too
+if they need to cache bulk data from a table.  These are passed
+to their
+<javadoc class="uk.ac.starlink.table.TableBuilder"
+         member="makeStarTable(uk.ac.starlink.util.DataSource,
+                               boolean,
+                               uk.ac.starlink.table.StoragePolicy)"/>
+directly or by a <code>StarTableFactory</code>
+If you don't set a policy directly on the factory, this too will use
+the default one.
 </p>
 
 </subsubsect>
@@ -465,32 +509,19 @@ You can either use them directly to read in/write out a table
 using a particular format, or you can use the generic I/O facilities
 which know about several of these handlers and select an appropriate
 one at run time.  The generic reader class is
-<javadoc class="uk.ac.starlink.table.StarTableFactory"/>,
-and will offer a given stream of bytes to all the handlers it 
-knows about until one of them can turn it into a table; 
-the generic writer class is
-<javadoc class="uk.ac.starlink.table.StarTableOutput"/>,
-and will write in a format determined by the filename 
-or a format string which might be selected by the user at runtime.
+<javadoc class="uk.ac.starlink.table.StarTableFactory"/>
+which knows about input handlers implementing the 
+<javadoc class="uk.ac.starlink.table.TableBuilder"/> interface,
+and the generic writer class is
+<javadoc class="uk.ac.starlink.table.StarTableOutput"/>
+which knows about output handlers implementing the
+<javadoc class="uk.ac.starlink.table.StarTableWriter"/> interface.
 The generic approach is more flexible in a multi-format
-environment, but if you know what format you want to deal with
-then not much is gained by using it. 
-</p>
-
-<p>By way of example: here is how you can load a table which might be
-in any of the supported formats:
-<blockcode>
-<hidden>void dummy1( String filename ) throws IOException {</hidden>
-    StarTable table = new StarTableFactory().makeStarTable( filename );
-<hidden>}</hidden>
-</blockcode>
-and here is how you can do it if you know that it's in FITS format:
-<blockcode>
-<hidden>void dummy2( String filename ) throws IOException {</hidden>
-    DataSource datsrc = new FileDataSource( filename );
-    StarTable table = new FitsTableBuilder().makeStarTable( datsrc, false );
-<hidden>}</hidden>
-</blockcode>
+environment (your program will work whether you point it at a
+VOTable, FITS file or SQL query) and is generally easier to use,
+but if you know what format you're going to be dealing with
+you may have more control over format-specific options using the
+handler directly.
 </p>
 
 <p>The following sections describe in more detail the generic 
@@ -516,7 +547,8 @@ or an SQL query on a remote database, or something else.
 
 <p>The core I/O framework of STIL itself does not know about any
 table formats, but it knows how to talk to format-specific input
-or output handlers.  A number of these (VOTable, FITS, ASCII and others)
+or output handlers.  A number of these (VOTable, FITS, ASCII and others,
+described in the following subsections)
 are supplied as part of the STIL package, so for dealing with
 tables in these formats you don't need to do any extra work.
 However, the fact that these are treated in a standard way means
@@ -554,7 +586,7 @@ stands, you can do one or both of the following:
 </p></dd>
 </dl>
 This document does not currently offer a tutorial on writing new table I/O
-handlers; read the javadocs for the relevant classes.
+handlers; refer to the javadocs for the relevant classes.
 </p>
 
 </subsect>
@@ -565,8 +597,8 @@ handlers; read the javadocs for the relevant classes.
 <p>Obtaining a table from a generic-format external source is done using a 
 <javadoc class="uk.ac.starlink.table.StarTableFactory"/>.
 The job of this class is to keep track of which input handlers are
-registered and to offer an input stream to each of them in turn,
-inviting them to turn it into a <code>StarTable</code>.
+registered and to use one of them to read data from an input stream and
+turn it into a <code>StarTable</code>.
 The basic rule is that you use one of the <code>StarTableFactory</code>'s 
 <code>makeStarTable</code> methods to turn what you've got
 (e.g. String, URL, <code>DataSource</code>) 
@@ -576,33 +608,61 @@ exist, or because it is not in any of the supported formats)
 then some sort of <code>IOException</code> will be thrown.
 Note that if the target stream is compressed in one of the supported 
 formats (gzip, bzip2, Unix compress) it should 
-get uncompressed automatically.
+get uncompressed automatically
 (the work for this is done by the 
 <javadoc class="uk.ac.starlink.util.DataSource"/> class).
 </p>
 
-<p>When acquiring a table, you should decide whether you will need to
-do random access on it or only sequential access (see <ref id="tableData"/>).
-A preference for one or other of these can be indicated to the
-<code>StarTableFactory</code> using its 
-<javadoc class="uk.ac.starlink.table.StarTableFactory"
-         member="setWantRandom(boolean)">wantRandom</javadoc> attribute
-(or at construction time).
-This gives handlers an opportunity to return different <code>StarTable</code>
-implementations which are efficient for different patterns of access,
-but note it is only a hint and 
-does <em>not</em> guarantee that tables generated by the factory
-will be random-access; see <ref id="randomTable"/> for that.
+<p>There are two distinct modes in which <code>StarTableFactory</code>
+can work: automatic format detection and named format.
 </p>
 
-<p>Here is a trivial example showing how to read a table file:
+<p>In automatic format detection mode, the type of data contained in 
+an input stream is determined by looking at it.  What actually happens
+is that the factory hands the stream to each of the handlers in its
+<em>default handler list</em> 
+in turn, and the first one that recognises the format (usually based on
+looking at the first few bytes) attempts to make a table from it.
+The filename is not used in any way to guess the format.
+This works well for formats such as FITS and VOTable that can be 
+easily recognised, but less well for text-based formats such as
+comma-separated values.
+You can access and modify the default handler list using the 
+<javadoc class="uk.ac.starlink.table.StarTableFactory"
+          member="getDefaultBuilders()"/> method.
+In this mode, you only need to specify the table location, like this:
 <blockcode>
     public StarTable loadTable( File file ) throws IOException {
         return new StarTableFactory().makeStarTable( file.toString() );
     }
 </blockcode>
-If you want to ensure that the table you get provides random access,
-(see <ref id="tableData"/>)
+</p>
+
+<p>In named format mode, you have to specify the name of the format as
+well as the table location.  This can be solicited from the user if it's
+not known at build time; the known format names can be got from the
+<javadoc class="uk.ac.starlink.table.StarTableFactory"
+         member="getKnownFormats()"/> method. 
+The list of formats handlers 
+that can be used in this way can be accessed or
+modified using the
+<javadoc class="uk.ac.starlink.table.StarTableFactory"
+         member="getKnownBuilders()"/> method; it usually contains all
+the ones in the default handler list, but doesn't have to.
+Table construction in named format mode might look like this:
+<blockcode>
+    public StarTable loadFitsTable( File file ) throws IOException {
+        return new StarTableFactory().makeStarTable( file.toString(), "fits" );
+    }
+</blockcode>
+</p>
+
+<p>The javadocs detail variations on these calls.
+If you need to influence how bulk data might be cached, you can set
+the factory's <javadoc class="uk.ac.starlink.table.StoragePolicy"/>
+(see <ref id="randomTable"/>).  
+If you want to ensure that the table
+you get provides random access (see <ref id="tableData"/>),
 you should do something like this:
 <blockcode>
     public StarTable loadRandomTable( File file ) throws IOException {
@@ -612,14 +672,11 @@ you should do something like this:
         return Tables.randomTable( table );
     }
 </blockcode>
-</p>
-
-<p>If you want detailed control over which kinds of tables can be loaded,
-you can use the relevant methods of <code>StarTableFactory</code> to
-set the exact list of handlers that it uses for table resolution.
-Alternatively, you can always bypass <code>StarTableFactory</code> 
-and use a particular <javadoc class="uk.ac.starlink.table.TableBuilder"/>
-directly.
+Setting the <code>wantRandom</code> flag on the factory gives handlers
+an opportunity to return different <code>StarTable</code> implementations
+which are efficient for different patterns of access, but it is only
+a hint, so the <code>Tables.randomTable</code> method must be called to
+ensure random access (see <ref id="randomTable"/>).
 </p>
 
 </subsect>
@@ -643,22 +700,22 @@ When invoking this method, you specify the location to which
 you want to output the table (usually, but not necessarily, a filename)
 and a string specifying the format you would like to write in.
 This is usually a short string like "fits" associated with one of
-the registered output handlers, but can be other things
-(see the javadocs for details).
+the registered output handlers - a list of known formats can be
+got using the 
+<javadoc class="uk.ac.starlink.table.StarTableOutput"
+         member="getKnownFormats()"/> method.
 </p>
 
-<p>Use is very straightforward:
+<p>Use is straightforward:
 <blockcode>
     void writeTableAsFITS( StarTable table, File file ) throws IOException {
         new StarTableOutput().writeStarTable( table, file.toString(), "fits" );
     }
 </blockcode>
-If, as in this example, you know what format you want to write the table
-in, you could just as easily use the relevant 
+If, as in this example, you know what format you want to write the table in,
+you could equally use the relevant 
 <javadoc class="uk.ac.starlink.table.StarTableWriter"/> object directly
 (in this case <javadoc class="uk.ac.starlink.fits.FitsTableWriter"/>).
-However, doing it with a <code>StarTableOutput</code>
-allows users to be offered the choice of which format to use.
 </p>
 
 </subsect>
@@ -669,9 +726,8 @@ allows users to be offered the choice of which format to use.
 <p>The table input handlers supplied with STIL are listed in
 this section, along with notes on any peculiarities they have in
 turning a string into a <code>StarTable</code>.  
-As described in <ref id="genericInput"/>, a <code>StarTableFactory</code>
-will under normal circumstances recognise a table in any one of these
-formats.
+By default, any of these can be used in a <code>StarTableFactory</code>'s 
+named format mode, but only some of them in automatic format detection mode.
 </p>
 
 <p>In most cases the string supplied to name the table that 
@@ -681,6 +737,21 @@ the stream from which the file is available.
 In some cases an additional specifier can be given after a '#' 
 character to give additional information about where in that stream
 the table is located.
+</p>
+
+<p>This table summarises which input handlers are available, what
+format strings they use, and whether they are tried in automatic
+format detection mode.
+<verbatim>
+    Format string  Format Read                          Automatic Format Mode?
+    -------------  -----------                          ----------------------
+    FITS-plus      FITS with VOTable metadata in HDU#0  yes
+    FITS           FITS BINTABLE or ASCII extension     yes
+    VOTable        VOTable 1.0/1.1                      yes
+    ASCII          Whitespace-separated ASCII           yes
+    CSV            Comma-separated values                no
+    WDC            World Data Centre format              no
+</verbatim>
 </p>
 
 <subsubsect id="inFits">
@@ -699,27 +770,30 @@ a legal FITS file, since the primary HDU cannot contain a table.
 
 <p>If the table is stored in a FITS binary table extension in a file
 on local disk in uncompressed form, then the file will be <em>mapped</em>
-rather than read when the <code>StarTable</code> is constructed.
-This means that constructing the StarTable is very fast, and a FITS
-table of any size can be examined, not limited by available memory.
-Subsequent reads may take time, however, since a read from a mapped
-file is done each time.
-To inhibit this behaviour, refer to the file as a URL, for instance
-using the designation 'file:spec23.fits' rather than 'spec23.fits'; 
-this fools the handler into thinking that the file cannot be mapped,
-and it reads it all into memory at once.
+rather than read when the <code>StarTable</code> is constructed,
+which means that constructing the StarTable is very fast.
+If you want to inhibit this behaviour, you can refer to the file as a URL, 
+for instance using the designation 'file:spec23.fits' rather 
+than 'spec23.fits'; 
+this fools the handler into thinking that the file cannot be mapped.
 </p>
 
 <p>Currently, binary tables are read rather more efficiently than ASCII ones.
 </p>
+
+<p>The <javadoc class="uk.ac.starlink.votable.FitsPlusTableBuilder"/>
+handler also reads a variant of the FITS format - see <ref id="outFitsplus"/>.
+</p>
+
 </subsubsect>
 
 <subsubsect id="inVotable">
 <subhead><title>VOTable</title></subhead>
 
 <p>The <javadoc class="uk.ac.starlink.votable.VOTableBuilder"/> class
-reads VOTables; with a very few exceptions, it ought to handle any table
-which conforms to the VOTable 1.0 specification.
+reads VOTables; it ought to handle any table
+which conforms to the VOTable 1.0 or 1.1 specifications (as well as quite
+a few which violate them).
 In particular, it can deal with 
 a DATA element whose content is encoded using any of the formats
 TABLEDATA, BINARY or FITS.
@@ -758,16 +832,11 @@ this section, are described in <ref id="votable"/>.
 
 <p>In many cases tables are stored in some sort of unstructured plain
 text format, with cells separated by spaces or some other delimiters.
-The <javadoc class="uk.ac.starlink.table.formats.TextTableBuilder"/>
+The <javadoc class="uk.ac.starlink.table.formats.AsciiTableBuilder"/>
 class attempts to read these and interpret what's there
 in sensible ways, but since there are so
 many possibilities of different delimiters and formats for exactly
 how values are specified, it won't always succeed.
-</p>
-
-<p>The way the text-format table reader is written currently 
-makes it unsuitable for reading enormous text-format tables
-(its scalability may be improved in future).
 </p>
 
 <p>Here are the rules for how the ASCII-format table handler reads tables:
@@ -865,6 +934,42 @@ Alternatively, you could write a new input handler as explained in
 
 </subsubsect>
 
+<subsubsect id="inCSV">
+<subhead><title>Comma-Separated Values</title></subhead>
+
+<p>The <javadoc class="uk.ac.starlink.table.formats.CsvTableBuilder"/>
+handler can read data in the semi-standard CSV format.
+The intention is that it understands the version of that dialect
+spoken by MS Excel, though the documentation on which it is based
+was not obtained directly from MicroSoft.
+</p>
+
+<p>The rules for data which it understands are as follows:
+<ul>
+<li>Each row must have the same number of comma-separated fields.
+    </li>
+<li>Whitespace (space or tab) adjacent to a comma is ignored.
+    </li>
+<li>Adjacent commas, or a comma at the start or end of a line
+    (whitespace apart) indicates a null field.
+    </li>
+<li>Lines are terminated by any sequence of carriage-return or newline
+    characters ('\r' or '\n')
+    (a corollary of this is that blank lines are ignored).
+    </li>
+<li>Cells may be enclosed in double quotes; quoted values may contain
+    linebreaks (or any other character); a double quote character within
+    a quoted value is represented by two adjacent double quotes.
+    </li>
+<li>The first line <em>may</em> be a header line containing column names
+    rather than a row of data.  Exactly the same syntactic rules are
+    followed for such a row as for data rows.
+    </li>
+</ul>
+</p>
+
+
+</subsubsect>
 
 <subsubsect id="inWdc">
 <subhead><title>WDC</title></subhead>
@@ -923,7 +1028,7 @@ otherwise specified, result in writing FITS format).
     Format string         Format written               Associated file extension
     -------------         --------------               -------------------------
     jdbc                  SQL database
-    fits                  FITS binary table              .fits
+    fits                  FITS binary table              .fits, .fit, .fts
     votable-tabledata     TABLEDATA-format VOTable       .xml, .vot
     votable-binary-inline Inline BINARY-format VOTable
     votable-binary-href   External BINARY-format VOTable
@@ -931,7 +1036,8 @@ otherwise specified, result in writing FITS format).
     votable-fits-href     External FITS-format VOTable
     text                  Human-readable plain text      .txt
     ascii                 Machine-readable text
-    html                  Standalone HTML document       .html
+    csv                   Comma-separated value          .csv
+    html                  Standalone HTML document       .html, .htm
     html-element          HTML TABLE element
     latex                 LaTeX tabular environment      .tex
     latex-document        LaTeX freestanding document
@@ -974,6 +1080,32 @@ the destination string ends in ".fits".
 
 </subsubsect>
 
+<subsubsect id="outFitsplus">
+<subhead><title>FITS-plus</title></subhead>
+
+<p>A variant form of FITS file is written by the 
+<javadoc class="uk.ac.starlink.votable.FitsPlusTableWriter"/> handler.
+This is the same as the <ref id="outFits">basic form</ref>,
+except that the primary HDU (HDU#0)
+contains a 1-d array of characters which form the text of a DATA-less
+VOTable.  The FITS table in the first extension (HDU#1) is understood to 
+contain the data.  The point of this is that the VOTable can contain
+all the rich metadata about the table, but the bulk data are in a form 
+which can be read efficiently.  Crucially, the resulting FITS file
+is a perfectly good FITS table on its own, so non-VOTable-aware readers
+can read it in just the usual way, though of course they do not 
+benefit from the additional metadata stored in the VOTable header.
+</p>
+
+<p>While the normal VOTable/FITS encoding has some of these advantages,
+it is inconvenient in that either (in-line data) the FITS file is
+base64-encoded and so hard to read efficiently, in particular for
+random access or (referenced data) the table is split across two files.
+</p>
+
+</subsubsect>
+
+
 <subsubsect id="outVotable">
 <subhead><title>VOTable</title></subhead>
 
@@ -1012,6 +1144,18 @@ detail in <ref id="inAscii"/>.
 
 </subsubsect>
 
+<subsubsect id="outCSV">
+<subhead><title>Comma-Separated Values</title></subhead>
+
+<p>The <javadoc class="uk.ac.starlink.table.formats.CsvTableWriter"/>
+class writes to the semi-standard CSV format, including an initial line
+containing column names.  
+It can be read by the CSV input handler, and is described in more
+detail in <ref id="inCSV"/>.
+</p>
+
+</subsubsect>
+
 <subsubsect>
 <subhead><title>Plain Text</title></subhead>
 
@@ -1019,7 +1163,7 @@ detail in <ref id="inAscii"/>.
 class writes to a simple text-based format which is designed to
 be read by humans.  According to configuration, this may or may not
 output table parameters as name:value pairs at before the table data
-itself.
+themselves.
 </p>
 
 <p>Here is an example of a short table written in this format:
@@ -1044,7 +1188,7 @@ itself.
 
 <p>The <javadoc class="uk.ac.starlink.table.formats.HTMLTableWriter"/>
 class writes tables as HTML 3.2 
-<webref url="http://www.w3c.org/TR/REC-html32#table">TABLE</webref> elements.
+<webref url="http://www.w3.org/TR/REC-html32#table">TABLE</webref> elements.
 According to configuration this may be a freestanding HTML document
 or the TABLE element on its own (suitable for incorporation into larger
 HTML documents).
@@ -1122,7 +1266,7 @@ In short, what you need to do is define the
 "<code>jdbc.drivers</code>" system property 
 to include the name(s) of the JDBC driver(s) which you wish
 to use.  For instance to enable use of MySQL with the Connector/J
-database you might start up your JVM with a command line like this:
+database you might start up java with a command line like this:
 <verbatim>
     java -classpath /my/jars/mysql-connector-java-3.0.8-stable-bin.jar:myapp.jar
          -Djdbc.drivers=com.mysql.jdbc.Driver 
@@ -1175,6 +1319,8 @@ with the following RDBMSs and drivers:
 </dl>
 Other RDBMSs and drivers ought to work in principle - please let us know
 the results of any experiments you carry out.
+Sun maintain a list of JDBC drivers for various databases; it can be found at
+<webref url="http://servlet.java.sun.com/products/jdbc/drivers"/>.
 </p>
 
 </subsubsect>
@@ -1348,7 +1494,7 @@ and
 as well.
 For some Swing components 
 (see the
-<webref url="&j2se;/swing/1.4/dnd.html">Swing Data Transfer 
+<webref url="&j2se;swing/1.4/dnd.html">Swing Data Transfer 
 documentation</webref> for a list), 
 this is all that is required.
 For others, you will need to arrange to recognise the drag gesture
@@ -1369,11 +1515,12 @@ between windows in the same application;
 if you incorporate one or other of these capabilities into your
 application, it will be able to exchange tables with any other
 application that does the same, even if it's running in a different
-JVM or on a different host - it just needs to have windows open
-on the same display device.  
+Java Virtual Machine or on a different host - 
+it just needs to have windows open on the same display device.  
 <webref url="http://www.starlink.ac.uk/topcat/">TOPCAT</webref>
-is an example; you can drag tables off the 'save' toolbar button
-or drag them onto the 'load' button.
+is an example; you can drag tables off of or onto the Table List in the
+<webref url="http://www.starlink.ac.uk/topcat/sun253/ControlWindow.html"
+        >Control Window</webref>.
 </p>
 
 
@@ -1391,6 +1538,9 @@ They are effectively table-friendly alternatives to using a
 <dd><p>This is for loading tables, and is very much like a
 <code>JFileChooser</code>,
 but it handles turning selected items into a <code>StarTable</code> for you.
+A format selector is available - this can either be set to "auto"
+for automatic format detection mode, or to one of the named available
+formats.
 </p></dd>
 
 <dt><javadoc class="uk.ac.starlink.table.gui.StarTableNodeChooser"/></dt>
@@ -1457,7 +1607,7 @@ you can set and get cells or rows somewhat like a tabular version of an
 </p>
 
 <p>For more flexible and efficient table processing, 
-you may want to look at the latter subsections below, which make
+you may want to look at the later subsections below, which make
 use of "pull-model" processing.
 </p>
 
@@ -1521,8 +1671,8 @@ to fit in memory at once.
 which make heavy use of the "pull-model" of processing, in which
 the work of turning one table to another is not done at the time
 such a transformation is specified, but only when the transformed table data
-is actually required, for instance to write it out to disk as a new
-table file or to display it in a GUI component such as a <code>JTable</code>.
+are actually required, for instance to write out to disk as a new
+table file or to display in a GUI component such as a <code>JTable</code>.
 One big advantage of this is that calculations which are never used
 never need to be done.  Another is that in many cases it means you
 can process large tables without having to allocate large amounts of
@@ -1564,11 +1714,13 @@ constructor itself, which takes the base table as an argument.
 Wrapper tables which do any meaningful wrapping will have
 a constructor which takes a table, though they may take additional
 arguments as well.
-More often it is the data which is modified and the metadata which is
+More often it is the data part which is modified and the metadata which is
 left the same - some examples of this are given in <ref id="wrapExamples"/>.
 Some wrapper tables wrap more than one table, 
 for instance joining two base tables
-to produce a third one which draws data and/or metadata from both.
+to produce a third one which draws data and/or metadata from both
+(e.g. <javadoc class="uk.ac.starlink.table.ConcatStarTable"/>,
+      <javadoc class="uk.ac.starlink.table.JoinStarTable"/>).
 </p>
 
 <p>The idea of wrappers is used on some components other than 
@@ -1627,6 +1779,9 @@ line of text on the terminal for command-line applications.
 <dt><javadoc class="uk.ac.starlink.table.JoinStarTable"/></dt>
 <dd><p>Glues a number of tables together side-by-side.
 </p></dd>
+
+<dt><javadoc class="uk.ac.starlink.table.ConcatStarTable"/></dt>
+<dd><p>Glues a number of tables together top-to-bottom.</p></dd>
 
 </dl>
 </p>
@@ -1750,9 +1905,9 @@ Here is how it can be done:
 
         // Define the metadata object for each of the columns.
         ColumnInfo[] colInfos_ = new ColumnInfo[] {
-            new ColumnInfo( "index", Integer.class, "point index" ),
-            new ColumnInfo( "x", Double.class, "x co-ordinate" ),
-            new ColumnInfo( "y", Double.class, "y co-ordinate" ),
+            new ColumnInfo( "Index", Integer.class, "point index" ),
+            new ColumnInfo( "X", Double.class, "x co-ordinate" ),
+            new ColumnInfo( "Y", Double.class, "y co-ordinate" ),
         };
 
         // Member variables are arrays holding the actual data.
@@ -1911,9 +2066,12 @@ in which the last column is the sum of the others:
 <p>Some fairly sophisticated classes for performing table joins 
 (by matching values of columns between tables) are
 available in the <javadoc class="uk.ac.starlink.table.join."/> package.
-These are mostly working, but not fully supported or described in 
-this document, and they are subject to changes in future releases.
-Watch this space, or contact the author if you are keen to use this
+These work and are used in 
+<webref url="http://www.starlink.ac.uk/topcat/">TOPCAT</webref>, 
+but are not described furthre in this document, 
+and they are subject to changes in future releases.
+Read the javadocs for the <javadoc class="uk.ac.starlink.table.join."/> package,
+watch this space, or contact the author if you are keen to use this
 functionality.
 </p>
 </subsect>
@@ -1926,11 +2084,13 @@ functionality.
 <p>VOTable is an XML-based format for storage and transmission of
 tabular data, endorsed by the 
 <webref url="http://www.ivoa.net">International Virtual Observatory 
-Alliance</webref>.
-The DTD and documentation are available from 
-<webref url="http://cdsweb.u-strasbg.fr/doc/VOTable/">http://cdsweb.u-strasbg.fr/doc/VOTable/</webref>.
-The current version of STIL supports version 1.0 of the format
-(with a very few exceptions).
+Alliance</webref>,
+who make available the schema
+(<webref url="http://www.ivoa.net/xml/VOTable/v1.1"/>)
+and documentation
+(<webref url="http://www.ivoa.net/Documents/latest/VOT.html"/>).
+The current version of STIL provides full support for versions 1.0 and 1.1
+of the format.
 </p>
 
 <p>As with the other handlers tabular data can be read from and
@@ -1945,15 +2105,14 @@ it also allows access to some features specific to VOTables.
 <javadoc class="uk.ac.starlink.votable."/>.
 It has the following features:
 <ul>
-<li>Reads all VOTable data formats</li>
+<li>Reads all VOTable data formats (TABLEDATA/FITS/BINARY)</li>
 <li>Writes all VOTable data formats</li>
-<li>Full access to document structure</li>
+<li>Full access to document structure as a DOM</li>
 <li>Full handling of array types</li>
 <li>Flexible table output</li>
-<li>Hybrid (SAX/DOM) parsing</li>
-<li>Large tables</li>
+<li>Hybrid (SAX/DOM) parsing for memory &amp; CPU efficiency</li>
+<li>Large table access (not limited by memory)</li>
 <li>Fast</li>
-<li>Offline parsing</li>
 <li>Resolution of relative URLs</li>
 <li>Sequential/random access to tabular data</li>
 <li>Best efforts parsing of non-conforming documents</li>
@@ -1964,23 +2123,11 @@ are at time of writing not believed to be
 available in any other VOTable libraries.
 </p>
 
-<p>The following features of the VOTable format are <em>not</em> supported:
-<ul>
-<li>ID/ref referencing of TABLE, FIELD elements</li>
-<li>VOTable 1.1 format GROUP elements</li>
-<li>Null value handling for numeric array data types in BINARY/FITS encodings
-    <!-- I don't think these really make sense anyway --></li>
-</ul>
-Additionally the handling of variable-length fields in BINARY streams
-is done according to the VOTable 1.1 specification not the VOTable 1.0 one
-(probably no table has ever been written using the latter, 
-so this is a Good Thing).
-</p>
-
 <subsect id='voFormats'>
 <subhead><title>DATA Element Formats</title></subhead>
 
-<p>The actual table data (cell contents, as opposed to metadata) 
+<p>The actual table data (cell contents, as opposed to metadata
+such as column names and characteristics) 
 in a VOTable are stored in a TABLE's DATA element.
 The VOTable standard allows it to be stored in a number of ways;
 It may be present as XML elements in a TABLEDATA element, 
@@ -1988,7 +2135,8 @@ or as binary data in one of two formats, BINARY or FITS;
 if binary the data may either be available externally from a given URL
 or present in a STREAM element encoded as character data using the
 Base64 scheme
-(defined in <webref url="http://www.ietf.org/rfc/rfc2045.txt">RFC2045</webref>).
+(Base64 is defined in
+<webref url="http://www.ietf.org/rfc/rfc2045.txt">RFC2045</webref>).
 </p>
 
 <p>To summarise, the possible formats are:
@@ -2033,6 +2181,15 @@ External files may also be compressed using gzip.
 The FITS ones look pretty much like the binary ones, though in the case
 of an externally referenced FITS file, the file in the URL is a 
 fully functioning FITS file with (at least) one BINTABLE extension.
+</p>
+
+<p>In the case of FITS data the VOTable standard leaves it up to the
+application how to resolve differences between metadata in the 
+FITS stream and in the VOTable which references it.  For a legal
+VOTable document STIL behaves as if it uses the metadata from the 
+VOTable and ignores any in FITS headers, but if they are inconsistent
+to the extent that the FIELD elements and FITS headers describe different
+kinds of data, results may be unpredictable.
 </p>
 
 <p>At the time of writing, most VOTables in the wild are written 
@@ -2144,35 +2301,27 @@ fragment ID (the bit after the '#' sign).
 read from the first and fourth TABLE elements in the file "tabledoc.xml":
 <blockcode>
 <hidden>void dummy4() throws IOException {</hidden>
-    StarTableFactory reader = new StarTableFactory();
-    StarTable tableA = reader.makeStarTable( "tabledoc.xml" );
-    StarTable tableB = reader.makeStarTable( "tabledoc.xml#3" );
+    StarTableFactory factory = new StarTableFactory();
+    StarTable tableA = factory.makeStarTable( "tabledoc.xml", "votable" );
+    StarTable tableB = factory.makeStarTable( "tabledoc.xml#3", "votable" );
 <hidden>}</hidden>
 </blockcode>
 </p>
 
-<p>If you know it's going to be a VOTable (rather than, e.g., a FITS table)
-you could use a <javadoc class="uk.ac.starlink.votable.VOTableBuilder"/> 
-instead of a 
-<code>StarTableFactory</code>, which works in much
-the same way, though you need to supply a 
-<javadoc class="uk.ac.starlink.util.DataSource"/> 
-rather than a URL.  In most cases there is no particular advantage to this.
-</p>
-
-<p>In either case, all the data and metadata from the TABLE in the 
+<p>All the data and metadata from the TABLE in the 
 VOTable document are available from the resulting <code>StarTable</code> object,
-as table parameters, columnInfos or the data itself.
+as table parameters, <javadoc class="uk.ac.starlink.table.ColumnInfo"/>s
+or the data themselves.
 If you are just trying to extract the data and metadata from a 
-single TABLE element somewhere in a VOTable document, either of
-these procedures should be fine.
+single TABLE element somewhere in a VOTable document, this 
+procedure is probably all you need.
 </p>
 
 <p>The parameters 
 of the table which is obtained are taken from PARAM and INFO elements.
-Since these cannot occur within a TABLE element itself, any PARAM or
-INFO in the RESOURCE element which is the parent of a given TABLE is 
-taken to apply to that table.  The value of these can be obtained using the 
+PARAMs or INFOs in the TABLE element itself or in its RESOURCE parent
+are considererd to apply to the table.
+The values of these can be obtained using the 
 <javadoc class="uk.ac.starlink.table.StarTable" member="getParameters()"/>
 method.
 </p>
@@ -2183,48 +2332,147 @@ method.
 <subhead><title>Read VOTable document structure</title></subhead>
 
 <p>If you are interested in the structure of the VOTable document
-as opposed to just the tabular data,
-you can obtain a tree of <javadoc class='uk.ac.starlink.votable.VOElement'/>
-objects representing all or part of the document (very much like a DOM), 
-which can be navigated using the <code>getChildren</code> method and so on.
-Some of the nodes in this tree are of specialised subclasses of
-<code>VOElement</code>; 
-these nodes provide extra functionality relevant to their
-r&#xf4;le in a VOTable document.  
-For instance a <javadoc class="uk.ac.starlink.votable.ParamElement"/> 
-object (which represents a PARAM element in the XML document)
-has a <code>getObject</code> method, which returns the parameter's
-value as a Java object - this may be an <code>Integer</code>,
-or a <code>float[]</code> array, or some other type of item, 
-depending on not only the <code>value</code> attribute of the element,
-but on what its <code>datatype</code> and <code>arraysize</code>
-attributes are too (its class follows the same rules as for table columns).
-The various <code>VOElement</code> subclasses and their
-methods are not documented exhaustively here - see the javadocs.
+in more detail than the table items that can be extracted from it,
+you will need to obtain a hierarchical structure based on the XML.
+The standard way of doing this for any XML document in Java is to
+obtain a DOM (Document Object Model) based on the XML - 
+this is an API defined by the 
+<webref url="http://www.w3.org/TR/DOM-Level-2-Core/">W3C</webref> 
+representing a tree-like structure of elements and attributes which can be 
+navigated by using methods like 
+<javadoc class="org.w3c.dom.Node" member="getFirstChild()"
+         docset="&coredocs;"/> and
+<javadoc class="org.w3c.dom.Node" member="getParentNode()"
+         docset="&coredocs;"/>.
 </p>
 
-<p>The most important of the <code>VOElement</code> 
-subclassses is <javadoc class='uk.ac.starlink.votable.TableElement'/>, 
-which represents a TABLE element.
-The best way to obtain the actual table data (values of the cells) 
-from a <code>TableElement</code> 
-is to make a <code>StarTable</code> from it using the 
-<javadoc class='uk.ac.starlink.votable.VOStarTable'/> adapter class;
-this can be interrogated for its data and metadata as described
-in <ref id="starTable"/>.
-The resulting <code>StarTable</code> may or may not provide random
-access (<javadoc class="uk.ac.starlink.table.StarTable" member="isRandom()"/>
-may or not return true).
-This reflects how the data has been obtained - if it's a binary 
-stream from a remote URL it may only be possible to read the rows from
-start to finish a row at a time, but if it's a set of DOM nodes 
-it may be possible to read cells in any order.
+<p>STIL provides you with a DOM which can be viewed exactly like a 
+standard one (it implements the DOM API) but has some special features.
+<ul>
+<li>All elements in it are instances of the 
+    <javadoc class="uk.ac.starlink.votable.VOElement"/> class
+    (which itself implements the DOM 
+    <javadoc class="org.w3c.dom.Element" docset="&coredocs;"/> 
+    interface).
+    This provides a few convenience methods such as 
+    <javadoc class="uk.ac.starlink.votable.VOElement" 
+             member="getChildrenByName(java.lang.String)"/>
+    which can be useful but don't
+    do anything that you can't do with the <code>Element</code> interface
+    alone.
+    </li>
+
+<li>Some of the elements, according to their name, are instances of
+    specialised subclasses of <code>VOElement</code> which provide 
+    methods specific to their r&#xf4;le in a VOTable document.
+    For instance every GROUP element in the tree is represented
+    by a <javadoc class="uk.ac.starlink.votable.GroupElement"/>;
+    this class has a method
+    <javadoc class="uk.ac.starlink.votable.GroupElement" member="getFields()"/>
+    which returns all the FIELD elements associated with that group
+    (this method examines its FIELDref children and locates their 
+    FIELD elements elsewhere in the DOM).
+    The various specific element types are not considered in detail here -
+    see the javadocs for the subclasses of
+    <javadoc class="uk.ac.starlink.votable.VOElement"/>.
+    </li>
+
+<li>The most important of these special element subclasses is
+    <javadoc class="uk.ac.starlink.votable.TableElement"/>.
+    A <code>TableElement</code> can provide the table data 
+    stored within it; to access these data you don't need to know whether
+    it is stored in TABLEDATA, FITS or BINARY form etc.
+    </li>
+
+<li>Full ID/ref cross-referencing is supported for elements which have
+    ID attributes in the VOTable specification - this is required
+    so that for instance FIELDref elements can access their FIELDs
+    and TABLE elements can define their structure by reference to
+    previously defined ones.
+    If you need to locate cross-references by hand you can use the
+    <javadoc class="org.w3c.dom.Document"
+             member="getElementById(java.lang.String)" docset="&coredocs;"/>
+    method.
+    </li>
+
+<li>In most cases, the DOM you acquire will not contain the bulk data 
+    in the VOTable XML.  Specifically, the children of TABLEDATA
+    elements (a lot of TR and TDs) and of STREAM elements
+    (long Base64-encoded strings containing FITS/binary data) 
+    will be absent.  
+    User code inspecting the DOM is rarely interested in these elements,
+    only in the table data they represent, and this can be obtained
+    from the corresponding TABLE element.
+    </li>
+
+<li>The DOM is writable - that is you can add, remove and relocate nodes
+    within it in the standard ways permitted by the DOM API.
+    </li>
+</ul>
+</p>
+
+<p>To acquire this DOM you will use a
+<javadoc class="uk.ac.starlink.votable.VOElementFactory"/>,
+usually feeding a <code>File</code>, <code>URL</code> or 
+<code>InputStream</code> to one of its <code>makeVOElement</code> methods.
+The bulk data-less DOM mentioned above is possible because
+the <code>VOElementFactory</code> processes the XML document using SAX, 
+building a DOM as it goes along, but when
+it gets to the bulk data-bearing elements it interprets their data 
+on the fly and stores it in a
+form which can be accessed efficiently later
+rather than inserting the elements into the DOM.
+<javadoc class="org.xml.sax." docset="&coredocs;">SAX</javadoc> 
+(Simple API for XML) is an event driven processing model which, unlike DOM,
+does not imply memory usage that scales with the size of the document.
+In this way any but the weirdest VOTable documents
+can be turned into a DOM of very modest size.
+This means you can have all the benefits of a DOM 
+(full access to the hierarchical structure) without the disadvantages
+usually associated with DOM-based VOTable processing
+(potentially huge memory footprint).
+Of course in order to be accessed later, 
+the data extracted from a stream of TR elements or from 
+the inline content of a STREAM element has to get stored somewhere.
+Where it gets put is determined by the 
+<javadoc class="uk.ac.starlink.table.StoragePolicy"/>
+in effect for the <code>VOElementFactory</code>.
+You would normally set this to 
+<javadoc class="uk.ac.starlink.table.StoragePolicy" member="PREFER_MEMORY"/>
+or <javadoc class="uk.ac.starlink.table.StoragePolicy" member="PREFER_DISK"/>
+to cache the data in memory or a temporary file, but you can set it
+to <javadoc class="uk.ac.starlink.table.StoragePolicy" member="DISCARD"/>
+if you're only interested in the document structure and don't want
+the data at all.
+</p>
+
+<p>If for some reason you want to work with a full DOM containing
+the TABLEDATA or STREAM children, you can parse the document to 
+produce a DOM as usual (e.g. using a 
+<javadoc class="javax.xml.parsers.DocumentBuilder" docset="&coredocs;"/>)
+and feed that to one of the the 
+<javadoc class="uk.ac.starlink.votable.VOElementFactory"/>'s 
+<code>makeVOElement</code> methods instead.
+</p>
+
+<p>Having obtained your DOM, 
+the easiest way to access the data of a TABLE element is to locate
+the relevant <javadoc class="uk.ac.starlink.votable.TableElement"/>
+in the tree
+and turn it into a <javadoc class="uk.ac.starlink.table.StarTable"/>
+using the <javadoc class="uk.ac.starlink.votable.VOStarTable"/>
+adapter class.
+You can interrogate the resulting object for its data and metadata as 
+described in <ref id="starTable"/>.
+This <code>StarTable</code> may or may not provide random access
+(<javadoc class="uk.ac.starlink.table.StarTable" member="isRandom()"/>
+may or may not return true), according to how the data were obtained.
+If it's a binary stream from a remote URL it may only be possible to
+read rows from start to finish a row at a time, but if it was in
+TABLEDATA form it will be possible to access cells in any order.
 If you need random access for a table and you don't have it 
-(or don't know if you do), then use
-<javadoc class="uk.ac.starlink.table.Tables"
-         member="randomTable(uk.ac.starlink.table.StarTable)"
-        >Tables.randomTable</javadoc>
-as usual (see <ref id="randomTable"/>).
+(or don't know if you do) then use the methods described in 
+<ref id="randomTable"/>.
 </p>
 
 <p>It is also possible to access the table data directly (without
@@ -2236,104 +2484,63 @@ useful forms.  See the <javadoc class='uk.ac.starlink.votable.TabularData'/>
 documentation for details.
 </p>
 
-<p>Where possible, STIL uses a hybrid SAX/DOM approach to 
-constructing the tree of <code>VOElement</code>s 
-which represents the VOTable document.
-In general it builds a DOM of the whole document with the exception
-of the children of STREAM or TABLEDATA elements, 
-since these are the ones which contain the actual table data cells, and 
-would thus be likely to have large memory requirements.
-When it gets to one of these, it works out how to turn the contents
-into a tabular data object, and interprets the corresponding SAX
-events directly to do this.  The effect of this is that (for all but
-the weirdest VOTable documents) the memory requirements of the DOM tree
-are very modest, but all the information about the hierarchical
-structure of the document is available.  What's lost from the DOM
-is the representation of the cell values themselves, and you almost certainly
-don't want to go poking around in that, since you can obtain it
-in ready-to-use form from the <code>TableElement</code>.
-Having said that, if for some reason you do want the DOM to represent
-the whole of a VOTable document, bulk data and all, you can do that
-too - just parse the document to construct a DOM yourself, and
-submit that full DOM to <code>VOElementFactory</code>.
-</p>
-
-<p>Although the DOM tree will be small, in some cases the memory requirements
-for a table may be large, since the data has to be stored somewhere.
-Currently,
-for table data which is supplied inline (in any of the three formats)
-STIL will store it internally in some kind of memory structure
-(hence random access is available).
-There are plans for a configurable flag to cause this data to be stored
-in a scratch file instead, so that there is no large memory requirement.
-For href-referenced streamed data, it just streams the data every time
-the corresponding <code>TabularData</code>'s 
-<code>getRowStepper</code> method is called, so in this case only
-sequential access is available, and there is no large memory requirement.
-</p>
-
-<p>To read a VOTable document as described in this section, use one of 
-<javadoc class='uk.ac.starlink.votable.VOElementFactory'/>'s 
-several <code>makeVOElement</code> methods to obtain a top-level 
-<code>VOElement</code> object.  You can then interrogate the resulting
-tree using methods like <code>getChildren</code>, <code>getParent</code>,
-<code>getAttribute</code> etc.
-When you get to a TABLE element 
-(<javadoc class="uk.ac.starlink.votable.TableElement"/> object),
-you can turn it into a <code>StarTable</code> using the 
-<javadoc class="uk.ac.starlink.votable.VOStarTable"/> adapter class.
-The top-level element you get from the <code>VOElementFactory</code>
-will typically be a 
-VOTABLE element, since that is normally the top element of a VOTable
-document, but STIL does not require this - for instance the XML document 
-could start with a RESOURCE element, or you could use it to 
-investigate only a subtree of a DOM representing a document you
-parsed earlier.
+<p>One point to note about <code>VOElementFactory</code>'s parsing is that
+it is not normally restricted to elements named in the VOTable
+standard, so a document which does not conform to the standard can
+still be processed as a VOTable if parts of it contain VOTable-like
+structures.
 </p>
 
 <p>Here is an example of using this approach to read the structure
-of a, possibly complex, VOTable document.  This program locates each
-TABLE element which is the immediate child of the first RESOURCE
-element in the document, and prints out its column titles and 
-table data.
+of a, possibly complex, VOTable document.  This program locates the
+third TABLE child of the first RESOURCE element and prints out its 
+column titles and table data.
 <blockcode><![CDATA[
-    void printFirstTable( File votFile ) throws IOException, SAXException {
+    void printThirdTable( File votFile ) throws IOException, SAXException {
 
         // Create a tree of VOElements from the given XML file.
-        VOElement top = VOElementFactory.makeVOElement( votFile );
+        VOElement top = new VOElementFactory().makeVOElement( votFile );
 
-        // Find the first RESOURCE element.
-        VOElement[] resources = top.getDescendantsByName( "RESOURCE" );
-        VOElement res1 = resources[ 0 ];
+        // Find the first RESOURCE element using standard DOM methods.
+        NodeList resources = top.getElementsByTagName( "RESOURCE" );
+        Element resource = (Element) resources.item( 0 );
 
-        // Iterate over all its direct children which are TABLE elements.
-        VOElement[] tables = res1.getChildrenByName( "TABLE" );
-        for ( int iTab = 0; iTab < tables.length; iTab++ ) {
-            System.out.println( "Table #" + iTab + "\n\n" );
-            TableElement tableEl = (TableElement) tables[ iTab ];
-            StarTable starTable = new VOStarTable( tableEl );
+        // Locate the third TABLE child of this resource using one of the
+        // VOElement convenience methods.
+        VOElement vResource = (VOElement) resource;
+        VOElement[] tables = vResource.getChildrenByName( "TABLE" );
+        TableElement tableEl = (TableElement) tables[ 2 ];
 
-            // Write out the column name for each of its columns.
-            int nCol = starTable.getColumnCount();
+        // Turn it into a StarTable so we can access its data.
+        StarTable starTable = new VOStarTable( tableEl );
+
+        // Write out the column name for each of its columns.
+        int nCol = starTable.getColumnCount();
+        for ( int iCol = 0; iCol < nCol; iCol++ ) {
+            String colName = starTable.getColumnInfo( iCol ).getName();
+            System.out.print( colName + "\t" );
+        }
+        System.out.println();
+
+        // Iterate through its data rows, printing out each element.
+        for ( RowSequence rSeq = starTable.getRowSequence(); rSeq.hasNext(); ) {
+            rSeq.next();
+            Object[] row = rSeq.getRow();
             for ( int iCol = 0; iCol < nCol; iCol++ ) {
-                String colName = starTable.getColumnInfo( iCol ).getName();
-                System.out.print( colName + "\t" );
+                System.out.print( row[ iCol ] + "\t" );
             }
             System.out.println();
-
-            // Iterate through its data rows, printing out each element.
-            for ( RowSequence rSeq = starTable.getRowSequence(); rSeq.hasNext(); ) {
-                rSeq.next();
-                Object[] row = rSeq.getRow();
-                for ( int iCol = 0; iCol < nCol; iCol++ ) {
-                    System.out.print( row[ iCol ] + "\t" );
-                }
-                System.out.println();
-            }
         }
     }
 ]]></blockcode>
 </p>
+
+<p>Versions of STIL prior to V2.0 worked somewhat differently to this -
+they produced a tree structure representing the VOTable document which
+resembled, but wasn't, a DOM (it didn't implement the W3C DOM API).
+The current approach is more powerful and in some cases less fiddly to use.
+</p>
+
 </subsubsect>
 
 <subsubsect>
@@ -2350,8 +2557,8 @@ stream of bytes containing a VOTable document into a stream of
 events representing a table's metadata and data.  You define how these events
 are processed by writing an implementation of the 
 <javadoc class='uk.ac.starlink.table.TableSink'/> interface.
-The data is obtained using SAX parsing, so it should be fast and
-have a very small memory footprint.
+The data are obtained using SAX parsing and not stored, 
+so it should be fast and have a very small memory footprint.
 Since it bails out as soon as it has transmitted the table it's after,
 it may even be able to pull table data out of a stream which is not valid XML.
 </p>
@@ -2467,7 +2674,7 @@ inline FITS etc) by using its
          member="setInline(boolean)">inline</javadoc>
 attributes.  
 In the case of streamed output which is not inline,
-the streamed (BINARY or FITS) data will be written to a new file
+the streamed (BINARY or FITS) data will be written to a 
 with a name similar to that of the main XML output file.
 </p>
 
@@ -2499,9 +2706,12 @@ formats:
 <subsubsect>
 <subhead><title>TABLE element output</title></subhead>
 
-<p>You may wish to write a VOTable document with a more complicated
-structure than a simple VOTABLE/RESOURCE/TABLE one.  In this case
-you can use the <javadoc class='uk.ac.starlink.votable.VOSerializer'/>
+<p>You may wish for more flexibility, such as the possibility 
+to write a VOTable document with a more complicated
+structure than a simple VOTABLE/RESOURCE/TABLE one, 
+or to have more control over the output destination for referenced STREAM data.
+In this case you can use the 
+<javadoc class='uk.ac.starlink.votable.VOSerializer'/>
 class which handles only the output of TABLE elements themselves
 (the hard part), leaving you free to embed these in whatever XML
 superstructure you wish.
@@ -2521,7 +2731,7 @@ either
                                       java.io.DataOutput)"/>.
 For inline output, the output should be sent to the same stream 
 to which the XML itself is written.  In the latter case however, 
-you can decide where the streamed data goes, allowing possibilities such
+you can decide where the streamed data go, allowing possibilities such
 as sending it to a separate file in a location of your choosing,
 creating a new MIME attachment to a message, or sending it down
 a separate channel to a client.  In this case you will need to
@@ -2536,7 +2746,7 @@ in the same RESOURCE element:
         BufferedWriter out = 
             new BufferedWriter( new OutputStreamWriter( System.out ) );
 
-        out.write( "<VOTABLE version='1.0'>\n" );
+        out.write( "<VOTABLE version='1.1'>\n" );
         out.write( "<RESOURCE>\n" );
         out.write( "<DESCRIPTION>Two tables</DESCRIPTION>\n" );
 
@@ -2563,7 +2773,7 @@ one selected by <code>VOTableWriter</code>):
         BufferedWriter out = 
             new BufferedWriter( new OutputStreamWriter( System.out ) );
 
-        out.write( "<VOTABLE version='1.0'>\n" );
+        out.write( "<VOTABLE version='1.1'>\n" );
         out.write( "<RESOURCE>\n" );
         out.write( "<TABLE>\n" );
         VOSerializer ser = VOSerializer.makeSerializer( DataFormat.BINARY, table );
@@ -2609,13 +2819,67 @@ Invoking it with the "<code>-help</code>" flag will print a usage message.
 Assuming STIL is on your classpath:
 
 <verbatim>&tablecopy.out;</verbatim>
+</p>
 
-which should be fairly self-explanatory.
-According to how you have downloaded STIL you may also be able to
-invoke it using the "<code>tablecopy</code>" script.
-For some, though not all, output formats, using "<code>-</code>" as the 
-<code>out-table</code> argument will write to standard output.
-You can't use the same trick for standard input I'm afraid.
+<p>The flags and arguments have the following meaning:
+<dl>
+
+<dt>-disk</dt>
+<dd><p>Causes temporary files to be used for backing store when table data
+    must be stored.  Use this flag if you're getting an OutOfMemoryError
+    otherwise.
+    </p></dd>
+
+<dt>-debug</dt>
+<dd><p>Causes some logging and error reporting to be more verbose than 
+    usual.
+    </p></dd>
+
+<dt>-verbose</dt>
+<dd><p>Causes progress to be reported on standard error during table reading, 
+    and possibly some additional logging messages.
+    </p></dd>
+
+<dt>-help</dt>
+<dd><p>Prints a usage message to standard output.
+    </p></dd>
+
+<dt>-ifmt <em>in-format</em></dt>
+<dd><p>Specifies the input format to be used 
+    (one of the known in-formats listed above - matching is case-insensitive).  
+    This flag can be used if you know what format your input table is in.
+    If it's omitted, then 
+    an attempt will be made to detect the format of <em>in-table</em>
+    automatically, but this cannot always be done correctly, in which
+    case the program will exit with an error explaining which formats
+    were attempted.
+    </p></dd>
+
+<dt>-ofmt <em>out-format</em></dt>
+<dd><p>Specifies the output format to be used
+    (one of the known out-formats listed above - matching is case-insensitive).
+    This flag can be used to determine what format to write to.
+    If it's omitted, then the output filename will be examined to try
+    to guess what sort of file is required (e.g. by looking at the extension).
+    If it doesn't look like any particular known type, the program will
+    exit with an error.
+    </p></dd>
+
+<dt><em>in-table</em></dt>
+<dd><p>Location of the input table.  This is typically a filename or URL.
+    </p></dd>
+
+<dt><em>out-table</em></dt>
+<dd><p>Location of the output table.  This is typically a filename to
+    write to.  In some cases it can be the special string "-" to indicate
+    output to the standard output stream.
+    </p></dd>
+    
+</dl>
+</p>
+
+<p>According to how you have downloaded STIL you may alternatively 
+be able to invoke it using the "<code>tablecopy</code>" script.
 </p>
 
 <p>Here are some examples of use:
@@ -2625,6 +2889,7 @@ You can't use the same trick for standard input I'm afraid.
     tablecopy stars.fits stars.xml
 </verbatim>
 </li>
+
 <li>Print the contents of the fifth &lt;TABLE&gt; element in a 
 compressed VOTable document at the end of a URL 
 to standard output in human-readable format:
@@ -2632,6 +2897,15 @@ to standard output in human-readable format:
     tablecopy -ofmt text http://remote.host/data/vizier.xml.gz#4 -
 </verbatim>
 </li>
+
+<li>Convert a table from a gzipped comma-separated-value file 
+to plain ASCII format, using disk backing store if required, 
+writing the result to standard output.
+<verbatim>
+    tablecopy -disk -ifmt csv -ofmt ascii spec.csv.gz -
+</verbatim>
+</li>
+
 <li>Write the results of an SQL query on a MySQL database
 to a FITS binary table:
 <verbatim>
@@ -2643,6 +2917,7 @@ to a FITS binary table:
         wfslist.fit
 </verbatim>
 </li>
+
 </ul>
 </p>
 
@@ -2693,24 +2968,27 @@ and contains code from the following non-Starlink libraries:
 </p>
 </sect>
 
-<sect>
+<sect id="release">
 <subhead><title>Release Notes</title></subhead>
 
-<p>Prior to version 1.0 of this release, these routines were available
-in the TABLE and VOTABLE packages of the Starlink java set.
-Although much of the code remains the same, there have been 
-quite a number of incompatible API-level changes since that version.
-The author would be happy to help people who used the old version
+<p>STIL is released under the terms of the 
+<webref url="http://www.gnu.org/copyleft/gpl.html"
+        plaintext="GNU General Public License 
+                   (see http://www.gnu.org/copyleft/gpl.html)"
+        >GNU General Public License</webref>.
+It has been developed and tested under Sun's Java J2SE1.4.1, 
+but is believed to run under other 1.4 or 1.5/5.0 versions of the J2SE.
+</p>
+
+<p>An attempt is made to keep backwardly-incompatible changes to 
+the public API of this library to a minimum.
+However, rewrites and improvements may to lead
+to API-level incompatibilities in some cases, as described below.
+The author would be happy to advise people who have used previous versions
 and want help adapting their code to the current STIL release.
 </p>
 
-<p>Since this is the first proper public release we hope that future 
-releases will provide a much better degree of API-level backward 
-compatibility, but no guarantee is offered that no incompatible
-changes will be made in the future.
-</p>
-
-<subsect>
+<subsect id="history">
 <subhead><title>Version History</title></subhead>
 
 <p>
@@ -2766,16 +3044,191 @@ changes will be made in the future.
   </ul>
 </p></dd>
 
+<dt>Version 2.0 (October 2004)</dt>
+<dd><p>Version 2.0 is a major revision incorporating some 
+    non-backwardly-compatible changes to the public API.
+    The main differences are as follows.
+  <dl>
+  <dt>RowSequence interface modified</dt>
+  <dd><p>The <javadoc class="uk.ac.starlink.table.RowSequence"/> interface
+      has been modified; a new
+      <javadoc class="uk.ac.starlink.table.RowSequence" member="close()"/>
+      method has been introduced, and the old
+      <code>advance()</code> and <code>getRowIndex()</code> methods have been
+      withdrawn (these latter were not very useful and in some cases 
+      problematic to implement).
+      </p></dd>
+
+  <dt>Pluggable storage policies</dt>
+  <dd><p>The <javadoc class="uk.ac.starlink.table.StoragePolicy"/> class was
+      introduced, which allows you to influence whether cached table data are
+      stored in memory or on disk.
+      This has led to backwardly-incompatible changes public interfaces and
+      classes:
+      <javadoc class="uk.ac.starlink.table.TableBuilder"
+               member="makeStarTable(uk.ac.starlink.util.DataSource, boolean,
+                                     uk.ac.starlink.table.StoragePolicy)"/>
+      now takes a new <code>StoragePolicy</code> argument, and
+      <javadoc class="uk.ac.starlink.votable.VOElementFactory"/>'s methods
+      are now instance methods rather than static ones.
+      </p></dd>
+
+  <dt>Input table format now either specified explicitly or detected 
+      automatically</dt> 
+  <dd><p>The <javadoc class="uk.ac.starlink.table.StarTableFactory"/> class's
+      <code>makeStarTable</code> methods now come in two flavours - with and
+      without a format name.  This corresponds to two table reading modes:
+      named format mode and automatic format detection mode.
+      In named format mode you specify the format of the table you are
+      trying to read and in automatic format detection mode you rely 
+      on the factory to work it out
+      using magic numbers.  Although automatic detection works well
+      for VOTable and FITS, it's poor for text-based formats like
+      ASCII and CSV.
+      This has resulted in addition of some new two-argument
+      <code>makeStarTable</code> methods and the withdrawal of the
+      <code>getBuilders</code> method in favour of two new methods
+      <javadoc class="uk.ac.starlink.table.StarTableFactory"
+               member="getDefaultBuilders()"/> and
+      <javadoc class="uk.ac.starlink.table.StarTableFactory"
+               member="getKnownBuilders()"/>
+      (similarly for setter methods) which deal with the handlers 
+      used in automatic detection mode and the ones available for
+      named format mode respectively.
+      </p></dd>
+
+  <dt>VOTable parsing overhauled</dt>
+  <dd><p>The <javadoc class="uk.ac.starlink.votable.VOElement"/> class
+      has been rewritten and now implements the DOM
+      <javadoc class="org.w3c.dom.Element" docset="&coredocs;"/> interface.
+      This means that the hierarchical structure which you can navigate
+      to obtain information about the VOTable document and extract
+      table data actually <em>is</em> a DOM rather than just being sat
+      on top of one.  You can therefore now use it just as a normal 
+      DOM tree (making use of the methods defined in the 
+      <javadoc class="org.w3c.dom." docset="&coredocs;"/> interface, 
+      interoperating with third-party components which require a DOM).
+      This has a number of additional benefits and consequences.
+      <ul>
+
+      <li>VOTable handling now fully meets version 1.1 of the VOTable standard.
+          This includes full ID/ref crossreferencing (e.g. a TABLE element
+          obtaining its structure by reference to a previously defined one)
+          which was absent in previous versions.
+          </li>
+
+      <li>VOTable processing is now independent of Java version; in previous
+          versions it failed on J2SE1.5/5.0 due to absence of some Crimson
+          parser classes.
+          </li>
+
+      <li>The <javadoc class="uk.ac.starlink.votable.VOElementFactory"/>
+          class now has instance methods rather than static methods.
+          </li>
+
+      <li>By installing a 
+          <javadoc class="uk.ac.starlink.table.StoragePolicy" member="DISCARD"
+                   >StoragePolicy.DISCARD</javadoc>
+          into a <javadoc class="uk.ac.starlink.votable.VOElementFactory"/>
+          it is now possible to obtain` a data-less 
+          (structure only, hence minimal resource) VOTable DOM.
+          </li>
+
+      </ul>
+      </p></dd>
+
+  <dt>TableSink interface modified</dt>
+  <dd><p>Some <javadoc class="uk.ac.starlink.table.TableSink"/> methods
+      now throw exceptions.
+      </p></dd>
+
+  <dt>Comma-Separated Value format supported</dt>
+  <dd><p>There are now CSV <ref id="inCSV">input</ref> and 
+      <ref id="outCSV">output</ref> handlers.
+      The input handler is not by default installed in the 
+      <code>StarTableFactory</code>'s list for automatic format detection,
+      but CSV-format tables can be loaded using named format mode.
+      The format is intended to match the (widely-used) variety used by
+      Microsoft Excel amongst others (with optional column names).
+      </p></dd>
+
+  <dt>New 'FITS-plus' format introduced</dt>
+  <dd><p>Handlers are introduced for a variant of FITS called 'FITS-plus'
+      (see <ref id="outFitsplus"/>).
+      This is a FITS file with a BINTABLE extension in HDU#1 as usual, 
+      but with the VOTable text containing its metadata stored in
+      a byte array in the primary HDU.  This means that the rich VOTable
+      metadata are available when reading it with a matching input handler,
+      but it looks like a perfectly normal FITS table without the metadata
+      when read by a normal FITS-aware application.
+      This is now the format in which FITS tables are written by default
+      (unless you choose the format name "<code>basic-fits</code>").
+      </p></dd>
+
+  <dt>ASCII-format input handler improvements</dt>
+  <dd><p>
+      <ul>
+      <li>Now runs in limited memory, but requires two passes of stream
+          (data caching as per current
+          <javadoc class="uk.ac.starlink.table.StoragePolicy"/>).
+          </li>
+      <li>Now uses <code>Short</code>/<code>Float</code> 
+          types in preference to <code>Integer</code>/<code>Double</code>
+          if the input data make this appropriate.
+          </li>
+      <li>Now preserved negative zero values (often important for sexagesimal
+          representations).
+          </li>
+      <li>Now understands <code>d</code> or <code>D</code> as an exponent letter
+          as well as <code>e</code> or <code>E</code>.
+          </li>
+      </ul>
+      </p></dd>
+
+  <dt>Table matching</dt>
+  <dd><p>There have been several changes including performance enhancements
+      and improved functionality in the table matching classes in the
+      package <javadoc class="uk.ac.starlink.table.join."/>.
+      These work and have full javadocs, but
+      they are still experimental, subject to substantial change in future
+      releases, and not documented properly in this document.
+      </p></dd>
+
+  <dt>Null handling improvements</dt>
+  <dd><p>There is now a mechanism for flagging the magic value
+      you would like to use when encoding nulls in an 
+      integer output column
+      (<javadoc class="uk.ac.starlink.table.Tables" member="NULL_VALUE_INFO"/>)
+     Nulls in FITS and VOTable/FITS tables are now preserved correctly 
+     on output.
+     </p></dd>
+
+  <dt>Miscellaneous</dt>
+  <dd><p>There have been a number of miscellaneous improvements and 
+      bugfixes in various parts of the library, including the following:
+      <ul>
+      <li>FITS files now store column descriptions in <code>TCOMMx</code>
+          headers.
+          </li>
+
+      <li>A type-translation bug in the JDBC handler has been fixed, so that
+          it now works with PostgreSQL 
+          (and possibly other JDBC implementations).
+          </li>
+
+      <li>New class <javadoc class="uk.ac.starlink.table.EmptyStarTable"/>
+           added.
+           </li>
+      </ul>
+      </p></dd>
+
+  </dl>
+</p></dd>
+
 </dl>
 </p>
 </subsect>
 
-<p>STIL is released under the terms of the 
-<webref url="http://www.gnu.org/copyleft/gpl.html"
-        plaintext="GNU General Public License 
-                   (see http://www.gnu.org/copyleft/gpl.html)"
-        >GNU General Public License</webref>.
-</p>
 
 </sect>
 

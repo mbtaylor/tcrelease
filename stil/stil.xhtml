@@ -3,6 +3,7 @@
 <!DOCTYPE html [
   <!ENTITY nbsp " ">
   <!ENTITY stil_bullet "<img src='stil_small.gif'/>&nbsp;">
+  <!ENTITY stil.version SYSTEM "stil.version">
 ]>
 
 <html>
@@ -24,7 +25,6 @@
   <ul>
   <li><a href="#generic-features">Generic</a></li>
   <li><a href="#votable-features">VOTable</a></li>
-  <li><a href="#future">Coming Soon</a></li>
   </ul>
 <li><a href="#formats">Supported Formats</a></li>
 <li><a href="#docs">Documentation</a></li>
@@ -52,7 +52,7 @@ in other fields as well.
 </p>
 
 <p>STIL comes with a large range of supported input and output formats
-(including <b>VOTable</b>, <b>FITS</b>, <b>SQL</b>, <b>ASCII</b>) 
+(including <b>VOTable</b>, <b>FITS</b>, <b>SQL</b>, <b>ASCII</b>, <b>CSV</b>)
 and can be extended to cope with still others.
 </p>
 
@@ -67,7 +67,7 @@ and can be extended to cope with still others.
 <li>Pluggable architecture allows addition of new formats</li>
 <li>Any-to-any format conversion is trivial</li>
 <li>Access to large tables is possible (not constrained by memory)</li>
-<li>Full javadocs and programmer's overview documentation</li>
+<li>Full javadocs and programmer's tutorial/overview documentation</li>
 <li>GUI components provided including full table drag and drop support</li>
 </ul>
 </p>
@@ -75,38 +75,37 @@ and can be extended to cope with still others.
 <h3><a name="votable-features"/>VOTable Features</h3>
 
 <p>STIL includes sophisticated facilities for 
-<a href="http://cdsweb.u-strasbg.fr/doc/VOTable/">VOTable</a> I/O
+<a href="http://www.ivoa.net/Documents/latest/VOT.html">VOTable</a> I/O
 which can, if desired, be used largely independently 
 of the rest of the package.
 As well as the general features listed above this has the following features:
 <ul>
 <li>Reads and writes all VOTable data formats (TABLEDATA, FITS, BINARY)</li>
-<li>Full access to hierarchical document structure</li>
-<li>Flexible table output (you can construct hierarchical documents)</li>
+<li>Full DOM access to hierarchical document structure,
+    without heavy memory use</li>
 <li>Hybrid SAX/DOM parsing for efficient input</li>
+<li>Flexible table output (you can construct hierarchical documents)</li>
 <li>Parsing does not attempt network connections to retrieve VOTable DTD/schema</li>
 <li>Best-efforts parsing of non-conforming/invalid documents</li>
+<li>Full compatibility with VOTable 1.0 and 1.1 standards</li>
+<li>Full ID/ref crossreferencing</li>
 </ul>
 One section of the user guide is dedicated to
 <a href="sun252/votable.html">STIL's VOTable-specific features</a>.
 </p>
 
-<h3><a name="future"/>Coming Soon</h3>
+<h3><a name="experimental-features"/>Experimental and Future Features</h3>
 
-<p>STIL development is ongoing.  Future development should include:
-<ul>
-<li>Verstatile and efficient facilities for table joins based on exact or fuzzy
-    coordinate matches
-    (actually this is already in the library, but not fully documented or
-     supported)</li>
-<li>Table sorting facilities</li>
-<li>A set of tools providing the facilities from the command line</li>
-<li>More I/O handlers</li>
-<li>Proper handling of astronomical coordinates</li>
-<li>VOTable 1.1 features (including GROUP elements)</li>
-</ul>
-If you have requests, or would like to see specific features in STIL 
-sooner rather than later, please get in touch, and I may be able to 
+<p>STIL development is ongoing.  Some features, such as verstatile and
+efficient facilities for table joins based on exact or fuzzy coordinate
+matches, are present in the library but not fully documented.
+Others, such as command-line tools for access to its features,
+more I/O handlers, and better handling for astronomical coordinates
+are planned but not yet included.
+</p>
+
+<p>If you have requests, or would like to see specific features in STIL 
+sooner rather than later, please get in touch and I may be able to
 oblige.
 </p>
 
@@ -119,6 +118,7 @@ oblige.
 <li>VOTable</li>
 <li>SQL</li>
 <li>ASCII</li>
+<li>Comma-Separated Value</li>
 <li>World Data Center</li>
 </ul>
 and the following for table output:
@@ -126,6 +126,8 @@ and the following for table output:
 <li>FITS</li>
 <li>VOTable</li>
 <li>SQL</li>
+<li>ASCII</li>
+<li>Comma-Separated Value</li>
 <li>Human-readable text</li>
 <li>HTML</li>
 <li>LaTeX</li>
@@ -160,11 +162,16 @@ plus javadocs) in the <a href="stil_doc.zip">documentation zip file</a>.
 <hr/>
 <h2><a name="download"/>&stil_bullet;Downloads</h2>
 
+<p>The current version of STIL is &stil.version;, released October 2004.
+</p>
+
 <p>STIL is released under the <a href="http://www.gnu.org/copyleft/gpl.html">GPL</a>.
 The main components are available here:
 <ul>
-<li><a href="stil.jar">Standalone jar file</a> (compiled classes)</li>
-<li><a href="stil_doc.zip">Documentation zip file</a></li>
+<li><a href="stil.jar">Standalone jar file</a>
+    (compiled classes)</li>
+<li><a href="stil_doc.zip">Documentation zip file</a> 
+    (HTML/PDF user document and javadocs)</li>
 <li><a href="stil_src.zip">Source code zip file</a></li>
 </ul>
 </p>
@@ -187,8 +194,15 @@ original code in STIL, it may not suffice to build it.
 If you need build files etc, contact me.
 </p>
 
-<p>STIL has been developed using J2SE 1.4.1, but is expected to work with any
-1.4 version of the J2SE.
+<p>Previous versions can be found at 
+<a href="ftp://andromeda.star.bris.ac.uk/pub/star/stil/"
+        >ftp://andromeda.star.bris.ac.uk/pub/star/stil/</a>.
+You can see the <a href="sun252/history.html">version history</a>
+in the user document.
+</p>
+
+<p>STIL has been developed using the Java 2 Standard Edition 1.4.1, 
+but is expected to work with any 1.4 or 1.5/5.0 version of the J2SE.
 </p>
 
 <hr/>
@@ -209,8 +223,10 @@ which benefits from all STIL's features.
 
 <li>Email: <a href="mailto:m.b.taylor@bristol.ac.uk">m.b.taylor@bristol.ac.uk</a></li>
 
-<li>STIL WWW page: <a href="http://www.starlink.ac.uk/stil/">http://www.starlink.ac.uk/stil/</a></li>
-<li>Starlink: <a href="http://www.starlink.ac.uk/">http://www.starlink.ac.uk/</a></li>
+<li>STIL WWW page: <a href="http://www.starlink.ac.uk/stil/"
+                      >http://www.starlink.ac.uk/stil/</a></li>
+<li>Starlink: <a href="http://www.starlink.ac.uk/"
+                 >http://www.starlink.ac.uk/</a></li>
 </ul>
 </p>
 
