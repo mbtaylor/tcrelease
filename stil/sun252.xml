@@ -18,7 +18,7 @@
 
 <docnumber>252</docnumber>
 
-<docdate>22 January 2004</docdate>
+<docdate>11 May 2004</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -1169,8 +1169,8 @@ with the following RDBMSs and drivers:
     tables are written.
     </p></dd>
 <dt><webref url="http://www.postgresql.org/">PostgreSQL</webref></dt>
-<dd><p>PostgreSQL 7.4.1 apparently works with the JDBC driver it comes with.
-    Thanks to Jonathan Irwin for submitting a patch to make this work.
+<dd><p>PostgreSQL 7.4.1 apparently works with 
+    <webref url="http://jdbc.postgresql.org/">its own JDBC driver</webref>.
     </p></dd>
 </dl>
 Other RDBMSs and drivers ought to work in principle - please let us know
@@ -2757,6 +2757,13 @@ changes will be made in the future.
      <li>New class <javadoc class="uk.ac.starlink.table.ConcatStarTable"/> 
          permits adding the rows of one table after the rows of another.</li>
    </ul>
+</p></dd>
+
+<dt>Version 1.1-1 (11 May 2004)</dt>
+<dd><p>
+  <ul>
+    <li>Improved PostgreSQL compatibility</li>
+  </ul>
 </p></dd>
 
 </dl>
