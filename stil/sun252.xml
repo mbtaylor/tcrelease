@@ -18,7 +18,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.25 2005/01/17 20:30:02 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.26 2005/01/24 11:59:59 mbt Exp $</px></version></history>
 <docdate>October 2004</docdate>
 
 <contactlist>
@@ -3024,6 +3024,7 @@ document and the STIL software, including:
 <li>Pierre Didelon (CEA)</li>
 <li>Peter Draper (Starlink, Durham)</li>
 <li>David Giaretta (Starlink, RAL)</li>
+<li>Paul Harrison (ESO)</li>
 <li>Jonathan Irwin (IoA)</li>
 <li>Clive Page (AstroGrid, Leicester)</li>
 </ul>
@@ -3695,6 +3696,12 @@ and want help adapting their code to the current STIL release.
         <li>Temporary files are now deleted by finalizers (may lead to better 
             reclamation of temporary file space during operation).</li>
         <li>Fixed a bug in VOTable parsing when TD elements were empty.</li>
+        <li>V1.1 VOTable tables written now contain the declaration
+<verbatim>xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.1
+                    http://www.ivoa.net/xml/VOTable/v1.1"</verbatim>
+            instead of
+<verbatim>xsi:noNamespaceSchemaLocation="http://www.ivoa.net/xml/VOTable/v1.1"</verbatim>
+            (thanks to Paul Harrison for suggesting this correction).</li>
       </ul>
     </p></dd>
 
