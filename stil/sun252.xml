@@ -18,7 +18,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.16 2004/10/08 18:53:56 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.17 2004/10/11 10:15:54 mbt Exp $</px></version></history>
 <docdate>October 2004</docdate>
 
 <contactlist>
@@ -90,12 +90,16 @@ import uk.ac.starlink.votable.VOTableWriter;
 <abstract>
 
 <px>STIL is a set of Java class libraries which allow input,
-manipulation and output of tabular data.
-As well as an abstract and format-independent definition of what 
+manipulation and output of tabular data and metadata.
+Among its key features are support for many tabular formats
+(including VOTable, FITS, text-based formats and SQL databases)
+and support for dealing with very large tables in limited memory.
+</px>
+
+<px>As well as an abstract and format-independent definition of what 
 constitutes a table, and an extensible framework for "pull-model"
 table processing, it provides a number of format-specific
-handlers which know how to serialize/deserialize tables; 
-amongst others handlers are provided for the VOTable and FITS formats.
+handlers which know how to serialize/deserialize tables.
 The framework for interaction between the core table manipulation
 facilities and the format-specific handlers is open and pluggable,
 so that handlers for new formats can easily be added.
