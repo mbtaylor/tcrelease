@@ -1067,7 +1067,7 @@ many columns.
 <subsubsect>
 <subhead><title>Mirage</title></subhead>
 
-<p><webref url="http://www.bell-labs.com/project/mirage/"
+<p><webref url="http://www.bell-labs.com/project/mirage/index.html"
         hypertext="Mirage"
         plaintext="Mirage (see http://www.bell-labs.com/project/mirage/)"/>
 is a powerful standalone tool developed at Bell Labs for
@@ -1160,7 +1160,7 @@ with the following RDBMSs and drivers:
 <dl>
 <dt><webref url="http://www.mysql.org/">MySQL</webref></dt>
 <dd><p>MySQL 3.23.55 on Linux has been tested with the
-    <webref url="http://mirrors.sunsite.dk/mysql/products/connector-j/"
+    <webref url="http://www.mysql.com/products/connector/j/"
             >Connector/J</webref> driver
     version 3.0.8 and seems to work, though tables with very many columns
     cannot be written owing to SQL statement length restrictions.
