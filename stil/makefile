@@ -19,6 +19,7 @@ $(BUILD_JAR): $(BUILD_JSRC)
 	rm -rf tmp
 	mkdir tmp
 	javac -sourcepath . \
+              -source 1.4 \
               -d tmp \
               -classpath $(CLASSPATH) \
               $(BUILD_JSRC)
@@ -27,12 +28,13 @@ $(BUILD_JAR): $(BUILD_JSRC)
 
 CODE_TEST = CodeTest
 TEST_JAR = stil_test.jar
-TEST_JSRC = DocsTest.java $(CODE_TEST).java
+TEST_JSRC = CheckLinks.java $(CODE_TEST).java 
 
 $(TEST_JAR): $(TEST_JSRC) stil.jar
 	rm -rf tmp
 	mkdir tmp
 	javac -sourcepath . \
+              -source 1.4 \
               -d tmp \
               -classpath $(EXT_CLASSPATH):stil.jar \
               $(TEST_JSRC)
@@ -54,11 +56,14 @@ install: build
 test_local: build $(TEST_JAR)
 	xmllint -noout toHTML.xslt
 	xmllint -noout toHTML1.xslt
+	xmllint -noout xhtml.xslt
 	xmllint -noout toJava.xslt
+	xmllint -noout stil.xhtml
 	xmllint -noout -valid sun252.xml
 
 test: test_local
-	java -classpath $(TEST_JAR):$(EXT_CLASSPATH) DocsTest
+	java -classpath $(TEST_JAR) CheckLinks xhtml.xslt stil.xhtml 
+	java -classpath $(TEST_JAR) CheckLinks toHTML1.xslt sun252.xml
 
 clean:
 	rm -rf javadocs sun252 stil_src tmp 
@@ -68,8 +73,8 @@ clean:
 	rm -f $(CODE_TEST).java
 	rm -f $(ENTITIES)
 
-index.html: stil.html
-	cp stil.html index.html
+index.html: stil.xhtml xhtml.xslt
+	xsltproc xhtml.xslt stil.xhtml >index.html
 
 sun252.html: sun252.xml toHTML1.xslt docs.dtd $(ENTITIES)
 	xsltproc $(SUN_XSLT_ARGS) -stringparam JAVADOCS javadocs/ -o $@ \

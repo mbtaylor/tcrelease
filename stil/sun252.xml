@@ -34,7 +34,7 @@
 <!-- .......................................................... -->
 <docbody>
 
-<!-- Self test harness -->
+<!-- Imports for self test harness -->
 <blockcode>
 <imports>
 import java.awt.datatransfer.DataFlavor;
@@ -44,24 +44,38 @@ import java.io.DataOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStreamWriter;
+import java.util.Arrays;
+import java.net.URL;
 import javax.swing.JComponent;
 import javax.swing.TransferHandler;
+import org.xml.sax.SAXException;
+import uk.ac.starlink.fits.FitsTableBuilder;
 import uk.ac.starlink.table.AbstractStarTable;
 import uk.ac.starlink.table.ArrayColumn;
 import uk.ac.starlink.table.ColumnInfo;
 import uk.ac.starlink.table.ColumnStarTable;
 import uk.ac.starlink.table.JoinStarTable;
 import uk.ac.starlink.table.RandomStarTable;
+import uk.ac.starlink.table.RowPermutedStarTable;
 import uk.ac.starlink.table.RowSequence;
 import uk.ac.starlink.table.StarTable;
 import uk.ac.starlink.table.StarTableFactory;
 import uk.ac.starlink.table.StarTableOutput;
+import uk.ac.starlink.table.TableSink;
 import uk.ac.starlink.table.Tables;
 import uk.ac.starlink.table.WrapperRowSequence;
 import uk.ac.starlink.table.WrapperStarTable;
+import uk.ac.starlink.util.DataSource;
+import uk.ac.starlink.util.FileDataSource;
 import uk.ac.starlink.votable.DataFormat;
+import uk.ac.starlink.votable.TableElement;
+import uk.ac.starlink.votable.VOElement;
+import uk.ac.starlink.votable.VOElementFactory;
 import uk.ac.starlink.votable.VOSerializer;
+import uk.ac.starlink.votable.VOStarTable;
+import uk.ac.starlink.votable.VOTableBuilder;
 import uk.ac.starlink.votable.VOTableWriter;
 </imports>
 </blockcode>
@@ -357,9 +371,12 @@ in each cell, it uses <code>getRow</code>:
 ]]></blockcode>
 Note that a tidier representation of the values might be given by
 replacing the <code>print</code> call with: 
-<verbatim>
-    System.out.print( table.getColumnInfo( icol ).formatValue( value, 20 ) + "\t" );
-</verbatim>
+<blockcode>
+<hidden>void dummy5( StarTable table, Object[] row, int icol ) {</hidden>
+    System.out.print( table.getColumnInfo( icol )
+                           .formatValue( row[ icol ], 20 ) + "\t" );
+<hidden>}</hidden>
+</blockcode>
 </p>
 
 </subsubsect>
@@ -464,14 +481,18 @@ then not much is gained by using it.
 
 <p>By way of example: here is how you can load a table which might be
 in any of the supported formats:
-<verbatim>
+<blockcode>
+<hidden>void dummy1( String filename ) throws IOException {</hidden>
     StarTable table = new StarTableFactory().makeStarTable( filename );
-</verbatim>
+<hidden>}</hidden>
+</blockcode>
 and here is how you can do it if you know that it's in FITS format:
-<verbatim>
+<blockcode>
+<hidden>void dummy2( String filename ) throws IOException {</hidden>
     DataSource datsrc = new FileDataSource( filename );
     StarTable table = new FitsTableBuilder().makeStarTable( datsrc, false );
-</verbatim>
+<hidden>}</hidden>
+</blockcode>
 </p>
 
 <p>The following sections describe in more detail the generic 
@@ -1563,6 +1584,75 @@ table processing classes which fit in well with the existing STIL
 infrastructure.
 </p>
 
+<subsubsect id="sortExample">
+<subhead><title>Sorted Table</title></subhead>
+
+<p>This example shows how you can wrap a table to provide a sorted
+view of it.  It subclasses 
+<javadoc class="uk.ac.starlink.table.RowPermutedStarTable"/>,
+which is a wrapper that presents its base table with the rows in a
+different order.
+<blockcode><![CDATA[
+    class SortedStarTable extends RowPermutedStarTable {
+
+        // Constructs a new table from a base table, sorted on a given column.
+        SortedStarTable( StarTable baseTable, int sortCol ) throws IOException {
+
+            // Call the superclass constructor - this will throw an exception
+            // if baseTable does not have random access.
+            super( baseTable );
+            assert baseTable.isRandom();
+
+            // Check that the column we are being asked to sort on has
+            // a defined sort order.
+            Class clazz = baseTable.getColumnInfo( sortCol ).getContentClass();
+            if ( ! Comparable.class.isAssignableFrom( clazz ) ) {
+                throw new IllegalArgumentException( clazz + " not Comparable" );
+            }
+           
+            // Fill an array with objects which contain both the index of each
+            // row, and the object in the selected column in that row.
+            int nrow = (int) getRowCount();
+            RowKey[] keys = new RowKey[ nrow ];
+            for ( int irow = 0; irow < nrow; irow++ ) {
+                Object value = baseTable.getCell( irow, sortCol );
+                keys[ irow ] = new RowKey( (Comparable) value, irow );
+            }
+
+            // Sort the array on the values of the objects in the column;
+            // the row indices will get sorted into the right order too.
+            Arrays.sort( keys );
+
+            // Read out the values of the row indices into a permutation array.
+            long[] rowMap = new long[ nrow ];
+            for ( int irow = 0; irow < nrow; irow++ ) {
+                rowMap[ irow ] = keys[ irow ].index_;
+            }
+
+            // Finally set the row permutation map of this table to the one
+            // we have just worked out.
+            setRowMap( rowMap );
+        }
+
+        // Defines a class (just a structure really) which can hold 
+        // a row index and a value (from our selected column).
+        class RowKey implements Comparable { 
+            Comparable value_;
+            int index_;
+            RowKey( Comparable value, int index ) {
+                value_ = value;
+                index_ = index;
+            }
+            public int compareTo( Object o ) {
+                RowKey other = (RowKey) o;
+                return other.value_.compareTo( this.value_ );
+            }
+        }
+   }
+]]></blockcode>
+</p>
+</subsubsect>
+
 <subsubsect id="createExample">
 <subhead><title>Turn a set of arrays into a StarTable</title></subhead>
 
@@ -1985,9 +2075,11 @@ In most cases, you will receive a
 <javadoc class='uk.ac.starlink.table.StarTable'/> object which contains
 the table metadata.  To find the class of objects in the fourth column,
 you can do this:
-<verbatim>
+<blockcode>
+<hidden>void dummy3( StarTable starTable) {</hidden>
     Class clazz = starTable.getColumnInfo(3).getContentClass();
-</verbatim>
+<hidden>}</hidden>
+</blockcode>
 Every value obtained from a cell in that column can be cast to
 the class <code>clazz</code> (though note such a value might be 
 <code>null</code>).
@@ -2013,11 +2105,13 @@ fragment ID (the bit after the '#' sign).
 
 <p>The following code would give you <code>StarTable</code>s
 read from the first and fourth TABLE elements in the file "tabledoc.xml":
-<verbatim>
+<blockcode>
+<hidden>void dummy4() throws IOException {</hidden>
     StarTableFactory reader = new StarTableFactory();
     StarTable tableA = reader.makeStarTable( "tabledoc.xml" );
     StarTable tableB = reader.makeStarTable( "tabledoc.xml#3" );
-</verbatim>
+<hidden>}</hidden>
+</blockcode>
 </p>
 
 <p>If you know it's going to be a VOTable (rather than, e.g., a FITS table)
@@ -2152,39 +2246,43 @@ of a, possibly complex, VOTable document.  This program locates each
 TABLE element which is the immediate child of the first RESOURCE
 element in the document, and prints out its column titles and 
 table data.
-<verbatim><![CDATA[
-    // Create a tree of VOElements from a named XML file.
-    VOElement top = VOElementFactory.makeVOElement( "testVot.xml" );
+<blockcode><![CDATA[
+    void printFirstTable( File votFile ) throws IOException, SAXException {
 
-    // Find the first RESOURCE element.
-    VOElement[] resources = top.getDescendantsByName( "RESOURCE" );
-    VOElement res1 = resources[ 0 ];
+        // Create a tree of VOElements from the given XML file.
+        VOElement top = VOElementFactory.makeVOElement( votFile );
 
-    // Iterate over all its direct children which are TABLE elements.
-    VOElement[] tables = res1.getChildrenByName( "TABLE" );
-    for ( int iTab = 0; iTab < tables.length; iTab++ ) {
-        System.out.println( "Table #" + iTab + "\n\n" );
-        TableElement tableEl = (TableElement) tables[ iTab ];
-        StarTable starTable = new VOStarTable( tableEl );
+        // Find the first RESOURCE element.
+        VOElement[] resources = top.getDescendantsByName( "RESOURCE" );
+        VOElement res1 = resources[ 0 ];
 
-        // Write out the column name for each of its columns.
-        int nCol = starTable.getColumnCount();
-        for ( int iCol = 0; iCol < nCol; iCol++ ) {
-            System.out.print( starTable.getColumnInfo( iCol ).getName() + "\t" );
-        }
-        System.out.println();
+        // Iterate over all its direct children which are TABLE elements.
+        VOElement[] tables = res1.getChildrenByName( "TABLE" );
+        for ( int iTab = 0; iTab < tables.length; iTab++ ) {
+            System.out.println( "Table #" + iTab + "\n\n" );
+            TableElement tableEl = (TableElement) tables[ iTab ];
+            StarTable starTable = new VOStarTable( tableEl );
 
-        // Iterate through its data rows, printing out each element.
-        for ( RowSequence rSeq = starTable.getRowSequence(); rSeq.hasNext(); ) {
-            rSeq.next();
-            Object[] row = rSeq.getRow();
+            // Write out the column name for each of its columns.
+            int nCol = starTable.getColumnCount();
             for ( int iCol = 0; iCol < nCol; iCol++ ) {
-                System.out.print( row[ iCol ] + "\t" );
+                String colName = starTable.getColumnInfo( iCol ).getName();
+                System.out.print( colName + "\t" );
             }
             System.out.println();
+
+            // Iterate through its data rows, printing out each element.
+            for ( RowSequence rSeq = starTable.getRowSequence(); rSeq.hasNext(); ) {
+                rSeq.next();
+                Object[] row = rSeq.getRow();
+                for ( int iCol = 0; iCol < nCol; iCol++ ) {
+                    System.out.print( row[ iCol ] + "\t" );
+                }
+                System.out.println();
+            }
         }
     }
-]]></verbatim>
+]]></blockcode>
 </p>
 </subsubsect>
 
@@ -2211,37 +2309,44 @@ it may even be able to pull table data out of a stream which is not valid XML.
 
 <p>The following code streams a table and prints out the name of 
 the first column and the average of its values (assumed numerical):
-<verbatim>
-    // Set up an object to handle table processing callback events.
-    TableSink sink = new TableSink() {
+<blockcode>
+    // Set up a class to handle table processing callback events.
+    class ColumnReader implements TableSink {
 
-        long count;  // number of rows
-        double sum;  // running total of values from first column
+        private long count_;    // number of rows so far
+        private double sum_;    // running total of values from first column
+
+        double average_;        // first column average
+        String title_;          // first column name
 
         // Handle metadata by printing out the first column name.
         public void acceptMetadata( StarTable meta ) {
-            String name1 = meta.getColumnInfo( 0 ).getName();
-            System.out.println( "First column name: " + name1 );
+            title_ = meta.getColumnInfo( 0 ).getName();
         }
 
         // Handle a row by updating running totals.
         public void acceptRow( Object[] row ) {
-            sum += ((Number) row[ 0 ]).doubleValue();
-            count++;
+            sum_ += ((Number) row[ 0 ]).doubleValue();
+            count_++;
         }
 
-        // Handle end-of-table event by writing summary.
+        // At end-of-table event calculate the average.
         public void endRows() {
-            System.out.println( "First column average: " + sum / count );
+            average_ = sum_ / count_;
         }
     };
 
-    // Stream the named file to the sink we have defined, getting the data
+    // Streams the named file to the sink we have defined, getting the data
     // from the first TABLE element in the file.
-    InputStream strm = new FileInputStream( "myVot.xml" );
-    new VOTableBuilder().streamStarTable( strm, sink, 0 );
-    strm.close();
-</verbatim>
+    public void summarizeFirstColumn( URL votLocation ) throws IOException {
+        ColumnReader reader = new ColumnReader();
+        InputStream in = votLocation.openStream();
+        new VOTableBuilder().streamStarTable( in, reader, "0" );
+        in.close();
+        System.out.println( "Column name:    " + reader.title_ );
+        System.out.println( "Column average: " + reader.average_ );
+    }
+</blockcode>
 </p>
 
 </subsubsect>
