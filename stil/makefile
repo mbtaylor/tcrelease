@@ -1,20 +1,22 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = 2.0-2
+PKG_VERS = 2.0-3
 
 STARJAVA = /mbt/starjava/java
 STARJAVA_SRC = $(STARJAVA)/source
 STARJAVA_LIB = $(STARJAVA)/lib
 XSLTSYS_DIR = $(STARJAVA_SRC)/topcat/src/docs
 INSTALL_DIR = /home/mbt/public_html/$(PKG_NAME)
-IMAGES = stil_large.gif stil_small.gif starlinklogo3.gif
+COVERIMAGE = stil_arch
+IMAGES = stil_large.gif stil_small.gif starlinklogo3.gif $(COVERIMAGE).gif
 ENTITIES = tablecopy.out
-SUN_XSLT_ARGS = -stringparam VERSION $(PKG_VERS)
 XSLTPROC = java -classpath $(PROC_JAR) XalanProc
+SVG2PNG = java -jar /mbt/local/src/batik-1.5/batik-rasterizer.jar
+PNG2GIF = /usr/bin/convert
 FOP = java -classpath \
       $(XSLTSYS_DIR)/fop.jar:$(XSLTSYS_DIR)/avalon-framework-cvs-20020806.jar \
-      org.apache.fop.apps.Fop
+      org.apache.fop.apps.Fop -q
 
 EXT_CLASSPATH = $(STARJAVA_LIB)/util/util.jar:$(STARJAVA_LIB)/junit/junit.jar
 
@@ -45,8 +47,18 @@ $(PROC_JAR): $(PROC_JSRC)
 	jar cf $@ -C tmp .
 	rm -rf tmp
 
+$(COVERIMAGE).png: $(COVERIMAGE).svg
+	$(SVG2PNG) -d $(COVERIMAGE).png -m image/png -indexed \
+                   -w 575 -h 375 -a 0,0,460,300 -bg 1.255.255.255 \
+                   $(COVERIMAGE).svg
+
+$(COVERIMAGE).gif: $(COVERIMAGE).png
+	$(PNG2GIF) -transparent '#ffffff' $(COVERIMAGE).png $(COVERIMAGE).gif
+
+
 BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_src.zip \
-              sun252.html index.html sun252.pdf stil.version
+              sun252.html index.html sun252.pdf stil.version \
+              $(COVERIMAGE).gif
 
 COPIED_FILES = toHTML1.xslt toHTML.xslt toFo.xslt docs.dtd \
                LinkChecker.java
@@ -72,13 +84,14 @@ test: build toHTML.xslt toHTML1.xslt xhtml.xslt docs.dtd $(TEST_JAR)
 	xmllint -noout toJava.xslt
 	xmllint -noout stil.xhtml
 	xmllint -noout -valid -noent sun252.xml
+	xmllint -noout -valid -nowarning $(COVERIMAGE).svg
 
 test_links: toHTML1.xslt xhtml.xslt $(TEST_JAR)
 	java -classpath $(TEST_JAR) LinkChecker xhtml.xslt stil.xhtml 
 	java -classpath $(TEST_JAR) LinkChecker toHTML1.xslt sun252.xml
 
 clean:
-	rm -rf javadocs sun252 stil_src tmp sun252.fo
+	rm -rf javadocs sun252 stil_src tmp sun252.fo $(COVERIMAGE).png
 	rm -f $(BUILT_FILES)
 	rm -f $(COPIED_FILES)
 	rm -f $(PROC_JAR)
@@ -93,27 +106,33 @@ stil.version: makefile
 index.html: stil.xhtml xhtml.xslt $(PROC_JAR) stil.version
 	java -classpath $(PROC_JAR) XalanProc xhtml.xslt stil.xhtml >index.html
 
-sun252.html: sun252.xml toHTML1.xslt docs.dtd $(ENTITIES) $(PROC_JAR)
+sun252.html: sun252.xml toHTML1.xslt docs.dtd $(ENTITIES) $(PROC_JAR) \
+             $(COVERIMAGE).gif
 	xsltproc -stringparam VERSION $(PKG_VERS) \
                  -stringparam JAVADOCS javadocs/ \
+                 -stringparam COVERIMAGE $(COVERIMAGE).gif \
                  -o $@ \
                  toHTML1.xslt sun252.xml 
 
-sun252: sun252.xml toHTML.xslt toHTML1.xslt docs.dtd $(ENTITIES)
+sun252: sun252.xml toHTML.xslt toHTML1.xslt docs.dtd $(ENTITIES) \
+        $(COVERIMAGE).gif
 	rm -rf sun252
 	java -classpath $(EXT_CLASSPATH) uk.ac.starlink.util.MultiXML \
              -style toHTML.xslt \
              -param JAVADOCS=../javadocs/ \
              -param VERSION=$(PKG_VERS) \
+             -param COVERIMAGE=$(COVERIMAGE).gif \
              sun252.xml sun252
+	cp $(COVERIMAGE).gif sun252/
 
 sun252.fo: sun252.xml toFo.xslt docs.dtd $(ENTITIES)
 	xsltproc -stringparam VERSION $(PKG_VERS) \
                  -stringparam JAVADOCS javadocs/ \
+                 -stringparam COVERIMAGE $(COVERIMAGE).svg \
                  -o $@ \
                  toFo.xslt sun252.xml
 
-sun252.pdf: sun252.fo
+sun252.pdf: sun252.fo $(COVERIMAGE).svg
 	$(FOP) -fo sun252.fo -pdf $@
 
 sun252.zip: sun252

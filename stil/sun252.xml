@@ -18,7 +18,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.21 2004/11/10 18:10:32 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.22 2004/11/23 12:11:45 mbt Exp $</px></version></history>
 <docdate>October 2004</docdate>
 
 <contactlist>
@@ -3524,6 +3524,19 @@ and want help adapting their code to the current STIL release.
     <li>Better documentation (<ref id="voMapping"/>) and facilities 
         for manipulation of VOTable FIELD attributes from 
         <code>StarTable</code> object</li>
+  </ul>
+</p></dd>
+
+<dt>Version 2.0-3</dt>
+<dd><p>
+  <ul>
+    <li>Fixed two more bugs in VOTable 1.1 namespace declaration on output;
+        output elements were being declared in the unnamed namespace rather
+        than the VOTable 1.1 one, and the VOTable schema location was wrong.
+        Both of these errors arose from the fact that the example VOTable 
+        in the recommendation document was declared in a wrong/misleading
+        fashion.</li>
+    <li>Added architecture cartoon to SUN/252.</li>
   </ul>
 </p></dd>
 
