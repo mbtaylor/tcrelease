@@ -18,7 +18,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.22 2004/11/23 12:11:45 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.23 2004/12/15 19:42:48 mbt Exp $</px></version></history>
 <docdate>October 2004</docdate>
 
 <contactlist>
@@ -46,6 +46,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.util.Arrays;
 import java.net.URL;
@@ -68,11 +69,13 @@ import uk.ac.starlink.table.RowSequence;
 import uk.ac.starlink.table.StarTable;
 import uk.ac.starlink.table.StarTableFactory;
 import uk.ac.starlink.table.StarTableOutput;
+import uk.ac.starlink.table.StarTableWriter;
 import uk.ac.starlink.table.StoragePolicy;
 import uk.ac.starlink.table.TableSink;
 import uk.ac.starlink.table.Tables;
 import uk.ac.starlink.table.WrapperRowSequence;
 import uk.ac.starlink.table.WrapperStarTable;
+import uk.ac.starlink.table.gui.StarTableChooser;
 import uk.ac.starlink.util.DataSource;
 import uk.ac.starlink.util.FileDataSource;
 import uk.ac.starlink.votable.DataFormat;
@@ -489,7 +492,7 @@ to their
          member="makeStarTable(uk.ac.starlink.util.DataSource,
                                boolean,
                                uk.ac.starlink.table.StoragePolicy)"/>
-directly or by a <code>StarTableFactory</code>
+directly or by a <code>StarTableFactory</code>.
 If you don't set a policy directly on the factory, this too will use
 the default one.
 </p>
@@ -709,16 +712,18 @@ you should do something like this:
 <blockcode>
     public StarTable loadRandomTable( File file ) throws IOException {
         StarTableFactory factory = new StarTableFactory();
-        factory.setWantRandom( true );
+        factory.setRequireRandom( true );
         StarTable table = factory.makeStarTable( file.toString() );
-        return Tables.randomTable( table );
+        return table;
     }
 </blockcode>
-Setting the <code>wantRandom</code> flag on the factory gives handlers
-an opportunity to return different <code>StarTable</code> implementations
-which are efficient for different patterns of access, but it is only
-a hint, so the <code>Tables.randomTable</code> method must be called to
-ensure random access (see <ref id="randomTable"/>).
+Setting the <code>requireRandom</code> flag on the factory 
+ensures that any table returned from its <code>makeStarTable</code>
+methods returns <code>true</code> from its 
+<javadoc class="uk.ac.starlink.table.StarTable" member="isRandom()"/>
+method.
+(Note prior to STIL version 2.1 this flag only provided a hint to the
+factory that random tables were wanted - now it is enforced.)
 </p>
 
 </subsect>
@@ -739,7 +744,7 @@ The <javadoc class="uk.ac.starlink.table.StarTableOutput"
                                     java.lang.String)"/> method
 is used to write out a <code>StarTable</code> object.
 When invoking this method, you specify the location to which 
-you want to output the table (usually, but not necessarily, a filename)
+you want to output the table 
 and a string specifying the format you would like to write in.
 This is usually a short string like "fits" associated with one of
 the registered output handlers - a list of known formats can be
@@ -758,6 +763,28 @@ If, as in this example, you know what format you want to write the table in,
 you could equally use the relevant 
 <javadoc class="uk.ac.starlink.table.StarTableWriter"/> object directly
 (in this case a <javadoc class="uk.ac.starlink.fits.FitsTableWriter"/>).
+</p>
+
+<p>As implied in the above, the location string is usually a filename.
+However, it doesn't have to be - it is turned into an output stream
+by the <code>StarTableOutput</code>'s
+<javadoc class="uk.ac.starlink.table.StarTableOutput"
+         member="getOutputStream(java.lang.String)"/> method.
+By default this assumes that the location is a filename except when 
+it has the special value "-" which is interpreted as standard output.
+However, you can override this method to write to more exotic locations.
+</p>
+
+<p>Alternatively, you may wish to output to an 
+<javadoc docset="&coredocs;" class="java.io.OutputStream"/> of your own.
+This can be done as follows:
+<blockcode>
+    void writeTableAstFITS( StarTable table, OutputStream out ) throws IOException {
+        StarTableOutput sto = new StarTableOutput();
+        StarTableWriter outputHandler = sto.getHandler( "fits" );
+        sto.writeStarTable( table, out, outputHandler );
+    }
+</blockcode>
 </p>
 
 </subsect>
@@ -1582,39 +1609,65 @@ is an example; you can drag tables off of or onto the Table List in the
 <p>Some graphical components exist to make it easier to load or save tables.
 They are effectively table-friendly alternatives to using a 
 <javadoc class="javax.swing.JFileChooser" docset="&coredocs;"/>.
-<dl>
+</p>
 
-<dt><javadoc class="uk.ac.starlink.table.gui.StarTableChooser"/></dt>
-<dd><p>This is for loading tables, and is very much like a
-<code>JFileChooser</code>,
-but it handles turning selected items into a <code>StarTable</code> for you.
-A format selector is available - this can either be set to "auto"
-for automatic format detection mode, or to one of the named available
-formats.
-</p></dd>
+<p><javadoc class="uk.ac.starlink.table.gui.StarTableChooser"/>
+is for use when you want the user to select an existing table to load.
+Depending on how it's set up, it may offer the user a range of
+ways of selecting a table.  In the simplest instance the user can
+type a filename into a text field, but there are also buttons
+which will open sub-dialogues offering alternative ways to get a table.
+By default these are:
+<ul>
+<li>A normal <code>JFileChooser</code> dialogue which allows you 
+    to select a table file</li>
+<li>A <javadoc class="uk.ac.starlink.table.gui.NodeLoader"/> which allows
+    you to investigate the hierarchical nature of a filespace, for instance
+    looking inside zip/tar archives and selecting HDUs within FITS files
+    or TABLE elements within VOTable documents</li>
+<li>A <javadoc class="uk.ac.starlink.table.gui.SQLReadDialog"/>
+    which lets you make an SQL query on a JDBC database</li>
+<li>A <javadoc class="uk.ac.starlink.astrogrid.MyspaceTableLoadDialog"/>
+    which lets you browse files in a MySpace remote fileset
+    (only available if AXIS 1.1 and the AstroGrid CDK classes are 
+    present - these are not distributed with STIL)</li>
+</ul>
+These dialogues contain table format selectors as appropriate.
+Custom sub-dialogues can be added by modifying the list of 
+<javadoc class="uk.ac.starlink.table.gui.TableLoadDialog"/> objects
+maintained by the chooser, either by using its 
+<code>getDialogs</code>/<code>setDialogs</code> methods or by 
+setting the system property <code>property.loaders</code> 
+as described in <ref id="property.loaders"/>.
+For instance you could add a dialogue which would get the user to
+interact with a web service to obtain a table result.
+</p>
 
-<dt><javadoc class="uk.ac.starlink.table.gui.StarTableNodeChooser"/></dt>
-<dd><p>This loads tables as well,
-but it presents a more sophisticated interface to the user.
-It allows hierarchical browsing of nodes
-beyond the directory/file level - for instance you can see the
-hierarchical structure of RESOURCE and TABLE elements in a VOTable document,
-or the list of HDUs in a FITS file,
-and pick the TABLE element that you are interested in.
-It uses the same classes and appearance as the 
-<webref url="http://www.starlink.ac.uk/treeview/">Treeview</webref> 
-application to achieve this.
-</p></dd>
+<p>Using a <code>StarTableChooser</code> can be as simple as:
+<blockcode>
+<hidden>void dummy3() throws IOException {</hidden>
+    StarTable table = new StarTableChooser().showTableDialog( null );
+<hidden>}</hidden>
+</blockcode>
+which pops up a modal dialogue and only returns when the user has obtained
+a table or decided that he doesn't want to.  If you want to make sure
+that the table returned will have random access, you should ensure
+that the chooser's factory has its <code>requireRandom</code> flag
+set true, for instance like this:
+<blockcode>
+<hidden>void dummy2() throws IOException {</hidden>
+    StarTable table = new StarTableChooser( new StarTableFactory( true ) )
+                     .showTableDialog( null );
+<hidden>}</hidden>
+</blockcode>
+</p>
 
-<dt><javadoc class="uk.ac.starlink.table.gui.StarTableSaver"/></dt>
-<dd><p>This is used for saving tables.
+<p><javadoc class="uk.ac.starlink.table.gui.StarTableSaver"/>
+is used for saving tables.
 As well as allowing the user to browse the filesystem and select a
 filename as usual, it also allows selection of the output file format
 from the list of those which the <code>StarTableOutput</code> 
 knows about.
-</p></dd>
-
-</dl>
 </p>
 
 </subsect>
@@ -2835,12 +2888,15 @@ here is how you could write it out in two of the possible formats:
 <blockcode>
     void outputAllFormats( StarTable table ) throws IOException {
 
+        // Create a default StarTableOutput, used for turning location
+        // strings into output streams.
+        StarTableOutput sto = new StarTableOutput();
+
         // Obtain a writer for inline TABLEDATA output.
         VOTableWriter voWriter = new VOTableWriter( DataFormat.TABLEDATA, true );
 
         // Use it to write the table to a named file.
-        voWriter.writeStarTable( table, "tabledata-inline.xml" );
-
+        voWriter.writeStarTable( table, "tabledata-inline.xml", sto );
 
         // Modify the writer's characteristics to use it for referenced FITS output.
         voWriter.setDataFormat( DataFormat.FITS );
@@ -2849,7 +2905,7 @@ here is how you could write it out in two of the possible formats:
         // Use it to write the table to a different named file.
         // The writer will choose a name like "fits-href-data.fits" for the
         // actual FITS file referenced in the XML.
-        voWriter.writeStarTable( table, "fits-href.xml" );
+        voWriter.writeStarTable( table, "fits-href.xml", sto );
     }
 </blockcode>
 </p>
@@ -3090,6 +3146,25 @@ is constructed, an instance of each such named class is created
 and added to its handler list.  Users of the library can therefore
 write tables in the format that the new handler knows how to 
 write to by giving its format name when performing the write.
+</p>
+
+</subsect>
+
+<subsect id="property.loaders">
+<subhead><title>startable.load.dialogs</title></subhead>
+
+<p>The <code>startable.load.dialogs</code> property names additional
+load sub-dialogues which are made available from a 
+<javadoc class="uk.ac.starlink.table.gui.StarTableChooser"/>
+dialogue.
+Its value is a colon-separated list of class names, where each 
+element of the list must be the name of a class on the classpath
+which implements the
+<javadoc class="uk.ac.starlink.table.gui.TableLoadDialog"/> interface
+and has a no-arg constructor.
+When a new <code>StarTableChooser</code> is constructed,
+an instance of each such named class is created and added to the 
+handler list.
 </p>
 
 </subsect>
@@ -3538,6 +3613,65 @@ and want help adapting their code to the current STIL release.
         fashion.</li>
     <li>Added architecture cartoon to SUN/252.</li>
   </ul>
+</p></dd>
+
+<dt>Version 2.1</dt>
+<dd>
+  <p>Some of the public interfaces have been modified in backwardly 
+  incompatible ways at this release.  However, it is not expected
+  that much user code will need to be changed.
+  <dl>
+
+    <dt>RequireRandom flag in StarTableFactory</dt>
+    <dd><p>The <code>wantRandom</code> flag has been changed in name and 
+        semantics to <code>requireRandom</code> in
+        <javadoc class="uk.ac.starlink.table.StarTableFactory"/>. 
+        When set, any table returned from the factory is now guaranteed
+        to have random access.
+    </p></dd>
+
+    <dt>Table output to streams</dt>
+    <dd><p><code>StarTableOutput</code> now has a new method 
+        <javadoc class="uk.ac.starlink.table.StarTableOutput"
+                 member="writeStarTable(uk.ac.starlink.table.StarTable,
+                                        java.io.OutputStream,
+                                        uk.ac.starlink.table.StarTableWriter)"/>
+        which writes a table to an <code>OutputStream</code> as well
+        as the one which writes to a location string (usually filename).
+        This is supported by changes to the <code>WriteStarTable</code>
+        methods which <javadoc class="uk.ac.starlink.table.StarTableWriter"/>
+        implementations must provide.
+    </p></dd>
+
+    <dt>Table load dialogue</dt>
+    <dd><p>The <javadoc class="uk.ac.starlink.table.gui.StarTableChooser"/>
+        table loader dialogue has been improved in several ways.
+        Loading is now done asynchronously, so that the GUI does not
+        hang when a long load is taking place (a load cancel button can
+        be pressed).
+        Additionally, custom load dialogues have been made pluggable,
+        so that you can add new load sub-dialogues by implementing
+        <javadoc class="uk.ac.starlink.table.gui.TableLoadDialog"/>
+        and naming the class in the 
+        <ref id="property.loaders">startable.load.dialogs</ref>
+        property.
+        A dialogue for browsing AstroGrid's MySpace remote filestore is
+        available, but for reasons of size STIL is not by default 
+        packaged with all the
+        classes required to make it work (AXIS and the CDK are missing).
+    </p></dd>
+
+    <dt>Minor changes</dt>
+    <dd><p>
+      <ul>
+        <li>Temporary files are now deleted by finalizers (may lead to better 
+            reclamation of temporary file space during operation).</li>
+        <li>Fixed a bug in VOTable parsing when TD elements were empty.</li>
+      </ul>
+    </p></dd>
+
+  </dl>
+
 </p></dd>
 
 </dl>
