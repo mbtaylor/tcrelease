@@ -11,7 +11,7 @@
   </information>
   <resources>
     <j2se version="1.4.2+"/>
-    <jar href="topcat-full.jar"/>
+    <jar href="topcat-lite.jar"/>
   </resources>
   <application-desc main-class="uk.ac.starlink.topcat.Driver">
     <argument>-demo</argument>
