@@ -63,10 +63,10 @@ BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_src.zip \
 COPIED_FILES = toHTML1.xslt toHTML.xslt toFo.xslt docs.dtd \
                LinkChecker.java
 
-toHTML1.xslt toHTML.xslt toFo.xslt docs.dtd:
+toHTML1.xslt toHTML.xslt toFo.xslt docs.dtd: $(XSLTSYS_DIR)/$@
 	cp $(XSLTSYS_DIR)/$@ .
 
-LinkChecker.java:
+LinkChecker.java: $(XSLTSYS_DIR)/../testcases/uk/ac/starlink/topcat/$@
 	sed 's/^package .*//' \
             $(XSLTSYS_DIR)/../testcases/uk/ac/starlink/topcat/$@ >$@
               
@@ -104,15 +104,14 @@ stil.version: makefile
 	cp $@ $(STARJAVA_SRC)/table/src/resources/uk/ac/starlink/table/
 
 index.html: stil.xhtml xhtml.xslt $(PROC_JAR) stil.version stil_src.zip stil.jar
-	java -classpath $(PROC_JAR) XalanProc xhtml.xslt stil.xhtml >index.html
+	$(XSLTPROC) xhtml.xslt stil.xhtml >$@
 
 sun252.html: sun252.xml toHTML1.xslt docs.dtd $(ENTITIES) $(PROC_JAR) \
-             $(COVERIMAGE).gif
-	xsltproc -stringparam VERSION $(PKG_VERS) \
-                 -stringparam JAVADOCS javadocs/ \
-                 -stringparam COVERIMAGE $(COVERIMAGE).gif \
-                 -o $@ \
-                 toHTML1.xslt sun252.xml 
+             $(COVERIMAGE).gif $(PROC_JAR)
+	$(XSLTPROC) -param VERSION $(PKG_VERS) \
+                    -param JAVADOCS javadocs/ \
+                    -param COVERIMAGE $(COVERIMAGE).gif \
+                    toHTML1.xslt sun252.xml >$@
 
 sun252: sun252.xml toHTML.xslt toHTML1.xslt docs.dtd $(ENTITIES) \
         $(COVERIMAGE).gif
@@ -125,12 +124,12 @@ sun252: sun252.xml toHTML.xslt toHTML1.xslt docs.dtd $(ENTITIES) \
              sun252.xml sun252
 	cp $(COVERIMAGE).gif sun252/
 
-sun252.fo: sun252.xml toFo.xslt docs.dtd $(ENTITIES)
-	xsltproc -stringparam VERSION $(PKG_VERS) \
-                 -stringparam JAVADOCS javadocs/ \
-                 -stringparam COVERIMAGE $(COVERIMAGE).svg \
-                 -o $@ \
-                 toFo.xslt sun252.xml
+sun252.fo: sun252.xml toFo.xslt docs.dtd $(ENTITIES) $(PROC_JAR) \
+           $(COVERIMAGE).svg
+	$(XSLTPROC) -param VERSION $(PKG_VERS) \
+                    -param JAVADOCS javadocs/ \
+                    -param COVERIMAGE $(COVERIMAGE).svg \
+                    toFo.xslt sun252.xml >$@
 
 sun252.pdf: sun252.fo $(COVERIMAGE).svg
 	$(FOP) -fo sun252.fo -pdf $@
@@ -218,9 +217,8 @@ stil_doc.zip: index.html javadocs $(IMAGES) \
                    sun252 sun252.html sun252.xml sun252.pdf
            
 $(CODE_TEST).java: toJava.xslt docs.dtd sun252.xml $(ENTITIES) $(PROC_JAR)
-	xsltproc -o $@ \
-                 -stringparam CLASSNAME $(CODE_TEST) \
-                 toJava.xslt sun252.xml
+	$(XSLTPROC) -param CLASSNAME $(CODE_TEST) \
+                    toJava.xslt sun252.xml >$@
 
 tablecopy.out: stil.jar
 	echo "<![CDATA[" >$@
