@@ -103,7 +103,7 @@ stil.version: makefile
 	echo $(PKG_VERS) > $@
 	cp $@ $(STARJAVA_SRC)/table/src/resources/uk/ac/starlink/table/
 
-index.html: stil.xhtml xhtml.xslt $(PROC_JAR) stil.version
+index.html: stil.xhtml xhtml.xslt $(PROC_JAR) stil.version stil_src.zip
 	java -classpath $(PROC_JAR) XalanProc xhtml.xslt stil.xhtml >index.html
 
 sun252.html: sun252.xml toHTML1.xslt docs.dtd $(ENTITIES) $(PROC_JAR) \
