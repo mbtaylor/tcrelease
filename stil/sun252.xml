@@ -18,7 +18,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.23 2004/12/15 19:42:48 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.24 2005/01/07 15:05:53 mbt Exp $</px></version></history>
 <docdate>October 2004</docdate>
 
 <contactlist>
@@ -3652,6 +3652,8 @@ and want help adapting their code to the current STIL release.
         Additionally, custom load dialogues have been made pluggable,
         so that you can add new load sub-dialogues by implementing
         <javadoc class="uk.ac.starlink.table.gui.TableLoadDialog"/>
+        (most likely subclassing
+        <javadoc class="uk.ac.starlink.table.gui.BasicTableLoadDialog"/>)
         and naming the class in the 
         <ref id="property.loaders">startable.load.dialogs</ref>
         property.
@@ -3659,6 +3661,21 @@ and want help adapting their code to the current STIL release.
         available, but for reasons of size STIL is not by default 
         packaged with all the
         classes required to make it work (AXIS and the CDK are missing).
+    </p></dd>
+
+    <dt>StarTable parameter method</dt>
+    <dd><p>A new utility method 
+        <javadoc class="uk.ac.starlink.table.StarTable"
+                 member="setParameter(uk.ac.starlink.table.DescribedValue)"/>
+        has been added to the <code>StarTable</code> interface.
+    </p></dd>
+
+    <dt>BeanStarTable</dt>
+    <dd><p>A new StarTable implementation, 
+        <javadoc class="uk.ac.starlink.table.BeanStarTable"/> which can store
+        Java Beans has been introduced.  This is handy for storing arrays 
+        of objects of the same kind without having to write a custom table
+        implementation.
     </p></dd>
 
     <dt>Minor changes</dt>
