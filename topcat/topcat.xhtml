@@ -28,7 +28,7 @@
 <li><a href="#screenshots">Screenshots</a></li>
 <li><a href="#docs">Documentation</a></li>
 <li><a href="#install">Obtaining TOPCAT</a></li>
-<li><a href="#versions">Version history</a> <i>new version coming soon!</i></li> 
+<li><a href="#versions">Version history</a> <i>V1.3 released October 2004</i></li> 
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -62,21 +62,6 @@ are provided by
 <a href="http://www.starlink.ac.uk/stil/">STIL</a>.
 </p>
 
-<hr/>
-<h2><a name="screenshots"/>&bullet;Screenshots</h2>
-
-<p>The image below is a montage of some of the windows TOPCAT uses;
-you can click on it for a full-size version.
-More images of various TOPCAT windows in action can be seen on this
-<a href="screenshots.html">screenshots page</a>.
-Even more can be found, with detailed descriptions, in the 
-<a href="sun253/sun253.html">user document</a>.
-</p>
-
-<div align="center">
-<a href="multishot.gif"><img src="figures/multishot-mini.gif" border="0"/></a>
-</div>
-
 
 <hr/>
 <h2><a name="features"/>&bullet;Features</h2>
@@ -104,6 +89,8 @@ The hyperlinks are to the relevant parts of the user document.
            <a href="sun253/MatchWindow.html">different</a> tables</li>
 <li><a href="sun253/ConcatWindow.html">Concatenate</a> 
     the rows of existing tables to create new ones</li>
+<li>Cause various <a href="sun253/activation.html">things to happen</a>
+    when a row or plotted point is selected.</li>
 <li><a href="sun253/StarTableSaver.html">Write</a> 
     modified tables out in original or different 
     <a href="sun253/outFormats.html">format</a></li>
@@ -118,6 +105,7 @@ The hyperlinks are to the relevant parts of the user document.
 <li>FITS TABLE (ASCII table) or BINTABLE (binary table) extensions</li>
 <li>VOTables in any of the format variants (TABLEDATA, FITS or BINARY)</li>
 <li>ASCII tables in a number of variations</li>
+<li>Comma-Separated Values</li>
 <li>Results of SQL queries on relational databases</li>
 </ul>
 and supported <a href="sun253/outFormats.html">output formats</a> include:
@@ -125,11 +113,27 @@ and supported <a href="sun253/outFormats.html">output formats</a> include:
 <li>FITS BINTABLE (binary table)</li>
 <li>VOTables in any of the format variants (TABLEDATA, FITS or BINARY)</li>
 <li>Plain ASCII text</li>
+<li>Comma-Separated Values</li>
 <li>HTML TABLE element</li>
 <li>LaTeX <code>tabular</code> environment</li>
 <li>New table exported to an SQL-compatible relational database</li>
 </ul>
 </p>
+
+<hr/>
+<h2><a name="screenshots"/>&bullet;Screenshots</h2>
+
+<p>The image below is a montage of some of the windows TOPCAT uses;
+you can click on it for a full-size version.
+More images of various TOPCAT windows in action can be seen on this
+<a href="screenshots.html">screenshots page</a>.
+Even more can be found, with detailed descriptions, in the 
+<a href="sun253/sun253.html">user document</a>.
+</p>
+
+<div align="center">
+<a href="multishot.gif"><img src="figures/multishot-mini.gif" border="0"/></a>
+</div>
 
 <hr/>
 <h2><a name="docs"/>&bullet;Documentation</h2>
@@ -149,7 +153,7 @@ on the web:
 <h2><a name="install"/>&bullet;Obtaining TOPCAT</h2>
 
 <p>TOPCAT is written in the Java language using the Java 2 Standard Edition
-version 1.4.
+version 1.4 and should run on any J2SE 1.4 or 1.5 system.
 This means it can be run on a wide range of platforms, without requiring
 any recompilation - you just need to ensure that you have a
 suitable Java Runtime Environment (JRE).
@@ -196,16 +200,18 @@ and allows use of some other java-based Starlink tools such as
 <p>The full set of starjava files is available in either of the following
 forms:
 <ul>
-<li><a href="ftp://andromeda.star.bris.ac.uk/pub/star/starjava/starjava.zip">
-     starjava zip archive</a></li>
 <li><a href="ftp://andromeda.star.bris.ac.uk/pub/star/starjava/starjava.tar.gz">
     starjava compressed tar archive</a></li>
+<li><a href="ftp://andromeda.star.bris.ac.uk/pub/star/starjava/starjava.zip">
+     starjava zip archive</a></li>
 </ul>
 On Unix-like operating systems, having unpacked this archive somewhere
 suitable you can then invoke TOPCAT using the script
 <pre>
    starjava/bin/topcat
 </pre>
+(the tar archive is recommended in this case, since the zip one doesn't
+mark files as executable).
 </p>
 </dd>
 
@@ -223,8 +229,15 @@ the required classes:
   you save it to a file, for instance by using shift-click in Netscape).
 </small>
 </ul>
-In this case, start up TOPCAT by invoking the application with the
-command
+This jar file has been trimmed of some non-core bits of functionality
+to keep it to a moderate size (around 5Mbyte).  There are a few things
+(interface with SPLAT/SoG) which won't currently work if you download
+TOPCAT in this form; if you want to use those, you will need to use
+one of the other methods.
+</p>
+
+<p>If you download this jar file, 
+start up TOPCAT by invoking the application with the command
 <pre>
    java -jar topcat-full.jar
 </pre>
@@ -282,30 +295,31 @@ No guarantees are made about the release quality of this software.
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<h3>Coming Soon!</h3>
-
-<p>Many improvements have been made to TOPCAT over the last few months,
-including
-<ul>
-<li>Large performance improvements in many areas</li>
-<li>Capable of dealing with much larger datasets (million rows or more)</li>
-<li>Graphical selection of non-rectangular subsets</li>
-<li>Linear regression calculated and plotted</li>
-<li>Various improvements to table matching</li>
-<li>More and better documented functions for algebraic expressions</li>
-<li>Full VOTable 1.1 compatibility</li>
-<li>Interface with 
-    <a href="http://www.starlink.ac.uk/splat/"
-       >SPLAT</a>/<a href="http://www.starlink.ac.uk/sog/">SoG</a>
-    to display spectra/images from selected points/rows</li>
-</ul>
-The new version will be released in October/November 2004. 
-Until then, please contact me if you would like a pre-release copy.
-</p>
-
 <h3>Releases to date have been as follows:</h3>
 <p>
 <dl>
+
+<dt>Version 1.3 (20 October 2004)</dt>
+<dd><p>Many improvements have been made to TOPCAT since the last released
+version.  See the <a href="sun253/versions.html">version history</a>
+for full details, but some of the highlights are as follows:
+<ul>
+<li>Big performance improvements and large table support in many areas - 
+    now comfortably handles ~10<sup>6</sup> rows x ~10<sup>2</sup> columns</li>
+<li>Subsets can be selected using a non-rectangular area in the plot window</li>
+<li>Finally plot axes can be flipped!</li>
+<li>Regression lines can be plotted (experimental feature)</li>
+<li>Plotting better quality on screen and exports to EPS/GIF</li>
+<li>New match types, including sky+multivariate</li>
+<li>Point separation now recorded in pair matches</li>
+<li>You can select angular units in matches, not forced to use radians</li>
+<li>More and better documented functions for use in algebraic expressions</li>
+<li>"Activation actions" allow, e.g., display of sky cutout 
+    when a row or point is clicked on</li>
+<li>Full VOTable 1.1 compatibility</li>
+<li>Comma-Separated Value format supported for I/O</li>
+</ul>
+</p></dd>
 
 <dt>Version 1.1-3 (5 May 2004)</dt>
 <dd><p>
