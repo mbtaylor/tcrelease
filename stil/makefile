@@ -12,6 +12,9 @@ IMAGES = stil_large.gif stil_small.gif starlinklogo3.gif
 ENTITIES = tablecopy.out
 SUN_XSLT_ARGS = -stringparam VERSION $(PKG_VERS)
 XSLTPROC = java -classpath $(PROC_JAR) XalanProc
+FOP = java -classpath \
+      $(XSLTSYS_DIR)/fop.jar:$(XSLTSYS_DIR)/avalon-framework-cvs-20020806.jar \
+      org.apache.fop.apps.Fop
 
 EXT_CLASSPATH = $(STARJAVA_LIB)/util/util.jar:$(STARJAVA_LIB)/junit/junit.jar
 
@@ -43,12 +46,12 @@ $(PROC_JAR): $(PROC_JSRC)
 	rm -rf tmp
 
 BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_src.zip \
-              sun252.html index.html
+              sun252.html index.html sun252.pdf
 
-COPIED_FILES = toHTML1.xslt toHTML.xslt docs.dtd \
+COPIED_FILES = toHTML1.xslt toHTML.xslt toFo.xslt docs.dtd \
                LinkChecker.java
 
-toHTML1.xslt toHTML.xslt docs.dtd:
+toHTML1.xslt toHTML.xslt toFo.xslt docs.dtd:
 	cp $(XSLTSYS_DIR)/$@ .
 
 LinkChecker.java:
@@ -75,7 +78,7 @@ test_links: toHTML1.xslt xhtml.xslt $(TEST_JAR)
 	java -classpath $(TEST_JAR) LinkChecker toHTML1.xslt sun252.xml
 
 clean:
-	rm -rf javadocs sun252 stil_src tmp
+	rm -rf javadocs sun252 stil_src tmp sun252.fo
 	rm -f $(BUILT_FILES)
 	rm -f $(COPIED_FILES)
 	rm -f $(PROC_JAR)
@@ -99,6 +102,15 @@ sun252: sun252.xml toHTML.xslt toHTML1.xslt docs.dtd $(ENTITIES)
              -param JAVADOCS=../javadocs/ \
              -param VERSION=$(PKG_VERS) \
              sun252.xml sun252
+
+sun252.fo: sun252.xml toFo.xslt docs.dtd $(ENTITIES)
+	xsltproc -stringparam VERSION $(PKG_VERS) \
+                 -stringparam JAVADOCS javadocs/ \
+                 -o $@ \
+                 toFo.xslt sun252.xml
+
+sun252.pdf: sun252.fo
+	$(FOP) -fo sun252.fo -pdf $@
 
 sun252.zip: sun252
 	jar cMf sun252.zip sun252/
