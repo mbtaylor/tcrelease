@@ -11,12 +11,15 @@ INSTALL_DIR = /home/mbt/public_html/$(PKG_NAME)
 IMAGES = stil_large.gif stil_small.gif starlinklogo3.gif
 ENTITIES = tablecopy.out
 SUN_XSLT_ARGS = -stringparam VERSION $(PKG_VERS)
+XSLTPROC = java -classpath $(PROC_JAR) XalanProc
 
 EXT_CLASSPATH = $(STARJAVA_LIB)/util/util.jar:$(STARJAVA_LIB)/junit/junit.jar
 
 CODE_TEST = CodeTest
+PROC_JAR = stil_proc.jar
 TEST_JAR = stil_test.jar
 TEST_JSRC = LinkChecker.java $(CODE_TEST).java 
+PROC_JSRC = XalanProc.java
 
 $(TEST_JAR): $(TEST_JSRC) stil.jar
 	rm -rf tmp
@@ -29,10 +32,20 @@ $(TEST_JAR): $(TEST_JSRC) stil.jar
 	jar cf $@ -C tmp .
 	rm -rf tmp
 
+$(PROC_JAR): $(PROC_JSRC)
+	rm -rf tmp
+	mkdir tmp
+	javac -sourcepath . \
+              -source 1.4 \
+              -d tmp \
+              $(PROC_JSRC)
+	jar cf $@ -C tmp .
+	rm -rf tmp
+
 BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_src.zip \
               sun252.html index.html
 
-COPIED_FILES = toHTML1.xslt toHTML.xslt docs.dtd \
+COPIED_FILES = toHTML1.xslt toHTML.xslt xhtml.xslt docs.dtd \
                LinkChecker.java
 
 toHTML1.xslt toHTML.xslt docs.dtd:
@@ -49,7 +62,7 @@ install: build
 	cp stil_doc.zip stil.jar stil_src.zip $(INSTALL_DIR)
 	cd $(INSTALL_DIR); jar xf stil_doc.zip
 
-test: build toHTML.xslt toHTML1.xslt docs.dtd $(TEST_JAR)
+test: build toHTML.xslt toHTML1.xslt xhtml.xslt docs.dtd $(TEST_JAR)
 	xmllint -noout toHTML.xslt
 	xmllint -noout toHTML1.xslt
 	xmllint -noout xhtml.xslt
@@ -57,7 +70,7 @@ test: build toHTML.xslt toHTML1.xslt docs.dtd $(TEST_JAR)
 	xmllint -noout stil.xhtml
 	xmllint -noout -valid sun252.xml
 
-test_links: toHTML1.xslt
+test_links: toHTML1.xslt xhtml.xslt $(TEST_JAR)
 	java -classpath $(TEST_JAR) LinkChecker xhtml.xslt stil.xhtml 
 	java -classpath $(TEST_JAR) LinkChecker toHTML1.xslt sun252.xml
 
@@ -65,14 +78,15 @@ clean:
 	rm -rf javadocs sun252 stil_src tmp
 	rm -f $(BUILT_FILES)
 	rm -f $(COPIED_FILES)
+	rm -f $(PROC_JAR)
 	rm -f $(TEST_JAR)
 	rm -f $(CODE_TEST).java
 	rm -f $(ENTITIES)
 
-index.html: stil.xhtml xhtml.xslt
-	xsltproc xhtml.xslt stil.xhtml >index.html
+index.html: stil.xhtml xhtml.xslt $(PROC_JAR)
+	java -classpath $(PROC_JAR) XalanProc xhtml.xslt stil.xhtml >index.html
 
-sun252.html: sun252.xml toHTML1.xslt docs.dtd $(ENTITIES)
+sun252.html: sun252.xml toHTML1.xslt docs.dtd $(ENTITIES) $(PROC_JAR)
 	xsltproc -stringparam VERSION $(PKG_VERS) \
                  -stringparam JAVADOCS javadocs/ \
                  -o $@ \
@@ -162,7 +176,7 @@ javadocs.zip: javadocs
 stil_doc.zip: index.html javadocs sun252 sun252.html sun252.xml $(IMAGES)
 	jar cMf $@ index.html javadocs sun252 sun252.html sun252.xml $(IMAGES)
            
-$(CODE_TEST).java: toJava.xslt docs.dtd sun252.xml $(ENTITIES)
+$(CODE_TEST).java: toJava.xslt docs.dtd sun252.xml $(ENTITIES) $(PROC_JAR)
 	xsltproc -o $@ \
                  -stringparam CLASSNAME $(CODE_TEST) \
                  toJava.xslt sun252.xml
