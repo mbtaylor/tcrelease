@@ -24,7 +24,7 @@
                 exclude-result-prefixes="java File ImageIcon"
                 >
 
-  <xsl:param name="BASEDIR" select="."/>
+  <xsl:param name="BASEDIR" select="'.'"/>
 
   <xsl:output method="html"
               doctype-public="-//W3C//DTD HTML 3.2//EN"/>
