@@ -185,8 +185,10 @@ javadocs: stil.jar stil_src
 javadocs.zip: javadocs
 	jar cMf $@ javadocs
 
-stil_doc.zip: index.html javadocs sun252 sun252.html sun252.xml $(IMAGES)
-	jar cMf $@ index.html javadocs sun252 sun252.html sun252.xml $(IMAGES)
+stil_doc.zip: index.html javadocs $(IMAGES) \
+              sun252 sun252.html sun252.xml sun252.pdf
+	jar cMf $@ index.html javadocs $(IMAGES) \
+                   sun252 sun252.html sun252.xml sun252.pdf
            
 $(CODE_TEST).java: toJava.xslt docs.dtd sun252.xml $(ENTITIES) $(PROC_JAR)
 	xsltproc -o $@ \
