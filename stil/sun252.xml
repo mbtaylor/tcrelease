@@ -2172,8 +2172,8 @@ these procedures should be fine.
 of the table which is obtained are taken from PARAM and INFO elements.
 Since these cannot occur within a TABLE element itself, any PARAM or
 INFO in the RESOURCE element which is the parent of a given TABLE is 
-taken to apply to that table.  The value of these can be obtained
-using the <javadoc class="uk.ac.starlink.table.StarTable#getParameters()"/>
+taken to apply to that table.  The value of these can be obtained using the 
+<javadoc class="uk.ac.starlink.table.StarTable" member="getParameters()"/>
 method.
 </p>
 
