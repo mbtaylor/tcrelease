@@ -1,0 +1,79 @@
+STARJAVA = /mbt/starjava/java
+TOPCAT_SRC = $(STARJAVA)/source/topcat
+STIL_SRC = /mbt/devel/stil
+WWW_DIR = /home/mbt/public_html/topcat
+
+
+LOCAL_WWW = topcat.jnlp topcat-demo.jnlp \
+            starlinklogo3.gif TopCat2.gif tc3.gif \
+            shot1.1c.gif shot1.1c-mini.gif
+BUILT_FILES = index.html
+COPIED_DOCS = figures images sun253
+COPIED_LIBS = topcat-full.jar
+COPIED_STIL = XalanProc.java xhtml.xslt
+PROC_JAR = proc.jar
+TEST_JAR = test.jar
+
+WWW_FILES = \
+   $(LOCAL_WWW) \
+   $(BUILT_FILES) \
+   $(COPIED_DOCS) \
+   $(COPIED_LIBS)
+
+PROC_JSRC = XalanProc.java
+$(PROC_JAR): $(PROC_JSRC)
+	rm -rf tmp
+	mkdir tmp
+	javac -sourcepath . \
+              -source 1.4 \
+              -d tmp \
+              $(PROC_JSRC)
+	jar cf $@ -C tmp .
+	rm -rf tmp
+
+TEST_JSRC = LinkChecker.java
+$(TEST_JAR): $(TEST_JSRC)
+	rm -rf tmp
+	mkdir tmp
+	javac -sourcepath . \
+              -source 1.4 \
+              -d tmp \
+              $(TEST_JSRC)
+	jar cf $@ -C tmp .
+	rm -rf tmp
+
+build: $(WWW_FILES)
+
+install: build
+	rm -rf $(WWW_DIR)/*
+	cp -r $(WWW_FILES) $(WWW_DIR)
+
+test: build $(TEST_JAR)
+	xmllint -noout topcat.xhtml
+	xmllint -noout topcat.jnlp
+	xmllint -noout topcat-demo.jnlp
+	java -classpath $(TEST_JAR) LinkChecker xhtml.xslt topcat.xhtml
+
+clean:
+	rm -rf $(COPIED_DOCS) $(COPIED_LIBS) $(COPIED_STIL) LinkChecker.java
+	rm -f $(BUILT_FILES) $(PROC_JAR) $(TEST_JAR)
+
+$(COPIED_DOCS):
+	cp -r $(TOPCAT_SRC)/build/docs/$@ .
+
+$(COPIED_LIBS):
+	cp $(TOPCAT_SRC)/lib/topcat/$@ .
+
+$(COPIED_STIL):
+	cp $(STIL_SRC)/$@ .
+
+LinkChecker.java:
+	sed 's/^package .*//' \
+            $(TOPCAT_SRC)/src/testcases/uk/ac/starlink/topcat/$@ >$@
+
+index.html: topcat.xhtml xhtml.xslt $(COPIED_DOCS) $(PROC_JAR)
+	xmllint -noout topcat.xhtml
+	java -classpath $(PROC_JAR) XalanProc xhtml.xslt topcat.xhtml >$@
+
+
+

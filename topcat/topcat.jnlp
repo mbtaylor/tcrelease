@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<jnlp spec="1.0+" codebase="http://andromeda.star.bris.ac.uk/~mbt/topcat" 
+                  href="topcat.jnlp">
+  <information>
+    <title>TOPCAT - Tool for OPerations on Catalogues And Tables</title>
+    <vendor>Starlink UK</vendor>
+    <homepage href="http://www.starlink.ac.uk/topcat"/>
+    <description>"Starlink TOPCAT - Webstart edition"</description>
+    <icon href="TopCat2.gif"/>
+    <offline-allowed/>
+  </information>
+  <security>
+    <all-permissions/>
+  </security>
+  <resources>
+    <j2se version="1.4+"/>
+    <jar href="topcat-full.jar"/>
+  </resources>
+  <application-desc main-class="uk.ac.starlink.topcat.Driver"/>
+</jnlp>
