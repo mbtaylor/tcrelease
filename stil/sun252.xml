@@ -18,7 +18,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.27 2005/01/28 15:47:08 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.28 2005/02/02 19:43:48 mbt Exp $</px></version></history>
 <docdate>October 2004</docdate>
 
 <contactlist>
@@ -780,7 +780,7 @@ However, you can override this method to write to more exotic locations.
 <javadoc docset="&coredocs;" class="java.io.OutputStream"/> of your own.
 This can be done as follows:
 <blockcode>
-    void writeTableAstFITS( StarTable table, OutputStream out ) throws IOException {
+    void writeTableAsFITS( StarTable table, OutputStream out ) throws IOException {
         StarTableOutput sto = new StarTableOutput();
         StarTableWriter outputHandler = sto.getHandler( "fits" );
         sto.writeStarTable( table, out, outputHandler );
@@ -1616,29 +1616,74 @@ They are effectively table-friendly alternatives to using a
 is for use when you want the user to select an existing table to load.
 Depending on how it's set up, it may offer the user a range of
 ways of selecting a table.  In the simplest instance the user can
-type a filename into a text field, but there are also buttons
-which will open sub-dialogues offering alternative ways to get a table.
-By default these are:
-<ul>
-<li>A normal <code>JFileChooser</code> dialogue which allows you 
-    to select a table file</li>
-<li>A <javadoc class="uk.ac.starlink.table.gui.NodeLoader"/> which allows
-    you to investigate the hierarchical nature of a filespace, for instance
-    looking inside zip/tar archives and selecting HDUs within FITS files
-    or TABLE elements within VOTable documents</li>
-<li>A <javadoc class="uk.ac.starlink.table.gui.SQLReadDialog"/>
-    which lets you make an SQL query on a JDBC database</li>
-<li>A <javadoc class="uk.ac.starlink.astrogrid.MyspaceTableLoadDialog"/>
-    which lets you browse files in a MySpace remote fileset
-    (only available if AXIS 1.1 and the AstroGrid CDK classes are 
-    present - these are not distributed with STIL)</li>
-</ul>
-These dialogues contain table format selectors as appropriate.
-Custom sub-dialogues can be added by modifying the list of 
+type a filename into a text field, but there are also
+sub-dialogues which offer alternative ways to get a table.
+</p>
+
+<p>By default the only one visible is a button allowing you to choose
+a table using a standard <code>JFileChooser</code> component.
+However, others are supplied, and you can write your own.
+Any implementation of the 
+<javadoc class="uk.ac.starlink.table.gui.TableLoadDialog"/>
+interface can be presented as a way of loading tables.
+The following classes are available within the starjava software set,
+providing different ways of importing tables into STIL: 
+<dl>
+
+<dt><javadoc class="uk.ac.starlink.table.gui.FileChooserLoader"
+          codetext="uk.ac.starlink.table.gui.FileChooserLoader"/>
+    <em>(visible by default)</em></dt>
+    <dd><p>allows selection of files using a normal file chooser component.
+    </p></dd>
+
+<dt><javadoc class="uk.ac.starlink.table.gui.SQLDialog"
+          codetext="uk.ac.starlink.table.gui.SQLDialog"/></dt>
+    <dd><p>allows import of tables formed from SQL queries on a
+           relational database (see <ref id="jdbc"/>).
+    </p></dd>
+
+<dt><javadoc class="uk.ac.starlink.datanode.tree.TreeTableLoadDialog"
+          codetext="uk.ac.starlink.datanode.tree.TreeTableLoadDialog"/></dt>
+    <dd><p>gives you a 
+    <webref url="http://www.starlink.ac.uk/treeview/">Treeview</webref>-like
+    view of the hierarchical nature of a filespace,
+    for instance looking inside zip/tar archives, or selecting HDUs
+    within FITS files or TABLE elements within VOTable documents.
+    </p></dd>
+
+<dt><javadoc class="uk.ac.starlink.vo.RegistryTableLoadDialog"
+          codetext="uk.ac.starlink.vo.RegistryTableLoadDialog"/></dt>
+    <dd><p>lets you specify a registry query and import the resulting 
+    list of known resources as a table.
+    </p></dd>
+
+<dt><javadoc class="uk.ac.starlink.vo.ConeSearchDialog"
+          codetext="uk.ac.starlink.vo.ConeSearchDialog"/></dt>
+    <dd><p>lets you enter a position on the sky and search radius and query 
+    one of the listed servers for a catalogue containig sources known
+    in that region.
+    </p></dd>
+
+<dt><javadoc class="uk.ac.starlink.astrogrid.MyspaceTableLoadDialog"
+          codetext="uk.ac.starlink.astrogrid.MyspaceTableLoadDialog"/></dt>
+    <dd><p>browses MySpace for table files.
+    </p></dd>
+
+</dl>
+More may be made available in the future, and you can provide your
+own by implementing the 
+<javadoc class="uk.ac.starlink.table.gui.TableLoadDialog"/> interface
+(you may find the skeleton 
+<javadoc class="uk.ac.starlink.table.gui.BasicTableLoadDialog"/> useful).
+Note not all of these are supplied in the <code>stil.jar</code> STIL
+distribution jar file - in some cases you may need to obtain them
+from the full Starlink java distribution.
+</p>
+
+<p>Any of these sub-dialogues can be added by modifying the list of 
 <javadoc class="uk.ac.starlink.table.gui.TableLoadDialog"/> objects
-maintained by the chooser, either by using its 
-<code>getDialogs</code>/<code>setDialogs</code> methods or by 
-setting the system property <code>property.loaders</code> 
+maintained by the chooser, either by using chooser methods 
+or by setting the system property <code>startable.load.dialogs</code> 
 as described in <ref id="property.loaders"/>.
 For instance you could add a dialogue which would get the user to
 interact with a web service to obtain a table result.
@@ -3701,7 +3746,7 @@ and want help adapting their code to the current STIL release.
                                         uk.ac.starlink.table.StarTableWriter)"/>
         which writes a table to an <code>OutputStream</code> as well
         as the one which writes to a location string (usually filename).
-        This is supported by changes to the <code>WriteStarTable</code>
+        This is supported by changes to the <code>writeStarTable</code>
         methods which <javadoc class="uk.ac.starlink.table.StarTableWriter"/>
         implementations must provide.
     </p></dd>
@@ -3710,7 +3755,7 @@ and want help adapting their code to the current STIL release.
     <dd><p>The <javadoc class="uk.ac.starlink.table.gui.StarTableChooser"/>
         table loader dialogue has been improved in several ways.
         Loading is now done asynchronously, so that the GUI does not
-        hang when a long load is taking place (a load cancel button can
+        lock up when a long load is taking place (a load cancel button can
         be pressed).
         Additionally, custom load dialogues have been made pluggable,
         so that you can add new load sub-dialogues by implementing
