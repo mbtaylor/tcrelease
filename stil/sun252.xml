@@ -20,7 +20,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.37 2005/03/17 13:33:52 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.38 2005/03/17 14:09:25 mbt Exp $</px></version></history>
 <docdate>March 2005</docdate>
 
 <contactlist>
@@ -3401,6 +3401,14 @@ either bundled with STIL or in separate application packages.
 
 <subsect id="tablecopy">
 <subhead><title>Tablecopy</title></subhead>
+
+   <p><strong>Note:</strong>
+   <em>An alternative to <code>tablecopy</code> is the experimental
+   tool <ref id="tpipe" plaintextref="yes"><code>tpipe</code></ref>.
+   This is not yet fully stable or documented, but offers much more 
+   powerful processing features than <code>tablecopy</code>.
+   </em>
+   </p>
 
 <p>Tablecopy copies a table from any of the (input-) supported formats
 into any of the (output-) supported ones.
