@@ -28,7 +28,7 @@
 <li><a href="#screenshots">Screenshots</a></li>
 <li><a href="#docs">Documentation</a></li>
 <li><a href="#install">Obtaining TOPCAT</a></li>
-<li><a href="#versions">Version history</a> <i>V1.4 released February 2004</i></li> 
+<li><a href="#versions">Version history</a> <i>V1.4 released February 2005</i></li> 
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -91,6 +91,13 @@ The hyperlinks are to the relevant parts of the user document.
     the rows of existing tables to create new ones</li>
 <li>Cause various <a href="sun253/activation.html">things to happen</a>
     when a row or plotted point is selected.</li>
+<li><a href="sun253/LoadQueryWindow.html">Acquire</a> tables from 
+    <a href="sun253/JFileChooserLoad.html">disk</a>,
+    URL,
+    <a href="sun253/SQLReadDialog.html">SQL query</a>,
+    <a href="sun253/ConeSearchDialog.html">cone search</a> services, 
+    <a href="sun253/MyspaceTableLoadDialog.html">MySpace</a>,
+    etc</li>
 <li><a href="sun253/StarTableSaver.html">Write</a> 
     modified tables out in original or different 
     <a href="sun253/outFormats.html">format</a></li>
@@ -153,13 +160,14 @@ on the web:
 <h2><a name="install"/>&bullet;Obtaining TOPCAT</h2>
 
 <p>TOPCAT is written in the Java language using the Java 2 Standard Edition
-version 1.4 and should run on any J2SE 1.4 or 1.5 system.
+version 1.4 and should run on any J2SE 1.4 system
+(it does run under 1.5, but some features don't work properly).
 This means it can be run on a wide range of platforms, without requiring
 any recompilation - you just need to ensure that you have a
 suitable Java Runtime Environment (JRE).
 If you have Java installed, but are unsure which version, you can find
 out by doing something like "<code>java -version</code>" - if it says
-1.4.<i>something</i> or 1.5.<i>something</i> you should be OK.
+1.4.<i>something</i> you should be OK.
 If you don't have Java installed, or have the wrong version, 
 you can obtain it for Linux, Solaris and MS Windows from
 <a href="http://java.sun.com/j2se/1.4.2/download.html">Sun's web site</a>
@@ -189,6 +197,8 @@ and allows use of some other java-based Starlink tools such as
 <a href="http://www.starlink.ac.uk/treeview/">Treeview</a>,
 <a href="http://www.starlink.ac.uk/sog/">SoG</a> and
 <a href="http://www.starlink.ac.uk/frog/">FROG</a>.
+There are also a few of TOPCAT's facilities (e.g. SPLAT interoperability)
+which will not work if you only download one of the jar files below.
 </p>
 
 <p>The full set of starjava files is available in either of the following
@@ -272,6 +282,8 @@ confirmation with a dire warning that you are running untrusted code
 (it's OK - trust me!).
 The second is just a demo with some example tables to play with 
 that will run in a restricted environment, so it can't load or save tables.
+It also does not permit use of user-defined algebraic expressions to
+create synthetic columns or subsets; there may be other restrictions too.
 Both of these are topcat-lite, so lack some of the optional features.
 </p>
 </dd>
@@ -441,7 +453,7 @@ for full details, but some of the highlights are as follows:
 </ul>
 </p></dd>
 
-<dt>Version 1.4 (3 Feb 2005)</dt>
+<dt>Version 1.4 (4 Feb 2005)</dt>
 <dd><p><dl>
 
 <dt>Load Dialogues</dt>
