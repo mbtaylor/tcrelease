@@ -1,7 +1,7 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = 2.2pre
+PKG_VERS = 2.2
 
 STARJAVA = /mbt/starjava/java
 STARJAVA_SRC = $(STARJAVA)/source
@@ -143,7 +143,7 @@ stil_src:
 	rm -rf stil_src
 	mkdir stil_src
 	cd stil_src; \
-        for package in table fits mirage util votable; do \
+        for package in table connect fits mirage util votable; do \
            tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
 	find stil_src -type f \
@@ -165,7 +165,7 @@ stil.jar:
 	rm -rf tmp
 	mkdir tmp
 	cd tmp; \
-	for package in table fits mirage util votable tamfits; do \
+	for package in table connect fits mirage util votable tamfits; do \
            for jar in $(STARJAVA)/lib/$$package/*.jar; do \
               jar xf $$jar; \
            done \
@@ -203,6 +203,7 @@ javadocs: stil.jar stil_src
                 uk.ac.starlink.table.jdbc \
                 uk.ac.starlink.table.join \
                 uk.ac.starlink.table.storage \
+                uk.ac.starlink.connect \
                 uk.ac.starlink.mirage \
                 uk.ac.starlink.util \
                 uk.ac.starlink.votable \
