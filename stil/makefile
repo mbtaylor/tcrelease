@@ -1,7 +1,7 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = 1.0-4
+PKG_VERS = 1.1-0
 
 STARJAVA = /mbt/starjava/java
 STARJAVA_SRC = $(STARJAVA)/source
@@ -44,7 +44,7 @@ install: build
 	cp stil_doc.zip stil.jar stil_src.zip $(INSTALL_DIR)
 	cd $(INSTALL_DIR); jar xf stil_doc.zip
 
-test_local: build toHTML.xslt toHTML1.xslt docs.dtd $(TEST_JAR)
+test: build toHTML.xslt toHTML1.xslt docs.dtd $(TEST_JAR)
 	xmllint -noout toHTML.xslt
 	xmllint -noout toHTML1.xslt
 	xmllint -noout xhtml.xslt
@@ -52,7 +52,7 @@ test_local: build toHTML.xslt toHTML1.xslt docs.dtd $(TEST_JAR)
 	xmllint -noout stil.xhtml
 	xmllint -noout -valid sun252.xml
 
-test: test_local toHTML1.xslt
+test_links: toHTML1.xslt
 	java -classpath $(TEST_JAR) CheckLinks xhtml.xslt stil.xhtml 
 	java -classpath $(TEST_JAR) CheckLinks toHTML1.xslt sun252.xml
 
@@ -114,13 +114,13 @@ stil.jar:
         done
 	cd tmp; \
 	jar xf $(STARJAVA)/lib/ant.jar org/apache/tools/bzip2/
-	cd tmp; rm -r uk/ac/starlink/fits/*Array* \
-                      uk/ac/starlink/fits/*Ndx* \
-                      uk/ac/starlink/util/TestCase* \
-                      package?cache \
-                      test \
-                      HTMIndexTest.class \
-                      META-INF
+	cd tmp; rm -rf uk/ac/starlink/fits/*Array* \
+                       uk/ac/starlink/fits/*Ndx* \
+                       uk/ac/starlink/util/TestCase* \
+                       package?cache \
+                       test \
+                       HTMIndexTest.class \
+                       META-INF
 	jar cf $@ -C tmp .
 
 javadocs: stil.jar stil_src
