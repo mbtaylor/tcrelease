@@ -1,7 +1,7 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = 2.0-3
+PKG_VERS = 2.1pre
 
 STARJAVA = /mbt/starjava/java
 STARJAVA_SRC = $(STARJAVA)/source
@@ -13,7 +13,7 @@ IMAGES = stil_large.gif stil_small.gif starlinklogo3.gif $(COVERIMAGE).gif
 ENTITIES = tablecopy.out
 XSLTPROC = java -classpath $(PROC_JAR) XalanProc
 SVG2PNG = java -jar /mbt/local/src/batik-1.5/batik-rasterizer.jar
-PNG2GIF = /usr/bin/convert
+PNG2GIF = /mbt/local/bin/convert -compress lzw
 FOP = java -classpath \
       $(XSLTSYS_DIR)/fop.jar:$(XSLTSYS_DIR)/avalon-framework-cvs-20020806.jar \
       org.apache.fop.apps.Fop -q
@@ -164,7 +164,7 @@ stil.jar:
 	rm -rf tmp
 	mkdir tmp
 	cd tmp; \
-	for package in table fits mirage util votable tamfits; do \
+	for package in table fits mirage util votable tamfits astrogrid; do \
            for jar in $(STARJAVA)/lib/$$package/*.jar; do \
               jar xf $$jar; \
            done \
