@@ -19,7 +19,7 @@ public class FileChecker {
 
     public static String reportFileSize( String loc ) {
         long size = getFileSize( loc );
-        long mb10 = size * 10 / 1024 / 1024;
+        long mb10 = Math.round( size * 10.0 / 1024 / 1024 );
         float mb = (float) ( mb10 / 10.0 );
         return Float.toString( mb ) + "M";
     }
