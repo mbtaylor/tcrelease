@@ -18,7 +18,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.20 2004/10/21 10:17:59 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.21 2004/11/10 18:10:32 mbt Exp $</px></version></history>
 <docdate>October 2004</docdate>
 
 <contactlist>
@@ -59,6 +59,7 @@ import uk.ac.starlink.table.AbstractStarTable;
 import uk.ac.starlink.table.ArrayColumn;
 import uk.ac.starlink.table.ColumnInfo;
 import uk.ac.starlink.table.ColumnStarTable;
+import uk.ac.starlink.table.DescribedValue;
 import uk.ac.starlink.table.JoinStarTable;
 import uk.ac.starlink.table.RandomStarTable;
 import uk.ac.starlink.table.RowListStarTable;
@@ -2177,6 +2178,164 @@ are at time of writing not believed to be
 available in any other VOTable libraries.
 </p>
 
+<subsect id="voMapping">
+<subhead><title>StarTable Representation of VOTables</title></subhead>
+
+<p>As for other table formats, STIL represents a VOTable TABLE element
+to the programmer as a <javadoc class="uk.ac.starlink.table.StarTable"/> object,
+in this case a <javadoc class="uk.ac.starlink.votable.VOStarTable"/>.
+Since the data models used by the <code>StarTable</code> interface 
+and the VOTable definition of a TABLE
+are pretty similar, it's mostly obvious how the one maps onto the other.
+However, for those who want a detailed understanding of exactly how to 
+interpret or control one from the other,
+the following subsections go through these mappings in detail.
+</p>
+
+<subsubsect>
+<subhead><title>Parameters</title></subhead>
+
+<p>When a <code>StarTable</code> is created by reading a TABLE element,
+its parameter list (as accessed using 
+<javadoc class="uk.ac.starlink.table.StarTable" member="getParameters()"/>)
+is assembled by collecting all the PARAM elements in the TABLE element
+and all the PARAM and INFO elements in its parent RESOURCE.
+When a VOTable is written, all the parameters are written as
+PARAMs in the TABLE.
+</p>
+
+</subsubsect>
+
+<subsubsect>
+<subhead><title>Column Metadata</title></subhead>
+
+<p>There is a one-to-one correspondence between a <code>StarTable</code>'s
+<code>ColumnInfo</code> objects (accessed using 
+<javadoc class="uk.ac.starlink.table.StarTable" member="getColumnInfo(int)"/>)
+and the FIELD elements contained in the corresponding TABLE.
+The attributes of each fields are interpreted (for reading)
+or determined (for writing) in a number of different ways:
+<ul>
+<li><code>datatype</code> and <code>arraysize</code> values depend
+    on the class and shape of objects held in the column.
+    </li>
+<li><code>name</code>, <code>unit</code> and <code>ucd</code> values
+    can be accessed using the corresponding methods on the 
+    <code>ColumnInfo</code> object 
+    (<code>get/set</code> <code>Name()</code>, <code>UnitString()</code>
+    and <code>UCD</code> respectively).
+    </li>
+<li><code>ID</code>, <code>utype</code>, <code>width</code>, 
+    <code>precision</code> and <code>type</code>
+    are held as <em>auxiliary metadata</em> items in the 
+    <code>ColumnInfo</code> object, keyed by constants defined by
+    the <code>VOStarTable</code> class
+    (<javadoc class="uk.ac.starlink.votable.VOStarTable"
+              member="ID_INFO"/>,
+     <javadoc class="uk.ac.starlink.votable.VOStarTable"
+              member="UTYPE_INFO"/>,
+     <javadoc class="uk.ac.starlink.votable.VOStarTable"
+              member="WIDTH_INFO"/>,
+     <javadoc class="uk.ac.starlink.votable.VOStarTable"
+              member="PRECISION_INFO"/> and
+     <javadoc class="uk.ac.starlink.votable.VOStarTable"
+              member="TYPE_INFO"/> respectively).
+     </li>
+</ul>
+</p>
+
+<p>So if you have read a VOTable and want to determine the 
+<code>name</code>, <code>ucd</code> and <code>ID</code> attributes
+of the first column, you can do it like this:
+<blockcode>
+<hidden>private StarTable readVOTable(){return null;};void dummy7() {</hidden>
+    StarTable table = readVOTable();
+    ColumnInfo col0 = table.getColumnInfo(0);
+    String name0 = col0.getName();
+    String ucd0 = col0.getUCD();
+    String id0 = (String) col0.getAuxDatumValue(VOStarTable.ID_INFO, String.class);
+<hidden>}</hidden>
+</blockcode>
+</p>
+
+<p>And if you are preparing a table to be written 
+as a VOTable and want to set the 
+<code>name</code>, <code>ucd</code> and <code>ID</code> attributes
+of a certain column, you can set its <code>ColumnInfo</code> up like this:
+<blockcode>
+    ColumnInfo configureColumn(String name, String ucd, String id) {
+        ColumnInfo info = new ColumnInfo(name);
+        info.setUCD(ucd);
+        info.setAuxDatum(new DescribedValue(VOStarTable.ID_INFO, id));
+        return info;
+    }
+</blockcode>
+</p>
+
+</subsubsect>
+
+<subsubsect id="voDatamap">
+<subhead><title>Data Types</title></subhead>
+
+<p>The class and shape of each column in a <code>StarTable</code>
+(accessed using the <code>get/setContentClass()</code> and
+<code>get/setShape()</code> methods of
+<javadoc class="uk.ac.starlink.table.ColumnInfo"/>)
+correspond to the 
+<code>datatype</code> and <code>arraysize</code> attributes of the 
+corresponding FIELD element in the VOTable.
+You are not expected to access the 
+<code>datatype</code> and <code>arraysize</code> elements directly.
+</p>
+
+<p>How Java classes map to VOTable data types for the content of 
+columns is similar to elsewhere in STIL.
+In general, scalars are represented by the corresponding primitive
+wrapper class (<code>Integer</code>, <code>Double</code>, <code>Boolean</code>
+etc), and arrays are represented by an array of primitives
+of the corresponding type (<code>int[]</code>, <code>double[]</code>,
+<code>boolean[]</code>).
+Arrays are only ever one-dimensional - information about any
+multidimensional shape they may have is supplied separately
+(use the <code>getShape</code> method on the corresponding
+<javadoc class="uk.ac.starlink.table.ColumnInfo"/>).
+There are a couple of exceptions to this: arrays with
+<code>datatype="char"</code> or <code>"unicodeChar"</code>
+are represented by String objects
+since that is almost always what is intended
+(n-dimensional arrays of <code>char</code> are treated as if they were
+(n-1)-dimensional arrays of Strings),
+and <code>unsignedByte</code> types are represented as if they were
+<code>short</code>s, since in Java bytes are always signed.
+Complex values are represented as if they were an array of the corresponding
+type but with an extra dimension of size two (the most rapidly varying).
+</p>
+
+<p>The following table summarises how all VOTable datatypes are represented:
+<verbatim><![CDATA[
+    datatype        Class for scalar   Class for arraysize>1
+    --------        ----------------   ---------------------
+    boolean         Boolean            boolean[]
+    bit             boolean[]          boolean[]
+    unsignedByte    Short              short[]
+    short           Short              short[]
+    int             Integer            int[]
+    long            Long               long[]
+    char            Char               String or String[]
+    unicodeChar     Char               String or String[]
+    float           Float              float[]
+    double          Double             double[]
+    floatComplex    float[]            float[]
+    doubleComplex   double[]           double[]
+]]></verbatim>
+</p>
+
+
+</subsubsect>
+
+
+</subsect>
+
 <subsect id='voFormats'>
 <subhead><title>DATA Element Formats</title></subhead>
 
@@ -2267,79 +2426,13 @@ In the case of writing, you can choose which format is used.
 </p>
 </subsect>
 
-<subsect id='readVotable'>
+<subsect>
 <subhead><title>Reading VOTables</title></subhead>
 
 <p>STIL offers a number of options for reading a VOTable document,
-described below.  In all cases they provide you with a way of
-obtaining the table data (contents of the cells) without having to
-know how these were encoded.  The API defines the contents of a cell
-only as an <code>Object</code>; the actual type will be determined by 
-the <code>datatype</code> and <code>arraysize</code> attributes of the
-column.
-In general, scalars are represented by the corresponding primitive 
-wrapper class (<code>Integer</code>, <code>Double</code>, <code>Boolean</code>
-etc), and arrays are represented by an array of primitives 
-of the corresponding type (<code>int[]</code>, <code>double[]</code>,
-<code>boolean[]</code>).  
-Arrays are only ever one-dimensional - information about any
-multidimensional shape they may have is supplied separately
-(use the <code>getShape</code> method on the corresponding 
-<javadoc class="uk.ac.starlink.table.ColumnInfo"/>).
-There are a couple of exceptions to this: arrays with 
-<code>datatype="char"</code> or <code>"unicodeChar"</code> 
-are represented by String objects
-since that is almost always what is intended
-(n-dimensional arrays of <code>char</code> are treated as if they were
-(n-1)-dimensional arrays of Strings),
-and <code>unsignedByte</code> types are represented as if they were 
-<code>short</code>s, since in Java bytes are always signed.
-Complex values are represented as if they were an array of the corresponding
-type but with an extra dimension of size two (the most rapidly varying).
+described in the following sections.  Which you should use depends on
+your requirements.
 </p>
-
-<p>The following table summarises how all VOTable datatypes are represented:
-<verbatim><![CDATA[
-    datatype        Class for scalar   Class for arraysize>1
-    --------        ----------------   ---------------------
-    boolean         Boolean            boolean[]
-    bit             boolean[]          boolean[]
-    unsignedByte    Short              short[]
-    short           Short              short[]
-    int             Integer            int[]
-    long            Long               long[]
-    char            Char               String or String[]
-    unicodeChar     Char               String or String[]
-    float           Float              float[]
-    double          Double             double[]
-    floatComplex    float[]            float[]
-    doubleComplex   double[]           double[]
-]]></verbatim>
-</p>
-
-<p>The application program does not, however, 
-have to investigate the values of the
-<code>datatype</code> and <code>arraysize</code> attributes to work
-out what kinds of objects it is going to find as values of cells
-in a table.  Each column of the table object that STIL gives you
-can report the class of object which will be found in it.
-In most cases, you will receive a 
-<javadoc class='uk.ac.starlink.table.StarTable'/> object which contains
-the table metadata.  To find the class of objects in the fourth column,
-you can do this:
-<blockcode>
-<hidden>void dummy3( StarTable starTable) {</hidden>
-    Class clazz = starTable.getColumnInfo(3).getContentClass();
-<hidden>}</hidden>
-</blockcode>
-Every value obtained from a cell in that column can be cast to
-the class <code>clazz</code> (though note such a value might be 
-<code>null</code>).
-Useful tip: for generic processing it is often handy to cast 
-numeric scalar cell contents to type 
-<javadoc class='java.lang.Number' docset='&coredocs;'/>.
-</p>
-
 
 <subsubsect id="voSingle">
 <subhead><title>Read a single VOTable from a file</title></subhead>
@@ -2687,7 +2780,7 @@ turn a set of arrays into a <code>StarTable</code>).
 In general the FIELD <code>arraysize</code> and <code>datatype</code> 
 attributes are determined
 from column classes using the same mappings described in 
-<ref id='readVotable'/>.
+<ref id='voDatamap'/>.
 </p>
 
 <p>A range of facilities for writing <code>StarTable</code>s out as
@@ -3223,7 +3316,7 @@ and want help adapting their code to the current STIL release.
   </ul>
 </p></dd>
 
-<dt>Version 2.0 (October 2004)</dt>
+<dt>Version 2.0 (20 October 2004)</dt>
 <dd><p>Version 2.0 is a major revision incorporating some 
     non-backwardly-compatible changes to the public API.
     The main differences are as follows.
@@ -3415,10 +3508,28 @@ and want help adapting their code to the current STIL release.
   </dl>
 </p></dd>
 
+<dt>Version 2.0-1 (October 2004)</dt>
+<dd><p>
+   <ul>
+      <li>Fixed bugs related to reading streamed (rather than mapped) 
+      FITS tables</li>
+      <li>Fixed a bug in VOTable 1.1 schema namespace declaration on output</li>
+   </ul>
+</p></dd>
+
+
+<dt>Version 2.0-2</dt>
+<dd><p>
+  <ul>
+    <li>Better documentation (<ref id="voMapping"/>) and facilities 
+        for manipulation of VOTable FIELD attributes from 
+        <code>StarTable</code> object</li>
+  </ul>
+</p></dd>
+
 </dl>
 </p>
 </subsect>
-
 
 </sect>
 
