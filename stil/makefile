@@ -45,10 +45,10 @@ $(PROC_JAR): $(PROC_JSRC)
 BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_src.zip \
               sun252.html index.html
 
-COPIED_FILES = toHTML1.xslt toHTML.xslt xhtml.xslt docs.dtd \
+COPIED_FILES = toHTML1.xslt toHTML.xslt docs.dtd \
                LinkChecker.java
 
-toHTML1.xslt toHTML.xslt xhtml.xslt docs.dtd:
+toHTML1.xslt toHTML.xslt docs.dtd:
 	cp $(XSLTSYS_DIR)/$@ .
 
 LinkChecker.java:
