@@ -18,7 +18,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.13 2004/09/30 14:52:12 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.14 2004/10/01 17:13:50 mbt Exp $</px></version></history>
 <docdate>October 2004</docdate>
 
 <contactlist>
@@ -2978,6 +2978,8 @@ and contains code from the following non-Starlink libraries:
         >GNU General Public License</webref>.
 It has been developed and tested under Sun's Java J2SE1.4.1, 
 but is believed to run under other 1.4 or 1.5/5.0 versions of the J2SE.
+It is not <em>source</em>-compatible with Java 5.0 however, so if you wish to
+compile it yourself you will need a 1.4 version of the JDK.
 </p>
 
 <p>An attempt is made to keep backwardly-incompatible changes to 
