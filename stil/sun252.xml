@@ -18,7 +18,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.17 2004/10/11 10:15:54 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.18 2004/10/11 17:46:54 mbt Exp $</px></version></history>
 <docdate>October 2004</docdate>
 
 <contactlist>
@@ -456,7 +456,8 @@ expensive process happening multiple times.
 (the two basic alternatives are in memory or on disk) is determined 
 by the default <javadoc class="uk.ac.starlink.table.StoragePolicy"/>;
 this can be set from outside the program by defining the 
-<code>tables.storage</code> system property.
+<code>startable.storage</code> system property, as explained in
+<ref id="property.storage"/>.
 If you know you want to store the data in a particular way however,
 you can use one of the predefined storage policy instances.
 Here is how you can randomise a table by stashing its data in a
@@ -569,9 +570,17 @@ stands, you can do one or both of the following:
     interface to take a stream of data and return a
     <code>StarTable</code> object.
     Install it in a 
-    <javadoc class="uk.ac.starlink.table.StarTableFactory"/>, which 
-    will then be able to pick up tables in this format as well as 
-    other known formats.
+    <javadoc class="uk.ac.starlink.table.StarTableFactory"/>,
+    either programmatically using the
+    <javadoc class="uk.ac.starlink.table.StarTableFactory"
+             member="getDefaultBuilders()"/> or
+    <javadoc class="uk.ac.starlink.table.StarTableFactory"
+             member="getKnownBuilders()"/> methods,
+    or by setting the 
+    <code><ref id="property.readers">startable.readers</ref></code>
+    system property.
+    This factory will then be able to pick up tables in this format 
+    as well as other known formats.
     Such a <code>TableBuilder</code> 
     can also be used directly to read tables by code which knows
     that it's dealing with data in that particular format.
@@ -582,7 +591,14 @@ stands, you can do one or both of the following:
     interface to take a <code>StarTable</code> and write it to a given
     destination.
     Install it in a 
-    <javadoc class="uk.ac.starlink.table.StarTableOutput"/>, which 
+    <javadoc class="uk.ac.starlink.table.StarTableOutput"/>
+    either programmatically using the
+    <javadoc class="uk.ac.starlink.table.StarTableOutput"
+             member="setHandlers(uk.ac.starlink.table.StarTableWriter[])"/>
+    method or by setting the 
+    <code><ref id="property.writers">startable.writers</ref></code>
+    system property.
+    This StarTableOutput
     will be then be able to write tables in this format as well as others.
     Such a <code>StarTableWriter</code>
     can also be used directly to write tables by code which wants to write 
@@ -640,6 +656,7 @@ In this mode, you only need to specify the table location, like this:
         return new StarTableFactory().makeStarTable( file.toString() );
     }
 </blockcode>
+Currently, only FITS and VOTable formats are auto-detected.
 </p>
 
 <p>In named format mode, you have to specify the name of the format as
@@ -647,7 +664,7 @@ well as the table location.  This can be solicited from the user if it's
 not known at build time; the known format names can be got from the
 <javadoc class="uk.ac.starlink.table.StarTableFactory"
          member="getKnownFormats()"/> method. 
-The list of formats handlers 
+The list of format handlers 
 that can be used in this way can be accessed or
 modified using the
 <javadoc class="uk.ac.starlink.table.StarTableFactory"
@@ -1261,7 +1278,7 @@ For more information on GUI-friendly use of SQL databases,
 see <ref id="sqlGui"/>.
 </p>
 
-<subsubsect>
+<subsubsect id="jdbcConfig">
 <subhead><title>JDBC Configuration</title></subhead>
 
 <p>Java/STIL does not come with the facility to use any particular
@@ -2230,12 +2247,15 @@ In the case of writing, you can choose which format is used.
 described below.  In all cases they provide you with a way of
 obtaining the table data (contents of the cells) without having to
 know how these were encoded.  The API defines the contents of a cell
-only as an <code>Object</code>, but to make sense of them, you will
-need to have an idea what kind of object each is.
+only as an <code>Object</code>; the actual type will be determined by 
+the <code>datatype</code> and <code>arraysize</code> attributes of the
+column.
 In general, scalars are represented by the corresponding primitive 
-wrapper class,
-and arrays are represented by an array of primitives of the corresponding
-type.  Arrays are only ever one-dimensional - information about any
+wrapper class (<code>Integer</code>, <code>Double</code>, <code>Boolean</code>
+etc), and arrays are represented by an array of primitives 
+of the corresponding type (<code>int[]</code>, <code>double[]</code>,
+<code>boolean[]</code>).  
+Arrays are only ever one-dimensional - information about any
 multidimensional shape they may have is supplied separately
 (use the <code>getShape</code> method on the corresponding 
 <javadoc class="uk.ac.starlink.table.ColumnInfo"/>).
@@ -2806,6 +2826,154 @@ one selected by <code>VOTableWriter</code>):
 </sect>
 
 <sect>
+<subhead><title>Acknowledgements</title></subhead>
+
+<p>My thanks are due to a number of people who have
+contributed help to me in writing this 
+document and the STIL software, including:
+<ul>
+<li>Alasdair Allan (Starlink, Exeter)</li>
+<li>Clive Davenhall (AstroGrid, RoE)</li>
+<li>Pierre Didelon (CEA)</li>
+<li>Peter Draper (Starlink, Durham)</li>
+<li>David Giaretta (Starlink, RAL)</li>
+<li>Jonathan Irwin (IoA)</li>
+<li>Clive Page (AstroGrid, Leicester)</li>
+</ul>
+</p>
+
+<p>STIL is written in <webref url="http://java.sun.com/">Java</webref>
+by <webref url="http://www.sun.com">Sun Microsysystems Inc.</webref>
+and contains code from the following non-Starlink libraries:
+<ul>
+<li><webref url="http://heasarc.gsfc.nasa.gov/docs/heasarc/fits/java/v0.9/"
+            >nom.tam.fits</webref>
+    is used for some parts of the FITS table handling.</li>
+<li><webref url="http://ant.apache.org/">Ant</webref>'s 
+    Bzip2 compression/decompression code</li>
+<li><webref url="http://www.sdss.jhu.edu/htm/implementation.html">HTM</webref>
+    package is used when doing table joins with astronomical coordinates</li>
+</ul>
+</p>
+</sect>
+
+<appendices>
+
+<sect id="properties">
+<subhead><title>System Properties</title></subhead>
+
+<p>This section contains a list of 
+<javadoc class="java.lang.System" docset="&coredocs;"
+         member="getProperties()">system properties</javadoc>
+which influence the behaviour of STIL.  You don't have to set any
+of these; the relevant components will use reasonable defaults if
+they are undefined.  Note that in certain security contexts it may not
+be possible to access system properties; 
+in this case STIL will silently ignore any such settings.
+</p>
+
+<subsect id="property.jdbc">
+<subhead><title>jdbc.drivers</title></subhead>
+
+<p>The <code>jdbc.drivers</code> property is a standard JDBC property
+which names JDBC driver classes that can be used to talk to SQL databases.
+See <ref id="jdbcConfig"/> for more details.
+</p>
+</subsect>
+
+<subsect id="property.tmpdir">
+<subhead><title>java.io.tmpdir</title></subhead>
+
+<p><code>java.io.tmpdir</code> is a standard Java system property which
+is used by the "<code>disk</code>" storage policy.
+It determines where temporary files stored by the 
+<javadoc class="uk.ac.starlink.table.StoragePolicy" member="PREFER_DISK"/>
+("<code>disk</code>")
+storage policy will be written (see <ref id="property.storage"/>).
+The default value is typically "<code>/tmp</code>" on Unix-like platforms.
+</p>
+
+</subsect>
+
+<subsect id="property.readers">
+<subhead><title>startable.readers</title></subhead>
+
+<p>The <code>startable.readers</code> property provides additional
+input handlers which <javadoc class="uk.ac.starlink.table.StarTableFactory"/>
+can use for loading tables in named format mode.
+Its value is a colon-separated list of class names, where each
+element of the list must be the name of a class on the classpath 
+which implements
+the <javadoc class="uk.ac.starlink.table.TableBuilder"/> interface
+and has a no-arg constructor.  
+When a new <javadoc class="uk.ac.starlink.table.StarTableFactory"/> 
+is constructed, an instance of each such named class is created and
+added to its known handler list.  Users of the library can therefore
+read tables in the format that the new handler understands by giving
+its format name when doing the load.
+</p>
+
+</subsect>
+
+<subsect id="property.storage">
+<subhead><title>startable.storage</title></subhead>
+
+<p>The <code>startable.storage</code> property sets the initial
+value of the default storage policy, which influences where bulk
+table data will be cached.
+The recognised values are:
+<ul>
+<li><code>memory</code>: table data will normally be stored in memory
+    (<javadoc class="uk.ac.starlink.table.StoragePolicy"
+              member="PREFER_MEMORY"/>)</li>
+<li><code>disk</code>: table data will normally be stored in 
+    temporary disk files
+    (<javadoc class="uk.ac.starlink.table.StoragePolicy"
+              member="PREFER_DISK"/>)</li>
+<li><code>discard</code>: table data will normally be thrown away,
+    leaving only metadata
+    (<javadoc class="uk.ac.starlink.table.StoragePolicy"
+              member="DISCARD"/>)</li>
+</ul>
+The default setting is equivalent to "<code>memory</code>".
+</p>
+
+<p>You may also give the name of a subclass of
+<javadoc class="uk.ac.starlink.table.StoragePolicy"/> which has a no-arg
+constructor, in which case an instance of this class will be used
+as the default policy.
+</p>
+
+<p>See <ref id="randomTable"/> and the 
+<javadoc class="uk.ac.starlink.table.StoragePolicy"/> javadocs for 
+more discussion of storage policies.
+</p>
+
+</subsect>
+
+<subsect id="property.writers">
+<subhead><title>startable.writers</title></subhead>
+
+<p>The <code>startable.writers</code> property provides additional
+output handlers which <javadoc class="uk.ac.starlink.table.StarTableOutput"/>
+can use for writing tables.
+Its value is a colon-separated list of class names, where each 
+element of the list must be the name of a class on the classpath
+which implements the
+<javadoc class="uk.ac.starlink.table.StarTableWriter"/> interface and
+has a no-arg constructor.
+When a new <javadoc class="uk.ac.starlink.table.StarTableOutput"/>
+is constructed, an instance of each such named class is created
+and added to its handler list.  Users of the library can therefore
+write tables in the format that the new handler knows how to 
+write to by giving its format name when performing the write.
+</p>
+
+</subsect>
+
+</sect>
+
+<sect>
 <subhead><title>Table Tools</title></subhead>
 
 <p>A couple of applications using the STIL library currently exist,
@@ -2946,38 +3114,6 @@ All its table I/O and processing is built on STIL.
 
 </sect>
 
-<sect>
-<subhead><title>Acknowledgements</title></subhead>
-
-<p>My thanks are due to a number of people who have
-contributed help to me in writing this 
-document and the STIL software, including:
-<ul>
-<li>Alasdair Allan (Starlink, Exeter)</li>
-<li>Clive Davenhall (AstroGrid, RoE)</li>
-<li>Pierre Didelon (CEA)</li>
-<li>Peter Draper (Starlink, Durham)</li>
-<li>David Giaretta (Starlink, RAL)</li>
-<li>Jonathan Irwin (IoA)</li>
-<li>Clive Page (AstroGrid, Leicester)</li>
-</ul>
-</p>
-
-<p>STIL is written in <webref url="http://java.sun.com/">Java</webref>
-by <webref url="http://www.sun.com">Sun Microsysystems Inc.</webref>
-and contains code from the following non-Starlink libraries:
-<ul>
-<li><webref url="http://heasarc.gsfc.nasa.gov/docs/heasarc/fits/java/v0.9/"
-            >nom.tam.fits</webref>
-    is used for some parts of the FITS table handling.</li>
-<li><webref url="http://ant.apache.org/">Ant</webref>'s 
-    Bzip2 compression/decompression code</li>
-<li><webref url="http://www.sdss.jhu.edu/htm/implementation.html">HTM</webref>
-    package is used when doing table joins with astronomical coordinates</li>
-</ul>
-</p>
-</sect>
-
 <sect id="release">
 <subhead><title>Release Notes</title></subhead>
 
@@ -3107,6 +3243,8 @@ and want help adapting their code to the current STIL release.
       (similarly for setter methods) which deal with the handlers 
       used in automatic detection mode and the ones available for
       named format mode respectively.
+      Note that the ASCII table format is not automatically detected, 
+      so to use ASCII tables you now have to specify the format explicitly.
       </p></dd>
 
   <dt>VOTable parsing overhauled</dt>
@@ -3246,6 +3384,8 @@ and want help adapting their code to the current STIL release.
 
 
 </sect>
+
+</appendices>
 
 </docbody>
 </sun>
