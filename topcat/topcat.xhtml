@@ -91,16 +91,20 @@ The hyperlinks are to the relevant parts of the user document.
     the rows of existing tables to create new ones</li>
 <li>Cause various <a href="sun253/activation.html">things to happen</a>
     when a row or plotted point is selected.</li>
-<li><a href="sun253/LoadQueryWindow.html">Acquire</a> tables from 
-    <a href="sun253/JFileChooserLoad.html">disk</a>,
-    URL,
+<li><a href="sun253/LoadQueryWindow.html">Acquire</a> tables from a
+    <a href="sun253/FilestoreTableLoadDialog.html"
+       >file</a> (local disk, MySpace, SRB), URL,
     <a href="sun253/SQLReadDialog.html">SQL query</a>,
     <a href="sun253/ConeSearchDialog.html">cone search</a> services, 
-    <a href="sun253/MyspaceTableLoadDialog.html">MySpace</a>,
     etc</li>
-<li><a href="sun253/StarTableSaver.html">Write</a> 
+<li><a href="sun253/SaveQueryWindow.html">Write</a> 
     modified tables out in original or different 
-    <a href="sun253/outFormats.html">format</a></li>
+    <a href="sun253/outFormats.html">format</a> to
+    <a href="sun253/FilestoreTableSaveDialog.html">file</a> 
+    (local disk, MySpace, SRB)
+    or an 
+    <a href="sun253/SQLWriteDialog.html">SQL database</a>
+    </li>
 <li>Comprehensive documentation supplied 
     <a href="sun253/HelpWindow.html">within the application</a>
     or <a href="#docs">off-line</a></li>
@@ -274,8 +278,14 @@ installation, updating and invocation of Java applications over the web.
 If you have Java's WebStart installed, you can install and invoke
 TOPCAT in one click from one of the following links:
 <ul>
-<li><a href="topcat.jnlp">TOPCAT WebStart invocation</a></li>
-<li><a href="topcat-demo.jnlp">TOPCAT WebStart demo</a></li>
+<li>Webstart invocation:
+    <a href="topcat-full.jnlp">topcat-full</a>
+    <a href="topcat.jnlp">topcat-lite</a>
+    </li>
+<li>Webstart demo:
+    <a href="topcat-demo-full.jnlp">topcat-full</a>
+    <a href="topcat-demo.jnlp">topcat-lite</a>
+    </li>
 </ul>
 The first of these can be used for your own data, but will prompt for
 confirmation with a dire warning that you are running untrusted code
@@ -284,7 +294,8 @@ The second is just a demo with some example tables to play with
 that will run in a restricted environment, so it can't load or save tables.
 It also does not permit use of user-defined algebraic expressions to
 create synthetic columns or subsets; there may be other restrictions too.
-Both of these are topcat-lite, so lack some of the optional features.
+The topcat-lite ones don't have all the features, but are substantially
+smaller.
 </p>
 </dd>
 
@@ -369,11 +380,11 @@ list of changes and new features, see the
     such as Save Table are unavailable in this context.</li>
 <li>Files compressed with Unix <code>compress</code> now work
     (as well as gzip and bzip2).</li>
-<li>Added hierarchy browser to load dialog.</li>
-<li>Added integral demo data (accessible from load dialog).</li>
+<li>Added hierarchy browser to load dialogue.</li>
+<li>Added integral demo data (accessible from load dialogue).</li>
 <li>Can now drag tables from
     <webref url="http://www.starlink.ac.uk/treeview/">Treeview</webref>
-    into TOPCAT load dialog (or load button).</li>
+    into TOPCAT load dialogue (or load button).</li>
 <li>Some bugfixes.</li>
 </ul>
 </p></dd>
@@ -482,6 +493,21 @@ services and remote filestores.
 <dd><p>
 <ul>
 <li>Added Search Column action to Data Window column popup menu</li>
+</ul>
+</p>
+</dd>
+
+<dt><b>Version 1.5 (15 Mar 2005)</b></dt>
+<dd><p>More changes to load and save dialogues:
+<ul>
+<li>Can now use single load dialogue for local and remote (MySpace, SRB) 
+    files</li>
+<li>Can now save files to remote filestores (MySpace, SRB)
+    as well as loading</li>
+<li>Save dialogue displays current row subset &amp; sort order for 
+    reference</li>
+<li>Some error dialogue boxes improved</li>
+<li>Bugfixes to SQL I/O handlers</li>
 </ul>
 </p>
 </dd>
