@@ -37,7 +37,7 @@
     <h1 align="center">
       <xsl:apply-templates select="title"/>
       <br/>
-      <xsl:text>Version&#xa0;</xsl:text>
+      <xsl:text>Version </xsl:text>
       <xsl:call-template name="getVersion"/>
     </h1>
     <hr/>
@@ -208,7 +208,7 @@
           </xsl:call-template>
         </xsl:attribute>
         <xsl:apply-templates mode="ref" select="../.."/>
-        <xsl:text>&#xa0;</xsl:text>
+        <xsl:text> </xsl:text>
         <xsl:apply-templates/>
       </xsl:element>
     </h2>
@@ -223,7 +223,7 @@
           </xsl:call-template>
         </xsl:attribute>
         <xsl:apply-templates mode="ref" select="../.."/>
-        <xsl:text>&#xa0;</xsl:text>
+        <xsl:text> </xsl:text>
         <xsl:apply-templates/>
       </xsl:element>
     </h3>
@@ -238,7 +238,7 @@
           </xsl:call-template>
         </xsl:attribute>
         <xsl:apply-templates mode="ref" select="../.."/>
-        <xsl:text>&#xa0;</xsl:text>
+        <xsl:text> </xsl:text>
         <xsl:apply-templates/>
       </xsl:element>
     </h4>
@@ -271,7 +271,7 @@
           <xsl:call-template name="getRef"/>
         </xsl:attribute>
         <xsl:apply-templates mode="ref" select="."/>
-        <xsl:text>&#xa0;</xsl:text>
+        <xsl:text> </xsl:text>
         <xsl:apply-templates mode="toc" select="subhead/title"/>
       </xsl:element>
     </li>
@@ -289,7 +289,7 @@
           <xsl:call-template name="getRef"/>
         </xsl:attribute>
         <xsl:apply-templates mode="ref" select="."/>
-        <xsl:text>&#xa0;</xsl:text>
+        <xsl:text> </xsl:text>
         <xsl:apply-templates mode="toc" select="subhead/title"/>
       </xsl:element>
     </li>
@@ -307,7 +307,7 @@
           <xsl:call-template name="getRef"/>
         </xsl:attribute>
         <xsl:apply-templates mode="ref" select="."/>
-        <xsl:text>&#xa0;</xsl:text>
+        <xsl:text> </xsl:text>
         <xsl:apply-templates mode="toc" select="subhead/title"/>
       </xsl:element>
     </li>

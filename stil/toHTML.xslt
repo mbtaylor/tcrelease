@@ -139,7 +139,7 @@
   <xsl:template name="navButton">
     <xsl:param name="text"/>
     <xsl:param name="destination"/>
-    &#xa0;
+    <xsl:text> </xsl:text>
     <xsl:choose>
       <xsl:when test="$destination">
         <xsl:element name="a">
@@ -160,7 +160,7 @@
   <xsl:template name="navLine">
     <xsl:param name="text"/>
     <xsl:param name="destination"/>
-    &#xa0;
+    <xsl:text> </xsl:text>
     <xsl:choose>
       <xsl:when test="$destination">
         <b>
