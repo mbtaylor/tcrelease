@@ -930,6 +930,7 @@ otherwise specified, result in writing FITS format).
     votable-fits-inline   Inline FITS-format VOTable
     votable-fits-href     External FITS-format VOTable
     text                  Human-readable plain text      .txt
+    ascii                 Machine-readable text
     html                  Standalone HTML document       .html
     html-element          HTML TABLE element
     latex                 LaTeX tabular environment      .tex
@@ -999,13 +1000,26 @@ URL, so if one is moved, they both should be.
 
 </subsubsect>
 
+<subsubsect id="outAscii">
+<subhead><title>ASCII</title></subhead>
+
+<p>The <javadoc class="uk.ac.starlink.table.formats.AsciiTableWriter"/>
+class writes to a simple text format which is intended to be machine readable
+(and fairly human readable as well).
+It can be read in by the ASCII input handler, and is described in more
+detail in <ref id="inAscii"/>.
+</p>
+
+</subsubsect>
+
 <subsubsect>
 <subhead><title>Plain Text</title></subhead>
 
 <p>The <javadoc class="uk.ac.starlink.table.formats.TextTableWriter"/>
 class writes to a simple text-based format which is designed to
-be read by humans.  Much of the metadata is ignored, and no reader
-exists for this format. 
+be read by humans.  According to configuration, this may or may not
+output table parameters as name:value pairs at before the table data
+itself.
 </p>
 
 <p>Here is an example of a short table written in this format:
@@ -2112,7 +2126,7 @@ numeric scalar cell contents to type
 </p>
 
 
-<subsubsect>
+<subsubsect id="voSingle">
 <subhead><title>Read a single VOTable from a file</title></subhead>
 
 <p>The simplest way to read a VOTable is to use 
@@ -2147,12 +2161,22 @@ rather than a URL.  In most cases there is no particular advantage to this.
 </p>
 
 <p>In either case, all the data and metadata from the TABLE in the 
-VOTable document is available from the resulting <code>StarTable</code> object,
+VOTable document are available from the resulting <code>StarTable</code> object,
 as table parameters, columnInfos or the data itself.
 If you are just trying to extract the data and metadata from a 
 single TABLE element somewhere in a VOTable document, either of
 these procedures should be fine.
 </p>
+
+<p>The parameters 
+of the table which is obtained are taken from PARAM and INFO elements.
+Since these cannot occur within a TABLE element itself, any PARAM or
+INFO in the RESOURCE element which is the parent of a given TABLE is 
+taken to apply to that table.  The value of these can be obtained
+using the <javadoc class="uk.ac.starlink.table.StarTable#getParameters()"/>
+method.
+</p>
+
 </subsubsect>
 
 <subsubsect>
@@ -2372,6 +2396,10 @@ the first column and the average of its values (assumed numerical):
         System.out.println( "Column average: " + reader.average_ );
     }
 </blockcode>
+</p>
+
+<p>Parameters are obtained from PARAM and INFO elements in the same way
+as described in <ref id="voSingle"/>.
 </p>
 
 </subsubsect>
@@ -2706,6 +2734,29 @@ changes will be made in the future.
     <li>Considerably improved performance of inline (base64-encoded)
         BINARY/FITS table parsing.</li>
   </ul>
+</p></dd>
+
+<dt>Version 1.0-4 (17 Mar 2004)</dt>
+<dd><p>
+  <ul>
+    <li>VOTable-derived StarTables now pick up parameters from INFO elements
+        as well as PARAM elements.</li>
+    <li>Text format output handler now by default outputs table parameters 
+        as well as the table data and column metadata.</li>
+  </ul>
+</p></dd>
+
+<dt>Version 1.1 (29 Mar 2004)</dt>
+<dd><p>
+   <ul>
+     <li>New <ref id="outAscii">ASCII format output handler</ref> 
+         can write tables in the same text-based format used by the 
+         ASCII input handler.</li>
+     <li><javadoc class="uk.ac.starlink.table.JoinStarTable"/> can now 
+         deduplicate column names.</li>
+     <li>New class <javadoc class="uk.ac.starlink.table.ConcatStarTable"/> 
+         permits adding the rows of one table after the rows of another.</li>
+   </ul>
 </p></dd>
 
 </dl>
