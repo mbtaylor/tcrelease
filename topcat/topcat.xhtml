@@ -317,15 +317,20 @@ No guarantees are made about the release quality of this software.
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<h3>Releases to date have been as follows:</h3>
+<p>The following is a list of the public releases of TOPCAT to date,
+summarising the changes introduced for each one.  For a more detailed
+list of changes and new features, see the 
+<a href="sun253/versions.html">Version History</a> section of SUN/253.
+</p>
+
 <p>
 <dl>
 
-<dt>Version 0.3b (4 June 2003)</dt>
+<dt><b>Version 0.3b (4 June 2003)</b></dt>
 <dd><p>First public release
 </p></dd>
 
-<dt>Version 0.4b (8 July 2003)</dt>
+<dt><b>Version 0.4b (8 July 2003)</b></dt>
 <dd><p>
 <ul>
 <li>Row subset count column in subsets window.</li>
@@ -344,7 +349,7 @@ No guarantees are made about the release quality of this software.
 </ul>
 </p></dd>
 
-<dt>Version 0.4-1b (10 July 2003)</dt>
+<dt><b>Version 0.4-1b (10 July 2003)</b></dt>
 <dd><p>
 <ul>
 <li>Fixed a VOTable output bug (not escaping XML special characters).</li>
@@ -353,7 +358,7 @@ No guarantees are made about the release quality of this software.
 </ul>
 </p></dd>
 
-<dt>Version 0.5b (20 October 2003)</dt>
+<dt><b>Version 0.5b (20 October 2003)</b></dt>
 <dd><p>
 <ul>
 <li>Can now read plain text format tables.</li>
@@ -373,7 +378,7 @@ No guarantees are made about the release quality of this software.
 </ul>
 </p></dd>
 
-<dt>Version 0.5-1 (18 November 2003)</dt>
+<dt><b>Version 0.5-1 (18 November 2003)</b></dt>
 <dd><p>
 <ul>
 <li>Rewrite of FITS binary table access for big efficiency improvements.</li>
@@ -382,7 +387,7 @@ No guarantees are made about the release quality of this software.
 </ul>
 </p></dd>
 
-<dt>Version 1.1 (21 April 2004)</dt>
+<dt><b>Version 1.1 (21 April 2004)</b></dt>
 <dd><p>
 <ul>
 <li>User interface redesigned - now based around Control Window
@@ -409,17 +414,16 @@ No guarantees are made about the release quality of this software.
 </ul>
 </p></dd>
 
-<dt>Version 1.1-3 (5 May 2004)</dt>
+<dt><b>Version 1.1-3 (5 May 2004)</b></dt>
 <dd><p>
 <ul>
 <li>Functions provided for radians&lt;-&gt;sexagesimal conversion</li>
 </ul>
 </p></dd>
 
-<dt>Version 1.3 (20 October 2004)</dt>
+<dt><b>Version 1.3 (20 October 2004)</b></dt>
 <dd><p>Many improvements have been made to TOPCAT since the last released
-version.  See the <a href="sun253/versions.html">version history</a>
-for full details, but some of the highlights are as follows:
+version.  Some of the highlights are as follows:
 <ul>
 <li>Big performance improvements and large table support in many areas - 
     now comfortably handles ~10<sup>6</sup> rows x ~10<sup>2</sup> columns</li>
@@ -438,7 +442,7 @@ for full details, but some of the highlights are as follows:
 </ul>
 </p></dd>
 
-<dt>Version 1.3-1 (10 November 2004)</dt>
+<dt><b>Version 1.3-1 (10 November 2004)</b></dt>
 <dd><p>Minor changes:
 <ul>
 <li>2MASS cutout servers now available from Activation Window</li>
@@ -446,50 +450,33 @@ for full details, but some of the highlights are as follows:
 </ul>
 </p></dd>
 
-<dt>Version 1.3-2 (6 Dec 2004)</dt>
+<dt><b>Version 1.3-2 (6 Dec 2004)</b></dt>
 <dd><p>Bug fix:
 <ul>
 <li>Error in parsing empty VOTable TD elements fixed.</li>
 </ul>
 </p></dd>
 
-<dt>Version 1.4 (4 Feb 2005)</dt>
-<dd><p><dl>
-
-<dt>Load Dialogues</dt>
-<dd><p>The load window has been modularised, so you can choose from a number
-of special-purpose table acquisition dialogues as well as the usual 
-load from disk options.  Supplied dialogues are:
+<dt><b>Version 1.4 (4 Feb 2005)</b></dt>
+<dd><p>The main changes are to load dialogues; they no longer freeze the GUI,
+and you can now load tables from many more sources, including web
+services and remote filestores.
 <ul>
-<li>Cone Search</li>
-<li>Registry Query</li>
-<li>MySpace browser</li>
-<li>SIAP Query</li>
+<li>All table load dialogues don't freeze the GUI, and can be cancelled</li>
+<li>Pluggable load dialogue interface permits table loading from many 
+    sources</li>
+<li>Cone Search dialogue acquires new tables from cone search web services</li>
+<li>Registry dialogue to get registry query result as table</li>
+<li>MySpace browser to load tables from MySpace</li>
+<li>SIAP dialogue to load table of Simple Image Access Protocol services</li>
+<li>Standalone jar file now available as <code>topcat-full.jar</code>
+                                      or <code>topcat-lite.jar</code></li>
+<li>New Explode Array Column button to split up vector-valued columns</li>
+<li>Can now load table by pasting filename/URL into table list</li>
+<li>More helpful usage message from <code>topcat -help</code></li>
 </ul>
 </p>
-
-<p>Also, loading does not now freeze the GUI and long loads can be interrupted.
-</p></dd>
-
-<dt>Packaging</dt>
-<dd><p>Now available in two alternative standalone jar files, 
-<code>topcat-full.jar</code> and <code>topcat-lite.jar</code>.
-</p></dd>
-
-<dt>Explode Array Column button</dt>
-<dd><p>A new button is available in the columns window which provides a
-    convenient way to create multiple scalar-valued columns from 
-    an array-valued column</p></dd>
-
-<dt>Paste'n'Load</dt>
-<dd><p>You can now load a table by pasting its name from the desktop
-    onto the table list in the control window.</p></dd>
-
-<dt>Help message</dt>
-<dd><p>The usage message you get by doing <code>topcat -help</code> is
-    now considerably more helpful.</p></dd>
-
-</dl></p></dd>
+</dd>
 
 </dl>
 </p>
