@@ -142,7 +142,7 @@ stil_src:
 	rm -rf stil_src
 	mkdir stil_src
 	cd stil_src; \
-        for package in table fits mirage util votable; do \
+        for package in table astrogrid fits mirage util votable; do \
            tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
 	find stil_src -type f \
@@ -164,7 +164,7 @@ stil.jar:
 	rm -rf tmp
 	mkdir tmp
 	cd tmp; \
-	for package in table fits mirage util votable tamfits astrogrid; do \
+	for package in table astrogrid fits mirage util votable tamfits; do \
            for jar in $(STARJAVA)/lib/$$package/*.jar; do \
               jar xf $$jar; \
            done \
@@ -201,6 +201,7 @@ javadocs: stil.jar stil_src
                 uk.ac.starlink.table.gui \
                 uk.ac.starlink.table.jdbc \
                 uk.ac.starlink.table.join \
+                uk.ac.starlink.astrogrid \
                 uk.ac.starlink.mirage \
                 uk.ac.starlink.util \
                 uk.ac.starlink.votable \
