@@ -19,7 +19,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.32 2005/02/09 18:43:23 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.33 2005/02/10 18:28:16 mbt Exp $</px></version></history>
 <docdate>February 2005</docdate>
 
 <contactlist>
@@ -3825,34 +3825,58 @@ and want help adapting their code to the current STIL release.
             (thanks to Paul Harrison for suggesting this correction).</li>
       </ul>
     </p></dd>
-
   </dl>
+</p></dd>
+
 
 <dt>Version 2.2</dt>
-<dd><p>There has been an mportant change to the 
-    <javadoc class="uk.ac.starlink.table.RowSequence"/> interface:
-    the <code>hasNext()</code> method has been withdrawn and 
-    the <code>next()</code> method, which used to be <code>void</code>,
-    now returns <code>boolean</code> indicating whether there is another row.  
-    This is quite likely to break existing code, but the fix is easy; 
-    simply replace:
-    <verbatim>
-        RowSequence rseq = table.getRowSequence();
-        while ( rseq.hasNext() ) {
-            rseq.next();
-            ...
-        }
-    </verbatim>
-    with
-    <verbatim>
-        RowSequence rseq = table.getRowSequence();
-        while ( rseq.next() ) {
-            ...
-        }
-    </verbatim>
-    </p></dd>
+<dd><p>There have been changes to some of the main interfaces:
+    <dl>
 
-</p></dd>
+      <dt>RowSequence hasNext withdrawn</dt>
+      <dd><p>The <code>hasNext()</code> method has been withdrawn 
+          from the <javadoc class="uk.ac.starlink.table.RowSequence"/>
+          interface and the <code>next()</code> method, which used to be 
+          declared <code>void</code>, now returns 
+          <code>boolean</code> indicating whether there is another row.  
+          This is quite likely to break existing code, but the fix is easy; 
+          simply replace:
+          <verbatim>
+              RowSequence rseq = table.getRowSequence();
+              while ( rseq.hasNext() ) {
+                  rseq.next();
+                  ...
+              }
+          </verbatim>
+          with
+          <verbatim>
+              RowSequence rseq = table.getRowSequence();
+              while ( rseq.next() ) {
+                  ...
+              }
+          </verbatim>
+      </p></dd>
+
+      <dt>TableBuilder streaming</dt>
+      <dd><p>A new method
+          <javadoc class="uk.ac.starlink.table.TableBuilder"
+                   member="streamStarTable(java.io.InputStream,
+                                           uk.ac.starlink.table.TableSink,
+                                           java.lang.String)"/>
+          has been added to the <code>TableBuilder</code> interface 
+          to provide improved support for table streaming.
+          </p></dd>
+    </dl>
+    </p>
+    
+    <p>Minor changes:
+    <ul>
+    <li>VOTables now write <code>arraysize="1"</code> explicitly for 
+        scalar character fields</li>
+    <li>VOTable BINARY input handler refuses to attempt reading assumed-size
+        character fields</li>
+    </ul>
+    </p></dd>
 
 </dl>
 </p>
