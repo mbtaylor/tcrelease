@@ -20,7 +20,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.40 2005/03/17 14:51:05 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.41 2005/03/24 16:33:32 mbt Exp $</px></version></history>
 <docdate>March 2005</docdate>
 
 <contactlist>
@@ -729,6 +729,19 @@ method.
 factory that random tables were wanted - now it is enforced.)
 </p>
 
+<p>In some cases it is possible to read a table from a stream using the
+<javadoc class="uk.ac.starlink.table.StarTableFactory"
+         member="makeStarTable(java.io.InputStream,
+                               uk.ac.starlink.table.TableBuilder)"/> method.
+However, some of the input handlers require more than one pass through
+the data, so can't do this.  
+If successful, the storage used to cache the streamed table's data will be 
+determined by the factory's 
+<javadoc class="uk.ac.starlink.table.StorageFactory"/>.
+For streamed tables, automatic format detection cannot be used, 
+so a non-default handler must be specified.
+</p>
+
 </subsect>
 
 
@@ -1300,60 +1313,7 @@ of multidimensional data.  It uses its own file format for input.
 The <javadoc class="uk.ac.starlink.mirage.MirageTableWriter"/>
 class can write tables in this format.
 </p>
-
 </subsubsect>
-</subsect>
-
-<subsect id="streamInput">
-<subhead><title>Streamed Input</title></subhead>
-
-<p>The generic table input mechanism described in <ref id="genericInput"/>
-provides various ways of reading a table from inputs which can
-be read multiple times - e.g. files, URLs and
-<javadoc class="uk.ac.starlink.util.DataSource"/>s.
-The reason for this is that in general reading a table may be a
-multiple-pass process; when reading a CSV table for instance the 
-parser goes through it once to find out what kinds of values are
-in each column and a second time to populate the data structures.
-So in the general case it is not possible to read from an 
-<javadoc class="java.io.InputStream" docset="&coredocs;"/>, 
-which can only be read once
-from start to finish.
-</p>
-
-<p>However, some of the input handlers only need one pass of the
-byte stream, and these may offer streamed reading.  To make use
-of this facility, you must identify the 
-<javadoc class="uk.ac.starlink.table.TableBuilder"/> corresponding
-to the format of data in the stream, and then use its
-<code>streamStarTable</code> method as follows:
-<blockcode>
-    public StarTable streamVOTable( InputStream in ) throws IOException {
-        RowStore rowStore = StoragePolicy.getDefaultPolicy().makeRowStore();
-        new VOTableBuilder().streamStarTable( in, rowStore, "" );
-        return rowStore.getStarTable();
-    }
-</blockcode>
-</p>
-
-<p>This requires some explanation.  The <code>streamStarTable</code>
-method (if it works) goes through each row of the table it reads
-from the input stream and writes it to a 
-<javadoc class="uk.ac.starlink.table.TableSink"/>.
-A <code>TableSink</code> is just defined as an object which can accept
-rows one at a time, and do anything it likes with them.
-A <javadoc class="uk.ac.starlink.table.RowStore"/> is a <code>TableSink</code>
-which stores each row somewhere or other in such a way that once it's
-got all the rows it can supply a <code>StarTable</code>
-object containing the data that it has accepted.
-So what we are doing here is to make sure the streaming goes somewhere
-we can pick up the results later in the form of a <code>StarTable</code>.
-Exactly how the rows are stored (probably in memory or on disk in some
-format or other) depends on the particular <code>RowStore</code> instance - 
-here we have got a default one which depends on the system configuration,
-but you can supply your own 
-(see <javadoc class="uk.ac.starlink.table.StoragePolicy"/>).
-</p>
 
 </subsect>
 
@@ -4506,6 +4466,11 @@ functions:
     <li>Better NULL value handling for some text-like output formats.</li>
     </ul>
     </p></dd>
+
+<dt>Version 2.3</dt>
+<dd><p><ul>
+    <li>New streaming convenience method introduced on StarTableFactory.</li>
+    </ul></p></dd>
 
 </dl>
 </p>
