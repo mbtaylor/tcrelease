@@ -19,7 +19,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.31 2005/02/04 17:18:40 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.32 2005/02/09 18:43:23 mbt Exp $</px></version></history>
 <docdate>February 2005</docdate>
 
 <contactlist>
@@ -369,8 +369,7 @@ of a table.  Since only one value is required from each row,
         // Iterate over rows accumulating the total.
         double sum = 0.0;
         RowSequence rseq = table.getRowSequence();
-        while ( rseq.hasNext() ) {
-            rseq.next();
+        while ( rseq.next() ) {
             Number value = (Number) rseq.getCell( icol );
             sum += value.doubleValue();
         }
@@ -384,8 +383,7 @@ in each cell, it uses <code>getRow</code>:
     void writeTable( StarTable table ) throws IOException {
         int nCol = table.getColumnCount();
         RowSequence rseq = table.getRowSequence();
-        while ( rseq.hasNext() ) {
-            rseq.next();
+        while ( rseq.next() ) {
             Object[] row = rseq.getRow();
             for ( int icol = 0; icol < nCol; icol++ ) {
                 System.out.print( row[ icol ] + "\t" );
@@ -2794,8 +2792,7 @@ column titles and table data.
         System.out.println();
 
         // Iterate through its data rows, printing out each element.
-        for ( RowSequence rSeq = starTable.getRowSequence(); rSeq.hasNext(); ) {
-            rSeq.next();
+        for ( RowSequence rSeq = starTable.getRowSequence(); rSeq.next(); ) {
             Object[] row = rSeq.getRow();
             for ( int iCol = 0; iCol < nCol; iCol++ ) {
                 System.out.print( row[ iCol ] + "\t" );
@@ -3830,6 +3827,30 @@ and want help adapting their code to the current STIL release.
     </p></dd>
 
   </dl>
+
+<dt>Version 2.2</dt>
+<dd><p>There has been an mportant change to the 
+    <javadoc class="uk.ac.starlink.table.RowSequence"/> interface:
+    the <code>hasNext()</code> method has been withdrawn and 
+    the <code>next()</code> method, which used to be <code>void</code>,
+    now returns <code>boolean</code> indicating whether there is another row.  
+    This is quite likely to break existing code, but the fix is easy; 
+    simply replace:
+    <verbatim>
+        RowSequence rseq = table.getRowSequence();
+        while ( rseq.hasNext() ) {
+            rseq.next();
+            ...
+        }
+    </verbatim>
+    with
+    <verbatim>
+        RowSequence rseq = table.getRowSequence();
+        while ( rseq.next() ) {
+            ...
+        }
+    </verbatim>
+    </p></dd>
 
 </p></dd>
 
