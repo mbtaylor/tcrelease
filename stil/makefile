@@ -126,12 +126,15 @@ stil_src:
         for package in table fits mirage util votable; do \
            tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
-	find stil_src -type f -not -name '*.java' -exec rm '{}' ';'
+	find stil_src -type f \
+                      -not \( -name '*.java' -o -name '*.html' \) \
+                      -exec rm '{}' ';'
 	rmdir `find stil_src -name CVS -type d`
 	cd stil_src; rm -r uk/ac/starlink/fits/*Array* \
                            uk/ac/starlink/fits/*Ndx* \
                            uk/ac/starlink/util/TestCase*
 	find stil_src/uk/ac/starlink/util/gui/ \
+             -type f \
              -not -name "DragListener.java" \
              -exec rm '{}' ';'
 
