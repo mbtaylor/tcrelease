@@ -10,7 +10,7 @@ XSLTSYS_DIR = $(STARJAVA_SRC)/topcat/src/docs
 INSTALL_DIR = /home/mbt/public_html/$(PKG_NAME)
 COVERIMAGE = stil_arch
 IMAGES = stil_large.gif stil_small.gif starlinklogo3.gif $(COVERIMAGE).gif
-ENTITIES = tablecopy.out
+ENTITIES = tablecopy.out tpipe.out
 XSLTPROC = java -classpath $(PROC_JAR) XalanProc
 SVG2PNG = java -jar /mbt/local/src/batik-1.5/batik-rasterizer.jar
 PNG2GIF = /mbt/local/bin/convert -compress lzw
@@ -143,7 +143,7 @@ stil_src:
 	rm -rf stil_src
 	mkdir stil_src
 	cd stil_src; \
-        for package in table connect fits mirage util votable; do \
+        for package in connect fits mirage table ttools util votable; do \
            tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
 	find stil_src -type f \
@@ -165,7 +165,8 @@ stil.jar:
 	rm -rf tmp
 	mkdir tmp
 	cd tmp; \
-	for package in table connect fits mirage util votable tamfits; do \
+	for package in connect fits mirage table tamfits ttools util votable;\
+        do \
            for jar in $(STARJAVA)/lib/$$package/*.jar; do \
               jar xf $$jar; \
            done \
@@ -197,14 +198,15 @@ javadocs: stil.jar stil_src
                          All rights reserved." \
                 -classpath stil.jar \
                 -sourcepath stil_src \
+                uk.ac.starlink.connect \
+                uk.ac.starlink.mirage \
                 uk.ac.starlink.table \
                 uk.ac.starlink.table.formats \
                 uk.ac.starlink.table.gui \
                 uk.ac.starlink.table.jdbc \
                 uk.ac.starlink.table.join \
                 uk.ac.starlink.table.storage \
-                uk.ac.starlink.connect \
-                uk.ac.starlink.mirage \
+                uk.ac.starlink.ttools \
                 uk.ac.starlink.util \
                 uk.ac.starlink.votable \
                 uk.ac.starlink.votable.dom \
@@ -228,5 +230,11 @@ tablecopy.out: stil.jar
 	echo "<![CDATA[" >$@
 	echo "% java uk.ac.starlink.table.TableCopy -help" >>$@
 	java -classpath stil.jar uk.ac.starlink.table.TableCopy -help >>$@
+	echo "]]>" >>$@
+
+tpipe.out: stil.jar
+	echo "<![CDATA[" >$@
+	echo "% tpipe -help" >>$@
+	java -classpath stil.jar uk.ac.starlink.ttools.TablePipe -help >>$@
 	echo "]]>" >>$@
 
