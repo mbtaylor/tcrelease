@@ -18,7 +18,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.26 2005/01/24 11:59:59 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.27 2005/01/28 15:47:08 mbt Exp $</px></version></history>
 <docdate>October 2004</docdate>
 
 <contactlist>
@@ -2825,6 +2825,50 @@ as described in <ref id="voSingle"/>.
 </p>
 
 </subsubsect>
+
+<subsubsect id="voStandard">
+<subhead><title>Standards Conformance</title></subhead>
+
+<p>The VOTable parser provided is believed to be able to parse correctly
+any VOTable document which conforms to the 1.0 or 1.1 VOTable recommendations.
+In addition, it will happily cope with documents which violate the
+standard in that they contain extra elements or attributes; such 
+elements or attributes will be inserted into the resulting DOM but
+ignored as far as producing <code>StarTable</code>s goes.
+In general, if there is something obvious that the parser can do to
+make sense of a document outside of the letter of the standard, then
+it tries to do that.
+</p>
+
+<p>There is currently one instance in which, by default, the parser 
+deliberately violates the standard, as a workaround for an error 
+commonly encountered in VOTable documents.  According to the standard,
+if a FIELD (or PARAM) element is declared like this:
+<verbatim><![CDATA[   <FIELD datatype="char"/>                 (1)]]></verbatim>
+it is considered equivalent to
+<verbatim><![CDATA[   <FIELD datatype="char" arraysize="1"/>   (2)]]></verbatim>
+that is, it describes a column in which each cell contains a single 
+character (the same remarks apply to <code>datatype="unicodeChar"</code>).
+In fact, when people (or machines) write (1) above, what they usually
+mean is
+<verbatim><![CDATA[   <FIELD datatype="char" arraysize="*"/>   (3)]]></verbatim>
+that is, it describes a column in which each cell contains a 
+variable length string.
+Working to the letter of the standard, this can lead to columns in
+which only the first character of the string in cell is visible.
+As a workaround therefore, by default STIL interprets (1) above to mean (3).  
+If you want to inhibit this behaviour and use the interpretation 
+which is strictly correct (so that (1) means (2)), 
+you can do it from within the program
+by using the 
+<javadoc class="uk.ac.starlink.votable.VOElementFactory"
+               member="setStrict(boolean)"
+               codetext="VOElementFactory.setStrict"/> method,
+or from outside the program by setting the system property
+<code>votable.strict="true"</code>.
+</p>
+
+</subsubsect>
 </subsect>
 
 <subsect id="voOutput">
@@ -3174,6 +3218,16 @@ and has a no-arg constructor.
 When a new <code>StarTableChooser</code> is constructed,
 an instance of each such named class is created and added to the 
 handler list.
+</p>
+
+</subsect>
+
+<subsect id="property.vostrict">
+<subhead><title>votable.strict</title></subhead>
+
+<p>The <code>votable.strict</code> property determines whether
+VOTable parsing is done strictly according to the letter of the standard.
+See <ref id="voStandard"/> for details.
 </p>
 
 </subsect>
@@ -3685,6 +3739,15 @@ and want help adapting their code to the current STIL release.
         Java Beans has been introduced.  This is handy for storing arrays 
         of objects of the same kind without having to write a custom table
         implementation.
+    </p></dd>
+
+    <dt>Undeclared character <code>arraysize</code> workaround</dt>
+    <dd><p>A workaround has been introduced to cope with a common error
+        in VOTable documents in which FIELD elements for string values 
+        lack the required <code>arraysize</code> attribute; by default
+        it is now assumed to have the value "<code>*</code>" rather
+        than "<code>1</code>" as the standard dictates.
+        See <ref id="voStandard"/>.
     </p></dd>
 
     <dt>Minor changes</dt>
