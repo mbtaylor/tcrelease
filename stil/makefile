@@ -88,7 +88,9 @@ test: build toHTML.xslt toHTML1.xslt xhtml.xslt docs.dtd $(TEST_JAR)
 
 test_links: toHTML1.xslt xhtml.xslt $(TEST_JAR)
 	java -classpath $(TEST_JAR) LinkChecker xhtml.xslt stil.xhtml 
-	java -classpath $(TEST_JAR) LinkChecker toHTML1.xslt sun252.xml
+	java -classpath $(TEST_JAR) LinkChecker \
+             -param JAVADOCS javadocs/ \
+             toHTML1.xslt sun252.xml
 
 clean:
 	rm -rf javadocs sun252 stil_src tmp sun252.fo $(COVERIMAGE).png
@@ -141,7 +143,7 @@ stil_src:
 	rm -rf stil_src
 	mkdir stil_src
 	cd stil_src; \
-        for package in table astrogrid fits mirage util votable; do \
+        for package in table fits mirage util votable; do \
            tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
 	find stil_src -type f \
@@ -163,7 +165,7 @@ stil.jar:
 	rm -rf tmp
 	mkdir tmp
 	cd tmp; \
-	for package in table astrogrid fits mirage util votable tamfits; do \
+	for package in table fits mirage util votable tamfits; do \
            for jar in $(STARJAVA)/lib/$$package/*.jar; do \
               jar xf $$jar; \
            done \
@@ -200,10 +202,11 @@ javadocs: stil.jar stil_src
                 uk.ac.starlink.table.gui \
                 uk.ac.starlink.table.jdbc \
                 uk.ac.starlink.table.join \
-                uk.ac.starlink.astrogrid \
+                uk.ac.starlink.table.storage \
                 uk.ac.starlink.mirage \
                 uk.ac.starlink.util \
                 uk.ac.starlink.votable \
+                uk.ac.starlink.votable.dom \
                 $(STARJAVA_SRC)/fits/src/main/uk/ac/starlink/fits/{BintableStarTable,FitsStarTable,FitsTableBuilder,FitsTableSerializer,FitsTableWriter,MappedFile}.java \
                 $(STARJAVA_SRC)/util/src/main/uk/ac/starlink/util/gui/DragListener.java
 
