@@ -5,6 +5,7 @@
   <!ENTITY j2se           "http://java.sun.com/j2se/1.4.2/docs/guide/">
 
   <!ENTITY tablecopy.out  SYSTEM   "tablecopy.out">
+  <!ENTITY tpipe.out      SYSTEM   "tpipe.out">
 ]>
 
 <sun>
@@ -19,7 +20,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.36 2005/03/16 13:34:02 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.37 2005/03/17 13:33:52 mbt Exp $</px></version></history>
 <docdate>March 2005</docdate>
 
 <contactlist>
@@ -3522,14 +3523,369 @@ to a FITS binary table:
 <subsect id="topcat">
 <subhead><title>TOPCAT</title></subhead>
 
-<p><webref url="http://www.starlink.ac.uk/topcat/" plaintextref="yes"
-           >TOPCAT</webref>
+<p>TOPCAT
 (Tool for OPerations on Catalogues And Tables) is a graphical
 application for interactive manipulation of tables, written by
 the same author as STIL.
 All its table I/O and processing is built on STIL.
+Full documentation, including its manual SUN/253, 
+is available on the TOPCAT web page: 
+<webref url="http://www.starlink.ac.uk/topcat/"/>
 </p>
 </subsect>
+
+<subsect id="tpipe">
+<subhead><title>tpipe</title></subhead>
+
+   <p><strong>Note:</strong>
+   <em><code>tpipe</code> is experimental software.  It is not tested
+   or documented as well as the rest of STIL, and may be
+   distributed within a separate package and/or radically modified
+   in future releases.
+   The current version is believed to work correctly, and I would 
+   certainly like to know if you have problems, but essentially,
+   you are using it at your own risk!
+   </em>
+   </p>
+
+<p>Tpipe is a command-line tool for performing pipeline processing 
+on tables.  You can think of it as a supercharged 
+<ref id="tablecopy">tablecopy</ref>, or as a way of performing many
+of TOPCAT's table processing functions from the command-line,
+or as something like a Unix pipeline in which what gets passed
+from the input to the output is not a stream of bytes but the
+data and metadata of a table.
+</p>
+
+<subsubsect>
+<subhead><title>Invocation</title></subhead>
+
+<p>If you have the full starjava installation on a Unix system 
+and java/bin is on your classpath, you should be able to invoke
+the program just by typing
+<verbatim>
+    tpipe [args]
+</verbatim>
+Otherwise, you will need to ensure that the relevant classes are
+on your classpath and get Java to execute the class 
+<code>uk.ac.starlink.ttools.TablePipe</code>, for instance like this:
+<verbatim>
+    java -classpath stil.jar uk.ac.starlink.ttools.TablePipe [args]
+</verbatim>
+or
+<verbatim>
+    java -classpath java/lib/topcat/topcat.jar uk.ac.starlink.ttools.TablePipe [args]
+</verbatim>
+The rest of this section just uses the <code>tpipe</code> form.
+</p>
+
+</subsubsect>
+
+<subsubsect>
+<subhead><title>Help Flag</title></subhead>
+
+<p>Running <code>tpipe -help</code> will give the following usage message:
+<verbatim>&tpipe.out;</verbatim>
+This message is generated directly from the code itself, and forms the 
+primary reference documentation.  In case of conflict with these notes,
+the <code>-help</code> output is probably correct.
+Some more information on the meaning of these arguments is given
+in the following subsections however.
+</p>
+
+</subsubsect>
+
+<subsubsect>
+<subhead><title>Arguments</title></subhead>
+
+<p><code>tpipe</code> has three main sets of arguments: input table
+specifier, filter specifiers, and mode specifier.
+You can think of it like a
+unix pipeline, with the table starting at the left (as specified
+with the input table specifier), progressing through processing
+stages in order as specified by the filter specifiers, and
+ending up at the mode specifier which does something with the
+processed table.
+</p>
+
+<subsubsubsect>
+<subhead><title>Input Specifier</title></subhead>
+
+<p>The input specifier determines the input table on which the 
+processing will be performed.  
+It has the form:
+<verbatim><![CDATA[
+    [-ifmt <in-format> [-stream]] [<in-table>]
+]]></verbatim>
+which is interpreted as follows:
+<dl>
+
+<dt><code><![CDATA[-ifmt <in-format>]]></code></dt>
+<dd><p><code>&lt;in-format&gt;</code> is the name of one of the input formats.
+    If the <code>-ifmt</code> flag is not used, auto format-detection
+    is used (OK for FITS and VOTables).  For other formats, such as CSV
+    or ASCII, you must name a format using this flag.
+    </p></dd>
+
+<dt><code>-stream</code></dt>
+<dd><p>This flag can be specified to ensure that the input table is read
+    as a stream.  You need the <code>-ifmt</code> flag in this case.  
+    Depending on the required operations and processing mode, this may fail
+    (sometimes you need to read the input file more than once).
+    </p></dd>
+
+<dt><code><![CDATA[<in-table>]]></code></dt>
+<dd><p>Names the input table.  May be "-" to specify standard input
+    (in which case <code>-stream</code> is implicit).
+    </p></dd>
+
+</dl>
+</p>
+</subsubsubsect>
+
+<subsubsubsect>
+<subhead><title>Filter Specifiers</title></subhead>
+
+<p>The filter specifiers each specify a processing step which 
+is performed on a table, transforming an input table to an output one.
+You can have any combination of them, and they are used in the order
+that they are given on the command line.  They are like filter-type
+commands in a Unix pipeline.  Some of them have additional 
+optional or mandatory arguments.
+</p>
+
+<p>
+<dl>
+<dt><code><![CDATA[-select <expr>]]></code></dt>
+<dd><p>Include in the output table only rows for which the given expression
+    <code>&lt;expr&gt;</code> evaluates to true.  
+    The syntax is like in TOPCAT,
+    as described in
+    <webref url="http://www.starlink.ac.uk/topcat/sun253/jel.html"
+            >SUN/253</webref>.
+    Columns can be addressed by name (if the name is syntactically a java
+    identifier) case-independently, or as <code>$n</code>, 
+    where n is the column
+    index.  <code>$1</code> is the first column.  
+    <code>$0</code> is the row index (starting at 1).
+    </p></dd>
+
+<dt><code><![CDATA[-sort [-down] [-nullsfirst] <colid-list>]]></code></dt>
+<dd><p>Sorts the table according to the columns named in
+    <code>&lt;colid-list&gt;</code>.  <code>&lt;colid-list&gt;</code>
+    is a space-separated list of column identifiers
+    (names, $identifiers or numbers, where 1 is the first column).
+    One or more columns may be specified: sorting is done on the
+    values in the first-specified field, but if they are equal the
+    tie is resolved by looking at the second-specified field, and so on.
+    If the <code>-down</code> flag is used, 
+    the sort order is descending instead
+    of ascending.  If the <code>-nullsfirst</code> flag is used, blank 
+    entries are considered to come at the start of the collation sequence
+    instead of the end.
+    </p></dd>
+
+<dt><code><![CDATA[-sortexpr <expr>]]></code></dt>
+<dd><p>Sorts the table according to the value of an algebraic expression.
+    </p></dd>
+
+<dt><code><![CDATA[-every <step>]]></code></dt>
+<dd><p>Include only every <code>&lt;step&gt;</code>'th row, 
+    starting with the first row.
+    </p></dd>
+
+<dt><code><![CDATA[-head <nrows>]]></code></dt>
+<dd><p>Include only the first <code>&lt;nrows&gt;</code> rows of the table.
+    </p></dd>
+
+<dt><code><![CDATA[-tail <nrows>]]></code></dt>
+<dd><p>Include only the last <code>&lt;nrows&gt;</code> rows of the table.
+    </p></dd>
+
+<dt><code><![CDATA[-addcol [-after <col-id> | -before <col-id>] 
+                           <col-name> <expr>]]></code></dt>
+<dd><p>Add a new column called <code>&lt;col-name&gt;</code>
+    defined by the algebraic expression
+    <code>&lt;expr&gt;</code>.  
+    Expression syntax is as for the <code>-select</code> flag.  By default
+    the new row appears after the last row of the table, but you
+    can position it using either the <code>-after</code> or 
+    <code>-before</code> flags.  In either
+    case, identify a column using its name (if it is syntactically
+    a java identifier), or its number (the first column is 1), or
+    its $identifier (<code>$1</code> is the first column).
+    </p></dd>
+
+<dt><code><![CDATA[-keepcols <colid-list>]]></code></dt>
+<dd><p>Output table consists of only those columns named in 
+    <code>&lt;colid-list&gt;</code>, in that order.  
+    <code>&lt;colid-list&gt;</code> is space-separated.  Column identifier
+    syntax is as for <code>-addcol</code> flag.
+    </p></dd>
+
+<dt><code><![CDATA[-delcols <colid-list>]]></code></dt>
+<dd><p>Delete named columns.  
+    <code>&lt;colid-list&gt;</code> is as for <code>-keepcols</code> flag.
+    </p></dd>
+
+<dt><code>-explode</code></dt>
+<dd><p>Turns any column which is an N-element array into N scalar columns.
+    </p></dd>
+
+<dt><code>-cache</code></dt>
+<dd><p>Stores in memory or on disk a temporary copy of the table at this
+    point in the pipeline.  This can provide improvements in efficiency
+    if there is an expensive step upstream and a step which requires
+    more than one read of the data downstream.
+    </p></dd>
+
+<dt><code>-random</code></dt>
+<dd><p>Only useful for debugging.
+    </p></dd>
+
+<dt><code>-sequential</code></dt>
+<dd><p>Only useful for debugging.
+    </p></dd>
+
+</dl>
+</p>
+
+
+</subsubsubsect>
+
+<subsubsubsect>
+<subhead><title>Mode Specifier</title></subhead>
+
+<p>The mode specifier determines what happens to the processed table
+when it reaches the output end of the pipeline.  Only one of the following
+should be specified:
+<dl>
+
+<dt><code><![CDATA[-write [-ofmt <out-format>] [-o <out-table>] ]]></code></dt>
+<dd><p>A new table is written.  If the <code>-o</code> flag is specified, 
+    it's written
+    to the named file, otherwise it's streamed to standard output.
+    The output format is named using the <code>-ofmt</code> flag;
+    if not supplied,
+    an attempt is made to guess the format from the destination name.
+    If neither <code>-o</code> nor <code>-ofmt</code> is specified, 
+    it's written in formatted text format to standard output
+    (equivalent to <code>-o - -ofmt text</code>).
+    </p></dd>
+
+<dt><code><![CDATA[-tosql <jdbc-url> [-user <username>]
+                                     [-password <password>] ]]></code></dt>
+<dd><p>A new table is written to an SQL database.  You need the appropriate
+     JDBC drivers and <code>-Djdbc.drivers</code> set as usual.
+     You can specify your SQL connection username and password or not -
+     you will be prompted on the terminal if they are required.
+     </p></dd>
+
+<dt><code>-stats</code></dt>
+<dd><p>Calculates and displays statistics 
+    (mean, standard deviation, minimum, maximum
+    and number of good columns) for each column in the input table.
+    </p></dd>
+
+<dt><code>-meta</code></dt>
+<dd><p>Prints to standard output the table metadata: parameters and
+    column names.
+    </p></dd>
+
+<dt><code>-count</code></dt>
+<dd><p>Counts the number of rows and columns and writes the answers to
+    standard output.
+    </p></dd>
+
+</dl>
+</p>
+
+<p>If no mode specifier is given, <code>-write</code> is assumed.
+</p>
+
+</subsubsubsect>
+
+</subsubsect>
+
+<subsubsect>
+<subhead><title>Examples</title></subhead>
+
+<p>
+<dl>
+<dt><verbatim>
+tpipe -head 5 -write cat.fits
+</verbatim></dt>
+<dd><p>Outputs the first 5 rows of cat.fits to standard output in
+    human readable form.
+    </p></dd>
+
+<dt><verbatim>
+tpipe -ifmt csv xxx.csv -keepcols "index ra dec" -write -ofmt fits xxx.fits
+</verbatim></dt>
+<dd><p>Copies a comma-separated value file to a FITS file discarding
+    all columns except INDEX, RA and DEC.
+    </p></dd>
+
+<dt><verbatim><![CDATA[
+cat tab1.vot | tpipe - -addcol IV_SUM "(IMAG+VMAG)" \
+                       -addcol IV_DIFF "(IMAG-VMAG)" \
+                       -delcols "IMAG VMAG" \
+                       -write - >tab2.vot
+]]></verbatim></dt>
+<dd><p>Replaces two columns by their sum and difference in a VOTable.
+    </p></dd>
+
+<dt><verbatim>
+tpipe 2dfgrs_ngp.fits -keepcols "SEQNUM AREA ECCENT" -sort -down AREA -head 20
+</verbatim></dt>
+<dd><p>Displays selected columns for the 20 rows with largest values in
+the AREA column of a FITS table.
+</p></dd>
+
+<dt><verbatim>
+tpipe t.fits -meta
+</verbatim></dt>
+<dd><p>Outputs column and table metadata about t.fits.
+    </p></dd>
+
+<dt><verbatim>
+tpipe survey.fits -select "skyDistance(hmsToRadians(RA),dmsToRadians(DEC), \
+                                       0.6457,-0.1190) &lt; 5 * ARC_MINUTE" \
+                  -count
+</verbatim></dt>
+<dd><p>Counts the number of rows within a given cone of sky in a FITS table.
+    </p></dd>
+
+<dt><verbatim><![CDATA[
+tpipe -ifmt ascii survey.txt -select "OBJTYPE == 3 && Z > 0.15" \
+                             -keepcols "IMAG JMAG KMAG" \
+                             -stats
+]]></verbatim></dt>
+<dd><p>Calculate statistics on the I, J and K magnitudes of selected
+objects from a catalogue.
+    </p></dd>
+
+<dt><verbatim>
+tpipe -explode x.fits -tosql jdbc:mysql://localhost/astro1#TABLEX
+</verbatim></dt>
+<dd><p>Writes a FITS table to an SQL table, converting any array columns
+to scalar ones.
+    </p></dd>
+
+<dt><verbatim>
+tpipe USNOB.FITS -every 1000000 -stats
+</verbatim></dt>
+<dd><p>Calculates statistics on a selection of the rows in a catalogue.
+In this example, every millionth row is sampled.
+</p></dd>
+
+</dl>
+</p>
+
+</subsubsect>
+
+</subsect>
+
 
 </sect>
 
@@ -4001,8 +4357,20 @@ functions:
 </p></dd>
 
 
-<dt>Version 2.2 (15 March 2005)</dt>
-<dd><p>There have been changes to some of the main interfaces:
+<dt>Version 2.2 (17 March 2005)</dt>
+<dd><p>New tool:
+    <dl>
+      <dt><code>tpipe</code> command introduced</dt>
+      <dd><p>The <code>tpipe</code> command has been tentatively introduced
+          at this release (<ref id="tpipe"/>).
+          This useful command-line tool is experimental and may undergo
+          major changes or be moved to a separate package altogether
+          in future releases.
+          </p></dd>
+    </dl>
+    </p>
+
+    <p>There have been changes to some of the main interfaces:
     <dl>
 
       <dt>RowSequence hasNext withdrawn</dt>
