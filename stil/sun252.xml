@@ -18,7 +18,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.19 2004/10/19 11:23:34 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.20 2004/10/21 10:17:59 mbt Exp $</px></version></history>
 <docdate>October 2004</docdate>
 
 <contactlist>
@@ -909,9 +909,9 @@ how values are specified, it won't always succeed.
        <code>Boolean</code>,
        <code>Short</code>
        <code>Integer</code>,
+       <code>Long</code>,
        <code>Float</code>,
        <code>Double</code>,
-       <code>Long</code>,
        <code>String</code>
     </li>
 <li>Empty lines are ignored</li>
