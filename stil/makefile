@@ -41,7 +41,7 @@ $(TEST_JAR): $(TEST_JSRC) stil.jar
 	jar cf $@ -C tmp .
 	rm -rf tmp
 
-BUILT_FILES = sun252.zip javadocs.zip stil_docs.zip stil.jar stil_src.zip \
+BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_src.zip \
               sun252.html index.html
 
 
@@ -50,8 +50,8 @@ build: $(BUILT_FILES) $(IMAGES)
 
 install: build
 	rm -rf $(INSTALL_DIR)/*
-	cp stil_docs.zip stil.jar stil_src.zip $(INSTALL_DIR)
-	cd $(INSTALL_DIR); jar xf stil_docs.zip
+	cp stil_doc.zip stil.jar stil_src.zip $(INSTALL_DIR)
+	cd $(INSTALL_DIR); jar xf stil_doc.zip
 
 test_local: build $(TEST_JAR)
 	xmllint -noout toHTML.xslt
@@ -106,7 +106,7 @@ stil_src:
              -exec rm '{}' ';'
 
 stil_src.zip: stil_src
-	( cd stil_src; jar cMf - . ) > $@
+	( cd stil_src; jar cM . ) > $@
 
 stil.jar:
 	rm -rf tmp
@@ -159,7 +159,7 @@ javadocs: stil.jar stil_src
 javadocs.zip: javadocs
 	jar cMf $@ javadocs
 
-stil_docs.zip: index.html javadocs sun252 sun252.html sun252.xml $(IMAGES)
+stil_doc.zip: index.html javadocs sun252 sun252.html sun252.xml $(IMAGES)
 	jar cMf $@ index.html javadocs sun252 sun252.html sun252.xml $(IMAGES)
            
 $(CODE_TEST).java: toJava.xslt sun252.xml $(ENTITIES)
@@ -168,5 +168,7 @@ $(CODE_TEST).java: toJava.xslt sun252.xml $(ENTITIES)
                  toJava.xslt sun252.xml
 
 tablecopy.out: stil.jar
-	java -classpath stil.jar uk.ac.starlink.table.TableCopy -help >$@
+	echo "<![CDATA[" >$@
+	java -classpath stil.jar uk.ac.starlink.table.TableCopy -help >>$@
+	echo "]]>" >>$@
 
