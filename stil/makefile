@@ -71,7 +71,7 @@ test: build toHTML.xslt toHTML1.xslt xhtml.xslt docs.dtd $(TEST_JAR)
 	xmllint -noout xhtml.xslt
 	xmllint -noout toJava.xslt
 	xmllint -noout stil.xhtml
-	xmllint -noout -valid sun252.xml
+	xmllint -noout -valid -noent sun252.xml
 
 test_links: toHTML1.xslt xhtml.xslt $(TEST_JAR)
 	java -classpath $(TEST_JAR) LinkChecker xhtml.xslt stil.xhtml 
