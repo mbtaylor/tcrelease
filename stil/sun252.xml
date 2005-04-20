@@ -20,7 +20,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.41 2005/03/24 16:33:32 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.42 2005/04/20 12:40:34 mbt Exp $</px></version></history>
 <docdate>March 2005</docdate>
 
 <contactlist>
@@ -118,7 +118,7 @@ programmatically or at run-time.
 <px>The VOTable handling in particular is provided by classes
 which perform efficient XML parsing and can read and 
 write VOTables in any of the defined formats (TABLEDATA, BINARY or FITS);
-at time of writing it is believed to be the only library to offer this.
+at time of writing it is believed to be the only Java library to offer this.
 It may be used on its own for VOTable I/O without much reference to
 the format-independent parts of the library.
 </px>
@@ -4470,7 +4470,15 @@ functions:
 <dt>Version 2.3</dt>
 <dd><p><ul>
     <li>New streaming convenience method introduced on StarTableFactory.</li>
+    <li>New AXIS StarTable&lt;-&gt;VOTable serializer/deserializers in
+        <code>uk.ac.starlink.votable.soap</code> package.</li>
+    <li>New <code>TableContentHandler</code> class provides table-aware
+        SAX processing of VOTable document streams.</li>
+    <li>Fixed PostgreSQL bug - can now write String columns correctly.</li>
+    <li>Now overwrites existing tables when attempting to write tables
+        to SQL database if a table of the same name already exists.</li>
     </ul></p></dd>
+
 
 </dl>
 </p>
