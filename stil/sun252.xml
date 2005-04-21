@@ -20,7 +20,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.42 2005/04/20 12:40:34 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.43 2005/04/21 09:39:16 mbt Exp $</px></version></history>
 <docdate>March 2005</docdate>
 
 <contactlist>
@@ -54,9 +54,12 @@ import java.util.Arrays;
 import java.net.URL;
 import javax.swing.JComponent;
 import javax.swing.TransferHandler;
+import javax.xml.parsers.SAXParserFactory;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
+import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
+import org.xml.sax.XMLReader;
 import uk.ac.starlink.fits.FitsTableBuilder;
 import uk.ac.starlink.table.AbstractStarTable;
 import uk.ac.starlink.table.ArrayColumn;
@@ -84,7 +87,9 @@ import uk.ac.starlink.table.gui.TableSaveChooser;
 import uk.ac.starlink.util.DataSource;
 import uk.ac.starlink.util.FileDataSource;
 import uk.ac.starlink.votable.DataFormat;
+import uk.ac.starlink.votable.TableContentHandler;
 import uk.ac.starlink.votable.TableElement;
+import uk.ac.starlink.votable.TableHandler;
 import uk.ac.starlink.votable.VOElement;
 import uk.ac.starlink.votable.VOElementFactory;
 import uk.ac.starlink.votable.VOSerializer;
@@ -119,7 +124,8 @@ programmatically or at run-time.
 which perform efficient XML parsing and can read and 
 write VOTables in any of the defined formats (TABLEDATA, BINARY or FITS);
 at time of writing it is believed to be the only Java library to offer this.
-It may be used on its own for VOTable I/O without much reference to
+It supports table-aware SAX- or DOM-mode processing and
+may be used on its own for VOTable I/O without much reference to
 the format-independent parts of the library.
 </px>
 
@@ -436,7 +442,7 @@ will be thrown.
 <subhead><title>Adapting Sequential to Random Access</title></subhead>
 
 <p>What do you do if you have a sequential-only table and you
-need to do random access on it?
+need to perform random access on it?
 The <javadoc class="uk.ac.starlink.table.Tables" 
              member="randomTable(uk.ac.starlink.table.StarTable)"
              codetext="Tables.randomTable"/>
@@ -450,6 +456,9 @@ It effectively does this by taking out a <code>RowSequence</code> and
 reading all the data sequentially into some kind of (memory- or disk-based) 
 data structure which can provide random access, returning a new 
 StarTable object based on that data structure.
+Exactly what kind of data structure is used for caching the data 
+for later use is determined by the <code>StoragePolicy</code>
+currently in effect - this is described in <ref id="storagePolicy"/>.
 </p>
 
 <p>Clearly, this might be an expensive process.  For this reason
@@ -462,42 +471,6 @@ to require random-access tables
 The alternative practice of utility methods converting argument tables 
 to random-access when they are called might result in this 
 expensive process happening multiple times.
-</p>
-
-<p>Exactly what kind of random-access structure
-<code>Tables.randomTable</code> uses to store the data 
-(the two basic alternatives are in memory or on disk) is determined 
-by the default 
-<javadoc class="uk.ac.starlink.table.StoragePolicy"
-         codetext="uk.ac.starlink.table.StoragePolicy"/>;
-this can be set from outside the program by defining the 
-<code>startable.storage</code> system property, as explained in
-<ref id="property.storage"/>.
-If you know you want to store the data in a particular way however,
-you can use one of the predefined storage policy instances.
-Here is how you can randomise a table by stashing its data in a
-temporary disk file:
-<blockcode>
-<hidden>void dummy6( StarTable table ) throws IOException {</hidden>
-    table = StoragePolicy.PREFER_DISK.randomTable( table );
-<hidden>}</hidden>
-</blockcode>
-You might want to do this if you know that its data size is likely to exceed 
-available RAM.  Note however that writing temporary disk files may
-be disabled in certain security contexts (e.g. running as an applet
-or an unsigned WebStart application).
-</p>
-
-<p>Table input handlers use <code>StoragePolicy</code> objects too
-if they need to cache bulk data from a table.  These are passed
-to their
-<javadoc class="uk.ac.starlink.table.TableBuilder"
-         member="makeStarTable(uk.ac.starlink.util.DataSource,
-                               boolean,
-                               uk.ac.starlink.table.StoragePolicy)"/>
-directly or by a <code>StarTableFactory</code>.
-If you don't set a policy directly on the factory, this too will use
-the default one.
 </p>
 
 </subsubsect>
@@ -636,9 +609,24 @@ handlers; refer to the javadocs for the relevant classes.
 </subsect>
 
 <subsect id="genericInput">
-<subhead><title>Generic Table Input</title></subhead>
+<subhead><title>Generic Table Resource Input</title></subhead>
 
-<p>Obtaining a table from a generic-format external source is done using a 
+<p>This section describes the usual way of reading a table from
+an external resource such as a file, URL, 
+<javadoc class="uk.ac.starlink.util.DataSource"/> etc, and
+converting it into a <code>StarTable</code> object whose data
+and metadata you can examine as described in 
+<ref id="starTable"/>.  These resources have in common that the
+data from them can be read more than once; this is necessary in
+general since depending on the data format and intended use 
+it may require more than one pass to provide the table data.
+Reading a table in this way may or may not require local resources
+such as memory or disk, depending on how the handler works -
+see <ref id="storagePolicy"/> for information on how to influence
+such resource usage.
+</p>
+
+<p>The main class used to read a table in this way is
 <javadoc class="uk.ac.starlink.table.StarTableFactory"/>.
 The job of this class is to keep track of which input handlers are
 registered and to use one of them to read data from an input stream and
@@ -650,10 +638,11 @@ into a StarTable, and away you go.
 If no StarTable can be created (for instance because the file named doesn't
 exist, or because it is not in any of the supported formats)
 then some sort of 
-<code>IOException</code>/<javadoc 
-                          class="uk.ac.starlink.table.TableFormatException"/>
+<code>IOException</code> or
+<javadoc class="uk.ac.starlink.table.TableFormatException"/>
 will be thrown.
-Note that if the target stream is compressed in one of the supported 
+Note that if the byte stream from the target resource 
+is compressed in one of the supported 
 formats (gzip, bzip2, Unix compress) it will be
 uncompressed automatically
 (the work for this is done by the 
@@ -671,19 +660,19 @@ is that the factory hands the stream to each of the handlers in its
 in turn, and the first one that recognises the format (usually based on
 looking at the first few bytes) attempts to make a table from it.
 The filename is not used in any way to guess the format.
-This works well for formats such as FITS and VOTable that can be 
-easily recognised, but less well for text-based formats such as
-comma-separated values.
-You can access and modify the default handler list using the 
-<javadoc class="uk.ac.starlink.table.StarTableFactory"
-         member="getDefaultBuilders()"/> method.
 In this mode, you only need to specify the table location, like this:
 <blockcode>
     public StarTable loadTable( File file ) throws IOException {
         return new StarTableFactory().makeStarTable( file.toString() );
     }
 </blockcode>
-Currently, only FITS and VOTable formats are auto-detected.
+This mode is available for formats such as FITS and VOTable that can
+be easily recognised, but not for text-based formats such as 
+comma-separated values.  You can access and modify the list of 
+auto-detecting handlers using the 
+<javadoc class="uk.ac.starlink.table.StarTableFactory"
+         member="getDefaultBuilders()"/> method.
+By default it contains only the FITS and VOTable handlers.
 </p>
 
 <p>In named format mode, you have to specify the name of the format as
@@ -705,10 +694,25 @@ Table construction in named format mode might look like this:
 </blockcode>
 </p>
 
+<p>If the table format is known at build time, you can alternatively use the
+<code>makeStarTable</code> method of the appropriate format-specific
+<javadoc class="uk.ac.starlink.table.TableBuilder"/>.
+For instance you could replace the above example with this:
+<blockcode>
+<hidden>StarTable dummy6(File file) throws IOException{</hidden>
+        return new FitsTableBuilder()
+              .makeStarTable( DataSource.makeDataSource( file.toString() ),
+                              false, StoragePolicy.getDefaultPolicy() );
+<hidden>}</hidden>
+</blockcode>
+This slightly more obscure method offers more configurability but has
+much the same effect; it may be slightly more efficient and may offer
+somewhat more definite error messages in case of failure.
+The various supplied <code>TableBuilder</code>s (format-specific 
+input handlres) are listed in <ref id="tableBuilders"/>.
+</p>
+
 <p>The javadocs detail variations on these calls.
-If you need to influence how bulk data might be cached, you can set
-the factory's <javadoc class="uk.ac.starlink.table.StoragePolicy"/>
-(see <ref id="randomTable"/>).  
 If you want to ensure that the table
 you get provides random access (see <ref id="tableData"/>),
 you should do something like this:
@@ -729,17 +733,87 @@ method.
 factory that random tables were wanted - now it is enforced.)
 </p>
 
-<p>In some cases it is possible to read a table from a stream using the
+</subsect>
+
+<subsect id="genericStreamInput">
+<subhead><title>Generic Table Streamed Input</title></subhead>
+
+<p>As noted in the previous section, in general to make a 
+<code>StarTable</code> you need to supply the location of a resource
+which can supply the table data stream more than once, since it may be
+necessary to make multiple passes.  In some cases however, depending
+on the format-specific handler being used, it is possible to read
+a table from a non-rewindable stream such as <code>System.in</code>.
+In particular both the FITS and VOTable input handlers permit this.
+</p>
+
+<p>The most straightforward way of doing this is to use the
+<code>StarTableFactory</code>'s 
 <javadoc class="uk.ac.starlink.table.StarTableFactory"
          member="makeStarTable(java.io.InputStream,
-                               uk.ac.starlink.table.TableBuilder)"/> method.
-However, some of the input handlers require more than one pass through
-the data, so can't do this.  
-If successful, the storage used to cache the streamed table's data will be 
-determined by the factory's 
-<javadoc class="uk.ac.starlink.table.StorageFactory"/>.
-For streamed tables, automatic format detection cannot be used, 
-so a non-default handler must be specified.
+                               uk.ac.starlink.table.TableBuilder)"
+         codetext="makeStarTable(InputStream,TableBuilder)"/> method.
+The following snippet reads a FITS table from standard input:
+<blockcode><hidden>public StarTable readTableFromInput( InputStream in )
+                   throws IOException {</hidden>
+    return new StarTableFactory().makeStarTable( System.in, new FitsTableBuilder() );
+<hidden>}</hidden>
+</blockcode>
+caching the table data as determined by the default storage policy
+(see <ref id="storagePolicy"/>).
+</p>
+
+<p>It is possible to exercise more flexibility however if you 
+don't need a stored <code>StarTable</code> object as the result of
+the read.  If you just want to examine the table data as it comes
+through the stream rather than to store it for later use, you can
+implement a <javadoc class="uk.ac.starlink.table.TableSink"/> object
+which will be messaged with the input table's metadata and data as
+they are encountered, and pass it to the 
+<javadoc class="uk.ac.starlink.table.TableBuilder"
+         member="streamStarTable(java.io.InputStream,
+                                 uk.ac.starlink.table.TableSink,
+                                 java.lang.String)"/>
+method of a suitable <code>TableBuilder</code>.  
+This of course is cheaper on resources than
+storing the data.  The following code prints the name of the 
+first column and the average of its values (assumed numerical):
+<blockcode>
+    // Set up a class to handle table processing callback events.
+    class ColumnReader implements TableSink {
+
+        private long count;    // number of rows so far
+        private double sum;    // running total of values from first column
+
+        // Handle metadata by printing out the first column name.
+        public void acceptMetadata( StarTable meta ) {
+            String title = meta.getColumnInfo( 0 ).getName();
+            System.out.println( "Title: " + title );
+        }
+
+        // Handle a row by updating running totals.
+        public void acceptRow( Object[] row ) {
+            sum += ((Number) row[ 0 ]).doubleValue();
+            count++;
+        }
+
+        // At end-of-table event calculate and print the average.
+        public void endRows() {
+            double average = sum / count;
+            System.out.println( "Average: " + average );
+        }
+    };
+
+    // Streams the named file to the sink we have defined, getting the data
+    // from the first TABLE element in the file.
+    public void summarizeFirstColumn( InputStream in ) throws IOException {
+        ColumnReader reader = new ColumnReader();
+        new VOTableBuilder().streamStarTable( in, reader, "0" );
+        in.close();
+    }
+</blockcode>
+Again, this only works with a table input handler which is capable
+of streamed input.
 </p>
 
 </subsect>
@@ -805,7 +879,7 @@ This can be done as follows:
 
 </subsect>
 
-<subsect>
+<subsect id="tableBuilders">
 <subhead><title>Supplied Input Handlers</title></subhead>
 
 <p>The table input handlers supplied with STIL are listed in
@@ -1474,6 +1548,199 @@ which would write a new table called "newtab" in the MySQL database
 </p>
 
 </subsubsect>
+
+</subsect>
+
+</sect>
+
+<sect id="storagePolicy">
+<subhead><title>Storage Policies</title></subhead> 
+
+<p>Sometimes STIL needs to store the data from a table for later use.
+This is necessary for instance when it creates a <code>StarTable</code> 
+object by reading a VOTable document: it parses the XML by reading
+through from start to finish, but must be able to supply the 
+cell data through the <code>StarTable</code>'s data access methods
+without doing another parse later.
+Another example is when converting a sequential-only access table to
+a random-access one (see the example below, and <ref id="randomTable"/>) - 
+the data must be stored somewhere they can be accessed in a 
+non-sequential way at a later date.
+</p>
+
+<p>The obvious thing to do is to store such data in object arrays
+or lists in memory.  However, if the tables get very large this is no longer
+appropriate because memory will fill up, and the application
+will fail with an <code>OutOfMemoryError</code>
+(Java's garbage collection based memory management means it 
+is not much good at using virtual memory).  
+So sometimes it would be better to store the data in a temporary disk file.
+There may be other decisions to make as well, for instance the location
+or format (perhaps row- or column-oriented) to use for 
+a temporary disk file.
+</p>
+
+<p>Since on the whole you don't want to worry about these choices
+when writing an application, STIL provides a way of dealing with them
+which is highly configurable, but behaves in a 'sensible' way if
+you don't take any special steps.  This is based around the
+<javadoc class="uk.ac.starlink.table.StoragePolicy"/> class.
+</p>
+
+<p>A <code>StoragePolicy</code> is a factory for 
+<javadoc class="uk.ac.starlink.table.RowStore"/> objects,
+and a <code>RowStore</code> is an object to which you can write 
+the metadata and data of a table once, and perform random access
+reads on it at a later date.
+Any of the STIL classes which need to do this sort of table data caching
+use a <code>StoragePolicy</code> object; they have policy get/set methods
+and usually constructors which take a <code>StoragePolicy</code> too.  
+Application code which needs to stash table data away should follow
+the same procedure.
+</p>
+
+<p>By way of example: the
+<javadoc class="uk.ac.starlink.table.Tables"
+         member="randomTable(uk.ac.starlink.table.StarTable)"/>
+method takes a (possibly non-random-access) table and returns a random-access
+one containing the same data.  Here is roughly how it does it:
+<blockcode>
+    static StarTable randomTable( StarTable seqTable, StoragePolicy policy )
+            throws IOException {
+
+        // Get a new row store object from the policy.
+        RowStore rowStore = policy.makeRowStore();
+
+        // Inform the row store about the table metadata - we do this by
+        // passing the table itself, but this could be a data-less StarTable
+        // object if the data were not available yet.
+        rowStore.acceptMetadata( seqTable );
+
+        // Loop over the rows in the input table, passing each one in turn
+        // to the row store.
+        RowSequence rowSeq = seqTable.getRowSequence();
+        while ( rowSeq.next() ) {
+            rowStore.acceptRow( rowSeq.getRow() );
+        }
+
+        // Inform the row store that there are no more rows to come.
+        rowStore.endRows();
+
+        // Extract and return a table from the row store.  This consists of
+        // the metadata and data we've written in there, but is guaranteed
+        // random access.
+        return rowStore.getStarTable();
+    }
+</blockcode>
+Most times you won't have to write this kind of code since the STIL
+classes will be doing it behind the scenes for you.
+</p>
+
+<subsect>
+<subhead><title>Available Policies</title></subhead>
+
+<p>The storage policies currently supplied as static members of
+the <javadoc class="uk.ac.starlink.table.StoragePolicy"/> class
+are as follows:
+<dl>
+
+<dt><javadoc class="uk.ac.starlink.table.StoragePolicy"
+             member="PREFER_MEMORY"/></dt>
+<dd><p>Stores table data in memory.  
+    Currently implemented using an <code>ArrayList</code> of 
+    <code>Object[]</code> arrays.
+    </p></dd>
+
+<dt><javadoc class="uk.ac.starlink.table.StoragePolicy"
+             member="PREFER_DISK"/></dt>
+<dd><p>Generally attempts to store data in a temporary disk file,
+    though in the case that this is impossible (e.g. SecurityException)
+    will fall back to memory-based storage.  May also use memory
+    for rather small tables.
+    The temporary disk file is written to the default temporary 
+    directory, and will be deleted when the RowStore is
+    garbage collected, or on normal termination of the JVM.
+    This is currently implemented using mapped file access and 
+    row-oriented storage of data.
+    </p></dd>
+
+<dt><javadoc class="uk.ac.starlink.table.StoragePolicy"
+             member="DISCARD"/></dt>
+<dd><p>Metadata is retained, but the rows are simply thrown away.
+    The table returned from the row store has a row count of zero.
+    </p></dd>
+
+</dl>
+</p>
+
+<p>A policy which uses column-oriented disk-based storage may be 
+forthcoming in the future; this would have different performance
+characteristics to the row-oriented one.
+</p>
+
+<p>You are quite at liberty to implement and use your own 
+<code>StoragePolicy</code> objects, possibly on top of existing ones.
+For instance you could implement one which stored only the first
+ten rows of any array.
+</p>
+
+</subsect>
+
+<subsect>
+<subhead><title>Default Policy</title></subhead>
+
+<p>Any time a storage policy is required and has not been 
+specified explicitly, STIL will get one by calling the static method 
+<verbatim>
+    StoragePolicy.getDefaultPolicy()
+</verbatim>
+(application code should follow the same procedure).
+You can modify the value returned by this method in two ways:
+you can use the <code>StoragePolicy.setStoragePolicy()</code> static
+method, or set the system property <code>startable.storage</code>
+(this string is available as the constant
+<javadoc class="uk.ac.starlink.table.StoragePolicy" member="PREF_PROPERTY"/>).
+</p>
+
+<p>The permissible values for <code>startable.storage</code> are currently
+as follows:
+<dl>
+
+<dt>memory</dt>
+<dd><p>Use the <code>PREFER_MEMORY</code> policy</p></dd>
+
+<dt>disk</dt>
+<dd><p>Use the <code>PREFER_DISK</code> policy</p></dd>
+
+<dt>discard</dt>
+<dd><p>Use the <code>DISCARD</code> policy</p></dd>
+
+</dl>
+Any other value is examined to see if it is the name of a loadable class
+which is a subclass of <code>StoragePolicy</code> and has a no-arg
+constructor.  If it is, an instance of this class is constructed 
+and installed as the default.
+</p>
+
+<p>This means that without any code modification you can alter how
+applications cache their table data by setting a system property
+at runtime.  
+The file <code>.starjava.properties</code> in the user's home directory
+is examined during static initialization of <code>StoragePolicy</code>
+for property assignments, so adding the line
+<verbatim>
+    startable.storage=disk
+</verbatim>
+in that file will have the same effect as specifying
+<verbatim>
+    -Dstartable.storage=disk
+</verbatim>
+on the java command line.
+</p>
+
+<p>If it has not been set otherwise, the 'default' default storage policy is
+<javadoc class="uk.ac.starlink.table.StoragePolicy" member="PREFER_MEMORY"/>.
+</p>
 
 </subsect>
 
@@ -2595,22 +2862,35 @@ In the case of writing, you can choose which format is used.
 <subhead><title>Reading VOTables</title></subhead>
 
 <p>STIL offers a number of options for reading a VOTable document,
-described in the following sections.  Which you should use depends on
-your requirements.
+described in the following sections. 
+If you just want to read a single table which is stored in a VOTable document, 
+obtaining the result as a <ref id="starTable">StarTable</ref>,
+the most convenient way is to use the VOTable handler's versions
+of the STIL generic table reading methods, 
+as described in <ref id="voSingle"/>.  
+If you need access to the
+structure of the VOTable document however, you can use the DOM or
+SAX-like facilites described in the sections <ref id="votableDom"/> and
+<ref id="votableSax"/> below.
 </p>
 
 <subsubsect id="voSingle">
-<subhead><title>Read a single VOTable from a file</title></subhead>
+<subhead><title>Read a Single Table</title></subhead>
 
 <p>The simplest way to read a VOTable is to use 
-the generic table reading method described
-in <ref id="genericInput"/>, in which you just submit the URL or
-filename of a document to a 
+the generic table reading method described in <ref id="genericInput"/> 
+(or <ref id="genericStreamInput"/> for streaming)
+in which you just submit the location of a document to a 
 <javadoc class="uk.ac.starlink.table.StarTableFactory"/>,
 and get back a <javadoc class="uk.ac.starlink.table.StarTable"/> object.  
 If you're after one of several TABLE elements in a document,
 you can specify this by giving its number as the URL's
-fragment ID (the bit after the '#' sign).
+fragment ID (the bit after the '#' sign, or the third argument of
+<javadoc class="uk.ac.starlink.votable.VOTableBuilder"
+         member="streamStarTable(java.io.InputStream,
+                                 uk.ac.starlink.table.TableSink,
+                                 java.lang.String)"/>
+for streaming).
 </p>
 
 <p>The following code would give you <code>StarTable</code>s
@@ -2622,10 +2902,27 @@ read from the first and fourth TABLE elements in the file "tabledoc.xml":
     StarTable tableB = factory.makeStarTable( "tabledoc.xml#3", "votable" );
 <hidden>}</hidden>
 </blockcode>
+or equivalently
+<blockcode>
+<hidden>void dummy4a() throws IOException {</hidden>
+    VOTableBuilder votBuilder = new VOTableBuilder();
+    boolean wantRandom = false;
+    StoragePolicy policy = StoragePolicy.getDefaultPolicy();
+    StarTable tableA =
+        votBuilder.makeStarTable( DataSource.makeDataSource( "tabledoc.xml" ),
+                                  wantRandom, policy );
+    StarTable tableB =
+        votBuilder.makeStarTable( DataSource.makeDataSource( "tabledoc.xml#3" ),
+                                  wantRandom, policy );
+<hidden>}</hidden>
+</blockcode>
+Note this will perform two separate parses of the document,
+one for each table built.
 </p>
 
 <p>All the data and metadata from the TABLE in the 
-VOTable document are available from the resulting <code>StarTable</code> object,
+VOTable document are available from the resulting 
+<code>StarTable</code> objects,
 as table parameters, <javadoc class="uk.ac.starlink.table.ColumnInfo"/>s
 or the data themselves.
 If you are just trying to extract the data and metadata from a 
@@ -2633,24 +2930,20 @@ single TABLE element somewhere in a VOTable document, this
 procedure is probably all you need.
 </p>
 
-<p>The parameters 
-of the table which is obtained are taken from PARAM and INFO elements.
-PARAMs or INFOs in the TABLE element itself or in its RESOURCE parent
-are considererd to apply to the table.
-The values of these can be obtained using the 
-<javadoc class="uk.ac.starlink.table.StarTable" member="getParameters()"/>
-method.
-</p>
 
 </subsubsect>
 
 <subsubsect id="votableDom">
-<subhead><title>Read VOTable document structure</title></subhead>
+<subhead><title>Table-Aware DOM Processing</title></subhead>
 
-<p>If you are interested in the structure of the VOTable document
+<p>VOTable documents consist of a hierarchy of RESOURCE, DEFINITIONS, 
+COOSYS, TABLE elements and so on.  The methods described in the 
+previous subsection effectively approximate this as a flat list of
+TABLE elements.
+If you are interested in the structure of the VOTable document
 in more detail than the table items that can be extracted from it,
-you will need to obtain a hierarchical structure based on the XML.
-The standard way of doing this for any XML document in Java is to
+you will need to examine it in a different way, based on the XML.
+The usual way of doing this for an XML document in Java is to
 obtain a DOM (Document Object Model) based on the XML - 
 this is an API defined by the 
 <webref url="http://www.w3.org/TR/DOM-Level-2-Core/">W3C</webref> 
@@ -2703,7 +2996,7 @@ standard one (it implements the DOM API) but has some special features.
 <li>Full ID/ref cross-referencing is supported for elements which have
     ID attributes in the VOTable specification - this is required
     so that for instance FIELDref elements can access their FIELDs,
-    and TABLE elements can define their structure, by reference to
+    and TABLE elements can define their structure by reference to
     previously defined ones.
     If you need to locate cross-references by hand you can use the
     <javadoc class="org.w3c.dom.Document"
@@ -2738,8 +3031,7 @@ it gets to the bulk data-bearing elements it interprets their data
 on the fly and stores it in a
 form which can be accessed efficiently later
 rather than inserting the elements into the DOM.
-SAX (Simple API for XML, defined in the 
-<javadoc class="org.xml.sax." docset="&coredocs;"/> package)
+SAX (Simple API for XML)
 is an event driven processing model which, unlike DOM,
 does not imply memory usage that scales with the size of the document.
 In this way any but the weirdest VOTable documents
@@ -2752,15 +3044,8 @@ Of course in order to be accessed later,
 the data extracted from a stream of TR elements or from 
 the inline content of a STREAM element has to get stored somewhere.
 Where it gets put is determined by the 
-<javadoc class="uk.ac.starlink.table.StoragePolicy"/>
-in effect for the <code>VOElementFactory</code>.
-You would normally set this to 
-<javadoc class="uk.ac.starlink.table.StoragePolicy" member="PREFER_MEMORY"/>
-or <javadoc class="uk.ac.starlink.table.StoragePolicy" member="PREFER_DISK"/>
-to cache the data in memory or a temporary file, but you can set it
-to <javadoc class="uk.ac.starlink.table.StoragePolicy" member="DISCARD"/>
-if you're only interested in the document structure and don't want
-the data at all.
+<code>VOElementFactory</code>'s <code>StoragePolicy</code>
+(see <ref id="storagePolicy"/>).
 </p>
 
 <p>If for some reason you want to work with a full DOM containing
@@ -2780,8 +3065,8 @@ in the tree
 and turn it into a <javadoc class="uk.ac.starlink.table.StarTable"/>
 using the <javadoc class="uk.ac.starlink.votable.VOStarTable"/>
 adapter class.
-You can interrogate the resulting object for its data and metadata as 
-described in <ref id="starTable"/>.
+You can interrogate the resulting object for its data and metadata 
+in the usual way as described in <ref id="starTable"/>.
 This <code>StarTable</code> may or may not provide random access
 (<javadoc class="uk.ac.starlink.table.StarTable" member="isRandom()"/>
 may or may not return true), according to how the data were obtained.
@@ -2803,7 +3088,7 @@ documentation for details.
 </p>
 
 <p>One point to note about <code>VOElementFactory</code>'s parsing is that
-it is not normally restricted to elements named in the VOTable
+it is not restricted to elements named in the VOTable
 standard, so a document which does not conform to the standard can
 still be processed as a VOTable if parts of it contain VOTable-like
 structures.
@@ -2860,71 +3145,99 @@ The current approach is more powerful and in some cases less fiddly to use.
 
 </subsubsect>
 
-<subsubsect>
-<subhead><title>Streamed access</title></subhead>
+<subsubsect id="votableSax">
+<subhead><title>Table-Aware SAX Processing</title></subhead>
 
-<p>If you only need one-shot access to the data in a single TABLE element,
-you can use instead the 
-<javadoc class="uk.ac.starlink.votable.VOTableBuilder" 
-         member="streamStarTable(java.io.InputStream,
-                                 uk.ac.starlink.table.TableSink,
-                                 java.lang.String)"/> 
-method of <code>VOTableBuilder</code>, which effectively turns a 
-stream of bytes containing a VOTable document into a stream of 
-events representing a table's metadata and data.  You define how these events
-are processed by writing an implementation of the 
-<javadoc class='uk.ac.starlink.table.TableSink'/> interface.
-The data are obtained using SAX parsing and not stored, 
-so it should be fast and have a very small memory footprint.
-Since it bails out as soon as it has transmitted the table it's after,
-it may even be able to pull table data out of a stream which is not valid XML.
+<p>SAX (Simple API for XML) is an event-based model for processing XML streams,
+defined in the <javadoc class="org.xml.sax." docset="&coredocs;"/> package.
+While generally a bit more effort to use than DOM, it provides
+more flexibility and possibilities for efficiency,
+since you can decide what to do with each element rather than 
+always store it in memory.  Although a DOM built using the 
+mechanism described in <ref id="votableDom">the previous section</ref>
+will usually itself be pretty small, it will normally have to store 
+table data somewhere in memory or on disk, so if you don't need, 
+and wish to avoid, this overhead, you'd better use event-based processing
+directly.  This section describes how to do that.
 </p>
 
-<p>The following code streams a table and prints out the name of 
-the first column and the average of its values (assumed numerical):
-<blockcode>
-    // Set up a class to handle table processing callback events.
-    class ColumnReader implements TableSink {
+<p>The basic tool to use for VOTable-aware SAX-based processing is a 
+<javadoc class="uk.ac.starlink.votable.TableContentHandler"/>,
+which is a SAX <javadoc class="org.xml.sax.ContentHandler"
+                        docset="&coredocs;"/> implementation
+that monitors all the SAX events and when it comes across a 
+TABLE element containing DATA
+it passes SAX-like messages to a user-supplied 
+<javadoc class="uk.ac.starlink.votable.TableHandler"/> which can do
+what it likes with them.
+<code>TableHandler</code> is a callback interface for dealing with
+table metadata and data events defined by STIL in the spirit of the
+existing SAX callback interfaces such as <code>ContentHandler</code>,
+<code>LexicalHandler</code> etc.  You define a <code>TableHandler</code>
+by implementing the methods 
+<javadoc class="uk.ac.starlink.votable.TableHandler"
+         member="startTable(uk.ac.starlink.table.StarTable)"/>,
+<javadoc class="uk.ac.starlink.votable.TableHandler"
+         member="rowData(java.lang.Object[])"/> and
+<javadoc class="uk.ac.starlink.votable.TableHandler"
+         member="endTable()"/>.
+</p>
 
-        private long count_;    // number of rows so far
-        private double sum_;    // running total of values from first column
+<p>For full details of how to use this, see the appropriate javadocs,
+but here is a simple example which counts the rows in each TABLE
+in a VOTable stream.
+<verbatim>
+    import javax.xml.parsers.SAXParserFactory;
+    import org.xml.sax.ContentHandler;
+    import org.xml.sax.InputSource;
+    import org.xml.sax.XMLReader;
+    import uk.ac.starlink.table.StarTable;
+    import uk.ac.starlink.votable.TableContentHandler;
+    import uk.ac.starlink.votable.TableHandler;
+</verbatim>
+<blockcode><![CDATA[
+    void summariseVotableDocument( InputStream in ) throws Exception {
 
-        double average_;        // first column average
-        String title_;          // first column name
+        // Set up a handler which responds to TABLE-triggered events in 
+        // a suitable way.
+        TableHandler tableHandler = new TableHandler() {
 
-        // Handle metadata by printing out the first column name.
-        public void acceptMetadata( StarTable meta ) {
-            title_ = meta.getColumnInfo( 0 ).getName();
-        }
+            long rowCount;  // Number of rows seen in this table.
 
-        // Handle a row by updating running totals.
-        public void acceptRow( Object[] row ) {
-            sum_ += ((Number) row[ 0 ]).doubleValue();
-            count_++;
-        }
+            // Start of table: print out the table name.
+            public void startTable( StarTable meta ) {
+                rowCount = 0;
+                System.out.println( "Table: " + meta.getName() );
+            }
 
-        // At end-of-table event calculate the average.
-        public void endRows() {
-            average_ = sum_ / count_;
-        }
-    };
+            // New row: increment the running total of rows in this table.
+            public void rowData( Object[] row ) {
+                rowCount++;
+            }
 
-    // Streams the named file to the sink we have defined, getting the data
-    // from the first TABLE element in the file.
-    public void summarizeFirstColumn( URL votLocation ) throws IOException {
-        ColumnReader reader = new ColumnReader();
-        InputStream in = votLocation.openStream();
-        new VOTableBuilder().streamStarTable( in, reader, "0" );
-        in.close();
-        System.out.println( "Column name:    " + reader.title_ );
-        System.out.println( "Column average: " + reader.average_ );
+            // End of table: print out the summary.
+            public void endTable() {
+                System.out.println( rowCount + " rows" );
+            }
+        };
+
+        // Install it into a TableContentHandler ready for use.
+        TableContentHandler votContentHandler = new TableContentHandler( true );
+        votContentHandler.setTableHandler( tableHandler );
+
+        // Get a SAX parser in the usual way.
+        XMLReader parser = SAXParserFactory.newInstance().newSAXParser()
+                          .getXMLReader();
+
+        // Install our table-aware content handler in it.
+        parser.setContentHandler( votContentHandler );
+
+        // Perform the parse; this will go through the XML stream sending
+        // SAX events to votContentHandler, which in turn will forward
+        // table events to tableHandler, which responds by printing the summary.
+        parser.parse( new InputSource( in ) );
     }
-</blockcode>
-</p>
-
-<p>Parameters are obtained in streamed access 
-from PARAM and INFO elements in the same way
-as described in <ref id="voSingle"/>.
+]]></blockcode>
 </p>
 
 </subsubsect>
@@ -3174,6 +3487,7 @@ document and the STIL software, including:
 <li>Paul Harrison (ESO)</li>
 <li>Jonathan Irwin (IoA)</li>
 <li>Clive Page (AstroGrid, Leicester)</li>
+<li>Chris Stoughton (FermiLab)</li>
 </ul>
 </p>
 
@@ -3290,12 +3604,11 @@ The default setting is equivalent to "<code>memory</code>".
 <p>You may also give the name of a subclass of
 <javadoc class="uk.ac.starlink.table.StoragePolicy"/> which has a no-arg
 constructor, in which case an instance of this class will be used
-as the default policy.
+as the default policy.  See <ref id="storagePolicy"/> for further
+discussion.
 </p>
 
-<p>See <ref id="randomTable"/> and the 
-<javadoc class="uk.ac.starlink.table.StoragePolicy"/> javadocs for 
-more discussion of storage policies.
+<p>See <ref id="storagePolicy"/> for further discussion of storage policies.
 </p>
 
 </subsect>
@@ -4477,6 +4790,7 @@ functions:
     <li>Fixed PostgreSQL bug - can now write String columns correctly.</li>
     <li>Now overwrites existing tables when attempting to write tables
         to SQL database if a table of the same name already exists.</li>
+    <li>Improved documentation of StoragePolicies in SUN/252.</li>
     </ul></p></dd>
 
 
