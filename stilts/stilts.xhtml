@@ -1,0 +1,182 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE html [
+   <!ENTITY nbsp ' '>
+   <!ENTITY bullet '<img src="stilts_mini.gif" alt="* " align="middle"/>&nbsp;'>
+   <!ENTITY docnum '256'>
+   <!ENTITY stilts.version SYSTEM 'stilts.version'>
+]>
+
+<html>
+<head>
+<title>STILTS</title>
+</head>
+
+<body bgcolor="white">
+<hr/>
+<h1 align="center">
+<img src="stilts4.gif" align="middle"
+     />&nbsp;&nbsp;STILTS&nbsp;&nbsp;<a href="http://www.starlink.ac.uk/"
+      ><img src="starlinklogo3.gif" align="middle" border="0"/></a></h1>
+<h2 align="center"><u>S</u>tarlink
+                   <u>T</u>ables
+                   <u>I</u>nfrastructure
+                   <u>L</u>ibrary
+                   <u>T</u>ool
+                   <u>S</u>et</h2>
+<hr/>
+<ul>
+<li><a href="#intro">What is STILTS?</a></li>
+<li><a href="#commands">Commands</a></li>
+<li><a href="#docs">Documentation</a></li>
+<li><a href="#install">Downloads</a></li>
+<li><a href="#versions">Version History</a></li>
+<li><a href="#further">Further Information</a></li>
+</ul>
+
+<hr/>
+<h2><a name="intro"/>&bullet;What is STILTS?</h2>
+
+<p>The <strong>STIL</strong> <strong>T</strong>ool <strong>S</strong>et 
+is a set of command-line tools based on 
+<a href="http://www.starlink.ac.uk/stil/">STIL</a>,
+the Starlink Tables Infrastructure Library.
+It deals with the processing of tabular data; 
+the package has been designed for,
+but is not restricted to, astronomical tables such as object catalogues.
+Some of the tools are generic and can work with multiple formats
+(including FITS, VOTable, CSV, SQL and ASCII), and others
+are specific to the VOTable format.
+The commands are designed for efficiency, especially with very 
+large datasets.
+</p>
+
+<p>STILTS is written in pure Java, and released under the
+<a href="http://www.gnu.org/copyleft/gpl.html">GPL</a>.
+</p>
+
+
+<hr/>
+<h2><a name="commands"/>&bullet;Commands</h2>
+
+<p>STILTS currently consists of the following commands:
+<dl>
+
+<dt><strong><code><a href="sun&docnum;/tcopy.html">tcopy</a></code>
+    - Table format converter</strong></dt>
+<dd>Converts tables between formats.</dd>
+
+<dt><strong><code><a href="sun&docnum;/tpipe.html">tpipe</a></code>
+    - Generic table pipeline processing utility</strong></dt>
+<dd>Powerful command providing row selection, sorting, column rearrangement,
+    algebraic data manipulation, statistical calculations, metadata
+    display, format conversion, etc.
+    </dd>
+
+<dt><strong><code><a href="sun&docnum;/votcopy.html">votcopy</a></code>
+    - VOTable encoding translator</strong></dt>
+<dd>Copies VOTable data leaving the structure intact but changing the
+    data encoding between TABLEDATA, BINARY and FITS.
+    </dd>
+
+<dt><strong><code><a href="sun&docnum;/votlint.html">votlint</a></code>
+    - VOTable validity checker</strong></dt>
+<dd>Checks whether a VOTable document conforms to the standard,
+    reporting on many aspects beyond simple conformance to the schema/DTD.
+    </dd>
+</dl>
+</p>
+
+<hr/>
+<h2><a name="docs"/>&bullet;Documentation</h2>
+
+<p>The STILTS documentatation is provided in the user document, SUN/&docnum;. 
+This is available in the following formats:
+<ul>
+<li><a href="sun&docnum;/index.html">Multi-page HTML document</a></li>
+<li><a href="sun&docnum;/sun&docnum;.html">Single-page HTML document</a></li>
+<li><a href="sun&docnum;.pdf">PDF document</a></li>
+</ul>
+</p>
+
+<hr/>
+<h2><a name="install"/>&bullet;Downloads</h2>
+
+<p>The easiest way to download STILTS is from the following links:
+<ul>
+<li><a href="stilts.zip" reportfilesize="true">Software zip file</a></li>
+<li><a href="stilts_doc.zip" 
+       reportfilesize="true">Documentation zip file</a></li>
+<li><a href="stilts_src.zip"
+       reportfilesize="true">Source code zip file</a></li>
+</ul>
+The software zip file contains the <code>stilts.jar</code> file which
+has all the classes required for STILTS and some Unix shell scripts
+to help invoking the tools.  If you are using a non-Unix-like
+operating system you can ignore these scripts and invoke the tools
+directly as explained in <a href="sun&docnum;/invoke.html">SUN/&docnum;</a>.
+</p>
+
+<p>It is also possible to run STILTS commands against an installation
+of the full Starjava set or of 
+<a href="http://www.starlink.ac.uk/topcat/">TOPCAT</a>, 
+since the relevant classes are present in each case.
+</p>
+
+
+<hr/>
+<h2><a name="versions"/>&bullet;Version History</h2>
+
+<p>The current version of STILTS is &stilts.version;, 
+released May 2005.
+This is the first public release.
+The library classes on which it is based however have been around for
+some time.
+</p>
+
+<hr/>
+<h2><a name="further"/>&bullet;Further Information</h2>
+
+<p>Products related to STIL are:
+<dl>
+
+<dt><a href="http://www.starlink.ac.uk/stil/">STIL</a></dt>
+<dd>Public API underlying the functions of STILTS</dd>
+
+<dt><a href="http://www.starlink.ac.uk/topcat/">TOPCAT</a></dt>
+<dd>Graphical user tool for interactive table manipulation</dd>
+
+</dl>
+</p>
+
+<p>If you have any comments, questions, requests, bugs etc, please contact me:
+<ul>
+<li>Author: <a href="http://www.star.bris.ac.uk/~mbt/">Mark Taylor</a>,
+            <a href="http://www.star.bris.ac.uk/">Astrophysics group</a>,
+            <a href="http://www.phy.bris.ac.uk/">Physics Department</a>,
+            <a href="http://www.bris.ac.uk/">Bristol University</a></li>
+
+<li>Email: <a href="mailto:m.b.taylor@bristol.ac.uk"
+                          >m.b.taylor@bristol.ac.uk</a></li>
+
+<li>STILTS WWW page: <a href="http://www.starlink.ac.uk/stilts/"
+                        >http://www.starlink.ac.uk/stilts/</a></li>
+<li>Starlink: <a href="http://www.starlink.ac.uk/"
+                      >http://www.starlink.ac.uk/</a></li>
+</ul>
+</p>
+
+<p><strong>And finally...</strong>
+<blockquote>
+<strong>Q:</strong>
+   What do you get if you combine all the Starlink Java table handling
+   applications?<br/>
+<strong>A:</strong>
+   <a href="http://www.proporta.com/F02/PPF02P05.php?t_id=353&amp;t_mode=des"
+   >TOPCAT STILTS</a>.<br/>
+Thanks to Proporta and Malcolm Currie for that.
+</blockquote>
+</p>
+
+</body>
+</html>

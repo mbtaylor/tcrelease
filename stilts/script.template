@@ -1,0 +1,61 @@
+
+#+
+#  Name:
+#     @cmdname@
+
+#  Purpose:
+#     Invokes the @CMDNAME@ utility on Unix.
+
+#  Description:
+#     This shell script invokes one of the utilities in the STILTS package.
+
+#  Authors:
+#     MBT: Mark Taylor (Starlink)
+
+#-
+
+#  Find where this script is located.
+bindir="`dirname $0`"
+
+#  Locate the application jar file.  This is relative to this script.
+appjar="$bindir/stilts.jar"
+if test ! -f "$appjar"; then
+   echo "Failed to locate $appjar."
+   exit 1
+fi
+
+#  Set any necessary properties.
+props=""
+if test -z "$ADAM_USER"; then
+  if test -d "$HOME/adam"; then
+     props="-Dadam.user=${HOME}/adam"
+  fi
+else
+  props="-Dadam.user=${ADAM_USER}"
+fi
+
+#  Divide the arguments into two parts: those destined as flags for
+#  the java binary, and the rest.
+javaArgs="$props"
+appArgs=""
+while test "$1"
+do
+   if echo $1 | grep -- '^-[XD]' >/dev/null
+   then
+      javaArgs="$javaArgs "\'$1\'
+   else
+      appArgs="$appArgs "\'$1\'
+   fi
+   shift
+done
+
+#  Assemble the command line.
+cmd="java \
+     $javaArgs \
+     -classpath ${appjar}:${CLASSPATH} \
+     @classname@ \
+     $appArgs"
+
+#  Execute it.
+eval "$cmd"
+
