@@ -1,7 +1,7 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = 2.2
+PKG_VERS = "2.3pre"
 
 STARJAVA = /mbt/starjava/java
 STARJAVA_SRC = $(STARJAVA)/source
@@ -10,7 +10,6 @@ XSLTSYS_DIR = $(STARJAVA_SRC)/topcat/src/docs
 INSTALL_DIR = /home/mbt/public_html/$(PKG_NAME)
 COVERIMAGE = stil_arch
 IMAGES = stil_large.gif stil_small.gif starlinklogo3.gif $(COVERIMAGE).gif
-ENTITIES = tablecopy.out tpipe.out
 XSLTPROC = java -classpath $(PROC_JAR) XalanProc
 SVG2PNG = java -jar /mbt/local/src/batik-1.5/batik-rasterizer.jar
 PNG2GIF = /mbt/local/bin/convert -compress lzw
@@ -99,7 +98,6 @@ clean:
 	rm -f $(PROC_JAR)
 	rm -f $(TEST_JAR)
 	rm -f $(CODE_TEST).java
-	rm -f $(ENTITIES)
 
 stil.version: makefile
 	echo $(PKG_VERS) > $@
@@ -108,15 +106,14 @@ stil.version: makefile
 index.html: stil.xhtml xhtml.xslt $(PROC_JAR) stil.version stil_src.zip stil.jar
 	$(XSLTPROC) xhtml.xslt stil.xhtml >$@
 
-sun252.html: sun252.xml toHTML1.xslt docs.dtd $(ENTITIES) $(PROC_JAR) \
+sun252.html: sun252.xml toHTML1.xslt docs.dtd $(PROC_JAR) \
              $(COVERIMAGE).gif $(PROC_JAR)
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
                     -param JAVADOCS javadocs/ \
                     -param COVERIMAGE $(COVERIMAGE).gif \
                     toHTML1.xslt sun252.xml >$@
 
-sun252: sun252.xml toHTML.xslt toHTML1.xslt docs.dtd $(ENTITIES) \
-        $(COVERIMAGE).gif
+sun252: sun252.xml toHTML.xslt toHTML1.xslt docs.dtd $(COVERIMAGE).gif
 	rm -rf sun252
 	java -classpath $(EXT_CLASSPATH) uk.ac.starlink.util.MultiXML \
              -style toHTML.xslt \
@@ -126,7 +123,7 @@ sun252: sun252.xml toHTML.xslt toHTML1.xslt docs.dtd $(ENTITIES) \
              sun252.xml sun252
 	cp $(COVERIMAGE).gif sun252/
 
-sun252.fo: sun252.xml toFo.xslt docs.dtd $(ENTITIES) $(PROC_JAR) \
+sun252.fo: sun252.xml toFo.xslt docs.dtd $(PROC_JAR) \
            $(COVERIMAGE).svg
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
                     -param JAVADOCS javadocs/ \
@@ -143,7 +140,7 @@ stil_src:
 	rm -rf stil_src
 	mkdir stil_src
 	cd stil_src; \
-        for package in connect fits mirage table ttools util votable; do \
+        for package in connect fits mirage table util votable; do \
            tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
 	find stil_src -type f \
@@ -165,14 +162,12 @@ stil.jar:
 	rm -rf tmp
 	mkdir tmp
 	cd tmp; \
-	for package in connect fits mirage table tamfits ttools util votable;\
+	for package in connect fits mirage table tamfits util votable;\
         do \
            for jar in $(STARJAVA)/lib/$$package/*.jar; do \
               jar xf $$jar; \
            done \
         done
-	cd tmp; \
-	jar xf $(STARJAVA)/lib/ant.jar org/apache/tools/bzip2/
 	cd tmp; rm -rf uk/ac/starlink/fits/*Array* \
                        uk/ac/starlink/fits/*Ndx* \
                        uk/ac/starlink/util/TestCase* \
@@ -206,7 +201,6 @@ javadocs: stil.jar stil_src
                 uk.ac.starlink.table.jdbc \
                 uk.ac.starlink.table.join \
                 uk.ac.starlink.table.storage \
-                uk.ac.starlink.ttools \
                 uk.ac.starlink.util \
                 uk.ac.starlink.votable \
                 uk.ac.starlink.votable.dom \
@@ -222,19 +216,7 @@ stil_doc.zip: index.html javadocs $(IMAGES) \
 	jar cMf $@ index.html javadocs $(IMAGES) \
                    sun252 sun252.html sun252.xml sun252.pdf
            
-$(CODE_TEST).java: toJava.xslt docs.dtd sun252.xml $(ENTITIES) $(PROC_JAR)
+$(CODE_TEST).java: toJava.xslt docs.dtd sun252.xml $(PROC_JAR)
 	$(XSLTPROC) -param CLASSNAME $(CODE_TEST) \
                     toJava.xslt sun252.xml >$@
-
-tablecopy.out: stil.jar
-	echo "<![CDATA[" >$@
-	echo "% java uk.ac.starlink.table.TableCopy -help" >>$@
-	java -classpath stil.jar uk.ac.starlink.table.TableCopy -help >>$@
-	echo "]]>" >>$@
-
-tpipe.out: stil.jar
-	echo "<![CDATA[" >$@
-	echo "% tpipe -help" >>$@
-	java -classpath stil.jar uk.ac.starlink.ttools.TablePipe -help >>$@
-	echo "]]>" >>$@
 
