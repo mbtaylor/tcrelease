@@ -43,7 +43,8 @@ $(TEST_JAR): $(TEST_JSRC)
 SCRIPTS = tpipe tcopy votcopy votlint
 
 BUILT_FILES = index.html \
-              $(PKG_NAME).zip $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip \
+              $(PKG_NAME).zip $(PKG_NAME).tar.gz \
+              $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip \
               $(USER_DOC)/ $(USER_DOC).pdf $(PKG_NAME).version
 
 build: $(BUILT_FILES) $(IMAGES)
@@ -121,6 +122,9 @@ $(PKG_NAME)_src.zip:
 $(PKG_NAME).zip: $(PKG_NAME).jar $(SCRIPTS)
 	zip -qr $@ $(PKG_NAME).jar $(SCRIPTS)
 
+$(PKG_NAME).tar.gz: $(PKG_NAME).jar $(SCRIPTS)
+	tar zcf $@ $(PKG_NAME).jar $(SCRIPTS)
+
 $(PKG_NAME)_doc.zip: $(TTOOLS_DOC)/$(USER_DOC)/ \
                      $(TTOOLS_DOC)/$(USER_DOC).pdf
 	jar cMf $@ -C $(TTOOLS_DOC) $(USER_DOC)/ \
@@ -140,7 +144,8 @@ test_links: toHTML1.xslt xhtml.xslt stilts.xhtml $(USER_DOC_XML) $(TEST_JAR)
 install: build
 	rm -rf $(INSTALL_DIR)/*
 	cp index.html $(IMAGES) $(INSTALL_DIR)/
-	cp $(PKG_NAME).zip $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip \
+	cp $(PKG_NAME).zip $(PKG_NAME).tar.gz \
+           $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip \
            $(INSTALL_DIR)/
 	cd $(INSTALL_DIR); jar xf $(PKG_NAME)_doc.zip
 
@@ -154,10 +159,10 @@ clean:
 	rm -f $(SCRIPTS)
 
 index.html: stilts.xhtml xhtml.xslt $(PROC_JAR) $(PKG_NAME).version \
-            $(PKG_NAME).zip $(PKG_NAME)_src.zip $(PKG_NAME)_doc.zip
+            $(PKG_NAME).zip $(PKG_NAME).tar.gz \
+            $(PKG_NAME)_src.zip $(PKG_NAME)_doc.zip
 	$(XSLTPROC) xhtml.xslt stilts.xhtml >$@
 
 $(PKG_NAME).version: makefile
 	echo $(PKG_VERS) > $@
-	
 
