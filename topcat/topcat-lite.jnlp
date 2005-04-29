@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <jnlp spec="1.0+" codebase="http://andromeda.star.bris.ac.uk/~mbt/topcat" 
-                  href="topcat.jnlp">
+                  href="topcat-lite.jnlp">
   <information>
     <title>TOPCAT - Tool for OPerations on Catalogues And Tables</title>
     <vendor>Starlink UK</vendor>

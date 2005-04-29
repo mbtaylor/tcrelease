@@ -5,10 +5,10 @@ STIL_SRC = /mbt/devel/stil
 WWW_DIR = /home/mbt/public_html/topcat
 
 
-LOCAL_WWW = topcat.jnlp topcat-demo.jnlp \
+LOCAL_WWW = topcat-lite.jnlp topcat-demo.jnlp \
             starlinklogo3.gif TopCat2.gif tc3.gif activshot.gif
 BUILT_FILES = index.html screenshots.html topcat_src.zip \
-              topcat-full.jnlp topcat-demo-full.jnlp
+              topcat-full.jnlp
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.gif
 COPIED_LIBS = topcat-full.jar topcat-lite.jar
 COPIED_ARCHIVES = starjava.tar.gz
@@ -56,7 +56,8 @@ install: build
 test: build $(TEST_JAR)
 	xmllint -noout topcat.xhtml
 	xmllint -noout screenshots.xhtml
-	xmllint -noout topcat.jnlp
+	xmllint -noout topcat-lite.jnlp
+	xmllint -noout topcat-full.jnlp
 	xmllint -noout topcat-demo.jnlp
 	java -classpath $(TEST_JAR) LinkChecker xhtml.xslt topcat.xhtml
 	java -classpath $(TEST_JAR) LinkChecker xhtml.xslt screenshots.xhtml
@@ -101,11 +102,8 @@ screenshots.html: screenshots.xhtml xhtml.xslt $(COPIED_DOCS) $(PROC_JAR)
 	xmllint -noout screenshots.xhtml
 	java -classpath $(PROC_JAR) XalanProc xhtml.xslt screenshots.xhtml >$@
 
-topcat-full.jnlp: topcat.jnlp
-	sed 's/topcat-lite.jar/topcat-full.jar/g' <topcat.jnlp >$@
-
-topcat-demo-full.jnlp: topcat-demo.jnlp
-	sed 's/topcat-lite.jar/topcat-full.jar/g' <topcat-demo.jnlp >$@
+topcat-full.jnlp: topcat-lite.jnlp
+	sed 's/topcat-lite\.j/topcat-full\.j/g' <topcat-lite.jnlp >$@
 
 topcat_src.zip:
 	rm -rf tmp
