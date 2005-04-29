@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.44 2005/04/29 15:25:23 mbt Exp $</px></version></history>
-<docdate>May 2005</docdate>
+<history><version><px>$Id: sun252.xml,v 1.45 2005/04/29 16:03:59 mbt Exp $</px></version></history>
+<docdate>29 April 2005</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -4249,7 +4249,7 @@ functions:
     </ul>
     </p></dd>
 
-<dt>Version 2.3 (May 2005)</dt>
+<dt>Version 2.3 (29 April 2005)</dt>
 <dd><p><ul>
     <li>New streaming convenience method introduced on StarTableFactory.</li>
     <li>New Axis-based <code>StarTable</code>&lt;-&gt;VOTable
