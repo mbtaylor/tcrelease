@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.45 2005/04/29 16:03:59 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.46 2005/06/16 16:12:41 mbt Exp $</px></version></history>
 <docdate>29 April 2005</docdate>
 
 <contactlist>
@@ -3421,30 +3421,22 @@ ensure that the href associated with it (written into the STREAM element's
 <code>href</code> attribute) will direct a reader to the right place.
 </p>
 
-<p>Here is an example of how you could write two inline tables 
+<p>Here is an example of how you could write a number of inline tables 
 in TABLEDATA format in the same RESOURCE element:
 <blockcode><![CDATA[
-    void writeTables( StarTable t1, StarTable t2 ) throws IOException {
+    void writeTables( StarTable[] tables ) throws IOException {
         BufferedWriter out = 
             new BufferedWriter( new OutputStreamWriter( System.out ) );
 
         out.write( "<VOTABLE version='1.1'>\n" );
         out.write( "<RESOURCE>\n" );
-        out.write( "<DESCRIPTION>Two tables</DESCRIPTION>\n" );
-
-        out.write( "<TABLE>\n" );
-        VOSerializer ser1 = VOSerializer.makeSerializer( DataFormat.TABLEDATA, t1 );
-        ser1.writeFields( out );
-        ser1.writeInlineDataElement( out );
-        out.write( "</TABLE>\n" );
-
-        out.write( "<TABLE>\n" );
-        VOSerializer ser2 = VOSerializer.makeSerializer( DataFormat.TABLEDATA, t2 );
-        ser2.writeFields( out );
-        ser2.writeInlineDataElement( out );
-        out.write( "</TABLE>\n" );
+        out.write( "<DESCRIPTION>Some tables</DESCRIPTION>\n" );
+        for ( int i = 0; i < tables.length; i++ ) {
+            VOSerializer.makeSerializer( DataFormat.TABLEDATA, tables[ i ] );
+        }
         out.write( "</RESOURCE>\n" );
         out.write( "</VOTABLE>\n" );
+        out.flush();
     }
 ]]></blockcode>
 and here is how you could write a table with its data streamed to a 
@@ -3458,15 +3450,15 @@ one selected by <code>VOTableWriter</code>):
         out.write( "<VOTABLE version='1.1'>\n" );
         out.write( "<RESOURCE>\n" );
         out.write( "<TABLE>\n" );
-        VOSerializer ser = VOSerializer.makeSerializer( DataFormat.BINARY, table );
-        ser.writeFields( out );
         DataOutputStream binOut = 
             new DataOutputStream( new FileOutputStream( binaryFile ) );
-        ser.writeHrefDataElement( out, "file:" + binaryFile, binOut );
+        VOSerializer.makeSerializer( DataFormat.BINARY, table )
+                    .writeHrefTableElement( out, "file:" + binaryFile, binOut );
         binOut.close();
         out.write( "</TABLE>\n" );
         out.write( "<RESOURCE>\n" );
         out.write( "<VOTABLE>\n" );
+        out.flush();
     }
 ]]></blockcode>
 </p>
@@ -4272,6 +4264,15 @@ functions:
         withdrawn - these are now available within the new package
         <webref url="http://www.starlink.ac.uk/stilts/">STILTS</webref>.</li>
     </ul></p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+<ul>
+  <li>Added convenience methods
+      <code>writeInlineTableElement</code>, <code>writeHrefTableElement</code>
+      to <code>VOSerializer</code>.</li>
+</ul>
+</p></dd>
 
 
 </dl>
