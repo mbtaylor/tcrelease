@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.47 2005/06/29 14:14:48 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.48 2005/06/29 15:46:41 mbt Exp $</px></version></history>
 <docdate>30 June 2005</docdate>
 
 <contactlist>
@@ -4246,7 +4246,7 @@ functions:
     <li>New streaming convenience method introduced on StarTableFactory.</li>
     <li>New Axis-based <code>StarTable</code>&lt;-&gt;VOTable
         serializer/deserializer classes in 
-        <javadoc class="uk.ac.starlink.votable.soap."/> package.</li>
+        <code>uk.ac.starlink.votable.soap</code> package.</li>
     <li>New <code>TableContentHandler</code> class provides table-aware
         SAX processing of VOTable document streams.</li>
     <li>Improved documentation of 
