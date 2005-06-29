@@ -1,6 +1,8 @@
 <?xml version="1.0"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20000303 Stylable//EN"
-                     "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" [
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20000303 Stylable//EN" "svg11-flat.dtd" [
+  <!-- The standard system identifier for the SVG DTD is
+   !   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" - this sometimes
+   !   seems to be unavailable however so we use a local copy. -->
   <!ENTITY out.colour "rgb(0,185,255)">
   <!ENTITY mid.colour "rgb(230,230,230)">
   <!ENTITY in.colour "rgb(255,255,156)">
