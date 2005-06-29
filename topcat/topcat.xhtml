@@ -3,6 +3,7 @@
 <!DOCTYPE html [
   <!ENTITY nbsp ' '>
   <!ENTITY bullet '<img src="TopCat2.gif" alt="* "/>&nbsp;'>
+  <!ENTITY future.banner SYSTEM "future_banner.xhtml">
 ]>
 
 <html>
@@ -21,14 +22,14 @@
                    <u>C</u>atalogues
                    <u>A</u>nd
                    <u>T</u>ables</h2>
-<hr/>
+&future.banner;
 <ul>
 <li><a href="#intro">What is TOPCAT?</a></li>
 <li><a href="#features">Features</a></li>
 <li><a href="#screenshots">Screenshots</a></li>
 <li><a href="#docs">Documentation</a></li>
 <li><a href="#install">Obtaining TOPCAT</a></li>
-<li><a href="#versions">Version history</a> <i>V1.5 released March 2005</i></li> 
+<li><a href="#versions">Version history</a> <i>V1.6 released June 2005</i></li> 
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -165,7 +166,8 @@ on the web:
 
 <p>TOPCAT is written in the Java language using the Java 2 Standard Edition
 version 1.4 and should run on any J2SE 1.4 system
-(it does run under 1.5, but some features don't work properly).
+(it does run under 1.5, but a few features related to web services 
+don't work properly).
 This means it can be run on a wide range of platforms, without requiring
 any recompilation - you just need to ensure that you have a
 suitable Java Runtime Environment (JRE).
@@ -257,10 +259,10 @@ includes the following optional extras:
 <li>SoG image viewer (though you still need 
     <a href="http://java.sun.com/products/java-media/jai/">JAI</a>
     for it to work)</li>
-<li>MySpace load dialogue</li>
+<li>MySpace and SRB remote file browsing for table load/save</li>
 <li>VO-related load dialogues for Cone Search, SIAP &amp; Registry Query</li>
 </ul>
-Even topcat-full lacks some of the features 
+Even <code>topcat-full</code> lacks some of the features 
 (SPLAT spectrum viewer, proper coordinate handling in SoG) however, 
 since these require native libraries; for these you will need the
 Full Starjava installation described above.
@@ -293,7 +295,8 @@ The second is just a demo with some example tables to play with
 that will run in a restricted environment, so it can't load or save tables.
 It also does not permit use of user-defined algebraic expressions to
 create synthetic columns or subsets; there may be other restrictions too.
-The topcat-lite ones don't have all the features, but are substantially
+The <code>topcat-lite</code> 
+ones don't have all the features, but are substantially
 smaller.
 </p>
 </dd>
@@ -511,6 +514,25 @@ services and remote filestores.
 </p>
 </dd>
 
+<dt><b>Version 1.6 (30 June 2005)</b></dt>
+<dd><p>Various additions:
+<ul>
+<li>New View URL as Web Page activation action added</li>
+<li>New System activation actions allow executing commands on local OS</li>
+<li>New algebraic functions for converting between 
+    MJD and ISO8601 date/time</li>
+<li>Sky matching performance improved dramatically</li>
+<li>Logging messages tidied up 
+    (less rubbish printed to console, 
+    log messages visible in new Log window</li>
+<li>TOPCAT now operates as server which can display tables on receipt of
+    SOAP requests</li>
+<li>The <code>tablecopy</code> function has been deprecated - 
+    use <a href="http://www.starlink.ac.uk/">STILTS</a> package instead</li>
+</ul>
+</p>
+</dd>
+
 </dl>
 </p>
 
@@ -521,25 +543,30 @@ services and remote filestores.
 <ul>
 <li><a href="http://www.starlink.ac.uk/stil/">STIL</a> web page for the
     table handling classes</li>
+<li><a href="http://www.starlink.ac.uk/stilts/">STILTS</a> web page,
+    documenting a package which offers some of TOPCAT's facilities in
+    non-graphical form</li>
 <li><a href="http://andromeda.star.bris.ac.uk/topcatjavadocs/">Javadocs</a>
     for TOPCAT classes
     (though this API is not intended for public use)</li>
 <li><a href="topcat_src.zip">Sources zip file</a> for the TOPCAT classes</li>
 </ul>
-The above links are mainly for documentary purposes - if you want the
-sources in a form which can be built, you may want to contact the author.
+If you want the sources in a form which can be built, 
+contact the author.
 </p>
 
-<p>Any comments, questions, requests, bugs etc, please contact me:
+<p>Any comments, questions, requests, bugs, job offers etc, please contact me:
 <ul>
 <li>Author: <a href="http://www.star.bris.ac.uk/~mbt/">Mark Taylor</a>,
             <a href="http://www.star.bris.ac.uk/">Astrophysics group</a>,
             <a href="http://www.phy.bris.ac.uk/">Physics Department</a>,
             <a href="http://www.bris.ac.uk/">Bristol University</a></li>
-<li>Email: <a href="mailto:m.b.taylor@bristol.ac.uk">m.b.taylor@bristol.ac.uk</a
-></li>
-<li>TOPCAT WWW page: <a href="http://www.starlink.ac.uk/topcat/">http://www.starlink.ac.uk/topcat/</a></li>
-<li>Starlink: <a href="http://www.starlink.ac.uk/">http://www.starlink.ac.uk/</a></li>
+<li>Email: <a href="mailto:m.b.taylor@bristol.ac.uk"
+                          >m.b.taylor@bristol.ac.uk</a></li>
+<li>TOPCAT WWW page: <a href="http://www.starlink.ac.uk/topcat/"
+                             >http://www.starlink.ac.uk/topcat/</a></li>
+<li>Starlink: <a href="http://www.starlink.ac.uk/"
+                      >http://www.starlink.ac.uk/</a></li>
 </ul>
 </p>
 
