@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.46 2005/06/16 16:12:41 mbt Exp $</px></version></history>
-<docdate>29 April 2005</docdate>
+<history><version><px>$Id: sun252.xml,v 1.47 2005/06/29 14:14:48 mbt Exp $</px></version></history>
+<docdate>30 June 2005</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -4265,12 +4265,15 @@ functions:
         <webref url="http://www.starlink.ac.uk/stilts/">STILTS</webref>.</li>
     </ul></p></dd>
 
-<dt>Next version</dt>
+<dt>Version 2.3-1 (30 June 2005)</dt>
 <dd><p>
 <ul>
   <li>Added convenience methods
       <code>writeInlineTableElement</code>, <code>writeHrefTableElement</code>
       to <code>VOSerializer</code>.</li>
+  <li>Fixed a bug in <code>VOStarTable</code> parameter setting.</li>
+  <li>Fixed a bug in <code>ConcatStarTable</code> which was leading to 
+      ClassCastExceptions when used sequentially.</li>
 </ul>
 </p></dd>
 
