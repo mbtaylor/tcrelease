@@ -1,6 +1,6 @@
 
 PKG_NAME = stilts
-PKG_VERS = 0.1b
+PKG_VERS = 0.2b
 USER_DOC = sun256
 
 STARJAVA = /mbt/starjava/java
@@ -49,7 +49,7 @@ BUILT_FILES = index.html \
 
 build: $(BUILT_FILES) $(IMAGES)
 
-STIL_COPIED = $(PROC_JSRC) xhtml.xslt starlinklogo3.gif
+STIL_COPIED = $(PROC_JSRC) xhtml.xslt starlinklogo3.gif future_banner.xhtml
 XSLTSYS_COPIED = docs.dtd toHTML1.xslt
 
 $(STIL_COPIED): ../stil/$@
@@ -158,7 +158,8 @@ clean:
 	rm -f $(PROC_JAR) $(TEST_JAR)
 	rm -f $(SCRIPTS)
 
-index.html: stilts.xhtml xhtml.xslt $(PROC_JAR) $(PKG_NAME).version \
+index.html: stilts.xhtml xhtml.xslt future_banner.xhtml \
+            $(PROC_JAR) $(PKG_NAME).version \
             $(PKG_NAME).zip $(PKG_NAME).tar.gz \
             $(PKG_NAME)_src.zip $(PKG_NAME)_doc.zip
 	$(XSLTPROC) xhtml.xslt stilts.xhtml >$@
