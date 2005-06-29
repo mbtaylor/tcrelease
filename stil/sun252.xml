@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.48 2005/06/29 15:46:41 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.49 2005/06/29 16:02:15 mbt Exp $</px></version></history>
 <docdate>30 June 2005</docdate>
 
 <contactlist>
@@ -3469,44 +3469,6 @@ one selected by <code>VOTableWriter</code>):
 
 </sect>
 
-<sect>
-<subhead><title>Acknowledgements</title></subhead>
-
-<p>My thanks are due to a number of people who have
-contributed help to me in writing this 
-document and the STIL software, including:
-<ul>
-<li>Alasdair Allan (Starlink, Exeter)</li>
-<li>Malcolm Currie (Starlink, RAL)</li>
-<li>Clive Davenhall (AstroGrid, RoE)</li>
-<li>Pierre Didelon (CEA)</li>
-<li>Peter Draper (Starlink, Durham)</li>
-<li>David Giaretta (Starlink, RAL)</li>
-<li>Paul Harrison (ESO)</li>
-<li>Jonathan Irwin (IoA)</li>
-<li>Clive Page (AstroGrid, Leicester)</li>
-<li>Chris Stoughton (FermiLab)</li>
-</ul>
-</p>
-
-<p>STIL is written in <webref url="http://java.sun.com/">Java</webref>
-by <webref url="http://www.sun.com">Sun Microsysystems Inc.</webref>
-and contains code from the following non-Starlink libraries:
-<ul>
-<li><webref url="http://heasarc.gsfc.nasa.gov/docs/heasarc/fits/java/v0.9/"
-            >nom.tam.fits</webref>
-    is used for some parts of the FITS table handling.</li>
-<li><webref url="http://ant.apache.org/">Ant</webref>'s 
-    Bzip2 compression/decompression code</li>
-<li><webref url="http://home.fnal.gov/~kuropat/HEALPIX/PixTools.html"
-            >PixTools</webref>
-    is used for HEALPix-based table joins with astronomical coordinates</li>
-<li><webref url="http://www.sdss.jhu.edu/htm/implementation.html">HTM</webref>
-    is used for HTM-based table joins with astronomical coordinates</li>
-</ul>
-</p>
-</sect>
-
 <appendices>
 
 <sect id="properties">
@@ -3708,6 +3670,45 @@ The author would be happy to advise people who have used previous versions
 and want help adapting their code to the current STIL release.
 </p>
 
+<subsect>
+<subhead><title>Acknowledgements</title></subhead>
+
+<p>My thanks are due to a number of people who have
+contributed help to me in writing this 
+document and the STIL software, including:
+<ul>
+<li>Alasdair Allan (Starlink, Exeter)</li>
+<li>Malcolm Currie (Starlink, RAL)</li>
+<li>Clive Davenhall (AstroGrid, RoE)</li>
+<li>Pierre Didelon (CEA)</li>
+<li>Peter Draper (Starlink, Durham)</li>
+<li>David Giaretta (Starlink, RAL)</li>
+<li>Paul Harrison (ESO)</li>
+<li>Jonathan Irwin (IoA)</li>
+<li>Nickolai Kouropatkine (Fermilab)</li>
+<li>Clive Page (AstroGrid, Leicester)</li>
+<li>Chris Stoughton (Fermilab)</li>
+</ul>
+</p>
+
+<p>STIL is written in <webref url="http://java.sun.com/">Java</webref>
+by <webref url="http://www.sun.com">Sun Microsysystems Inc.</webref>
+and contains code from the following non-Starlink libraries:
+<ul>
+<li><webref url="http://heasarc.gsfc.nasa.gov/docs/heasarc/fits/java/v0.9/"
+            >nom.tam.fits</webref>
+    is used for some parts of the FITS table handling.</li>
+<li><webref url="http://ant.apache.org/">Ant</webref>'s 
+    Bzip2 compression/decompression code</li>
+<li><webref url="http://home.fnal.gov/~kuropat/HEALPIX/PixTools.html"
+            >PixTools</webref>
+    is used for HEALPix-based table joins with astronomical coordinates</li>
+<li><webref url="http://www.sdss.jhu.edu/htm/implementation.html">HTM</webref>
+    is used for HTM-based table joins with astronomical coordinates</li>
+</ul>
+</p>
+</subsect>
+
 <subsect id="depends">
 <subhead><title>Package Dependencies</title></subhead>
 
@@ -3741,6 +3742,10 @@ functions:
 <dt><code>uk.ac.starlink.votable</code></dt>
 <dt><code>uk.ac.starlink.votable.dom</code></dt>
 <dd><p>VOTable processing.</p></dd>
+
+<dt><code>uk.ac.starlink.votable.soap</code></dt>
+<dd><p><code>StarTable</code> &lt;-&gt; VOTable serialization/deserialization
+    for use with SOAP RPC methods.</p></dd>
 
 <dt><code>org.apache.tools.bzip2</code></dt>
 <dd><p>Decompressing streams in BZIP2 format</p></dd>
