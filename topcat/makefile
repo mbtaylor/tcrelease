@@ -14,7 +14,7 @@ COPIED_LIBS = topcat-full.jar topcat-lite.jar
 COPIED_ARCHIVES = starjava.tar.gz
 BUILT_ARCHIVES = starjava.zip
 PROC_JSRC = XalanProc.java FileChecker.java
-COPIED_STIL = $(PROC_JSRC) xhtml.xslt
+COPIED_STIL = $(PROC_JSRC) xhtml.xslt future_banner.xhtml
 PROC_JAR = proc.jar
 TEST_JAR = test.jar
 
@@ -93,7 +93,8 @@ LinkChecker.java: $(TOPCAT_SRC)/src/testcases/uk/ac/starlink/topcat/$@
 	sed 's/^package .*//' \
             $(TOPCAT_SRC)/src/testcases/uk/ac/starlink/topcat/$@ >$@
 
-index.html: topcat.xhtml xhtml.xslt $(COPIED_DOCS) $(COPIED_LIBS) $(PROC_JAR) \
+index.html: topcat.xhtml future_banner.xhtml xhtml.xslt \
+            $(COPIED_DOCS) $(COPIED_LIBS) $(PROC_JAR) \
             $(COPIED_ARCHIVES) $(BUILT_ARCHIVES)
 	xmllint -noout topcat.xhtml
 	java -classpath $(PROC_JAR) XalanProc xhtml.xslt topcat.xhtml >$@
