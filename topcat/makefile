@@ -5,10 +5,9 @@ STIL_SRC = /mbt/devel/stil
 WWW_DIR = /home/mbt/public_html/topcat
 
 
-LOCAL_WWW = topcat-lite.jnlp topcat-demo.jnlp \
+LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
             starlinklogo3.gif TopCat2.gif tc3.gif activshot.gif
-BUILT_FILES = index.html screenshots.html topcat_src.zip \
-              topcat-full.jnlp
+BUILT_FILES = index.html screenshots.html topcat_src.zip
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.gif
 COPIED_LIBS = topcat-full.jar topcat-lite.jar
 COPIED_ARCHIVES = starjava.tar.gz
@@ -102,9 +101,6 @@ index.html: topcat.xhtml future_banner.xhtml xhtml.xslt \
 screenshots.html: screenshots.xhtml xhtml.xslt $(COPIED_DOCS) $(PROC_JAR)
 	xmllint -noout screenshots.xhtml
 	java -classpath $(PROC_JAR) XalanProc xhtml.xslt screenshots.xhtml >$@
-
-topcat-full.jnlp: topcat-lite.jnlp
-	sed 's/topcat-lite\.j/topcat-full\.j/g' <topcat-lite.jnlp >$@
 
 topcat_src.zip:
 	rm -rf tmp
