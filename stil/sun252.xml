@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.49 2005/06/29 16:02:15 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.50 2005/09/22 14:22:08 mbt Exp $</px></version></history>
 <docdate>30 June 2005</docdate>
 
 <contactlist>
@@ -1012,7 +1012,8 @@ how values are specified, it won't always succeed.
 <li>Within a quoted field, any character preceded by a backslash character
     ("\") is treated literally.  This allows quote characters to appear
     within a quoted string.</li>
-<li>An empty quoted string (two adjacent quotes) represents
+<li>An empty quoted string (two adjacent quotes) or the string
+    "<code>null</code> (unquoted) represents
     the null value</li>
 <li>All data lines must contain the same number of fields (this is the
     number of columns in the table)</li>
@@ -1695,7 +1696,7 @@ specified explicitly, STIL will get one by calling the static method
 </verbatim>
 (application code should follow the same procedure).
 You can modify the value returned by this method in two ways:
-you can use the <code>StoragePolicy.setStoragePolicy()</code> static
+you can use the <code>StoragePolicy.setDefaultPolicy()</code> static
 method, or set the system property <code>startable.storage</code>
 (this string is available as the constant
 <javadoc class="uk.ac.starlink.table.StoragePolicy" member="PREF_PROPERTY"/>).
@@ -3432,7 +3433,8 @@ in TABLEDATA format in the same RESOURCE element:
         out.write( "<RESOURCE>\n" );
         out.write( "<DESCRIPTION>Some tables</DESCRIPTION>\n" );
         for ( int i = 0; i < tables.length; i++ ) {
-            VOSerializer.makeSerializer( DataFormat.TABLEDATA, tables[ i ] );
+            VOSerializer.makeSerializer( DataFormat.TABLEDATA, tables[ i ] )
+                        .writeInlineTableElement( out );
         }
         out.write( "</RESOURCE>\n" );
         out.write( "</VOTABLE>\n" );
@@ -3461,6 +3463,31 @@ one selected by <code>VOTableWriter</code>):
         out.flush();
     }
 ]]></blockcode>
+</p>
+
+<p>VOSerializer contains some more fine-grained methods too which can
+be used if you want still further control over the output, for instance
+to insert some GROUP elements after the FIELDs in a table.
+Here is an example of that:
+<blockcode>
+<hidden>void dummy8(StarTable table) throws IOException {</hidden><![CDATA[
+        BufferedWriter out = 
+            new BufferedWriter( new OutputStreamWriter( System.out ) );
+
+        out.write( "<VOTABLE version='1.1'>\n" );
+        out.write( "<RESOURCE>\n" );
+        out.write( "<TABLE>\n" );
+
+        VOSerializer ser = VOSerializer
+                          .makeSerializer( DataFormat.TABLEDATA, table );
+        ser.writeFields( out );
+        out.write( "<GROUP><FIELDref ref='RA'/><FIELDref ref='DEC'/></GROUP>" );
+        ser.writeInlineTableElement( out );
+
+        out.write( "</TABLE>\n" );
+        out.write( "</RESOURCE>\n" );
+        out.write( "</VOTABLE>" );
+]]><hidden>}</hidden></blockcode>
 </p>
 
 </subsubsect>
@@ -4279,6 +4306,19 @@ functions:
   <li>Fixed a bug in <code>VOStarTable</code> parameter setting.</li>
   <li>Fixed a bug in <code>ConcatStarTable</code> which was leading to 
       ClassCastExceptions when used sequentially.</li>
+</ul>
+</p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+<ul>
+<li>Fixed some bugs in the VOTable DOM implementation connected with
+    <code>null</code> values.</li>
+<li>MatchEngine now returns metadata on match scores.</li>
+<li>The string "<code>null</code>" (unquoted) in ASCII input handler 
+    is interpreted as a blank entry.</li>
+<li>Fixed bug in ASCII input handler which misidentified blank lines,
+    or DOS-format line ends, as end of file.</li>
 </ul>
 </p></dd>
 
