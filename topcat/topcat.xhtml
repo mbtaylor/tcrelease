@@ -3,7 +3,6 @@
 <!DOCTYPE html [
   <!ENTITY nbsp ' '>
   <!ENTITY bullet '<img src="TopCat2.gif" alt="* "/>&nbsp;'>
-  <!ENTITY future.banner SYSTEM "future_banner.xhtml">
 ]>
 
 <html>
@@ -22,14 +21,17 @@
                    <u>C</u>atalogues
                    <u>A</u>nd
                    <u>T</u>ables</h2>
-&future.banner;
+<hr/>
 <ul>
 <li><a href="#intro">What is TOPCAT?</a></li>
 <li><a href="#features">Features</a></li>
 <li><a href="#screenshots">Screenshots</a></li>
 <li><a href="#docs">Documentation</a></li>
 <li><a href="#install">Obtaining TOPCAT</a></li>
-<li><a href="#versions">Version history</a> <i>V1.6 released June 2005</i></li> 
+<li><a href="#versions">Version history</a>
+    <i>V1.7 released September 2005
+       - see also <a href="http://www.starlink.ac.uk/stilts/">STILTS</a>
+                  v1.0 release</i></li> 
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -165,15 +167,13 @@ on the web:
 <h2><a name="install"/>&bullet;Obtaining TOPCAT</h2>
 
 <p>TOPCAT is written in the Java language using the Java 2 Standard Edition
-version 1.4 and should run on any J2SE 1.4 system
-(it does run under 1.5, but a few features related to web services 
-don't work properly).
+version 1.4 and should run on any J2SE 1.4 or 1.5 system.
 This means it can be run on a wide range of platforms, without requiring
 any recompilation - you just need to ensure that you have a
 suitable Java Runtime Environment (JRE).
 If you have Java installed, but are unsure which version, you can find
 out by doing something like "<code>java -version</code>" - if it says
-1.4.<i>something</i> you should be OK.
+1.4.<i>something</i> or 1.5.<i>something</i> you should be OK.
 If you don't have Java installed, or have the wrong version, 
 you can obtain it for Linux, Solaris and MS Windows from
 <a href="http://java.sun.com/j2se/1.4.2/download.html">Sun's web site</a>
@@ -536,26 +536,58 @@ services and remote filestores.
 <dt><b>Version 1.6-1 (7 July 2005)</b></dt>
 <dd><p>Bugfix release</p></dd>
 
+<dt><b>Version 1.7 (30 September 2005)</b></dt>
+<dd><p>
+<ul>
+<li>Major improvements to two-table crossmatching:
+    more join types, 
+    choose all or best matches,
+    per-row error radii, 
+    new "Sky with errors" match algorithm,
+    more metadata on match score columns.</li>
+<li>Now believed fully compatible with Java 1.5 (and still with 1.4).</li>
+<li>MySpace access reimplemented to use ACR; you now need the AstroGrid
+    Desktop running in order to do MySpace I/O.</li>
+<li>Added Julian/Besselian epoch conversion functions to Times class.</li>
+<li>New RANDOM function available.</li>
+<li>New activation action to launch default system browser.</li>
+<li>ASCII format input handler: fixed a bug and it now reads "null" as
+    a null value.</li>
+<li>Selecting a column in the Columns window now scrolls the data window
+    sideways to the same column (good for very wide tables).</li>
+</ul>
+</p></dd>
+
 </dl>
 </p>
 
 <hr/>
 <h2><a name="further"></a><img src="TopCat2.gif"/>&nbsp;Further Information</h2>
 
-<p>The following resources may be of interest:
-<ul>
-<li><a href="http://www.starlink.ac.uk/stil/">STIL</a> web page for the
-    table handling classes</li>
-<li><a href="http://www.starlink.ac.uk/stilts/">STILTS</a> web page,
-    documenting a package which offers some of TOPCAT's facilities in
-    non-graphical form</li>
-<li><a href="http://andromeda.star.bris.ac.uk/topcatjavadocs/">Javadocs</a>
-    for TOPCAT classes
-    (though this API is not intended for public use)</li>
-<li><a href="topcat_src.zip">Sources zip file</a> for the TOPCAT classes</li>
-</ul>
-If you want the sources in a form which can be built, 
-contact the author.
+<p>
+<dl>
+<dt><strong>STILTS</strong></dt>
+<dd>TOPCAT's sister package is 
+    <a href="http://www.starlink.ac.uk/stilts/">STILTS</a>, the STIL Tool Set.  
+    STILTS offers many of the same facilities as TOPCAT in the form of
+    command-line tools.
+    </dd>
+
+<dt><strong>Other Resources</strong></dt>
+<dd><ul>
+    <li><a href="http://www.starlink.ac.uk/stil/">STIL</a> web page for the
+        table handling classes</li>
+    <li><a href="http://andromeda.star.bris.ac.uk/topcatjavadocs/">Javadocs</a>
+        for TOPCAT classes
+        (though this API is not intended for public use)</li>
+    <li><a href="topcat_src.zip">Sources zip file</a>
+        for the TOPCAT classes</li>
+    </ul>
+    If you want the sources in a form which can be built, 
+    contact the author.
+</dd>
+
+</dl>
 </p>
 
 <p>Any comments, questions, requests, bugs, job offers etc, please contact me:
