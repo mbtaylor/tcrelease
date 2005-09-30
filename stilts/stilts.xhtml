@@ -24,6 +24,7 @@
                    <u>L</u>ibrary
                    <u>T</u>ool
                    <u>S</u>et</h2>
+<hr/>
 <ul>
 <li><a href="#intro">What is STILTS?</a></li>
 <li><a href="#commands">Commands</a></li>
@@ -45,11 +46,31 @@ but is not restricted to, astronomical tables such as object catalogues.
 Some of the tools are generic and can work with multiple formats
 (including FITS, VOTable, CSV, SQL and ASCII), and others
 are specific to the VOTable format.
-The commands are designed for efficiency, especially with very 
+In some ways, STILTS forms the command-line counterpart of
+the GUI table analysis tool
+<a href="http://www.starlink.ac.uk/topcat/">TOPCAT</a>.
+The package is robust, fully documented, and 
+designed for efficiency, especially with very 
 large datasets.
 </p>
 
-<p>STILTS is written in pure Java, and released under the
+<p>Facilities offered include:
+<ul>
+<li>format conversion</li>
+<li>data and metadata manipulation and display</li>
+<li>sorting</li>
+<li>row selections</li>
+<li>column calculation and rearrangement</li>
+<li>crossmatching</li>
+<li>statistical calculations</li>
+<li>data validation</li>
+</ul>
+A powerful and extensible expression language is used for specifying
+data calculations.
+These facilities can be put together in very flexible and efficient ways.
+</p>
+
+<p>STILTS is written in pure Java (J2SE1.4 or later), and released under the
 <a href="http://www.gnu.org/copyleft/gpl.html">GPL</a>.
 </p>
 
@@ -57,47 +78,55 @@ large datasets.
 <hr/>
 <h2><a name="commands"/>&bullet;Commands</h2>
 
-<p>STILTS currently consists of the following commands:
-<dl>
+<p>STILTS currently consists of four generic table processing commands:
+<ul>
 
-<dt><strong><code><a href="sun&docnum;/tcopy.html">tcopy</a></code>
-    - Table format converter</strong></dt>
-<dd>Converts tables between formats.</dd>
+<li><strong><code><a href="sun&docnum;/tcopy.html">tcopy</a></code></strong>
+    - Table format converter</li>
 
-<dt><strong><code><a href="sun&docnum;/tpipe.html">tpipe</a></code>
-    - Generic table pipeline processing utility</strong></dt>
-<dd>Powerful command providing row selection, sorting, column rearrangement,
-    algebraic data manipulation, statistical calculations, metadata
-    display, format conversion, etc.
-    </dd>
+<li><strong><code><a href="sun&docnum;/tpipe.html">tpipe</a></code></strong>
+    - Generic table pipeline processing utility</li>
 
-<dt><strong><code><a href="sun&docnum;/votcopy.html">votcopy</a></code>
-    - VOTable encoding translator</strong></dt>
-<dd>Copies VOTable data leaving the structure intact but changing the
-    data encoding between TABLEDATA, BINARY and FITS.
-    </dd>
+<li><strong><code><a href="sun&docnum;/tmatch2.html">tmatch2</a></code></strong>
+    - Two-table crossmatcher</li>
 
-<dt><strong><code><a href="sun&docnum;/votlint.html">votlint</a></code>
-    - VOTable validity checker</strong></dt>
-<dd>Checks whether a VOTable document conforms to the standard,
-    reporting on many aspects beyond simple conformance to the schema/DTD.
-    </dd>
-</dl>
+<li><strong><code><a href="sun&docnum;/tcat.html">tcat</a></code></strong>
+    - Table concatenater</li>
+
+</ul>
+two VOTable-specific commands:
+<ul>
+
+<li><strong><code><a href="sun&docnum;/votcopy.html">votcopy</a></code></strong>
+    - VOTable encoding translator</li>
+
+<li><strong><code><a href="sun&docnum;/votlint.html">votlint</a></code></strong>
+    - VOTable validity checker</li>
+
+</ul>
+and one miscellaneous utility:
+<ul>
+
+<li><strong><code><a href="sun&docnum;/calc.html">calc</a></code></strong>
+    - Quick expression evaluator</li>
+
+</ul>
 </p>
-
-<p>It is expected that more commands will be introduced in the future;
-in particular some table matching tools should be added.
+<p>More commands and facilities may be added in the future.
 </p>
 
 <hr/>
 <h2><a name="docs"/>&bullet;Documentation</h2>
 
-<p>The STILTS documentatation is provided in the user document, SUN/&docnum;. 
+<p>The STILTS documentatation is provided in the user document, 
+<strong>SUN/&docnum;</strong>. 
 This is available in the following formats:
 <ul>
 <li><a href="sun&docnum;/index.html">Multi-page HTML document</a></li>
-<li><a href="sun&docnum;/sun&docnum;.html">Single-page HTML document</a></li>
-<li><a href="sun&docnum;.pdf">PDF document</a></li>
+<li><a href="sun&docnum;/sun&docnum;.html"
+       reportfilesize="true">Single-page HTML document</a></li>
+<li><a href="sun&docnum;.pdf"
+       reportfilesize="true">PDF document</a></li>
 </ul>
 </p>
 
@@ -106,20 +135,21 @@ This is available in the following formats:
 
 <p>The easiest way to download STILTS is from the following links:
 <ul>
-<li><a href="stilts.jar"
-       reportfilesize="true">Software jar file</a>
-    and
-    <a href="stilts">invocation script</a></li>
-<li><a href="stilts_doc.zip" 
+<li>Software jar file <a href="stilts.jar"
+                         reportfilesize="true">stilts.jar</a></li>
+<li>Invocation script <a href="stilts">stilts</a></li>
+<li><a href="stilts_doc.zip"
        reportfilesize="true">Documentation zip file</a></li>
 <li><a href="stilts_src.zip"
        reportfilesize="true">Source code zip file</a></li>
 </ul>
 The <code>stilts.jar</code> file contains
-all the classes required for STILTS.
-If you run <code>java -jar stilts.jar</code> you will see a help
-message; for details on invoking the tools,
-read <a href="sun&docnum;/invoke.html">SUN/&docnum;</a>.
+all the classes required to run STILTS.
+If you run "<code>java -jar stilts.jar</code>" you will see a help message;
+on Unix you also have the choice of downloading the <code>stilts</code>
+script into the same directory and using that for convenience.
+For more details on invoking the tools, read 
+<a href="sun&docnum;/invoke.html">SUN/&docnum;</a>.
 </p>
 
 <p>It is also possible to run STILTS commands against an installation
