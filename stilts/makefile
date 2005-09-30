@@ -138,7 +138,8 @@ clean:
 
 index.html: stilts.xhtml xhtml.xslt \
             $(PROC_JAR) \
-            $(PKG_NAME).jar $(PKG_NAME)_src.zip $(PKG_NAME)_doc.zip
+            $(PKG_NAME).jar $(PKG_NAME)_src.zip $(PKG_NAME)_doc.zip \
+            $(USER_DOC)/
 	$(XSLTPROC) xhtml.xslt stilts.xhtml >$@
 
 $(PKG_NAME).version: makefile
