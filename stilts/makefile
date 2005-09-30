@@ -79,12 +79,13 @@ $(PKG_NAME).jar:
 
 $(PKG_NAME): $(PKG_NAME).jar
 	unzip $(PKG_NAME).jar $(PKG_NAME)
+	touch $(PKG_NAME)
 
 $(PKG_NAME)_src.zip:
 	rm -rf tmp
 	mkdir tmp
 	cd tmp; \
-	for package in fits mirage pal soapserver table task tamfits ttools \
+	for package in fits mirage pal soapserver table task ttools \
                        util votable; do \
             tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
