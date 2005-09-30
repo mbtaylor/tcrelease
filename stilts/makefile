@@ -49,7 +49,7 @@ BUILT_FILES = index.html \
 
 build: $(BUILT_FILES) $(IMAGES)
 
-STIL_COPIED = $(PROC_JSRC) xhtml.xslt starlinklogo3.gif future_banner.xhtml
+STIL_COPIED = $(PROC_JSRC) xhtml.xslt starlinklogo3.gif
 XSLTSYS_COPIED = docs.dtd toHTML1.xslt
 
 $(STIL_COPIED): ../stil/$@
@@ -136,7 +136,7 @@ clean:
 	rm -f $(PROC_JAR) $(TEST_JAR)
 	rm -f $(SCRIPTS)
 
-index.html: stilts.xhtml xhtml.xslt future_banner.xhtml \
+index.html: stilts.xhtml xhtml.xslt \
             $(PROC_JAR) \
             $(PKG_NAME).jar $(PKG_NAME)_src.zip $(PKG_NAME)_doc.zip
 	$(XSLTPROC) xhtml.xslt stilts.xhtml >$@
