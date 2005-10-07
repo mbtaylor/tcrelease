@@ -74,7 +74,7 @@ $(PKG_NAME).jar:
                uk/ac/starlink/table/gui \
                *.properties; \
         chmod +x stilts; \
-        zip -qr ../$(PKG_NAME).jar .
+        jar cmf META-INF/MANIFEST.MF ../$(PKG_NAME).jar .
 	rm -r tmp
 
 $(PKG_NAME): $(PKG_NAME).jar
