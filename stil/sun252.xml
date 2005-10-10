@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.50 2005/09/22 14:22:08 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.51 2005/10/10 17:43:56 mbt Exp $</px></version></history>
 <docdate>30 June 2005</docdate>
 
 <contactlist>
@@ -4309,9 +4309,10 @@ functions:
 </ul>
 </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 2.3-2 (30 September 2005)</dt>
 <dd><p>
 <ul>
+<li>Some changes to <code>RowMatcher</code> class.</li>
 <li>Fixed some bugs in the VOTable DOM implementation connected with
     <code>null</code> values.</li>
 <li>MatchEngine now returns metadata on match scores.</li>
@@ -4322,6 +4323,12 @@ functions:
 </ul>
 </p></dd>
 
+<dt>Next version</dt>
+<dd><p>
+<ul>
+<li>Now copes with 'K'-format FITS binary table columns (64-bit integers).</li>
+</ul>
+</p></dd>
 
 </dl>
 </p>
