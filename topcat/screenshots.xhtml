@@ -28,6 +28,10 @@
 <li><a href="#subsets">Subsets Window</a></li>
 <li><a href="#stats">Statistics Window</a></li>
 <li><a href="#plot">Plot Window</a></li>
+<li><a href="#histogram">Histogram Window</a></li>
+<li><a href="#plot3d">3D Plot Window</a></li>
+<li><a href="#sphere">Spherical Polar Plot Window</a></li>
+<li><a href="#density">Density Map Window</a></li>
 <li><a href="#match">Match Window</a></li>
 <li><a href="#func">Available Functions Window</a></li>
 <li><a href="#load">Load Dialogues</a></li>
@@ -105,16 +109,20 @@ are calculated and displayed for each of the columns.
 </div>
 
 <hr/>
-<h2><a name="plot"/>&bullet;Plot Window</h2>
+<h2><a name="plot"/>&bullet;2D Plot Window</h2>
 
-<p>The plot window allows you to plot columns of a table against each other.
-Different row subsets which you have defined can be plotted using 
-different colours or symbols.  A range of plotting symbols is available,
-including translucent ones, useful when very many points are being plotted.
-You can zoom in and out easily.
+<p>The plot window allows you to plot pairs of columns from 
+one or more tables against each other.
+Points from different tables, columns or defined row subsets 
+can be plotted using different colours or symbols.
+The dialogues to the upper right shows how you can configure the 
+plot markers for the different datasets including symbol 
+colour, shape, transparency (very useful for very crowded plots).
+You can zoom in or out easily using by dragging the mouse or 
+by typing ranges into the dialogue shown at the lower right.
 </p>
 <div align="center">
-<img src="figures/PlotWindow.gif" alt="Plot Window"/>
+<img src="plotshot.gif" alt="Plot Window"/>
 </div>
 
 <p>Within the plot window you can trace out a region with the mouse to
@@ -126,6 +134,55 @@ corresponding to one branch of a magnitude-magnitude scatter plot.
 </p>
 <div align="center">
 <img src="figures/PlotWindow_blob.gif" alt="Plot Window with region selection"/>
+</div>
+
+<p>The other graphics windows, shown below, allow the same kinds of 
+configuration as the 2D scatter plot.
+</p>
+
+<hr/>
+<h2><a name="histogram"/>&bullet;Histogram Window</h2>
+
+<p>Plots 1-d hisgtograms.
+</p>
+<div align="center">
+<img src="figures/HistogramWindow.gif" alt="Histogram Window"/>
+</div>
+
+<hr/>
+<h2><a name="plot3d"/>&bullet;3D Plot Window</h2>
+
+<p>Plots 3D scatter plots on Cartesian axes. 
+You can rotate the axes by dragging the mouse around on the window.
+</p>
+<div align="center">
+<img src="figures/Cartesian3DWindow.gif" alt="3D Plot Window"/>
+</div>
+
+<hr/>
+<h2><a name="sphere"/>&bullet;Spherical Polar Plot Window</h2>
+
+<p>Plots 3D scatter plots on spherical polar axes.
+The radial coordinate is optional, so you can either plot points
+only on the surface of the sphere or on the interior.
+You can rotate the axes by dragging the mouse around on the window.
+</p>
+<div align="center">
+<img src="figures/SphereWindow.gif" alt="Spherical Polar Plot Window"/>
+</div>
+
+<hr/>
+<h2><a name="density"/>&bullet;Density Map Window</h2>
+
+<p>Plots a density map or, to look at it another way, a histogram on
+a 2-dimensional grid.  The intensity of colour at each pixel reflects
+the number of points that fall within its bounds.  Pixel size can be
+changed, cut levels can be altered, and the result can be exported
+to a FITS array for further analysis.  This is very useful for
+analysis and visualisation of extremely crowded plots.
+</p>
+<div align="center">
+<img src="figures/DensityWindow.gif" alt="Density Map Window"/>
 </div>
 
 <hr/>
