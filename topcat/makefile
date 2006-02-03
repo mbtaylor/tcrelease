@@ -6,8 +6,9 @@ WWW_DIR = /home/mbt/public_html/topcat
 
 
 LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
-            starlinklogo3.gif TopCat2.gif tc3.gif activshot.gif
-BUILT_FILES = index.html screenshots.html topcat_src.zip
+            starlinklogo3.gif TopCat2.gif tc3.gif activshot.gif plotshot.gif
+            
+BUILT_FILES = index.html screenshots.html topcat_src.zip topcat
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.gif
 COPIED_LIBS = topcat-full.jar topcat-lite.jar
 COPIED_ARCHIVES = starjava.tar.gz
@@ -45,6 +46,11 @@ $(TEST_JAR): $(TEST_JSRC)
               $(TEST_JSRC)
 	jar cf $@ -C tmp .
 	rm -rf tmp
+
+topcat: topcat-lite.jar
+	jar xf topcat-lite.jar topcat
+	chmod 755 topcat
+	touch topcat
 
 build: $(WWW_FILES)
 
