@@ -1,4 +1,5 @@
 STARJAVA = /mbt/starjava/java
+STARJAVA_SRC = $(STARJAVA)/source
 TOPCAT_SRC = $(STARJAVA)/source/topcat
 STARJAVA_EXPORT = /mbt/user/ftp/pub/star/starjava
 STIL_SRC = /mbt/devel/stil
@@ -6,7 +7,8 @@ WWW_DIR = /home/mbt/public_html/topcat
 
 
 LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
-            starlinklogo3.gif TopCat2.gif tc3.gif activshot.gif plotshot.gif
+            starlinklogo3.gif TopCat2.gif tc3.gif activshot.gif plotshot.gif \
+            topcat-full.dmg
             
 BUILT_FILES = index.html screenshots.html topcat_src.zip topcat
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.gif
@@ -72,7 +74,7 @@ clean:
                $(BUILT_ARCHIVES) \
                $(COPIED_STIL) LinkChecker.java
 	rm -f $(BUILT_FILES) $(PROC_JAR) $(TEST_JAR)
-	rm -rf tmp
+	rm -rf tmp topcat_src
 
 $(COPIED_DOCS):
 	cp -r $(TOPCAT_SRC)/build/docs/$@ .
@@ -108,10 +110,24 @@ screenshots.html: screenshots.xhtml xhtml.xslt $(COPIED_DOCS) $(PROC_JAR)
 	xmllint -noout screenshots.xhtml
 	java -classpath $(PROC_JAR) XalanProc xhtml.xslt screenshots.xhtml >$@
 
-topcat_src.zip:
-	rm -rf tmp
-	mkdir tmp
-	cp -r $(TOPCAT_SRC)/src/main/* tmp/
-	(cd tmp; jar Mc `find . -name '*.java' -print`) > $@
-	rm -rf tmp
+topcat_src:
+	rm -rf topcat_src
+	mkdir topcat_src
+	cd topcat_src; \
+        for package in astrogrid connect datanode fits mirage soapserver srb \
+                       table task topcat ttools util vo votable; do \
+           tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
+        done
+	find topcat_src -type f \
+                        -not \( -name '*.java' -o -name '*.html' \) \
+                        -exec rm '{}' ';'
+	rm -rf topcat_src/cds
+	rm -rf topcat_src/uk/ac/starlink/ttools/build
+	rm -rf topcat_src/uk/ac/starlink/topcat/doc
+	rm -rf topcat_src/uk/ac/starlink/topcat/func/Splat.java
+	rm -rf topcat_src/uk/ac/starlink/util/TestCase.java
+	rmdir `find topcat_src -name CVS -type d`
+
+topcat_src.zip: topcat_src
+	( cd topcat_src; jar cM . ) >$@
 
