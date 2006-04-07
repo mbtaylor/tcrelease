@@ -7,15 +7,14 @@
 
 <html>
 <head>
-<title>Starlink TOPCAT</title>
+<title>TOPCAT</title>
 </head>
 
 <body bgcolor="white">
 <hr/>
 <h1 align="center">
 <img src="http://andromeda.star.bris.ac.uk/~mbt/topcat/tc3.gif"
-     />&nbsp;&nbsp;TOPCAT&nbsp;&nbsp;<a href="http://www.starlink.ac.uk/"
-      ><img src="starlinklogo3.gif" border="0"/></a></h1>
+     />&nbsp;&nbsp;TOPCAT</h1>
 <h2 align="center"><u>T</u>ool for 
                    <u>OP</u>erations on 
                    <u>C</u>atalogues
@@ -33,16 +32,18 @@
     <li><a href="#standalone">Jar File</a></li>
     <li><a href="#webstart">WebStart</a></li>
     <li><a href="#starjava">Starjava</a></li>
+    <li><a href="#osx">MacOS X</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    <i>V2.0 released February 2006
+    <i>V2.1 released 7 April 2006
        - see also <a href="http://www.starlink.ac.uk/stilts/">STILTS</a>
                   v1.0 release</i></li> 
 <li><a href="#further">Further information</a></li>
 </ul>
 
 <hr/>
-<center>&nbsp;<img src="images/hist0.gif" align="middle"
+<center>&nbsp;<img src="images/stack1.gif" align="middle"
+      />&nbsp;<img src="images/hist0.gif" align="middle"
       />&nbsp;<img src="images/plot0.gif" align="middle"
       />&nbsp;<img src="images/3dax6.gif" align="middle"
       />&nbsp;<img src="images/sphere2.gif" align="middle"
@@ -54,8 +55,11 @@
       />&nbsp;<img src="images/3dax6.gif" align="middle"
       />&nbsp;<img src="images/plot0.gif" align="middle"
       />&nbsp;<img src="images/hist0.gif" align="middle"
+      />&nbsp;<img src="images/stack1.gif" align="middle"
       />&nbsp;<br/><br
-      /><em>TOPCAT v2.0 released February 2006 - major 
+      /><em>TOPCAT v2.1 released 7 April 2007 - 
+            <a href="sun253/LinesWindow.html">stacked line plot</a>
+            added to other v2.0 
             <a href="sun253/GraphicsWindow.html">visualisation</a>
             upgrades.</em
        ></center>
@@ -73,7 +77,7 @@ It understands a number of different astronomically important formats
 <p>It offers a variety of ways to view and analyse tables,
 including a browser for the cell data themselves,
 viewers for information about table and column metadata,
-and facilities for 1-, 2- and 3-dimensional plotting, 
+and facilities for 1-, 2- and 3-dimensional visualisation, 
 calculating statistics and joining tables
 using flexible matching algorithms.
 Using a powerful and extensible Java-based expression language
@@ -115,6 +119,7 @@ The hyperlinks are to the relevant parts of the user document.
     of column-based quantities against each other in 
     <a href="sun253/HistogramWindow.html">histograms</a>, 
     <a href="sun253/PlotWindow.html">2-d scatter plots</a>,
+    <a href="sun253/LinesWindow.html">Stacked Line Plots</a>,
     <a href="sun253/Cartesian3DWindow.html">3-d Cartesian</a> or
     <a href="sun253/SphereWindow.html">3-d spherical polar</a> scatter plots and
     <a href="sun253/DensityWindow.html">2-d density maps</a>
@@ -155,6 +160,7 @@ The hyperlinks are to the relevant parts of the user document.
 <li>ASCII tables in a number of variations</li>
 <li>Comma-Separated Values</li>
 <li>Results of SQL queries on relational databases</li>
+<li>IPAC format</li>
 </ul>
 and supported <a href="sun253/outFormats.html">output formats</a> include:
 <ul>
@@ -194,7 +200,7 @@ the distribution or on the web:
     is a page containing lots of window screenshots</li>
 <li>SUN/253's <a href="sun253/windows.html">windows appendix</a> 
     details all of TOPCAT's windows with illustrations</li>
-<li>There's a montage of some of the windows TOPCAT uses below;
+<li>There's a montage of some of the windows TOPCAT provides below;
     click on it for a full size version</li>
 </ul>
 </p>
@@ -340,23 +346,26 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 </p>
 </dd>
 
+<dt><a name="osx"/><b><u>MacOS X</u></b></dt>
+
+<dd><p>If you have a Macintosh, you can pick up the following for 
+    easy installation:
+    <blockquote><a href="topcat-full.dmg"
+                   reportfilesize="true">topcat-full.dmg</a></blockquote>
+    </p></dd>
+
 </dl>
 
 
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 2.0</strong>, 
-released 3 February 2006.  This provides major visualisation upgrades
-over previous versions, including histograms, 3D Cartesian and spherical
-plots, density maps, detailed control over per-dataset plotting styles
-including variably translucent markers, the ability to plot multiple 
-datasets on a single plot, line drawing including linear regression, 
-manual axis range configuration, 
-and considerable performance improvements for large tables.
-For full details see the new
-<a href="sun253/GraphicsWindow.html">Graphics Windows</a> section in the
-user document.
+<p>The most recent public release of TOPCAT is <strong>version 2.1</strong>, 
+released 7 April 2006.  This adds to the major visualisation 
+upgrades of v2.0 (Feb 2006) a new Stacked Lines Plot,
+as well as IPAC format tables, experimental PLASTIC tool interoperability,
+improved export of graphics from visualisation windows and asynchronous
+data loading during graphics amongst other things.
 </p>
 
 <p>For a detailed history of the releases to date, see the
@@ -393,7 +402,8 @@ section of SUN/253.
 </dl>
 </p>
 
-<p>I'm very open to user feedback.  
+<p>TOPCAT is currently (2006) under active development, and 
+I'm very open to user feedback.  
 Any comments, questions, requests, bugs, job offers etc, please contact me:
 <ul>
 <li>Author: <a href="http://www.star.bris.ac.uk/~mbt/">Mark Taylor</a>,
