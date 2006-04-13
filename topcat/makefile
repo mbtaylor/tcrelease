@@ -114,8 +114,9 @@ topcat_src:
 	rm -rf topcat_src
 	mkdir topcat_src
 	cd topcat_src; \
-        for package in astrogrid connect datanode fits mirage soapserver srb \
-                       table task topcat ttools util vo votable; do \
+        for package in astrogrid connect datanode fits mirage plastic \
+                       soapserver srb table task topcat ttools util \
+                       vo votable; do \
            tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
 	find topcat_src -type f \
