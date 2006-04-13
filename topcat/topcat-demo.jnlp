@@ -2,10 +2,10 @@
 <jnlp spec="1.0+" codebase="http://andromeda.star.bris.ac.uk/~mbt/topcat" 
                   href="topcat-demo.jnlp">
   <information>
-    <title>TOPCAT with demo data </title>
-    <vendor>Starlink UK</vendor>
+    <title>TOPCAT demo</title>
+    <vendor>Mark Taylor, Bristol University, UK</vendor>
     <homepage href="http://www.starlink.ac.uk/topcat"/>
-    <description>"Starlink TOPCAT - Webstart edition"</description>
+    <description kind="one-line">"TOPCAT with demo data"</description>
     <icon href="TopCat2.gif"/>
     <offline-allowed/>
   </information>

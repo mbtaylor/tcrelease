@@ -2,10 +2,10 @@
 <jnlp spec="1.0+" codebase="http://andromeda.star.bris.ac.uk/~mbt/topcat" 
                   href="topcat-lite.jnlp">
   <information>
-    <title>TOPCAT - Tool for OPerations on Catalogues And Tables</title>
-    <vendor>Starlink UK</vendor>
+    <title>TOPCAT</title>
+    <vendor>Mark Taylor, Bristol University, UK</vendor>
     <homepage href="http://www.starlink.ac.uk/topcat/"/>
-    <description kind="one-line">"Starlink TOPCAT - lite version"</description>
+    <description kind="one-line">"TOPCAT - lite version"</description>
     <icon href="TopCat2.gif"/>
     <offline-allowed/>
     <!-- <shortcut online="false"><desktop/></shortcut> -->
