@@ -10,7 +10,7 @@ LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
             starlinklogo3.gif TopCat2.gif tc3.gif activshot.gif plotshot.gif \
             topcat-full.dmg
             
-BUILT_FILES = index.html screenshots.html topcat_src.zip topcat
+BUILT_FILES = index.html screenshots.html topcat_src.zip sun253.zip topcat
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.gif
 COPIED_LIBS = topcat-full.jar topcat-lite.jar
 COPIED_ARCHIVES = starjava.tar.gz
@@ -131,4 +131,7 @@ topcat_src:
 
 topcat_src.zip: topcat_src
 	( cd topcat_src; jar cM . ) >$@
+
+sun253.zip: sun253 figures images
+	jar cfM sun253.zip sun253 figures images
 
