@@ -102,7 +102,7 @@ LinkChecker.java: $(TOPCAT_SRC)/src/testcases/uk/ac/starlink/topcat/$@
 
 index.html: topcat.xhtml future_banner.xhtml xhtml.xslt \
             $(COPIED_DOCS) $(COPIED_LIBS) $(PROC_JAR) \
-            $(COPIED_ARCHIVES) $(BUILT_ARCHIVES)
+            $(COPIED_ARCHIVES) $(BUILT_ARCHIVES) sun253.zip
 	xmllint -noout topcat.xhtml
 	java -classpath $(PROC_JAR) XalanProc xhtml.xslt topcat.xhtml >$@
 
