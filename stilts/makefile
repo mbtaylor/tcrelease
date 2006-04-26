@@ -40,8 +40,6 @@ $(TEST_JAR): $(TEST_JSRC)
 	jar cf $@ -C tmp .
 	rm -rf tmp
 
-SCRIPTS = tpipe tcopy votcopy votlint
-
 BUILT_FILES = index.html \
               $(PKG_NAME).jar $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip \
               $(PKG_NAME) \
@@ -100,9 +98,6 @@ $(PKG_NAME)_src.zip:
                        uk/ac/starlink/table/gui
 	jar cMf $@ -C tmp uk
 	rm -r tmp
-
-$(PKG_NAME).tar.gz: $(PKG_NAME).jar $(SCRIPTS)
-	tar zcf $@ $(PKG_NAME).jar $(SCRIPTS)
 
 $(PKG_NAME)_doc.zip: $(TTOOLS_DOC)/$(USER_DOC)/ \
                      $(TTOOLS_DOC)/$(USER_DOC).pdf
