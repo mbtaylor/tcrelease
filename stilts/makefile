@@ -63,6 +63,7 @@ LinkChecker.java: $(XSLTSYS_DIR)/../testcases/uk/ac/starlink/topcat/$@
 $(PKG_NAME).jar:
 	rm -rf tmp
 	mkdir tmp
+	cp $(STARJAVA)/source/src/etc/LICENCE.txt tmp/
 	cd tmp; \
         jar xf $(STARJAVA)/lib/ttools/$(PKG_NAME).jar; \
 	rm -rf uk/ac/starlink/fits/*Array* \

@@ -66,6 +66,7 @@ large datasets.
 <li>column calculation and rearrangement</li>
 <li>crossmatching</li>
 <li>statistical calculations</li>
+<li>histogram calculation</li>
 <li>data validation</li>
 </ul>
 A powerful and extensible expression language is used for specifying
@@ -81,7 +82,7 @@ These facilities can be put together in very flexible and efficient ways.
 <hr/>
 <h2><a name="commands"/>&bullet;Commands</h2>
 
-<p>STILTS currently consists of four generic table processing commands:
+<p>STILTS currently consists of five generic table processing commands:
 <ul>
 
 <li><strong><code><a href="sun&docnum;/tcopy.html">tcopy</a></code></strong>
@@ -92,6 +93,9 @@ These facilities can be put together in very flexible and efficient ways.
 
 <li><strong><code><a href="sun&docnum;/tmatch2.html">tmatch2</a></code></strong>
     - Two-table crossmatcher</li>
+
+<li><strong><code><a href="sun&docnum;/tcube.html">tcube</a></code></strong>
+    - N-dimensional histogram calculator</li>
 
 <li><strong><code><a href="sun&docnum;/tcat.html">tcat</a></code></strong>
     - Table concatenater</li>
@@ -145,6 +149,12 @@ This is available in the following formats:
        reportfilesize="true">Documentation zip file</a></li>
 <li><a href="stilts_src.zip"
        reportfilesize="true">Source code zip file</a></li>
+<li>Source code CVS repository
+    <a href="http://www.starlink.ac.uk/Download/getcvs.html"
+       >anonymous access</a> or
+    <a href="http://cvsweb.starlink.ac.uk/cvsweb.cgi/java/source/">web interface</a></li>
+<li><a href="ftp://andromeda.star.bris.ac.uk/pub/star/stilts/"
+       >Archive</a> of previous versions</li>
 </ul>
 The <code>stilts.jar</code> file contains
 all the classes required to run STILTS.
@@ -161,9 +171,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v1.0b, released 30 September 2005.
-This is the first non-experimental release of the package,
-and has many backwardly-incompatible changes with previous releases.
+<p>The current release of STILTS is v1.1, released 10 May 2006.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
@@ -196,8 +204,6 @@ available in the user document.
 
 <li>STILTS WWW page: <a href="http://www.starlink.ac.uk/stilts/"
                         >http://www.starlink.ac.uk/stilts/</a></li>
-<li>Starlink: <a href="http://www.starlink.ac.uk/"
-                      >http://www.starlink.ac.uk/</a></li>
 </ul>
 </p>
 
