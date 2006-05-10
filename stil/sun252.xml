@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.51 2005/10/10 17:43:56 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.52 2006/05/10 11:43:26 mbt Exp $</px></version></history>
 <docdate>30 June 2005</docdate>
 
 <contactlist>
@@ -906,6 +906,7 @@ format detection mode.
     VOTable        VOTable 1.0/1.1                      yes
     ASCII          Whitespace-separated ASCII            no
     CSV            Comma-separated values                no
+    IPAC           IPAC Table Format                     no
     WDC            World Data Centre format              no
 </verbatim>
 </p>
@@ -1134,6 +1135,33 @@ was not obtained directly from Microsoft.
 </ul>
 </p>
 
+</subsubsect>
+
+<subsubsect id="inIpac">
+<subhead><title>IPAC</title></subhead>
+
+<p>CalTech's Infrared Processing and Analysis Center
+use a text-based format for storage of tabular data,
+defined at 
+<webref 
+   url="http://irsa.ipac.caltech.edu/applications/DDGEN/Doc/ipac_tbl.html"/>.
+Tables can store column name, type, units and null values, as well
+as table parameters.  They typically have a filename extension
+"<code>.tbl</code>" and are used for Spitzer data amongst other
+things.  An example looks like this:
+<verbatim>
+   \title='Animals'
+   \ This is a table with some animals in it.
+   |   RECNO |    SPECIES |          NAME |    LEGS | HEIGHT   |
+   |    char |       char |          char |     int | double   |
+   |         |            |               |         | m        |
+   |         |            |          null |         |          |
+            1          pig   Pigling Bland         4        0.8
+            2          cow           Daisy         4          2
+            3     goldfish          Dobbin         0       0.05
+            4          ant            null         6      0.001
+</verbatim>
+</p>
 
 </subsubsect>
 
@@ -1203,6 +1231,7 @@ otherwise specified, result in writing FITS format).
     text                  Human-readable plain text      .txt
     ascii                 Machine-readable text
     csv                   Comma-separated value          .csv
+    csv-noheader          Comma-sep. values, no header
     html                  Standalone HTML document       .html, .htm
     html-element          HTML TABLE element
     latex                 LaTeX tabular environment      .tex
@@ -1314,8 +1343,8 @@ detail in <ref id="inAscii"/>.
 <subhead><title>Comma-Separated Values</title></subhead>
 
 <p>The <javadoc class="uk.ac.starlink.table.formats.CsvTableWriter"/>
-class writes to the semi-standard CSV format, including an initial line
-containing column names.  
+class writes to the semi-standard CSV format, which may optionally 
+including an initial line containing column names.  
 It can be read by the CSV input handler, and is described in more
 detail in <ref id="inCSV"/>.
 </p>
@@ -4323,10 +4352,19 @@ functions:
 </ul>
 </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 2.3-3 (10 May 2006)</dt>
 <dd><p>
 <ul>
 <li>Now copes with 'K'-format FITS binary table columns (64-bit integers).</li>
+<li>Blank values in boolean columns are now handled as null rather than false
+    (changes to FITS handlers, VOTable handlers and cell renderer).</li>
+<li>Fixed bug which was writing some integer null values as empty TD elements
+    (illegal) - now uses magic bad value where available.</li>
+<li>Added IPAC Table Format input handler.</li>
+<li>CSV &amp; ASCII input handlers now (try to) detect sexagesimal and
+    ISO-8601 format data columns and mark the unit string appropriately.</li>
+<li>Fixed bug writing unclosed LINK elements in output VOTables.</li>
+<li>Added noheader option to CSV output format.</li>
 </ul>
 </p></dd>
 
