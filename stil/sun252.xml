@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.52 2006/05/10 11:43:26 mbt Exp $</px></version></history>
-<docdate>30 June 2005</docdate>
+<history><version><px>$Id: sun252.xml,v 1.53 2006/05/10 17:46:40 mbt Exp $</px></version></history>
+<docdate>10 May 2006</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -3563,6 +3563,23 @@ See <ref id="jdbcConfig"/> for more details.
 </p>
 </subsect>
 
+<subsect id="property.markworkaround">
+<subhead><title>mark.workaround</title></subhead>
+
+<p>The <code>mark.workaround</code> determines whether a workaround is
+employed to fix bugs in which certain <code>InputStream</code> 
+implementations lie about their abiilty to do <code>mark/reset</code>
+operations
+(<javadoc class="java.io.InputStream" docset="&coredocs;" member="mark(int)"/>
+returns true when it should return false).
+Several classes in various versions of Sun's J2SE do this.
+It can result in an error with a message like
+"Resetting to invalid mark".  Setting this property true works around it.
+By default it is set false.
+</p>
+
+</subsect>
+
 <subsect id="property.connectors">
 <subhead><title>star.connectors</title></subhead>
 
@@ -4352,19 +4369,29 @@ functions:
 </ul>
 </p></dd>
 
-<dt>Version 2.3-3 (10 May 2006)</dt>
-<dd><p>
+<dt>Version 2.4 (10 May 2006)</dt>
+<dd><p>The following API change has taken place:
+<ul>
+<li>New method
+    <javadoc class="uk.ac.starlink.table.StarTableWriter" 
+             member="getMimeType()"
+             ><code>StarTableWriter.getMimeType</code></javadoc>
+    has been introduced.</li>
+</ul>
+Additionally, there are the following minor improvements and bugfixes:
 <ul>
 <li>Now copes with 'K'-format FITS binary table columns (64-bit integers).</li>
+<li>Added IPAC Table Format input handler.</li>
+<li>Added noheader option to CSV output format.</li>
+<li>Added <ref id="property.markworkaround"><code>mark.workaround</code></ref>
+    system property.</li>
 <li>Blank values in boolean columns are now handled as null rather than false
     (changes to FITS handlers, VOTable handlers and cell renderer).</li>
 <li>Fixed bug which was writing some integer null values as empty TD elements
     (illegal) - now uses magic bad value where available.</li>
-<li>Added IPAC Table Format input handler.</li>
 <li>CSV &amp; ASCII input handlers now (try to) detect sexagesimal and
     ISO-8601 format data columns and mark the unit string appropriately.</li>
 <li>Fixed bug writing unclosed LINK elements in output VOTables.</li>
-<li>Added noheader option to CSV output format.</li>
 </ul>
 </p></dd>
 
