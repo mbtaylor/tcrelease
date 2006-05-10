@@ -1,7 +1,7 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = "2.3-1"
+PKG_VERS = "2.3-3"
 
 STARJAVA = /mbt/starjava/java
 STARJAVA_SRC = $(STARJAVA)/source
@@ -103,7 +103,7 @@ stil.version: makefile
 	echo $(PKG_VERS) > $@
 	cp $@ $(STARJAVA_SRC)/table/src/resources/uk/ac/starlink/table/
 
-index.html: stil.xhtml future_banner.xhtml \
+index.html: stil.xhtml \
             xhtml.xslt $(PROC_JAR) stil.version stil_src.zip stil.jar
 	$(XSLTPROC) xhtml.xslt stil.xhtml >$@
 
@@ -169,6 +169,7 @@ stil.jar:
               jar xf $$jar; \
            done \
         done
+	cp $(STARJAVA)/source/src/etc/LICENCE.txt tmp/
 	cd tmp; rm -rf uk/ac/starlink/fits/*Array* \
                        uk/ac/starlink/fits/*Ndx* \
                        uk/ac/starlink/util/TestCase* \
