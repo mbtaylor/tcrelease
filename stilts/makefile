@@ -66,8 +66,8 @@ $(PKG_NAME).jar:
 	cp $(STARJAVA)/source/src/etc/LICENCE.txt tmp/
 	cd tmp; \
         jar xf $(STARJAVA)/lib/ttools/$(PKG_NAME).jar; \
-	rm -rf uk/ac/starlink/fits/*Array* \
-               uk/ac/starlink/fits/*Ndx* \
+	rm -rf uk/ac/starlink/fits/*FitsArray* \
+               uk/ac/starlink/fits/*FitsNdx* \
                uk/ac/starlink/util/TestCase* \
                uk/ac/starlink/util/gui \
                uk/ac/starlink/table/gui \
