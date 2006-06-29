@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.54 2006/06/29 13:09:13 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.55 2006/06/29 16:39:03 mbt Exp $</px></version></history>
 <docdate>10 May 2006</docdate>
 
 <contactlist>
@@ -904,7 +904,7 @@ format detection mode.
     FITS           FITS BINTABLE or ASCII extension            yes
     FITS-plus      FITS with VOTable metadata in HDU#0         yes
     VOTable        VOTable 1.0/1.1                             yes
-    colfits        Column-oriented FITS with VOTable metadata  yes
+    colfits-plus   Column-oriented FITS with VOTable metadata  yes
     colfits-basic  Column-oriented FITS                         no
     ASCII          Whitespace-separated ASCII                   no
     CSV            Comma-separated values                       no
