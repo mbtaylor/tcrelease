@@ -206,7 +206,7 @@ javadocs: stil.jar stil_src
                 uk.ac.starlink.util \
                 uk.ac.starlink.votable \
                 uk.ac.starlink.votable.dom \
-                $(STARJAVA_SRC)/fits/src/main/uk/ac/starlink/fits/{BintableStarTable,FitsStarTable,FitsTableBuilder,FitsTableSerializer,FitsTableWriter,MappedFile}.java \
+                `ls $(STARJAVA_SRC)/fits/src/main/uk/ac/starlink/fits/*.java | egrep -v 'FitsArray|FitsNdx'` \
                 $(STARJAVA_SRC)/util/src/main/uk/ac/starlink/util/gui/DragListener.java
 
 

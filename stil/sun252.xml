@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.53 2006/05/10 17:46:40 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.54 2006/06/29 13:09:13 mbt Exp $</px></version></history>
 <docdate>10 May 2006</docdate>
 
 <contactlist>
@@ -901,13 +901,15 @@ format detection mode.
 <verbatim>
     Format string  Format Read                          Automatic Format Mode?
     -------------  -----------                          ----------------------
-    FITS-plus      FITS with VOTable metadata in HDU#0  yes
-    FITS           FITS BINTABLE or ASCII extension     yes
-    VOTable        VOTable 1.0/1.1                      yes
-    ASCII          Whitespace-separated ASCII            no
-    CSV            Comma-separated values                no
-    IPAC           IPAC Table Format                     no
-    WDC            World Data Centre format              no
+    FITS           FITS BINTABLE or ASCII extension            yes
+    FITS-plus      FITS with VOTable metadata in HDU#0         yes
+    VOTable        VOTable 1.0/1.1                             yes
+    colfits        Column-oriented FITS with VOTable metadata  yes
+    colfits-basic  Column-oriented FITS                         no
+    ASCII          Whitespace-separated ASCII                   no
+    CSV            Comma-separated values                       no
+    IPAC           IPAC Table Format                            no
+    WDC            World Data Centre format                     no
 </verbatim>
 </p>
 
@@ -940,6 +942,46 @@ this fools the handler into thinking that the file cannot be mapped.
 
 <p>The <javadoc class="uk.ac.starlink.votable.FitsPlusTableBuilder"/>
 handler also reads a variant of the FITS format - see <ref id="outFitsplus"/>.
+</p>
+
+</subsubsect>
+
+<subsubsect id="inColfits">
+<subhead><title>Column-oriented FITS</title></subhead>
+
+<p>As well as normal binary and ASCII FITS tables, STIL supports
+FITS files which contain tabular data stored in column-oriented format.
+This means that the table is stored in a BINTABLE extension HDU,
+but that BINTABLE has a single row, with each cell of that row 
+holding a whole column's worth of data.  The final (slowest-varying)
+dimension of each of these cells (declared via the TDIMn header cards)
+is the same, namely, the number of rows in the table that is represented.
+The point of this is that all the cells of a given column are stored
+contiguously, which for very large, and especially very wide tables
+means that certain access patterns (basically, ones which access
+only a small proportion of the columns in a table) can be much more
+efficient since they require less I/O overhead in reading data blocks.
+</p>
+
+<p>Such tables are perfectly legal FITS files, but most non-STIL software
+will probably not recognise them as tables in the usual way.
+This format is mostly intended for the case where you have a large
+table in some other format (possibly the result of an SQL query)
+and you wish to cache it in a way which can be read efficiently
+by a STIL-based application.
+</p>
+
+<p>Like normal FITS, there are two handlers for this format:
+<javadoc class="uk.ac.starlink.votable.ColFitsPlusTableBuilder"/> 
+(like <ref id="outFitsplus">FITS-plus</ref>) 
+can read a VOTable as metadata from the primary HDU,
+and
+<javadoc class="uk.ac.starlink.fits.ColFitsTableBuilder"/>
+does not.
+</p>
+
+<p>Colfits format is only available for data which stored as an
+uncompressed file in the file system (not, for instance, from a URL).
 </p>
 
 </subsubsect>
@@ -1223,6 +1265,7 @@ otherwise specified, result in writing FITS format).
     -------------         --------------               -------------------------
     jdbc                  SQL database
     fits                  FITS binary table              .fits, .fit, .fts
+    colfits               Column-oriented FITS           .colfits
     votable-tabledata     TABLEDATA-format VOTable       .xml, .vot
     votable-binary-inline Inline BINARY-format VOTable
     votable-binary-href   External BINARY-format VOTable
@@ -1300,6 +1343,21 @@ random access or (for referenced data) the table is split across two files.
 
 </subsubsect>
 
+<subsubsect id="outColfits">
+<subhead><title>Column-oriented FITS</title></subhead>
+
+<p>As described in <ref id="inColfits"/>, STIL supports FITS files
+in which each column is stored as a single cell of a one-row BINTABLE
+extension.  Two writers are provided,
+<javadoc class="uk.ac.starlink.votable.ColFitsPlusTableWriter"/>
+which writes VOTable-format metadata as a byte array in the primary
+HDU as for <ref id="outFitsplus">FITS-plus</ref>,
+and
+<javadoc class="uk.ac.starlink.fits.ColFitsTableWriter"/>
+which writes a blank primary HDU.
+</p>
+
+</subsubsect>
 
 <subsubsect id="outVotable">
 <subhead><title>VOTable</title></subhead>
@@ -1665,7 +1723,7 @@ Most times you won't have to write this kind of code since the STIL
 classes will be doing it behind the scenes for you.
 </p>
 
-<subsect>
+<subsect id="policyList">
 <subhead><title>Available Policies</title></subhead>
 
 <p>The storage policies currently supplied as static members of
@@ -1683,14 +1741,20 @@ are as follows:
 <dt><javadoc class="uk.ac.starlink.table.StoragePolicy"
              member="PREFER_DISK"/></dt>
 <dd><p>Generally attempts to store data in a temporary disk file,
-    though in the case that this is impossible (e.g. SecurityException)
-    will fall back to memory-based storage.  May also use memory
-    for rather small tables.
-    The temporary disk file is written to the default temporary 
-    directory, and will be deleted when the RowStore is
-    garbage collected, or on normal termination of the JVM.
-    This is currently implemented using mapped file access and 
-    row-oriented storage of data.
+    using row-oriented storage (elements of each row are 
+    mostly contiguous on disk).
+    </p></dd>
+
+<dt><javadoc class="uk.ac.starlink.table.StoragePolicy"
+             member="SIDEWAYS"/></dt>
+<dd><p>Generally attempts to store data in temporary disk files
+    using column-oriented storage (elements of each column are
+    contiguous on disk).
+    This may be more efficient for certain access patterns
+    for tables which are very large and, in particular, very wide.
+    It's generally more expensive on system resources than
+    PREFER_DISK however, (it writes and maps one file per column)
+    so it is only the best choice in rather specialised circumstances.
     </p></dd>
 
 <dt><javadoc class="uk.ac.starlink.table.StoragePolicy"
@@ -1702,9 +1766,15 @@ are as follows:
 </dl>
 </p>
 
-<p>A policy which uses column-oriented disk-based storage may be 
-forthcoming in the future; this would have different performance
-characteristics to the row-oriented one.
+<p>For the disk-based policies above (PREFER_DISK and SIDEWAYS),
+if storage on disk is impossible (e.g. the security manager prevents
+access to local disk) then they will fall back to memory-based storage.
+They may also decide to use memory-based storage for rather small tables.
+Any temporary disk files are written to the default temporary 
+directory (<code>java.io.tmpdir</code>), 
+and will be deleted when the RowStore is
+garbage collected, or on normal termination of the JVM.
+These policies are currently implemented using mapped file access.
 </p>
 
 <p>You are quite at liberty to implement and use your own 
@@ -1740,6 +1810,9 @@ as follows:
 
 <dt>disk</dt>
 <dd><p>Use the <code>PREFER_DISK</code> policy</p></dd>
+
+<dt>sideways</dt>
+<dd><p>Use the <code>SIDEWAYS</code> policy</p></dd>
 
 <dt>discard</dt>
 <dd><p>Use the <code>DISCARD</code> policy</p></dd>
@@ -3629,6 +3702,10 @@ The recognised values are:
     temporary disk files
     (<javadoc class="uk.ac.starlink.table.StoragePolicy"
               member="PREFER_DISK"/>)</li>
+<li><code>sideways</code>: table data will normally be stored in
+    temporary disk files using a column-oriented arrangement
+    (<javadoc class="uk.ac.starlink.table.StoragePolicy"
+              member="SIDEWAYS"/>)</li>
 <li><code>discard</code>: table data will normally be thrown away,
     leaving only metadata
     (<javadoc class="uk.ac.starlink.table.StoragePolicy"
@@ -4394,6 +4471,17 @@ Additionally, there are the following minor improvements and bugfixes:
 <li>Fixed bug writing unclosed LINK elements in output VOTables.</li>
 </ul>
 </p></dd>
+
+<dt>Version 2.5 (date)</dt>
+<dd><p>
+    <ul>
+    <li>New StoragePolicy SIDEWAYS storage (<ref id="policyList"/>).</li>
+    <li>Support for new column-oriented FITS file format
+        (<ref id="inColfits"/>, <ref id="outColfits"/>).</li>
+    <li>FITS-PLUS files now only recognised if VOTMETA header card has the
+        value "T", not just if it is present.</li>
+    </ul>
+    </p></dd>
 
 </dl>
 </p>
