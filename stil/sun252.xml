@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.55 2006/06/29 16:39:03 mbt Exp $</px></version></history>
-<docdate>10 May 2006</docdate>
+<history><version><px>$Id: sun252.xml,v 1.56 2006/07/07 11:22:56 mbt Exp $</px></version></history>
+<docdate>7 July 2006</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -4472,14 +4472,16 @@ Additionally, there are the following minor improvements and bugfixes:
 </ul>
 </p></dd>
 
-<dt>Version 2.5 (date)</dt>
+<dt>Version 2.5 (7 July 2006)</dt>
 <dd><p>
     <ul>
-    <li>New StoragePolicy SIDEWAYS storage (<ref id="policyList"/>).</li>
     <li>Support for new column-oriented FITS file format
         (<ref id="inColfits"/>, <ref id="outColfits"/>).</li>
+    <li>New StoragePolicy SIDEWAYS storage (<ref id="policyList"/>).</li>
     <li>FITS-PLUS files now only recognised if VOTMETA header card has the
         value "T", not just if it is present.</li>
+    <li>Increased the maximum field width written by <code>text</code> and
+        (especially) <code>ascii</code> output handlers.</li>
     </ul>
     </p></dd>
 
