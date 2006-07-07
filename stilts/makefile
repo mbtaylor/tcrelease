@@ -1,6 +1,5 @@
 
 PKG_NAME = stilts
-PKG_VERS = 1.0b
 USER_DOC = sun256
 
 STARJAVA = /mbt/starjava/java
@@ -137,7 +136,4 @@ index.html: stilts.xhtml xhtml.xslt \
             $(PKG_NAME).jar $(PKG_NAME)_src.zip $(PKG_NAME)_doc.zip \
             $(USER_DOC)/
 	$(XSLTPROC) xhtml.xslt stilts.xhtml >$@
-
-$(PKG_NAME).version: makefile
-	echo $(PKG_VERS) > $@
 
