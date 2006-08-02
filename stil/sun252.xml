@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.56 2006/07/07 11:22:56 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.57 2006/08/02 10:34:08 mbt Exp $</px></version></history>
 <docdate>7 July 2006</docdate>
 
 <contactlist>
@@ -1179,12 +1179,59 @@ was not obtained directly from Microsoft.
 
 </subsubsect>
 
+<subsubsect id="inTst">
+<subhead><title>Tab-Separated Table</title></subhead>
+
+<p>The <javadoc class="uk.ac.starlink.table.formats.TstTableBuilder"/> class
+reads the Tab-Separated Table (TST) format, which is used by a number of 
+astronomical software packages including Starlink's 
+<webref url="http://www.starlink.ac.uk/gaia/">GAIA</webref>, and ESO's 
+<webref url="http://archive.eso.org/skycat/">SkyCat</webref>
+on which it is based.  
+A definition of the format can be found in
+<webref url="http://www.starlink.ac.uk/star/docs/ssn75.htx/node38.html"
+        >Starlink Software Note 75</webref>.
+The implementation here ignores all comment lines: special comments
+such as the "<code>#column-units:</code>" are not processed.
+</p>
+
+<p>An example looks like this:
+<verbatim><![CDATA[
+    Simple TST example; stellar photometry catalogue.
+
+    A.C. Davenhall (Edinburgh) 26/7/00.
+
+    Catalogue of U,B,V colours.
+    UBV photometry from Mount Pumpkin Observatory,
+    see Sage, Rosemary and Thyme (1988).
+
+    # Start of parameter definitions.
+    EQUINOX: J2000.0
+    EPOCH: J1996.35
+
+    id_col: -1
+    ra_col: 0
+    dec_col: 1
+
+    # End of parameter definitions.
+    ra<tab>dec<tab>V<tab>B_V<tab>U_B
+    --<tab>---<tab>-<tab>---<tab>---
+    5:09:08.7<tab> -8:45:15<tab>  4.27<tab>  -0.19<tab>  -0.90
+    5:07:50.9<tab> -5:05:11<tab>  2.79<tab>  +0.13<tab>  +0.10
+    5:01:26.3<tab> -7:10:26<tab>  4.81<tab>  -0.19<tab>  -0.74
+    5:17:36.3<tab> -6:50:40<tab>  3.60<tab>  -0.11<tab>  -0.47
+    [EOD]
+]]></verbatim>
+</p>
+
+</subsubsect>
+
 <subsubsect id="inIpac">
 <subhead><title>IPAC</title></subhead>
 
-<p>CalTech's Infrared Processing and Analysis Center
-use a text-based format for storage of tabular data,
-defined at 
+<p>The <javadoc class="uk.ac.starlink.table.formats.IpacTableBuilder"/> class
+reads tables in the text-based format used by 
+CalTech's Infrared Processing and Analysis Center, which is defined at
 <webref 
    url="http://irsa.ipac.caltech.edu/applications/DDGEN/Doc/ipac_tbl.html"/>.
 Tables can store column name, type, units and null values, as well
@@ -1405,6 +1452,17 @@ class writes to the semi-standard CSV format, which may optionally
 including an initial line containing column names.  
 It can be read by the CSV input handler, and is described in more
 detail in <ref id="inCSV"/>.
+</p>
+
+</subsubsect>
+
+<subsubsect id="outTst">
+<subhead><title>Tab-Separated Table</title></subhead>
+
+<p>The <javadoc class="uk.ac.starlink.table.formats.TstTableWriter"/>
+class writes to the text-based Tab-Separated Table format.
+It can be read in by the TST input handler, and is described in more
+detail in <ref id="inTst"/>.
 </p>
 
 </subsubsect>
@@ -1981,8 +2039,7 @@ Java Virtual Machine or on a different host -
 it just needs to have windows open on the same display device.  
 <webref url="http://www.starlink.ac.uk/topcat/">TOPCAT</webref>
 is an example; you can drag tables off of or onto the Table List in the
-<webref url="http://www.starlink.ac.uk/topcat/sun253/ControlWindow.html"
-        >Control Window</webref>.
+<docxref doc="sun253" loc="ControlWindow">Control Window</docxref>.
 </p>
 
 
@@ -4482,6 +4539,24 @@ Additionally, there are the following minor improvements and bugfixes:
         value "T", not just if it is present.</li>
     <li>Increased the maximum field width written by <code>text</code> and
         (especially) <code>ascii</code> output handlers.</li>
+    <li>TUCDnn header cards now used in FITS files to transmit UCDs
+        (non-standard mechanism).</li>
+    </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
+    <li>Replaced <code>RowStepper</code> class by <code>RowSequence</code> in 
+        <code>votable</code> package.  As well as being a bit tidier, this
+        improves efficiency considerably for column-oriented access in
+        some cases (esp. fits-plus/colfits-plus).</li>
+    <li>Dramatically improved efficiency of <code>fits-plus</code> &amp; 
+        (especially) <code>colfits-plus</code> format access in some situations 
+        (related to above point).</li>
+    <li><code>colfits-basic</code> format is now auto-detected.</li>
+    <li>Added TST (tab-separated table) <ref id="inTst">input</ref> and
+        <ref id="outTst">output</ref> handlers.</li>
     </ul>
     </p></dd>
 
