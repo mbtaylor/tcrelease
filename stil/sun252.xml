@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.58 2006/08/02 10:42:04 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.59 2006/08/02 11:54:39 mbt Exp $</px></version></history>
 <docdate>3 August 2006</docdate>
 
 <contactlist>
@@ -4557,6 +4557,7 @@ Additionally, there are the following minor improvements and bugfixes:
     <li><code>colfits-basic</code> format is now auto-detected.</li>
     <li>Added TST (tab-separated table) <ref id="inTst">input</ref> and
         <ref id="outTst">output</ref> handlers.</li>
+    <li>Efficiency improvements for column-oriented access.</li>
     </ul>
     </p></dd>
 
