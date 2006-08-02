@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.57 2006/08/02 10:34:08 mbt Exp $</px></version></history>
-<docdate>7 July 2006</docdate>
+<history><version><px>$Id: sun252.xml,v 1.58 2006/08/02 10:42:04 mbt Exp $</px></version></history>
+<docdate>3 August 2006</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -4544,7 +4544,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 2.6 (3 August 2006)</dt>
 <dd><p>
     <ul>
     <li>Replaced <code>RowStepper</code> class by <code>RowSequence</code> in 
