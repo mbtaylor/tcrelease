@@ -83,8 +83,8 @@ $(PKG_NAME)_src.zip:
 	rm -rf tmp
 	mkdir tmp
 	cd tmp; \
-	for package in fits mirage pal soapserver table task ttools \
-                       util votable; do \
+	for package in fits mirage pal plastic soapserver table task ttools \
+                       util vo votable; do \
             tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
 	find tmp -type f \
