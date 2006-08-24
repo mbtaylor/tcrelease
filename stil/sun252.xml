@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.59 2006/08/02 11:54:39 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.60 2006/08/24 17:11:32 mbt Exp $</px></version></history>
 <docdate>3 August 2006</docdate>
 
 <contactlist>
@@ -4558,6 +4558,15 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Added TST (tab-separated table) <ref id="inTst">input</ref> and
         <ref id="outTst">output</ref> handlers.</li>
     <li>Efficiency improvements for column-oriented access.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
+    <li>Modified and extended 
+        <javadoc class="uk.ac.starlink.table.jdbc.JDBCFormatter"/>
+        API for more flexible use with creating tables in RDBMS.</li>
     </ul>
     </p></dd>
 
