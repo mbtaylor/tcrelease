@@ -6,24 +6,28 @@ PKG_VERS = "2.6+"
 STARJAVA = /mbt/starjava/java
 STARJAVA_SRC = $(STARJAVA)/source
 STARJAVA_LIB = $(STARJAVA)/lib
-XSLTSYS_DIR = $(STARJAVA_SRC)/topcat/src/docs
+XDOC_LIB = $(STARJAVA)/lib/xdoc
+XDOC_ETC = $(STARJAVA)/etc/xdoc
 INSTALL_DIR = /home/mbt/public_html/$(PKG_NAME)
 COVERIMAGE = stil_arch
 IMAGES = stil_large.gif stil_small.gif starlinklogo3.gif $(COVERIMAGE).gif
-XSLTPROC = java -classpath $(PROC_JAR) XalanProc
+XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
+                           uk.ac.starlink.xdoc.XalanProc
+CHECK_LINKS = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
+                              uk.ac.starlink.xdoc.LinkChecker
 SVG2PNG = java -jar /mbt/local/src/batik-1.5/batik-rasterizer.jar
 PNG2GIF = /mbt/local/bin/convert -compress lzw
 FOP = java -classpath \
-      $(XSLTSYS_DIR)/fop.jar:$(XSLTSYS_DIR)/avalon-framework-cvs-20020806.jar \
+      $(XDOC_LIB)/fop.jar:$(XDOC_LIB)/avalon-framework-cvs-20020806.jar \
       org.apache.fop.apps.Fop -q
 
 EXT_CLASSPATH = $(STARJAVA_LIB)/util/util.jar:$(STARJAVA_LIB)/junit/junit.jar
 
 CODE_TEST = CodeTest
-PROC_JAR = stil_proc.jar
 TEST_JAR = stil_test.jar
-TEST_JSRC = LinkChecker.java $(CODE_TEST).java 
-PROC_JSRC = XalanProc.java FileChecker.java
+TEST_JSRC = $(CODE_TEST).java 
+
+default: build
 
 $(TEST_JAR): $(TEST_JSRC) stil.jar
 	rm -rf tmp
@@ -33,16 +37,6 @@ $(TEST_JAR): $(TEST_JSRC) stil.jar
               -d tmp \
               -classpath $(EXT_CLASSPATH):stil.jar \
               $(TEST_JSRC)
-	jar cf $@ -C tmp .
-	rm -rf tmp
-
-$(PROC_JAR): $(PROC_JSRC)
-	rm -rf tmp
-	mkdir tmp
-	javac -sourcepath . \
-              -source 1.4 \
-              -d tmp \
-              $(PROC_JSRC)
 	jar cf $@ -C tmp .
 	rm -rf tmp
 
@@ -59,16 +53,11 @@ BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_src.zip \
               sun252.html index.html sun252.pdf stil.version \
               $(COVERIMAGE).gif
 
-COPIED_FILES = toHTML1.xslt toHTML.xslt toFo.xslt docs.dtd \
-               LinkChecker.java
+XDOC_ETC_FILES = toHTML1.xslt toHTML.xslt toFo.xslt xhtml.xslt docs.dtd
 
-toHTML1.xslt toHTML.xslt toFo.xslt docs.dtd: $(XSLTSYS_DIR)/$@
-	cp $(XSLTSYS_DIR)/$@ .
+$(XDOC_ETC_FILES): $(XDOC_ETC)/$@
+	cp $(XDOC_ETC)/$@ .
 
-LinkChecker.java: $(XSLTSYS_DIR)/../testcases/uk/ac/starlink/topcat/$@
-	sed 's/^package .*//' \
-            $(XSLTSYS_DIR)/../testcases/uk/ac/starlink/topcat/$@ >$@
-              
 build: $(BUILT_FILES) $(IMAGES)
 
 install: build
@@ -86,16 +75,13 @@ test: build toHTML.xslt toHTML1.xslt xhtml.xslt docs.dtd $(TEST_JAR)
 	xmllint -noout -valid -nowarning $(COVERIMAGE).svg
 
 test_links: toHTML1.xslt xhtml.xslt $(TEST_JAR)
-	java -classpath $(TEST_JAR) LinkChecker xhtml.xslt stil.xhtml 
-	java -classpath $(TEST_JAR) LinkChecker \
-             -param JAVADOCS javadocs/ \
-             toHTML1.xslt sun252.xml
+	$(CHECK_LINKS) xhtml.xslt stil.xhtml 
+	$(CHECK_LINKS) -param JAVADOCS javadocs/ toHTML1.xslt sun252.xml
 
 clean:
 	rm -rf javadocs sun252 stil_src tmp sun252.fo $(COVERIMAGE).png
 	rm -f $(BUILT_FILES)
-	rm -f $(COPIED_FILES)
-	rm -f $(PROC_JAR)
+	rm -f $(XDOC_ETC_FILES)
 	rm -f $(TEST_JAR)
 	rm -f $(CODE_TEST).java
 
@@ -103,12 +89,10 @@ stil.version: makefile
 	echo $(PKG_VERS) > $@
 	cp $@ $(STARJAVA_SRC)/table/src/resources/uk/ac/starlink/table/
 
-index.html: stil.xhtml \
-            xhtml.xslt $(PROC_JAR) stil.version stil_src.zip stil.jar
+index.html: stil.xhtml xhtml.xslt stil.version stil_src.zip stil.jar
 	$(XSLTPROC) xhtml.xslt stil.xhtml >$@
 
-sun252.html: sun252.xml toHTML1.xslt docs.dtd $(PROC_JAR) \
-             $(COVERIMAGE).gif $(PROC_JAR)
+sun252.html: sun252.xml toHTML1.xslt docs.dtd $(COVERIMAGE).gif
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
                     -param JAVADOCS javadocs/ \
                     -param COVERIMAGE $(COVERIMAGE).gif \
@@ -124,8 +108,7 @@ sun252: sun252.xml toHTML.xslt toHTML1.xslt docs.dtd $(COVERIMAGE).gif
              sun252.xml sun252
 	cp $(COVERIMAGE).gif sun252/
 
-sun252.fo: sun252.xml toFo.xslt docs.dtd $(PROC_JAR) \
-           $(COVERIMAGE).svg
+sun252.fo: sun252.xml toFo.xslt docs.dtd $(COVERIMAGE).svg
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
                     -param JAVADOCS javadocs/ \
                     -param COVERIMAGE $(COVERIMAGE).svg \
@@ -218,7 +201,7 @@ stil_doc.zip: index.html javadocs $(IMAGES) \
 	jar cMf $@ index.html javadocs $(IMAGES) \
                    sun252 sun252.html sun252.xml sun252.pdf
            
-$(CODE_TEST).java: toJava.xslt docs.dtd sun252.xml $(PROC_JAR)
+$(CODE_TEST).java: toJava.xslt docs.dtd sun252.xml
 	$(XSLTPROC) -param CLASSNAME $(CODE_TEST) \
                     toJava.xslt sun252.xml >$@
 
