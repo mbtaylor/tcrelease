@@ -5,39 +5,17 @@ USER_DOC = sun256
 STARJAVA = /mbt/starjava/java
 TTOOLS_DOC = $(STARJAVA)/docs/ttools
 STARJAVA_SRC = $(STARJAVA)/source
-XSLTSYS_DIR = $(STARJAVA_SRC)/topcat/src/docs
+STARJAVA_LIB = $(STARJAVA)/lib
+XDOC_ETC = $(STARJAVA)/etc/xdoc
 INSTALL_DIR = /home/mbt/public_html/$(PKG_NAME)
 IMAGES = stilts4.gif stilts_mini.gif starlinklogo3.gif
-XSLTPROC = java -classpath $(PROC_JAR) XalanProc
+XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
+                           uk.ac.starlink.xdoc.XalanProc
+CHECK_LINKS = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
+                              uk.ac.starlink.xdoc.LinkChecker
 USER_DOC_XML = $(STARJAVA_SRC)/ttools/build/docs/$(USER_DOC).xml
 
-PROC_JAR = stilts_proc.jar
-PROC_JSRC = XalanProc.java FileChecker.java
-TEST_JAR = stilts_test.jar
-TEST_JSRC = LinkChecker.java
-
-
 default: build
-
-$(PROC_JAR): $(PROC_JSRC)
-	rm -rf tmp
-	mkdir tmp
-	javac -sourcepath . \
-              -source 1.4 \
-              -d tmp \
-              $(PROC_JSRC)
-	jar cf $@ -C tmp .
-	rm -rf tmp
-
-$(TEST_JAR): $(TEST_JSRC)
-	rm -rf tmp
-	mkdir tmp
-	javac -sourcepath . \
-              -source 1.4 \
-              -d tmp \
-              $(TEST_JSRC)
-	jar cf $@ -C tmp .
-	rm -rf tmp
 
 BUILT_FILES = index.html \
               $(PKG_NAME).jar $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip \
@@ -46,18 +24,14 @@ BUILT_FILES = index.html \
 
 build: $(BUILT_FILES) $(IMAGES)
 
-STIL_COPIED = $(PROC_JSRC) xhtml.xslt starlinklogo3.gif
-XSLTSYS_COPIED = docs.dtd toHTML1.xslt
+STIL_COPIED = starlinklogo3.gif
+XDOC_ETC_FILES = docs.dtd toHTML1.xslt xhtml.xslt
 
 $(STIL_COPIED): ../stil/$@
 	cp ../stil/$@ .
 
-$(XSLTSYS_COPIED): $(XSLTSYS_DIR)/$@
-	cp $(XSLTSYS_DIR)/$@ .
-
-LinkChecker.java: $(XSLTSYS_DIR)/../testcases/uk/ac/starlink/topcat/$@
-	sed 's/^package .*//' \
-            $(XSLTSYS_DIR)/../testcases/uk/ac/starlink/topcat/$@ >$@
+$(XDOC_ETC_FILES): $(XDOC_ETC)/$@
+	cp $(XDOC_ETC)/$@ .
 
 $(PKG_NAME).jar:
 	rm -rf tmp
@@ -111,9 +85,9 @@ test: docs.dtd $(USER_DOC_XML)
 	xmllint -noout stilts.xhtml
 	xmllint -noout -valid $(USER_DOC_XML)
 
-test_links: toHTML1.xslt xhtml.xslt stilts.xhtml $(USER_DOC_XML) $(TEST_JAR)
-	java -classpath $(TEST_JAR) LinkChecker xhtml.xslt stilts.xhtml
-	java -classpath $(TEST_JAR) LinkChecker toHTML1.xslt $(USER_DOC_XML)
+test_links: toHTML1.xslt xhtml.xslt stilts.xhtml $(USER_DOC_XML)
+	$(CHECK_LINKS) xhtml.xslt stilts.xhtml
+	$(CHECK_LINKS) toHTML1.xslt $(USER_DOC_XML)
 
 install: build
 	rm -rf $(INSTALL_DIR)/*
@@ -127,12 +101,10 @@ clean:
 	rm -rf $(BUILT_FILES)
 	rm -f $(PKG_NAME).jar
 	rm -f $(STIL_COPIED)
-	rm -f $(XSLTSYS_COPIED) LinkChecker.java
-	rm -f $(PROC_JAR) $(TEST_JAR)
+	rm -f $(XDOC_ETC_FILES)
 	rm -f $(SCRIPTS)
 
 index.html: stilts.xhtml xhtml.xslt \
-            $(PROC_JAR) \
             $(PKG_NAME).jar $(PKG_NAME)_src.zip $(PKG_NAME)_doc.zip \
             $(USER_DOC)/
 	$(XSLTPROC) xhtml.xslt stilts.xhtml >$@
