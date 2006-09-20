@@ -10,6 +10,7 @@ XDOC_LIB = $(STARJAVA)/lib/xdoc
 XDOC_ETC = $(STARJAVA)/etc/xdoc
 INSTALL_DIR = /home/mbt/public_html/$(PKG_NAME)
 COVERIMAGE = stil_arch
+STYLESHEET = sun-style.css
 IMAGES = stil_large.gif stil_small.gif starlinklogo3.gif $(COVERIMAGE).gif
 XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
@@ -53,7 +54,8 @@ BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_src.zip \
               sun252.html index.html sun252.pdf stil.version \
               $(COVERIMAGE).gif
 
-XDOC_ETC_FILES = toHTML1.xslt toHTML.xslt toFo.xslt xhtml.xslt docs.dtd
+XDOC_ETC_FILES = toHTML1.xslt toHTML.xslt toFo.xslt xhtml.xslt docs.dtd \
+                 $(STYLESHEET)
 
 $(XDOC_ETC_FILES): $(XDOC_ETC)/$@
 	cp $(XDOC_ETC)/$@ .
@@ -92,21 +94,24 @@ stil.version: makefile
 index.html: stil.xhtml xhtml.xslt stil.version stil_src.zip stil.jar
 	$(XSLTPROC) xhtml.xslt stil.xhtml >$@
 
-sun252.html: sun252.xml toHTML1.xslt docs.dtd $(COVERIMAGE).gif
+sun252.html: sun252.xml toHTML1.xslt docs.dtd $(COVERIMAGE).gif $(STYLESHEET)
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
                     -param JAVADOCS javadocs/ \
                     -param COVERIMAGE $(COVERIMAGE).gif \
+                    -param CSS_HREF $(STYLESHEET) \
                     toHTML1.xslt sun252.xml >$@
 
-sun252: sun252.xml toHTML.xslt toHTML1.xslt docs.dtd $(COVERIMAGE).gif
+sun252: sun252.xml toHTML.xslt toHTML1.xslt docs.dtd $(COVERIMAGE).gif \
+        $(STYLESHEET)
 	rm -rf sun252
 	java -classpath $(EXT_CLASSPATH) uk.ac.starlink.util.MultiXML \
              -style toHTML.xslt \
              -param JAVADOCS=../javadocs/ \
              -param VERSION=$(PKG_VERS) \
              -param COVERIMAGE=$(COVERIMAGE).gif \
+             -param CSS_HREF=$(STYLESHEET) \
              sun252.xml sun252
-	cp $(COVERIMAGE).gif sun252/
+	cp $(COVERIMAGE).gif $(STYLESHEET) sun252/
 
 sun252.fo: sun252.xml toFo.xslt docs.dtd $(COVERIMAGE).svg
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
@@ -197,9 +202,9 @@ javadocs.zip: javadocs
 	jar cMf $@ javadocs
 
 stil_doc.zip: index.html javadocs $(IMAGES) \
-              sun252 sun252.html sun252.xml sun252.pdf
+              sun252 sun252.html sun252.xml sun252.pdf $(STYLESHEET)
 	jar cMf $@ index.html javadocs $(IMAGES) \
-                   sun252 sun252.html sun252.xml sun252.pdf
+                   sun252 sun252.html sun252.xml sun252.pdf $(STYLESHEET)
            
 $(CODE_TEST).java: toJava.xslt docs.dtd sun252.xml
 	$(XSLTPROC) -param CLASSNAME $(CODE_TEST) \
