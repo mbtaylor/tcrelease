@@ -2,9 +2,11 @@ STARJAVA = /mbt/starjava/java
 STARJAVA_SRC = $(STARJAVA)/source
 TOPCAT_SRC = $(STARJAVA)/source/topcat
 STARJAVA_EXPORT = /mbt/user/ftp/pub/star/starjava
-STIL_SRC = /mbt/devel/stil
 WWW_DIR = /home/mbt/public_html/topcat
-
+XSLTPROC = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
+                           uk.ac.starlink.xdoc.XalanProc
+CHECK_LINKS = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
+                              uk.ac.starlink.xdoc.LinkChecker
 
 LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
             starlinklogo3.gif TopCat2.gif tc3.gif activshot.gif plotshot.gif \
@@ -15,10 +17,7 @@ COPIED_DOCS = figures images sun253 sun253.pdf multishot.gif
 COPIED_LIBS = topcat-full.jar topcat-lite.jar
 COPIED_ARCHIVES = starjava.tar.gz
 BUILT_ARCHIVES = starjava.zip
-PROC_JSRC = XalanProc.java FileChecker.java
-COPIED_STIL = $(PROC_JSRC) xhtml.xslt
-PROC_JAR = proc.jar
-TEST_JAR = test.jar
+COPIED_XDOC = xhtml.xslt
 
 WWW_FILES = \
    $(LOCAL_WWW) \
@@ -27,27 +26,6 @@ WWW_FILES = \
    $(COPIED_LIBS) \
    $(COPIED_ARCHIVES) \
    $(BUILT_ARCHIVES)
-
-$(PROC_JAR): $(PROC_JSRC)
-	rm -rf tmp
-	mkdir tmp
-	javac -sourcepath . \
-              -source 1.4 \
-              -d tmp \
-              $(PROC_JSRC)
-	jar cf $@ -C tmp .
-	rm -rf tmp
-
-TEST_JSRC = LinkChecker.java
-$(TEST_JAR): $(TEST_JSRC)
-	rm -rf tmp
-	mkdir tmp
-	javac -sourcepath . \
-              -source 1.4 \
-              -d tmp \
-              $(TEST_JSRC)
-	jar cf $@ -C tmp .
-	rm -rf tmp
 
 topcat: topcat-lite.jar
 	jar xf topcat-lite.jar topcat
@@ -60,20 +38,19 @@ install: build
 	rm -rf $(WWW_DIR)/*
 	cp -r $(WWW_FILES) $(WWW_DIR)
 
-test: build $(TEST_JAR)
+test: build
 	xmllint -noout topcat.xhtml
 	xmllint -noout screenshots.xhtml
 	xmllint -noout topcat-lite.jnlp
 	xmllint -noout topcat-full.jnlp
 	xmllint -noout topcat-demo.jnlp
-	java -classpath $(TEST_JAR) LinkChecker xhtml.xslt topcat.xhtml
-	java -classpath $(TEST_JAR) LinkChecker xhtml.xslt screenshots.xhtml
+	$(CHECK_LINKS) xhtml.xslt topcat.xhtml
+	$(CHECK_LINKS) xhtml.xslt screenshots.xhtml
 
 clean:
 	rm -rf $(COPIED_DOCS) $(COPIED_LIBS) $(COPIED_ARCHIVES) \
-               $(BUILT_ARCHIVES) \
-               $(COPIED_STIL) LinkChecker.java
-	rm -f $(BUILT_FILES) $(PROC_JAR) $(TEST_JAR)
+               $(BUILT_ARCHIVES) $(COPIED_XDOC)
+	rm -f $(BUILT_FILES)
 	rm -rf tmp topcat_src
 
 $(COPIED_DOCS):
@@ -93,22 +70,18 @@ starjava.zip: starjava.tar.gz
           zip -qr ../starjava.zip . )
 	rm -rf tmp
 
-$(COPIED_STIL): $(STIL_SRC)/$@
-	cp $(STIL_SRC)/$@ .
-
-LinkChecker.java: $(TOPCAT_SRC)/src/testcases/uk/ac/starlink/topcat/$@
-	sed 's/^package .*//' \
-            $(TOPCAT_SRC)/src/testcases/uk/ac/starlink/topcat/$@ >$@
+$(COPIED_XDOC): $(STARJAVA)/etc/xdoc/$@
+	cp $(STARJAVA)/etc/xdoc/$@ .
 
 index.html: topcat.xhtml xhtml.xslt \
             $(COPIED_DOCS) $(COPIED_LIBS) $(PROC_JAR) \
             $(COPIED_ARCHIVES) $(BUILT_ARCHIVES) sun253.zip
 	xmllint -noout topcat.xhtml
-	java -classpath $(PROC_JAR) XalanProc xhtml.xslt topcat.xhtml >$@
+	$(XSLTPROC) xhtml.xslt topcat.xhtml >$@
 
-screenshots.html: screenshots.xhtml xhtml.xslt $(COPIED_DOCS) $(PROC_JAR)
+screenshots.html: screenshots.xhtml xhtml.xslt $(COPIED_DOCS)
 	xmllint -noout screenshots.xhtml
-	java -classpath $(PROC_JAR) XalanProc xhtml.xslt screenshots.xhtml >$@
+	$(XSLTPROC) xhtml.xslt screenshots.xhtml >$@
 
 topcat_src:
 	rm -rf topcat_src
