@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.60 2006/08/24 17:11:32 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.61 2006/09/21 10:48:35 mbt Exp $</px></version></history>
 <docdate>3 August 2006</docdate>
 
 <contactlist>
@@ -4567,6 +4567,7 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Modified and extended 
         <javadoc class="uk.ac.starlink.table.jdbc.JDBCFormatter"/>
         API for more flexible use with creating tables in RDBMS.</li>
+    <li>Modified presentation of HTML version of SUN/252 using CSS.</li>
     </ul>
     </p></dd>
 
