@@ -41,9 +41,7 @@ $(PKG_NAME).jar:
         jar xf $(STARJAVA)/lib/ttools/$(PKG_NAME).jar; \
 	rm -rf uk/ac/starlink/fits/*FitsArray* \
                uk/ac/starlink/fits/*FitsNdx* \
-               uk/ac/starlink/util/TestCase* \
                uk/ac/starlink/util/gui \
-               uk/ac/starlink/table/gui \
                *.properties; \
         chmod +x stilts; \
         jar cmf META-INF/MANIFEST.MF ../$(PKG_NAME).jar .
@@ -104,7 +102,7 @@ clean:
 	rm -f $(XDOC_ETC_FILES)
 	rm -f $(SCRIPTS)
 
-index.html: stilts.xhtml xhtml.xslt \
+index.html: stilts.xhtml xhtml.xslt $(USER_DOC).pdf \
             $(PKG_NAME).jar $(PKG_NAME)_src.zip $(PKG_NAME)_doc.zip \
             $(USER_DOC)/
 	$(XSLTPROC) xhtml.xslt stilts.xhtml >$@
