@@ -16,8 +16,8 @@ XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
 CHECK_LINKS = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                               uk.ac.starlink.xdoc.LinkChecker
-SVG2PNG = java -jar /mbt/local/src/batik-1.5/batik-rasterizer.jar
-PNG2GIF = /mbt/local/bin/convert -compress lzw
+SVG2PNG = java -jar /mbt/local/src/batik-1.6/batik-rasterizer.jar
+PNG2GIF = convert -compress lzw
 FOP = java -classpath \
       $(XDOC_LIB)/fop.jar:$(XDOC_LIB)/avalon-framework-cvs-20020806.jar \
       org.apache.fop.apps.Fop -q
@@ -42,7 +42,7 @@ $(TEST_JAR): $(TEST_JSRC) stil.jar
 	rm -rf tmp
 
 $(COVERIMAGE).png: $(COVERIMAGE).svg
-	$(SVG2PNG) -d $(COVERIMAGE).png -m image/png -indexed \
+	$(SVG2PNG) -d $(COVERIMAGE).png -m image/png -indexed 8 \
                    -w 575 -h 375 -a 0,0,460,300 -bg 1.255.255.255 \
                    $(COVERIMAGE).svg
 
@@ -160,7 +160,6 @@ stil.jar:
 	cp $(STARJAVA)/source/src/etc/LICENCE.txt tmp/
 	cd tmp; rm -rf uk/ac/starlink/fits/*Array* \
                        uk/ac/starlink/fits/*Ndx* \
-                       uk/ac/starlink/util/TestCase* \
                        package?cache \
                        test \
                        HTMIndexTest.class \
@@ -175,7 +174,6 @@ javadocs: stil.jar stil_src
                 -windowtitle STIL \
                 -doctitle "STIL<br>Starlink Tables Infrastructure Library" \
                 -link http://java.sun.com/j2se/1.4.2/docs/api \
-                -link http://andromeda.star.bris.ac.uk/starjavadocs \
                 -source 1.4 \
                 -overview stil_overview.html \
                 -footer "Copyright &#169; 2004 CLRC: \
