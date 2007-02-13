@@ -2,6 +2,7 @@
 
 PKG_NAME = stil
 PKG_VERS = "2.6+"
+PKG_DATE = "3 August 2006"
 
 STARJAVA = /mbt/starjava/java
 STARJAVA_SRC = $(STARJAVA)/source
@@ -92,7 +93,9 @@ stil.version: makefile
 	cp $@ $(STARJAVA_SRC)/table/src/resources/uk/ac/starlink/table/
 
 index.html: stil.xhtml xhtml.xslt stil.version stil_src.zip stil.jar
-	$(XSLTPROC) xhtml.xslt stil.xhtml >$@
+	$(XSLTPROC) -param VERSION $(PKG_VERS) \
+                    -param DATE $(PKG_DATE) \
+                    xhtml.xslt stil.xhtml >$@
 
 sun252.html: sun252.xml toHTML1.xslt docs.dtd $(COVERIMAGE).gif $(STYLESHEET)
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
