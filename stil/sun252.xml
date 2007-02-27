@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.63 2007/02/22 19:08:03 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.64 2007/02/27 18:31:11 mbt Exp $</px></version></history>
 <docdate>3 August 2006</docdate>
 
 <contactlist>
@@ -4569,6 +4569,15 @@ Additionally, there are the following minor improvements and bugfixes:
         API for more flexible use with creating tables in RDBMS.</li>
     <li>Modified presentation of HTML version of SUN/252 using CSS.</li>
     <li>Fixed bug in handling of single quotes in FITS file metadata.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next Version</dt>
+<dd><p>
+    <ul>
+    <li><javadoc class="uk.ac.starlink.table.JoinFixAction"/> interface and
+        implementation changed.  Now better at deduplicating the names of
+        joined tables.</li>
     </ul>
     </p></dd>
 
