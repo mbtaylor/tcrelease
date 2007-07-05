@@ -10,7 +10,9 @@ CHECK_LINKS = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
 
 LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
             starlinklogo3.gif TopCat2.gif tc3.gif activshot.gif plotshot.gif \
-            topcat-full.dmg
+            errs_sphere1.gif aux_sphere2.gif errs_2d3.gif dens4.gif \
+            aux_cube5.gif v3_banner.gif \
+            topcat-full.dmg 
             
 BUILT_FILES = index.html screenshots.html screenshots_v3.html \
               topcat_src.zip sun253.zip topcat
