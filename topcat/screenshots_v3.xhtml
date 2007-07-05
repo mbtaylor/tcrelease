@@ -1,0 +1,139 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE html [
+  <!ENTITY nbsp ' '>
+  <!ENTITY bullet '<img src="TopCat2.gif" alt="* "/>&nbsp;'>
+]>
+
+<html>
+<head>
+<title>TOPCAT V3 new feature screenshots</title>
+</head>
+
+<body bgcolor="white">
+<hr/>
+<h1 align="center">
+<img src="http://andromeda.star.bris.ac.uk/~mbt/topcat/tc3.gif"
+     />&nbsp;&nbsp;TOPCAT Screenshots&nbsp;&nbsp;<a
+       href="http://www.starlink.ac.uk/"
+      ><img src="starlinklogo3.gif" border="0"/></a></h1>
+<h2 align="center">New features in version 3</h2>
+<p>This page shows some screenshots displaying some of the new
+visualisation features in TOPCAT Version 3 (released July 2007).
+The main things on show here are:
+<dl>
+<dt><strong>Error Bars</strong></dt>
+<dd>Flexible representation of errors in 1, 2 and 3 dimensions.</dd>
+<dt><strong>Auxiliary Axes</strong></dt>
+<dd>You can now designate one or more columns (or calculated quantities)
+    which can modify the colouration of plotted points, to act as an
+    aid to higher-dimensional visualisation.</dd>
+<dt><strong>Histogram Weighting</strong></dt>
+<dd>The counts plotted by histograms in 1 and 2 dimensions can now be
+    weighted by a given value, so that the bin counts are the sum over
+    that quantity rather than just a row count.</dd>
+</dl>
+</p>
+
+<hr/>
+<h2>&bullet;Scatter plot with errors</h2>
+<p>This shows a simple 2D scatter plot with error bars in X and Y.
+The X axis error bars are symmetric, while the Y error bars have different
+values for lower and upper bounds.  Two sets of data are plotted, 
+comparing colour-colour diagrams for galaxy samples in two regions of the sky.
+</p>
+<div align="center">
+<img src="figures/PlotWindow_err.gif"/>
+</div>
+
+<hr/>
+<h2>&bullet;3D plot with auxililary axis</h2>
+<p>Simulation results are plotted here on 3D Cartesian axes, where the
+coordinates are the spatial coordinates of particles in the simulation.
+Each plotted point is colour-coded to indicate the redshift (which corresponds
+to a simulation timestep) at which the particle was observed.
+This effectively visualises the fourth dimension.  When running the
+program, you can rotate the plot interactively in the spatial
+dimensions which gives an even better idea of the three-dimensional structure.
+</p>
+<div align="center">
+<img src="figures/Cartesian3DWindow_aux.gif"/>
+</div>
+
+<hr/>
+<h2>&bullet;Spherical plot with errors</h2>
+<p>Points with a sky position and a radial coordinate (this may represent
+either spatial position from the centre or some notional non-spatial
+coordinate) are plotted within a spherical grid.
+Each point has additionally a tangential error (size or error on the plane
+of the sky) and a radial error.  In this case the region corresponding
+to each point is marked out by a wire-frame cuboid, though a wide range
+of other representations is possible.
+Two different datasets are represented, in colours which are basically
+red or blue.  However, and additional parameter (R-B colour) scales the
+green component of each point, so that objects whose detected colour
+are blue are more green in the plot (so bluer grp1 objects look more cyan 
+and bluer grp2 objects look more yellow).
+</p>
+<p>The point selector panel at the bottom of the plot has been collapsed
+out of view in this case to economise on screen space.
+</p>
+<div align="center">
+<img src="errs_sphere1.gif"/>
+</div>
+
+<hr/>
+<h2>&bullet;2D Scatter plot with errors and auxiliary axis</h2>
+<p>This shows a 2D scatter plot with X and Y errors.
+The error "bars" here are represented as partially transparent 
+ellipses.  An auxiliary axis is also used to display bluer objects
+(ones with a higher BMAG-RMAG value) as bluer on screen and
+redder objects as redder on screen.
+</p>
+<div align="center">
+<img src="errs_2d3.gif"/>
+</div>
+
+<hr/>
+<h2>&bullet;Spherical plot with auxiliary axis</h2>
+<p>This shows the entire IRAS point source catalogue plotted on a sphere,
+with an auxiliary axis colouring points according to their flux at
+100 microns.  It's clear that objects in the galactic plane tend to be 
+much brighter at this wavelength than those near the poles.
+</p>
+<p>The Messier objects are also overplotted in black, with sizes
+corresponding to their size on the sky.
+</p>
+<div align="center">
+<img src="aux_sphere2.gif"/>
+</div>
+
+<hr/>
+<h2>&bullet;3D plot with auxiliary axis</h2>
+<p>Particle positions from a single snapshot of a simulation are shown.
+They are colour coded by absolute velocity.
+</p>
+<div align="center">
+<img src="aux_cube5.gif"/>
+</div>
+
+<hr/>
+<h2>&bullet;Density map with weighting</h2>
+<p>A density map of the entire 2MASS extended source catalogue is shown.
+Since the quantity <code>abToJansky(j_m_k20fe)</code> 
+is used as a weighting parameter, the colour of each pixel corresponds 
+to the total flux emitted in the J band by 2MASS extended sources
+in the area of that pixel.
+The "Heat" colour map has been selected to give improved contrast in
+the resulting image.
+</p>
+<div align="center">
+<img src="dens4.gif"/>
+</div>
+
+<hr/>
+Back to <a href="index.html">TOPCAT page</a>.
+
+
+</body>
+</html>
