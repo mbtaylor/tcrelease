@@ -12,7 +12,8 @@ LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
             starlinklogo3.gif TopCat2.gif tc3.gif activshot.gif plotshot.gif \
             topcat-full.dmg
             
-BUILT_FILES = index.html screenshots.html topcat_src.zip sun253.zip topcat
+BUILT_FILES = index.html screenshots.html screenshots_v3.html \
+              topcat_src.zip sun253.zip topcat
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.gif
 COPIED_LIBS = topcat-full.jar topcat-lite.jar
 COPIED_ARCHIVES = starjava.tar.gz
@@ -41,11 +42,13 @@ install: build
 test: build
 	xmllint -noout topcat.xhtml
 	xmllint -noout screenshots.xhtml
+	xmllint -noout screenshots_v3.xhtml
 	xmllint -noout topcat-lite.jnlp
 	xmllint -noout topcat-full.jnlp
 	xmllint -noout topcat-demo.jnlp
 	$(CHECK_LINKS) xhtml.xslt topcat.xhtml
 	$(CHECK_LINKS) xhtml.xslt screenshots.xhtml
+	$(CHECK_LINKS) xhtml.xslt screenshots_v3.xhtml
 
 clean:
 	rm -rf $(COPIED_DOCS) $(COPIED_LIBS) $(COPIED_ARCHIVES) \
@@ -82,6 +85,10 @@ index.html: topcat.xhtml xhtml.xslt \
 screenshots.html: screenshots.xhtml xhtml.xslt $(COPIED_DOCS)
 	xmllint -noout screenshots.xhtml
 	$(XSLTPROC) xhtml.xslt screenshots.xhtml >$@
+
+screenshots_v3.html: screenshots_v3.xhtml xhtml.xslt $(COPIED_DOCS)
+	xmllint -noout screenshots_v3.xhtml
+	$(XSLTPROC) xhtml.xslt screenshots_v3.xhtml >$@
 
 topcat_src:
 	rm -rf topcat_src
