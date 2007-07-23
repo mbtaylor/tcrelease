@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.68 2007/07/23 16:31:07 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.69 2007/07/23 16:45:02 mbt Exp $</px></version></history>
 <docdate>23 July 2007</docdate>
 
 <contactlist>
@@ -4589,11 +4589,11 @@ Additionally, there are the following minor improvements and bugfixes:
                  />.</li>
     <li>Add new classes 
         <javadoc
-             class="uk.ac.starlink.table.jdbc.SequentialRowSequenceStarTable"/>
+             class="uk.ac.starlink.table.jdbc.SequentialResultSetStarTable"/>
         and
-        <javadoc class="uk.ac.starlink.table.jdbc.RandomRowSequenceStarTable"/>
+        <javadoc class="uk.ac.starlink.table.jdbc.RandomResultSetStarTable"/>
         which are <code>StarTable</code> implementations built directly on
-        JDBC <javadoc class="java.sql.RowSequence" docset="&coredocs;"/> 
+        JDBC <javadoc class="java.sql.ResultSet" docset="&coredocs;"/> 
         objects.</li>
     <li><javadoc class="uk.ac.starlink.table.JoinFixAction"/> interface and
         implementation changed.  Now better at deduplicating the names of
