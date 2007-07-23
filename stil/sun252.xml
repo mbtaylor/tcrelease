@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.67 2007/03/07 14:44:18 mbt Exp $</px></version></history>
-<docdate>3 August 2006</docdate>
+<history><version><px>$Id: sun252.xml,v 1.68 2007/07/23 16:31:07 mbt Exp $</px></version></history>
+<docdate>23 July 2007</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -1613,20 +1613,29 @@ If generic I/O is being used, you can use the
 with the following RDBMSs and drivers:
 <dl>
 <dt><webref url="http://www.mysql.com/">MySQL</webref></dt>
-<dd><p>MySQL 3.23.55 on Linux has been tested with the
+<dd><p>MySQL has been tested on Linux with the
     <webref url="http://www.mysql.com/products/connector/j/"
-            >Connector/J</webref> driver
-    version 3.0.8 and seems to work, though tables with very many columns
-    cannot be written owing to SQL statement length restrictions.
-    Note there is known to be a column metadata bug in version 3.0.6
-    of the driver which can cause a ClassCastException error when
-    tables are written.
+            >Connector/J</webref> driver and seems to work;
+    tested versions are server 3.23.55 with driver 3.0.8 and
+    server 4.1.20 with driver 5.0.4.
+    Sometimes tables with very many (hundreds of) columns cannot be
+    written owing to SQL statement length restrictions.
+    Note there is known to be a column metadata bug in version 3.0.6 of the
+    driver which can cause a ClassCastException error when tables are written.
     </p></dd>
+
 <dt><webref url="http://www.postgresql.org/">PostgreSQL</webref></dt>
 <dd><p>PostgreSQL 7.4.1 apparently works with 
     <webref url="http://jdbc.postgresql.org/">its own JDBC driver</webref>.
     Note the performance of this driver appears to be rather poor,
     at least for writing tables.
+    </p></dd>
+
+<dt><webref url="http://www.oracle.com/">Oracle</webref></dt>
+<dd><p>You can use Oracle with the JDBC driver that comes as part of its
+    <webref url="http://www.oracle.com/technology/tech/oci/instantclient/instantclient.html"
+            >Basic Instant Client Package</webref>.
+    URLs look something like "<code>jdbc:oracle:thin:@//hostname:1521/database#SELECT ...</code>".
     </p></dd>
 </dl>
 Other RDBMSs and drivers ought to work in principle - please let us know
@@ -4572,9 +4581,20 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next Version</dt>
+<dt>Version 2.6-2 (23 July 2007)</dt>
 <dd><p>
     <ul>
+    <li>Add new exception
+        <javadoc class="uk.ac.starlink.table.UnrepeatableSequenceException"
+                 />.</li>
+    <li>Add new classes 
+        <javadoc
+             class="uk.ac.starlink.table.jdbc.SequentialRowSequenceStarTable"/>
+        and
+        <javadoc class="uk.ac.starlink.table.jdbc.RandomRowSequenceStarTable"/>
+        which are <code>StarTable</code> implementations built directly on
+        JDBC <javadoc class="java.sql.RowSequence" docset="&coredocs;"/> 
+        objects.</li>
     <li><javadoc class="uk.ac.starlink.table.JoinFixAction"/> interface and
         implementation changed.  Now better at deduplicating the names of
         joined tables.</li>
