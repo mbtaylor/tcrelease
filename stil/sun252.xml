@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.69 2007/07/23 16:45:02 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.70 2007/07/25 16:04:31 mbt Exp $</px></version></history>
 <docdate>23 July 2007</docdate>
 
 <contactlist>
@@ -4601,6 +4601,21 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Fix error in output of FITS table <code>TNULL</code><m>n</m> header
         cards - write them as numeric not string values.</li>
     <li>Improve error message for broken CSV files.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
+    <li>Added
+        <javadoc class="uk.ac.starlink.table.Tables"
+                 member="getUtype(uk.ac.starlink.table.ValueInfo"/> and
+        <javadoc class="uk.ac.starlink.table.Tables"
+                 member="setUtype(uk.ac.starlink.table.ValueInfo,
+                                  java.lang.String)"/> 
+        utility methods.</li>
+    <li>FITS files now read/write Utypes using <code>TUTYPnn</code> header
+        cards.</li>
     </ul>
     </p></dd>
 
