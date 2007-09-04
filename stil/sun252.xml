@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.71 2007/08/08 15:58:43 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.72 2007/09/04 14:16:36 mbt Exp $</px></version></history>
 <docdate>23 July 2007</docdate>
 
 <contactlist>
@@ -4604,7 +4604,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 2.6-3 (4 Sep 2007)</dt>
 <dd><p>
     <ul>
     <li>Added
@@ -4615,8 +4615,8 @@ Additionally, there are the following minor improvements and bugfixes:
                                   java.lang.String)"/> 
         utility methods.</li>
     <li>Added
-        <javadoc class="uk.ac.starlink.table.StreamTableSink"/> utility class
-        and
+        <javadoc class="uk.ac.starlink.table.RowPipe"/> interface and
+        implementations and
         new <code>createOutputSink</code> methods in
         <javadoc class="uk.ac.starlink.table.StarTableOutput"/>.</li>
     <li>FITS files now read/write Utypes using <code>TUTYPnn</code> header
