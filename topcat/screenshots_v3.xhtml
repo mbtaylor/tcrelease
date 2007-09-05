@@ -65,6 +65,24 @@ dimensions which gives an even better idea of the three-dimensional structure.
 <img src="figures/Cartesian3DWindow_aux.gif"/>
 </div>
 
+<p>The following figure is similar, but in this case the spatially
+displayed dimensions are X, Y and timestep, and the galaxy colour is
+displayed on an auxiliary axis (redder points are redder galaxies).
+The data was obtained using the following query on the GAVO Millennium
+database:
+<pre>
+   SELECT p.snapnum, p.x, p.y, p.z, p.mag_b, p.mag_v
+     FROM millimil..delucia2006a d, millimil..delucia2006a p
+    WHERE d.galaxyid = 0
+      AND p.galaxyid BETWEEN d.galaxyid AND d.lastprogenitorid
+</pre>
+The data selector panel has been hidden to facilitate display on a
+smaller screen.
+</p>
+<div align="center">
+<img src="gavo_cube2.gif"/>
+</div>
+
 <hr/>
 <h2>&bullet;Spherical plot with errors</h2>
 <p>Points with a sky position and a radial coordinate (this may represent
