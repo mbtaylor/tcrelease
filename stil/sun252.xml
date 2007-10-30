@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.72 2007/09/04 14:16:36 mbt Exp $</px></version></history>
-<docdate>23 July 2007</docdate>
+<history><version><px>$Id: sun252.xml,v 1.73 2007/10/30 17:09:22 mbt Exp $</px></version></history>
+<docdate>30 October 2007</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -4621,6 +4621,15 @@ Additionally, there are the following minor improvements and bugfixes:
         <javadoc class="uk.ac.starlink.table.StarTableOutput"/>.</li>
     <li>FITS files now read/write Utypes using <code>TUTYPnn</code> header
         cards.</li>
+    </ul>
+    </p></dd>
+
+<dt>Version 2.6-4 (30 Oct 2007)</dt>
+<dd><p>
+    <ul>
+    <li>Minor changes to interface and implementation of
+        <javadoc class="uk.ac.starlink.table.RowPipe"/> and
+        <javadoc class="uk.ac.starlink.table.OnceRowPipe"/>.</li>
     </ul>
     </p></dd>
 
