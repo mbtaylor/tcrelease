@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.73 2007/10/30 17:09:22 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.74 2007/10/31 15:37:40 mbt Exp $</px></version></history>
 <docdate>30 October 2007</docdate>
 
 <contactlist>
@@ -4630,6 +4630,14 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Minor changes to interface and implementation of
         <javadoc class="uk.ac.starlink.table.RowPipe"/> and
         <javadoc class="uk.ac.starlink.table.OnceRowPipe"/>.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next Version</dt>
+<dd><p>
+    <ul>
+    <li>Embedded spaces in output ASCII format table column names 
+        are now substituted with underscores.</li>
     </ul>
     </p></dd>
 
