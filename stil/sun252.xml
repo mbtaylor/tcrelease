@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.74 2007/10/31 15:37:40 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.75 2007/11/13 11:50:17 mbt Exp $</px></version></history>
 <docdate>30 October 2007</docdate>
 
 <contactlist>
@@ -935,6 +935,15 @@ If you want to inhibit this behaviour, you can refer to the file as a URL,
 for instance using the designation 'file:spec23.fits' rather 
 than 'spec23.fits'; 
 this fools the handler into thinking that the file cannot be mapped.
+</p>
+
+<p>Header cards in the table's HDU header will be
+made available as table parameters
+(see <javadoc class="uk.ac.starlink.table.StarTable"
+              member="getParameters()"/>).
+Only header cards which are not used to specify the table format itself
+are visible as parameters (e.g. NAXIS, TTYPE* etc cards are not).
+HISTORY and COMMENT cards are run together as one multi-line value.
 </p>
 
 <p>Currently, binary tables are read rather more efficiently than ASCII ones.
@@ -4636,6 +4645,7 @@ Additionally, there are the following minor improvements and bugfixes:
 <dt>Next Version</dt>
 <dd><p>
     <ul>
+    <li>FITS reader now imports table HDU header cards as table parameters.</li>
     <li>Embedded spaces in output ASCII format table column names 
         are now substituted with underscores.</li>
     </ul>
