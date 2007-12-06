@@ -26,7 +26,12 @@
                    <u>T</u>ool
                    <u>S</u>et</h2>
 <hr/>
-<h2 align="center">STILTS v1.3-5 released 30 October 2007</h2>
+<h2 align="center">STILTS v1.4 released 6 December 2007</h2>
+<div align="center">New crossmatching tools
+<code><a href="sun&docnum;/tmatch1.html">tmatch1</a></code>,
+<code><a href="sun&docnum;/tmatchn.html">tmatchn</a></code>,
+<code><a href="sun&docnum;/tskymatch2.html">tskymatch2</a></code>.
+</div>
 <hr/>
 <ul>
 <li><a href="#intro">What is STILTS?</a></li>
@@ -60,11 +65,11 @@ large datasets.
 <p>Facilities offered include:
 <ul>
 <li>format conversion</li>
+<li>crossmatching</li>
+<li>column calculation and rearrangement</li>
+<li>row selections</li>
 <li>data and metadata manipulation and display</li>
 <li>sorting</li>
-<li>row selections</li>
-<li>column calculation and rearrangement</li>
-<li>crossmatching</li>
 <li>statistical calculations</li>
 <li>histogram calculation</li>
 <li>data validation</li>
@@ -88,7 +93,7 @@ tables usually do not present a problem.
 <hr/>
 <h2><a name="commands"/>&bullet;Commands</h2>
 
-<p>STILTS currently consists of seven generic table processing commands:
+<p>STILTS currently consists of ten generic table processing commands:
 <ul>
 
 <li><strong><code><a href="sun&docnum;/tcopy.html">tcopy</a></code></strong>
@@ -97,8 +102,16 @@ tables usually do not present a problem.
 <li><strong><code><a href="sun&docnum;/tpipe.html">tpipe</a></code></strong>
     - Generic table pipeline processing utility</li>
 
-<li><strong><code><a href="sun&docnum;/tmatch2.html">tmatch2</a></code></strong>
-    - Two-table crossmatcher</li>
+<li><strong><code><a href="sun&docnum;/tmatch2.html">tmatch2</a></code>,
+            <code><a href="sun&docnum;/tskymatch2.html">tskymatch2</a></code
+   ></strong>
+    - Two-table crossmatchers</li>
+
+<li><strong><code><a href="sun&docnum;/tmatch1.html">tmatch1</a></code></strong>
+    - Intra-table crossmatcher</li>
+
+<li><strong><code><a href="sun&docnum;/tmatchn.html">tmatchn</a></code></strong>
+    - Multi-table crossmatcher</li>
 
 <li><strong><code><a href="sun&docnum;/tjoin.html">tjoin</a></code></strong>
     - Trivial side-by-side multiple-table joiner</li>
@@ -121,27 +134,44 @@ two VOTable-specific commands:
     - VOTable validity checker</li>
 
 </ul>
-and one miscellaneous utility:
-<ul>
 
-<li><strong><code><a href="sun&docnum;/calc.html">calc</a></code></strong>
-    - Quick expression evaluator</li>
-
-</ul>
-At version 1.2 (July 2006) a couple of Virtual Observatory service access
-commands have also been introduced on an experimental basis:
+two Virtual Observatory service access commands:
 <ul>
 
 <li><strong><code><a href="sun&docnum;/regquery.html"
                      >regquery</a></code></strong>
     - Registry Query</li>
 
-<li><strong><code><a href="sun&docnum;/multicone.html"
-                     >multicone</a></code></strong>
-    - Multiple Cone Search</li>
+<li><strong><code><a href="sun&docnum;/coneskymatch.html"
+                     >coneskymatch</a></code></strong>
+    (formerly <code>multicone</code>)
+    - Match local table with one behind a Cone Search service</li>
 
 </ul>
+
+one SQL-related command:
+<ul>
+
+<li><strong><code><a href="sun&docnum;/sqlskymatch.html"
+                     >sqlskymatch</a></code></strong>
+    (formerly <code>sqlcone</code>)
+    - Match local table with one in an SQL database</li>
+
+</ul>
+
+and two miscellaneous utilities:
+<ul>
+
+<li><strong><code><a href="sun&docnum;/calc.html">calc</a></code></strong>
+    - Quick expression evaluator</li>
+
+<li><strong><code><a href="sun&docnum;/funcs.html">funcs</a></code></strong>
+    - Documentation browser for expression language functions</li>
+
+</ul>
+
 </p>
+
 <p>More commands and facilities may be added in the future.
 </p>
 
@@ -194,7 +224,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v1.3-5, released 30 October 2007.
+<p>The current release of STILTS is v1.4, released 6 December 2007.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
