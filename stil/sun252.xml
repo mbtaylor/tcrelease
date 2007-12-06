@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.75 2007/11/13 11:50:17 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.76 2007/12/06 11:53:48 mbt Exp $</px></version></history>
 <docdate>30 October 2007</docdate>
 
 <contactlist>
@@ -4642,9 +4642,12 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next Version</dt>
+<dt>Version 2.6-5 (6 Dec 2007)</dt>
 <dd><p>
     <ul>
+    <li>Improvements and modifications to crossmatching functionality in
+        <javadoc class="uk.ac.starlink.table.join."/> package,
+        including multi-pair join.</li>
     <li>FITS reader now imports table HDU header cards as table parameters.</li>
     <li>Embedded spaces in output ASCII format table column names 
         are now substituted with underscores.</li>
