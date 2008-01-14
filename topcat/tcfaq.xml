@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: tcfaq.xml,v 1.2 2008/01/14 12:33:58 mbt Exp $</docversion>
+<docversion>$Id: tcfaq.xml,v 1.3 2008/01/14 14:09:10 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -152,25 +152,27 @@ facilities.
 <a><p>No.</p></a>
 </question>
 
-<question id="acknowledgement">
-<q>How should I acknowledge TOPCAT?</q>
-<a><p>It is much appreciated if you can acknowledge TOPCAT in your publications.
-There is currently no definitive published paper on the program
-(largely because its feature set continues to evolve), so please
-cite the permanent URL <webref url="http://www.starlink.ac.uk/topcat/"/>.
-</p></a>
-</question>
-
 <question>
 <q>Gosh what a terrific bit of software.  How can I express my appreciation?</q>
 <a><p>Why thank you.
 The best thing you can do is to help publicise its use by telling
 your colleagues how you've found it useful.
-<ref id="acknowledgement">Acknowledging its use</ref> in published papers
+Acknowledging its use in published papers
 and talks is also very helpful.
 Telling me what you've used it for can
 <em>(a)</em> give me a warm fuzzy feeling inside and 
-<em>(b)</em> comes in useful when it comes to justifying development effort.
+<em>(b)</em> come in useful when it comes to justifying development effort,
+e.g. to funding agencies.
+</p></a>
+</question>
+
+<question id="acknowledgement">
+<q>How should I acknowledge TOPCAT?</q>
+<a><p>It is much appreciated if you can acknowledge TOPCAT in your 
+publications and presentations.
+There is currently no definitive published paper on the program
+(largely because its feature set continues to evolve), so please
+cite the permanent URL <webref url="http://www.starlink.ac.uk/topcat/"/>.
 </p></a>
 </question>
 
@@ -180,9 +182,10 @@ Telling me what you've used it for can
 Previous versions can be found in the 
 <webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/"
         >release archive</webref>.
-You may find a bleeding-edge version at the 
+</p>
+<p>There will sometimes be a bleeding-edge version in the 
 <webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/pre/"
-        >pre-release site</webref> - 
+        >pre-release directory</webref> - 
 this may contain fixes and new features not yet available in the public
 release which you can experiment with at your own risk.
 </p></a>
@@ -203,7 +206,8 @@ Third party library code is not included.
 
 <question id="compileFromSource">
 <q>How can I compile TOPCAT from source code?</q>
-<a><p>Since the standalone jar file <code>topcat-full.jar</code> 
+<a><p>Since the standalone jar file
+<webref url="topcat-full.jar">topcat-full.jar</webref>
 contains all the library classes, it is possible to compile from
 the sources in the 
 <webref url="topcat_src.zip">topcat_src.zip</webref> file from the web page
@@ -227,7 +231,6 @@ Do something like:
 You can then read the file <code>java/source/README</code> for instructions
 on what to do next.
 Your mileage may vary somewhat, but the sequence will be along these lines:
-Roughly the sequence is like:
 <verbatim>
    % cd java/source
    % setenv STAR_JAVA /usr/java/jdk1.5.0/bin/java <em>.. or wherever</em>
@@ -258,7 +261,7 @@ There is more detail on the CVS repository at
 <a><p>If there's something wrong which is not noted in 
 <ref id="knownIssues"/>, please mail me and let me know.
 I may be able to give you a workaround or updated copy,
-but more importantly it gives me a chance to fix it in future versions.
+and more importantly it gives me a chance to fix it in future versions.
 </p></a>
 </question>
 
@@ -279,7 +282,8 @@ tables, and things which would require non-Java code to be introduced.
 <q>How can I find out when new versions are released?</q>
 <a><p>New versions are currently announced on the
 <code>apps@ivoa.net</code> mailing list
-(see <webref url="http://www.ivoa.net/forum/">IVOA mailing lists</webref> page),
+(see the <webref url="http://www.ivoa.net/forum/">IVOA mailing lists</webref> 
+page),
 however this list is not necessarily recommended reading for all TOPCAT users.
 Other than that, check the 
 <webref url="http://www.starlink.ac.uk/topcat/">web page</webref>.
@@ -293,6 +297,8 @@ a low-volume mailing list for the purpose.
 <q>What licence is TOPCAT released under?</q>
 <a><p>The GNU General Public Licence 
 (<webref url="http://www.gnu.org/copyleft/gpl.html">GPL</webref>).
+If this presents a problem for you, it may be possible to arrange
+use under some other licence.
 </p></a>
 </question>
 
@@ -390,8 +396,13 @@ Mac OSX and MS Windows.
 <a><p>The short answer is that any version of Java 1.4 or greater should
 be OK - run "java -version" or possibly "java --version"
 to find out what you have.  
-On Mac OS X the supplied version of Java 1.4 or 1.5 should work fine.
+On Mac OS X the supplied version of Java 1.4 or 1.5 
+(and 1.6 when it becomes available) should work fine.
 On other platforms, Sun's JRE is recommended.
+If you do not already have this, you can obtain it from
+<webref url="http://java.sun.com/javase/downloads/index.jsp"
+        >Sun's Java SE page</webref> "Java Runtime Environment"
+is what you want.
 </p>
 <p>Some problems are known with earlier versions of IBM's JRE - if you have one
 for which "java -version" says 
@@ -430,7 +441,9 @@ web page and installed it on your Mac, you will be able to run it in a
 Mac-like way by pointing and clicking.  However, this does not permit
 you to specify important command-line flags such as <code>-disk</code>
 and <code>-Xmx256M</code>, not to mention specifying tables on the
-command line to load at startup etc.
+command line to load at startup etc
+(see <docxref doc="sun253" loc="topcatArgs">&sun253;</docxref> for
+more information on command-line arguments).
 </p>
 <p>To do that, you will have to run it from the command line.
 The <code>topcat</code> script should be present at the location:
@@ -441,8 +454,8 @@ so invoking <code>/Volumes/topcat/bin/topcat &lt;flags&gt;</code> or
 putting <code>/Volumes/topcat/bin</code> on your path and 
 invoking <code>topcat &lt;flags&gt;</code> should do the trick.
 </p>
-<p><em>Note: I think the above is correct, but I'm by no means a Mac expert.
-If someone can correct/improve my advice, please contact me.</em>
+<p><em>Note: I *think* the above is correct, but I'm by no means a Mac expert.
+If someone can correct/improve this advice, please do!</em>
 </p></a>
 </question>
 
@@ -468,6 +481,45 @@ You can see an example at
 
 <sect>
 <subhead><title>Using TOPCAT</title></subhead>
+
+<question>
+<q>What table format should I use?</q>
+<a><p>The most efficient table format to use is FITS 
+(either basic or "FITS-plus" - see <ref id="fits-plus"/>)
+specifically FITS BINTABLE extensions in uncompressed files on disk.
+If your tables are large, using FITS rather than some other format
+will both save memory (enabling you to work with larger datasets)
+and speed up table loading.  If your data is initially in some other
+format (e.g. an ASCII-based one) it is often a good idea to convert once
+to FITS and subsequently use the FITS file within TOPCAT.
+</p>
+<p>If your tables are small then the efficiency doesn't matter so much.
+VOTable and FITS-plus, and to a lesser extent basic FITS, 
+can store rich metadata (units, UCDs, column descriptions etc) 
+which may be something you want.
+</p>
+<p>If you want to do processing of a table in some other language
+such as IDL or Python or Perl, a number of ASCII-based formats are 
+available.  Of these, CSV (Comma-Separated Values) 
+is usually the best choice - the others can sometimes 
+truncate long string values.
+</p></a>
+</question>
+
+<question id="fits-plus">
+<q>What's FITS-plus?</q>
+<a><p>TOPCAT can read and write two variants of FITS binary tables,
+"FITS-basic" and "FITS-plus" (these are just terms
+used by STIL/TOPCAT to distinguish the two variants).
+Both of these are perfectly legal FITS tables, but TOPCAT squirrels
+away some extra metadata in the primary HDU when using FITS-plus.
+In most cases, TOPCAT writes FITS-plus by default, and reads either.
+Nearly all of the time, you shouldn't need to worry about the difference.
+</p>
+<p>There is more detailed information in 
+<docxref doc="sun253" loc="outFits">&sun253;</docxref>.
+</p></a>
+</question>
 
 <question>
 <q>What size tables can TOPCAT cope with?</q>
@@ -496,7 +548,8 @@ Some good tips are:
 <li>Allocate more heap memory to java.  You can do this using the
     <code>-Xmx</code> flag.</li>
 </ul>
-See <docxref doc="sun253" loc="largeTables"/> for more discussion.
+See <docxref doc="sun253" loc="largeTables">&sun253;</docxref> 
+for more discussion.
 </p>
 <p>Some operations which would run out of memory in TOPCAT can be done using
 <webref url="http://www.starlink.ac.uk/stilts/">STILTS</webref>,
@@ -534,13 +587,16 @@ result in a sort of format translation (to and from TOPCAT's internal
 data model).  Some things can get lost or changed in both of these stages, 
 so unfortunately loading a table into TOPCAT and saving it without
 making any explicit changes can result in loss of data.
+</p>
+<p>To put it a third way, TOPCAT is (amongst other things) a table editor,
+but if you think of it as a VOTable editor you may be disappointed.
 </p></a>
 </question>
 
 <question>
 <q>Can I indicate missing upper/lower limits when plotting error bars?</q>
 <a><p>There is no specific facility for displaying missing limits,
-but you can probably cause the plot to look like you want it to look like.
+but you can probably generate a plot that looks like you want it to.
 You can represent missing limits using the error bar style which resembles
 little arrow heads.  Set up two subsets in the plot, one for points with
 error limits and one for points without.
@@ -621,8 +677,8 @@ that TOPCAT can do.
 </question>
 
 <question>
-<q>Can TOPCAT talk to other tools?</q>
-<a><p>Yes, by using <ref id="plastic">PLASTIC</ref>.
+<q>Can TOPCAT talk to other tools/processes?</q>
+<a><p>Yes, by using PLASTIC.
 </p></a>
 </question>
 
@@ -632,7 +688,8 @@ that TOPCAT can do.
 is the PLatform for AStronomical Tool InterConnection.
 It allows different tools, usually running on the same desktop, to
 talk to each other, for instance by sending tables from one to another.
-It's discussed in more detail in <docxref doc="sun253" loc="interop"/>.
+It's discussed in more detail in 
+<docxref doc="sun253" loc="interop">&sun253;</docxref>.
 </p>
 <p>Briefly, if a PLASTIC hub is running then some of TOPCAT's controls
 allow you to send instructions or data to other tools.
@@ -684,18 +741,23 @@ or by loading it into TOPCAT using a <code>file:</code>-type URL, e.g
 
 <question>
 <q>Scisoft 7.0 invocation script broken</q>
-<a><p>TOPCAT is included in the ESO Scisoft software bundle.
+<a><p>TOPCAT is included in the ESO 
+<webref url="http://www.eso.org/sci/data-processing/software/scisoft7/"
+        >Scisoft</webref> software bundle.
 The "<code>topcat</code>" invocation script included with that bundle 
 does not have the same functionality as the one documented in
-<docxref doc="sun253" loc="invoke"/>, so for instance command-line
+<docxref doc="sun253" loc="invoke">&sun253;</docxref>, 
+so for instance command-line
 arguments cannot be supplied to it.
 If it's not doing what you want, you can run using 
 <code>java -jar topcat-full.jar</code>.
+</p>
+<p>This problem should be fixed in Scisoft releases after 7.0.
 </p></a>
 </question>
 
 <question>
-<q>Expressions containg self-references cause trouble</q>
+<q>Expressions containing self-references cause trouble</q>
 <a><p>If an algebraic expression for a synthetic column or row subset
 contains a reference to itself via a <code>$id</code> identifier,
 the program may hang.  It might recover - if you can edit the expression
@@ -711,7 +773,7 @@ In any case, try to avoid doing this.
 
 <question>
 <q>I still don't know...</q>
-<a><p>Try consulting <docxref doc="sun253">the manual</docxref>.
+<a><p>Try consulting <docxref doc="sun253">&sun253;</docxref>.
 Or at least the relevant part - click the <label>Help</label> button
 in the window you're in for some context-specific documentation.
 </p></a>
