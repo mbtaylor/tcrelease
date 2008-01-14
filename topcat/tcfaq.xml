@@ -1,0 +1,731 @@
+<?xml version='1.0'?>
+<!DOCTYPE faqdoc SYSTEM "faqdoc.dtd" [
+  <!ENTITY sun253 "the manual">
+]>
+
+<faqdoc>
+<faqinfo>
+<title>TOPCAT</title>
+<authorlist>
+<author id="mbt"
+        email="m.b.taylor@bristol.ac.uk"
+        webpage="http://www.star.bristol.ac.uk/~mbt/"
+        affiliation="University of Bristol"
+        >Mark Taylor</author>
+</authorlist>
+<contactlist>
+<contact>TOPCAT web page:
+         <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
+<contact>TOPCAT manual:
+         <webref url="sun253/index.html">SUN/253</webref></contact>
+<contact>Author email:
+         <webref url="mailto:m.b.taylor@bristol.ac.uk"
+                 >m.b.taylor@bristol.ac.uk</webref></contact>
+</contactlist>
+</faqinfo>
+
+<faqbody>
+
+<faqlist>
+<sect>
+<subhead><title>General</title></subhead>
+
+<question>
+<q>What is TOPCAT?</q>
+<a><p>TOPCAT is an interactive graphical tool for analysis and manipulation
+of tabular data.  Its manifesto is:
+<blockquote>
+<em>Does what you want with tables</em>
+</blockquote>
+</p></a>
+</question>
+
+<question>
+<q>What is a table?</q>
+<a><p>A table, for TOPCAT's purposes, is a data structure with columns,
+so that all the values in a given column are of the same kind.
+The most important example in astronomy of a table is an object or source
+catalogue.  Two- or multi-dimensional arrays, such as images or data cubes
+are not tables - TOPCAT will not be able to help you with these.
+</p></a>
+</question>
+
+<question>
+<q>What are TOPCAT's strengths?</q>
+<a><p>
+<dl>
+<dt>Scalability</dt>
+<dd><p>Considerable effort has been put into allowing TOPCAT to work with 
+    <docxref doc="sun253" loc="largeTables">fairly large datasets</docxref>,
+    even on modestly-specified machines.
+    It can usually cope well with files tens or hundreds of megabytes in size
+    (a few million rows and/or a few hundred columns).
+    </p></dd>
+<dt>Ease of Use</dt>
+<dd><p>Although full documentation is provided, it is hoped that users can
+    work out how to use a lot of the available functionality by playing 
+    around with the toolbar buttons and generally clicking things and seeing
+    what happens.
+    </p></dd>
+<dt>Crossmatching</dt>
+<dd><p>The crossmatching facilities are very flexible and pretty fast.
+    They work well up to around a million rows.
+    </p></dd>
+<dt>Interactive Graphics</dt>
+<dd><p>You can do a number of different 1-, 2- and 3-dimensional plots of
+    one or many data sets, and it's easy to see where single points or 
+    data selections in one plot appear in other plots.
+    </p></dd>
+<dt>Expression Language</dt>
+<dd><p>A powerful and flexible 
+    <docxref doc="sun253" loc="jel">expression language</docxref> 
+    allows calculations 
+    involving table values. 
+    A rich set of general and astronomical 
+    <docxref doc="sun253" loc="staticMethods">functions</docxref> is available.
+    This can be extended by the user (with a little bit of java programming)
+    if required.
+    </p></dd>
+</dl>
+</p></a>
+</question>
+
+<question>
+<q>What are its weaknesses?</q>
+<a><p>
+<ul>
+<li>It is not a programming language (unlike python, IDL, R)</li>
+<li>It does not provide sophisticated statistical functions (unlike R)</li>
+<li>It does not attempt to work with image data (unlike GAIA, Aladin, DS9)</li>
+<li>It cannot cope with <em>extremely</em> large (multi-Gbyte)
+    tables (unlike RDBMS)</li>
+</ul>
+</p>
+<p>Some of these capabilities (limited scriptability, large tables) are
+however provided by TOPCAT's sister package, 
+<webref url="http://www.starlink.ac.uk/stilts/">STILTS</webref>.
+</p>
+</a>
+</question>
+
+<question>
+<q>Is TOPCAT just for astronomy?</q>
+<a><p>The large majority of TOPCAT's user base is currently in astronomy.
+However many of its facilities are not astronomy-specific; it is quite
+suitable for use in other contexts, and has been so used.
+I'm very open to approaches from other scientific domains who are interested
+in using it, and possibly customising it accordingly, but the amount of
+effort to publicise the software effectively in another user community
+would be considerable, and I'm not currently doing that.
+</p></a>
+</question>
+
+<question>
+<q>Is TOPCAT just for the Virtual Observatory?</q>
+<a><p>No.  In many ways, TOPCAT is a traditional data analysis tool,
+in that it will perform most of its functions quite happily with no
+network connection.  It does however provide a number of VO-friendly
+facilities.
+</p></a>
+</question>
+
+<question>
+<q>Why is TOPCAT written in Java?</q>
+<a><p>Several reasons, some of the important ones being:
+<ul>
+<li>Platform independence - I can distribute one jar file which will run
+    on practically any machine.</li>
+<li>It is a powerful language with good standard support libraries and features
+    which lend themselves to avoiding certain kinds of bugs.
+    This makes development faster than it might be in some lower-level 
+    languages like C.</li>
+<li>Java is more or less a <em>de facto</em> standard for 
+    Virtual Observatory software, so communication with VO software and
+    services becomes somewhat easier.</li>
+</ul>
+</p></a>
+</question>
+
+<question>
+<q>But isn't Java slow?</q>
+<a><p>No.</p></a>
+</question>
+
+<question id="acknowledgement">
+<q>How should I acknowledge TOPCAT?</q>
+<a><p>It is much appreciated if you can acknowledge TOPCAT in your publications.
+There is currently no definitive published paper on the program
+(largely because its feature set continues to evolve), so please
+cite the permanent URL <webref url="http://www.starlink.ac.uk/topcat/"/>.
+</p></a>
+</question>
+
+<question>
+<q>Gosh what a terrific bit of software.  How can I express my appreciation?</q>
+<a><p>Why thank you.
+The best thing you can do is to help publicise its use by telling
+your colleagues how you've found it useful.
+<ref id="acknowledgement">Acknowledging its use</ref> in published papers
+and talks is also very helpful.
+Telling me what you've used it for can
+<em>(a)</em> give me a warm fuzzy feeling inside and 
+<em>(b)</em> comes in useful when it comes to justifying development effort.
+</p></a>
+</question>
+
+<question>
+<q>Where can I find old/new versions?</q>
+<a><p>The most recent public release is available from the web page.
+Previous versions can be found in the 
+<webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/"
+        >release archive</webref>.
+You may find a bleeding-edge version at the 
+<webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/pre/"
+        >pre-release site</webref> - 
+this may contain fixes and new features not yet available in the public
+release which you can experiment with at your own risk.
+</p></a>
+</question>
+
+<question id="sourceCode">
+<q>How do I get the source code to look at?</q>
+<a><p>If you want the source code just to look at,
+the most convenient thing is to grab the 
+<webref url="topcat_src.zip">topcat_src.zip</webref> file from the web page.
+This contains all the java source code for TOPCAT, STILTS and the
+<code>uk.ac.starlink.*</code> classes it uses.
+Third party library code is not included.
+</p>
+<p>See also <ref id="compileFromSource"/>.
+</p></a>
+</question>
+
+<question id="compileFromSource">
+<q>How can I compile TOPCAT from source code?</q>
+<a><p>Since the standalone jar file <code>topcat-full.jar</code> 
+contains all the library classes, it is possible to compile from
+the sources in the 
+<webref url="topcat_src.zip">topcat_src.zip</webref> file from the web page
+by putting <code>topcat-full.jar</code> on your classpath
+at compile time, but that's not really recommended.
+</p>
+
+<p>The proper way to build the application from scratch is to
+check out the starjava build system from the anonymous CVS repository.
+You can use anonymous pserver access using the password "starlink".
+Do something like:
+<verbatim>
+   % mkdir starjava
+   % cd starjava
+   cvs -d :pserver:anonymous@cvs.starlink.ac.uk:/cvs login
+   Logging in to :pserver:anonymous@cvs.starlink.ac.uk:2401/cvs
+   CVS password: starlink
+   % cvs -d :pserver:anonymous@cvs.starlink.ac.uk:/cvs checkout starjava/source
+       ...
+</verbatim>
+You can then read the file <code>java/source/README</code> for instructions
+on what to do next.
+Your mileage may vary somewhat, but the sequence will be along these lines:
+Roughly the sequence is like:
+<verbatim>
+   % cd java/source
+   % setenv STAR_JAVA /usr/java/jdk1.5.0/bin/java <em>.. or wherever</em>
+   % cd ant
+   % bin/ant build install
+   % cd ..
+   % ../bin/ant build
+   % ../bin/ant install
+</verbatim>
+To build the standalone TOPCAT jar files <code>topcat-full.jar</code> and
+<code>topcat-lite.jar</code> you can do:
+<verbatim>
+   % cd topcat
+   % ../../bin/ant build-standalone install
+</verbatim>
+Your JDK may be any version &gt;=1.4, and must have 
+<webref url="http://java.sun.com/products/java-media/jai/downloads/download-1_1_1_01.html"
+        >JAI</webref> (Java Advanced Imaging) installed.
+Note that this process builds the whole starjava suite of software,
+which includes more than just TOPCAT.
+There is more detail on the CVS repository at 
+<webref url="http://www.starlink.ac.uk/Download/getcvs.html"/>.
+</p></a>
+</question>
+
+<question>
+<q>I think I've found a bug.</q>
+<a><p>If there's something wrong which is not noted in 
+<ref id="knownIssues"/>, please mail me and let me know.
+I may be able to give you a workaround or updated copy,
+but more importantly it gives me a chance to fix it in future versions.
+</p></a>
+</question>
+
+<question>
+<q>Why doesn't TOPCAT plot contours/show movies/speak my weight?</q>
+<a><p>I have a long list of features that I'd like to add eventually,
+some of which will probably get done and some of which will probably not.
+However, I'm always interested in new suggestions.  The existing feature set
+is very largely due to suggestions and requests from existing users.
+</p>
+<p>Having said that, there are some things which I am unlikely to add,
+in particular things which are not basically to do with manipulation of
+tables, and things which would require non-Java code to be introduced.
+</p></a>
+</question>
+
+<question>
+<q>How can I find out when new versions are released?</q>
+<a><p>New versions are currently announced on the
+<code>apps@ivoa.net</code> mailing list
+(see <webref url="http://www.ivoa.net/forum/">IVOA mailing lists</webref> page),
+however this list is not necessarily recommended reading for all TOPCAT users.
+Other than that, check the 
+<webref url="http://www.starlink.ac.uk/topcat/">web page</webref>.
+If you would like to be notified of new releases, you can let me know
+and I will mail you.  If there is sufficient demand, I will start
+a low-volume mailing list for the purpose.
+</p></a>
+</question>
+
+<question>
+<q>What licence is TOPCAT released under?</q>
+<a><p>The GNU General Public Licence 
+(<webref url="http://www.gnu.org/copyleft/gpl.html">GPL</webref>).
+</p></a>
+</question>
+
+<question>
+<q>What related software is there?</q>
+<a><p>The following items are related to TOPCAT:
+<dl>
+<dt><webref url="http://www.starlink.ac.uk/stil/">STIL</webref></dt>
+<dd><p>The Starlink Tables Infrastructure Library is a public API which 
+    provides the table I/O, manipulation and crossmatching functions 
+    used by TOPCAT.  It is available for use by other software projects
+    which need to do table (including VOTable) manipulation.
+    </p></dd>
+<dt><webref url="http://www.starlink.ac.uk/stilts/">STILTS</webref></dt>
+<dd><p>The STIL Tool Set is a package of command-line utilities which
+    provides many of the same facilities as TOPCAT, but without a graphical
+    user interface.  It's suitable for server-side use, can be scripted,
+    and under certain circumstances can cope with larger tables than 
+    TOPCAT (since some operations can work in streaming mode).
+    </p></dd>
+</dl>
+</p></a>
+</question>
+
+<question>
+<q>Who has developed TOPCAT?</q>
+<a><p>Most of the code has been written by Mark Taylor.
+Much help has been supplied by other members of various user and developer
+communities, and some external libraries are used.
+More details are available in the 
+<docxref doc="sun253" loc="ack">Acknowledgements</docxref> section
+of &sun253;.
+</p></a>
+</question>
+
+<question>
+<q>What project(s) support(s) TOPCAT?</q>
+<a><p>TOPCAT has been supported by a number of grants and projects over its
+lifetime, all ultimately funded by UK or European astronomy research 
+organisations.  In chronological order:
+<ul>
+<li>Starlink (funded by PPARC)</li>
+<li>PPARC grant PP/D002486/1</li>
+<li>VOTech (funded by EU FP6)</li>
+<li>AstroGrid (funded by PPARC/STFC)</li>
+</ul>
+The work has mostly been done in the 
+<webref url="http://www.star.bris.ac.uk/">Astrophysics group</webref> of the 
+<webref url="http://www.physics.bristol.ac.uk/">Physics Department</webref> at 
+<webref url="http://www.bris.ac.uk/">Bristol University</webref> in the UK
+(though some was done in various senses at the 
+<webref url="http://www.ast.cam.ac.uk/">Institute of Astronomy</webref>
+in Cambridge).
+</p>
+</a>
+</question>
+
+<question>
+<q>What are its future prospects?</q>
+<a><p>At time of writing (Jan 2008), TOPCAT is being actively supported
+and developed.  Funding for astronomical software in the UK has been somewhat
+precarious over the past few years so it's hard to predict with confidence
+how long this will continue, but my hope is that I will continue being
+able to support it, and hopefully add new features as required as well,
+for several years into the future.
+</p>
+<p>If that turns out not to be the case, another project or individual
+could take on the support in my absence.  I like to think that the
+code is sufficiently well organised and documented that this is a
+realistic possibility (feel free to <ref id="sourceCode">take a look</ref>
+to see whether you agree).
+</p></a>
+</question>
+
+</sect>
+
+<sect>
+<subhead><title>Downloading and Starting TOPCAT</title></subhead>
+
+<question>
+<q>What do I need to run TOPCAT?</q>
+<a><p>You need a J2SE1.4 (Java 2 Standard Edition) runtime environment 
+version 1.4 or above
+(see <ref id="jreVersion"/>) and one of the TOPCAT jar files
+(<webref url="topcat-lite.jar">topcat-lite.jar</webref> or
+ <webref url="topcat-full.jar">topcat-full.jar</webref>).
+Since Java is available for almost all modern machines, TOPCAT will
+run on almost any computer with a screen, for instance Linux, Solaris,
+Mac OSX and MS Windows.
+</p></a>
+</question>
+
+<question id="jreVersion">
+<q>What version of Java do I need?</q>
+<a><p>The short answer is that any version of Java 1.4 or greater should
+be OK - run "java -version" or possibly "java --version"
+to find out what you have.  
+On Mac OS X the supplied version of Java 1.4 or 1.5 should work fine.
+On other platforms, Sun's JRE is recommended.
+</p>
+<p>Some problems are known with earlier versions of IBM's JRE - if you have one
+for which "java -version" says 
+"IBM JRE Classic VM (build 1.4.2, J2RE 1.4.2 IBM build cxia32142-20050609"
+then upgrade to a more recent one.
+</p>
+
+<p><strong>Note:</strong> Do <em>not</em> use GNU's <code>gcj</code>.  
+It is a very incomplete version of Java.
+Unfortunately gcj is distributed as <code>/usr/bin/java</code> in some Linux 
+distributions.
+</p></a>
+</question>
+
+<question>
+<q>What's the best way to download and run TOPCAT?</q>
+<a><p>The recommended method is to grab
+<webref url="http://www.starlink.ac.uk/topcat/topcat-full.jar"/>
+from the 
+TOPCAT <webref url="http://www.starlink.ac.uk/topcat/">web page</webref>.
+On a Un*x system you can also get (and chmod +x) the 
+<webref url="http://www.starlink.ac.uk/topcat/topcat"/>
+shell script and put it in the same directory.
+Then just invoke "<code>topcat</code>" (if you have the shell script)"
+or "<code>java -jar topcat-full.jar</code>" and you're off.
+</p>
+<p>If you are tight for space, you can use <code>topcat-lite.jar</code>
+instead - it is missing only a few less important facilities.
+</p></a>
+</question>
+
+<question>
+<q>How do I set command-line flags from Mac OS X?</q>
+<a><p>If you have downloaded the <code>topcat.dmg</code> file from the
+web page and installed it on your Mac, you will be able to run it in a
+Mac-like way by pointing and clicking.  However, this does not permit
+you to specify important command-line flags such as <code>-disk</code>
+and <code>-Xmx256M</code>, not to mention specifying tables on the
+command line to load at startup etc.
+</p>
+<p>To do that, you will have to run it from the command line.
+The <code>topcat</code> script should be present at the location:
+<verbatim>
+   /Volumes/topcat/bin/topcat
+</verbatim>
+so invoking <code>/Volumes/topcat/bin/topcat &lt;flags&gt;</code> or
+putting <code>/Volumes/topcat/bin</code> on your path and 
+invoking <code>topcat &lt;flags&gt;</code> should do the trick.
+</p>
+<p><em>Note: I think the above is correct, but I'm by no means a Mac expert.
+If someone can correct/improve my advice, please contact me.</em>
+</p></a>
+</question>
+
+<question>
+<q>Can TOPCAT be run as an applet?</q>
+<a><p>No.  It is possible that with some changes to the code it could be
+done, but I don't have any plans to do that.  Applets are a bit out of
+fashion now, and in general TOPCAT seems a bit heavyweight to run inside
+a web browser (for instance it tends to need a lot of windows at once).
+</p>
+<p>It can be run using Java 
+<webref url="http://java.sun.com/j2se/1.5.0/docs/guide/javaws/"
+        >WebStart</webref>,
+ which is a technology that allows
+you to make one click on a web page and start the application
+(downloading it automatically first if necessary).  
+You can see an example at
+<webref url="topcat-lite.jnlp"/>.
+</p></a>
+</question>
+
+</sect>
+
+<sect>
+<subhead><title>Using TOPCAT</title></subhead>
+
+<question>
+<q>What size tables can TOPCAT cope with?</q>
+<a><p>This depends a bit on one thing and another, but as a rule of thumb
+a million rows and a few tens of columns should be quite usable while
+maintaining quite good performance.  If you're having trouble
+with much smaller tables than this, there is almost certainly 
+something you can do about it.  For more details see 
+<ref id="memory"/>.
+</p></a>
+</question>
+
+<question id="memory">
+<q>Help!  I've run out of memory.</q>
+<a><p>A lot of effort has gone into making TOPCAT scalable.  Some data sets may 
+simply be too large to process, but up to a million rows or so it should
+be possible to use the program with good performance and without 
+running out of resources.
+You may have to take some steps to ensure that this is so however.
+Some good tips are:
+<ul>
+<li>Use FITS files rather than other formats such as ASCII or VOTable
+    (this will also make loading large tables much faster).</li>
+<li>If you are <em>not</em> using FITS files, start TOPCAT with the
+    <code>-disk</code> flag.</li>
+<li>Allocate more heap memory to java.  You can do this using the
+    <code>-Xmx</code> flag.</li>
+</ul>
+See <docxref doc="sun253" loc="largeTables"/> for more discussion.
+</p>
+<p>Some operations which would run out of memory in TOPCAT can be done using
+<webref url="http://www.starlink.ac.uk/stilts/">STILTS</webref>,
+since it can <em>stream</em> data in some circumstances.
+</p></a>
+</question>
+
+<question>
+<q>Can I save a Row Subset?</q>
+<a><p>Not directly.  What you can do is to create a new boolean column
+representing that subset, and save the table with that column.
+Create the new column from the 
+<docxref doc="sun253" loc="SubsetWindow">Subset Window</docxref>
+using the <label>Subsets|To Column</label> menu item or 
+equivalent toolbar button.  This will contain true/false according
+to whether each row is/is not in the subset in question.
+When you reload the table into TOPCAT, new subsets will be created
+for any such boolean columns.
+</p></a>
+</question>
+
+<question>
+<q>Where has my VOTable metadata gone?</q>
+<a><p>TOPCAT's data access is <em>format-neutral</em> -
+it has its own model of what constitutes table data and metadata
+rather than being tied to a particular data format.
+This is good in that it means it can work with tables in various 
+different formats.  However, it also means that data/metadata structure
+which is very specific to a particular data format may not be accommodated.
+Things like VOTable &lt;GROUP&gt; and &lt;RESOURCE&gt; elements fall
+into this category.
+</p>
+<p>To put it another way, both load and save operations in TOPCAT
+result in a sort of format translation (to and from TOPCAT's internal
+data model).  Some things can get lost or changed in both of these stages, 
+so unfortunately loading a table into TOPCAT and saving it without
+making any explicit changes can result in loss of data.
+</p></a>
+</question>
+
+<question>
+<q>Can I indicate missing upper/lower limits when plotting error bars?</q>
+<a><p>There is no specific facility for displaying missing limits,
+but you can probably cause the plot to look like you want it to look like.
+You can represent missing limits using the error bar style which resembles
+little arrow heads.  Set up two subsets in the plot, one for points with
+error limits and one for points without.
+You can set up two data sets in the plot with the same point data but 
+different error data, one containing the subset of points with limits
+and one containing the points without.
+For the points without limits, provide fake error values and use a 
+suitable error plotting style, such as the error bars with the little
+arrow heads.
+</p></a>
+</question>
+
+<question>
+<q>How can I join two tables with the same row numbers side by side?</q>
+<a><p>TOPCAT's crossmatching facilities are very smart and very flexible.
+So much so that they can do stupid, easy things as well as clever, hard ones.
+If you have tables that want joining together without reordering the
+rows, choose the <label>Exact Value</label> algorithm and use the
+magic value "<code>$0</code>" for the <label>Matched Value Column</label>
+for each input table.  <code>$0</code> evaluates to the row index in 
+each case, so that all the row 1's will be joined together, as will all
+the row 2's etc.
+</p></a>
+</question>
+
+<question>
+<q>Can I crossmatch more than 2 tables at once?</q>
+<a><p>Yes.  The multi-table crossmatch options are available from the
+<label>Joins</label> menu in the control menu.  They don't appear
+on the toolbar just because they would take up too much space.
+Currently a 4-way match is the most you can do at once.
+But that's only because nobody has asked me for more.  If you want the
+option to match more than that, let me know and I will add higher-numbered
+options.
+</p>
+<p>Somewhat more flexible multi-table crossmatches are available
+using the STILTS 
+<docxref doc="sun256" loc="tmatchn"><code>tmatchn</code></docxref> command.
+Equivalent functionality will be added to TOPCAT at some point.
+</p></a>
+</question>
+
+<question>
+<q>Can I concatenate more than 2 tables at once?</q>
+<a><p>No. You can do this using the STILTS 
+<docxref doc="sun256" loc="tcat"><code>tcat</code></docxref> or
+<docxref doc="sun256" loc="tcatn"><code>tcatn</code></docxref>
+commands however.
+</p></a>
+</question>
+
+<question>
+<q>Can TOPCAT read SExtractor output?</q>
+<a><p>It cannot read the ASCII files that SExtractor outputs by default.
+If you want to use TOPCAT with the output from SExtractor,
+set it to write its output as FITS tables.
+You can do this by setting SExtractor's CATALOG_TYPE parameter to "FITS_1.0".
+</p></a>
+</question>
+
+<question>
+<q>Can I script TOPCAT?</q>
+<a><p>No.  The only ways you can control TOPCAT itself are
+<ol>
+<li>by giving arguments (including tables to load at startup)
+    on the command line</li>
+<li>by pointing and clicking</li>
+<li>using PLASTIC messages from other applications</li>
+</ol>
+</p>
+<p><strong>However</strong> TOPCAT's sister application
+<webref url="http://www.starlink.ac.uk/stilts/">STILTS</webref>
+is a set of command-line tools which provide much of the same 
+functionality as TOPCAT.  You can write scripts using these 
+applications if you want to automate the kind of table processing
+that TOPCAT can do.
+</p></a>
+</question>
+
+<question>
+<q>Can TOPCAT talk to other tools?</q>
+<a><p>Yes, by using <ref id="plastic">PLASTIC</ref>.
+</p></a>
+</question>
+
+<question id="plastic">
+<q>What's PLASTIC all about then?</q>
+<a><p><webref url="http://plastic.sourceforge.net/">PLASTIC</webref> 
+is the PLatform for AStronomical Tool InterConnection.
+It allows different tools, usually running on the same desktop, to
+talk to each other, for instance by sending tables from one to another.
+It's discussed in more detail in <docxref doc="sun253" loc="interop"/>.
+</p>
+<p>Briefly, if a PLASTIC hub is running then some of TOPCAT's controls
+allow you to send instructions or data to other tools.
+Usually these options are controlled from an <label>Interop</label>
+menu on the relevant window.
+</p>
+<p>A PLASTIC hub may already be running as part of another application
+(such as the AstroGrid VODesktop).  If it is not, you can start one
+by starting up TOPCAT with the <code>-hub</code> flag, or using the
+<label>Interop</label> menu in the Control Window - select
+<label>Start Internal PLASTIC Hub</label> followed by 
+<label>Register with PLASTIC</label>.
+</p></a>
+</question>
+
+</sect>
+
+
+<sect id="knownIssues">
+<subhead><title>Known Bugs and Issues</title></subhead>
+
+<question>
+<q>3D error bars extending outside the box are invisible</q>
+<a><p>
+In the Cartesian/Spherical 3D plots, if an error bar would 
+extend outside of the box/sphere then it is simply not plotted,
+so that even the part which is within the box/sphere is not visible.
+</p></a>
+</question>
+
+<question>
+<q>Overwriting mapped FITS file causes Java crash</q>
+<a><p>If a FITS file has been <em>mapped</em> for reading 
+(this is the normal way that uncompressed FITS files on disk are read)
+and it is overwritten, either by TOPCAT or by some other program,
+it can result in a crash of the Java Virtual Machine (ugly error message
+to the console and instant death of TOPCAT).
+TOPCAT will not normally perform such an overwrite, but it can't stop 
+you doing it from outside the program.
+</p>
+<p>The best thing is: don't overwrite FITS files currently in use.
+However, you can work around this by deleting the file before you overwrite it,
+or by loading it into TOPCAT using a <code>file:</code>-type URL, e.g
+"<code>file://localhost/foo/bar/cat.fits</code>" rather than
+"<code>/foo/bar/cat.fits</code>".  This will load without mapping
+(and as a result will be much slower for large files).
+</p></a>
+</question>
+
+<question>
+<q>Scisoft 7.0 invocation script broken</q>
+<a><p>TOPCAT is included in the ESO Scisoft software bundle.
+The "<code>topcat</code>" invocation script included with that bundle 
+does not have the same functionality as the one documented in
+<docxref doc="sun253" loc="invoke"/>, so for instance command-line
+arguments cannot be supplied to it.
+If it's not doing what you want, you can run using 
+<code>java -jar topcat-full.jar</code>.
+</p></a>
+</question>
+
+<question>
+<q>Expressions containg self-references cause trouble</q>
+<a><p>If an algebraic expression for a synthetic column or row subset
+contains a reference to itself via a <code>$id</code> identifier,
+the program may hang.  It might recover - if you can edit the expression
+so it doesn't contain such a reference any more, do so.
+In any case, try to avoid doing this.
+</p></a>
+</question>
+
+</sect>
+
+<sect>
+<subhead><title>Last Resorts</title></subhead>
+
+<question>
+<q>I still don't know...</q>
+<a><p>Try consulting <docxref doc="sun253">the manual</docxref>.
+Or at least the relevant part - click the <label>Help</label> button
+in the window you're in for some context-specific documentation.
+</p></a>
+</question>
+
+<question>
+<q>It's not in/I'm too lazy to read the manual.</q>
+<a><p>Then by all means contact me.
+I'd rather answer questions on usage than have people assume something
+doesn't work when it does.
+</p></a>
+</question>
+
+</sect>
+</faqlist>
+
+</faqbody>
+</faqdoc>
