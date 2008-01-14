@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: tcfaq.xml,v 1.3 2008/01/14 14:09:10 mbt Exp $</docversion>
+<docversion>$Id: tcfaq.xml,v 1.4 2008/01/14 15:01:55 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -518,6 +518,38 @@ Nearly all of the time, you shouldn't need to worry about the difference.
 </p>
 <p>There is more detailed information in 
 <docxref doc="sun253" loc="outFits">&sun253;</docxref>.
+</p></a>
+</question>
+
+<question>
+<q>How do I read Multi-Extension FITS files?</q>
+<a><p>By default when loading a FITS table, the first HDU which contains
+a (binary or ASCII) table is used, and any other HDUs are ignored.
+To read the table in extension <m>N</m>, specify the file name
+with '#<m>N</m>' following it, or fill in <m>N</m> in the
+<label>Position in File</label> box in the 
+<docxref doc="sun253" loc="FilestoreTableLoadDialog"
+         >Filestore Browser</docxref>.
+Alternatively, you can use the
+<docxref doc="sun253" loc="TreeTableLoadDialog"
+         >Hierarchy Browser</docxref>
+to look inside the Multi-Extension FITS file.
+</p></a>
+</question>
+
+<question>
+<q>How do I read multi-table VOTable documents?</q>
+<a><p>By default when loading a VOTable, the first TABLE element is used,
+and any subsequent ones are ignored.
+To read the <m>N</m><sup>th</sup> TABLE element in the document,, 
+specify the file name with '#<m>N</m>' following it, 
+or fill in <m>N</m> in the <label>Position in File</label> box in the 
+<docxref doc="sun253" loc="FilestoreTableLoadDialog"
+         >Filestore Browser</docxref>.
+Alternatively, you can use the
+<docxref doc="sun253" loc="TreeTableLoadDialog"
+         >Hierarchy Browser</docxref>
+to look at the structure of the VOTable file.
 </p></a>
 </question>
 
