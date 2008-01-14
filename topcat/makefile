@@ -14,13 +14,13 @@ LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
             aux_cube5.gif v3_banner.gif v3.1_banner.gif \
             topcat-full.dmg 
             
-BUILT_FILES = index.html screenshots.html screenshots_v3.html \
+BUILT_FILES = index.html screenshots.html tcfaq.html screenshots_v3.html \
               topcat_src.zip sun253.zip topcat
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.gif
 COPIED_LIBS = topcat-full.jar topcat-lite.jar
 COPIED_ARCHIVES = starjava.tar.gz
 BUILT_ARCHIVES = starjava.zip
-COPIED_XDOC = xhtml.xslt
+COPIED_XDOC = xhtml.xslt faqdoc.dtd faqToHTML.xslt
 
 WWW_FILES = \
    $(LOCAL_WWW) \
@@ -44,6 +44,7 @@ install: build
 test: build
 	xmllint -noout topcat.xhtml
 	xmllint -noout screenshots.xhtml
+	xmllint -noout -valid tcfaq.xml
 	xmllint -noout screenshots_v3.xhtml
 	xmllint -noout topcat-lite.jnlp
 	xmllint -noout topcat-full.jnlp
@@ -51,12 +52,13 @@ test: build
 	$(CHECK_LINKS) xhtml.xslt topcat.xhtml
 	$(CHECK_LINKS) xhtml.xslt screenshots.xhtml
 	$(CHECK_LINKS) xhtml.xslt screenshots_v3.xhtml
+	$(CHECK_LINKS) faqToHTML.xslt tcfaq.xml
 
 clean:
 	rm -rf $(COPIED_DOCS) $(COPIED_LIBS) $(COPIED_ARCHIVES) \
                $(BUILT_ARCHIVES) $(COPIED_XDOC)
 	rm -f $(BUILT_FILES)
-	rm -rf tmp topcat_src
+	rm -rf tmp topcat_src version-string
 
 $(COPIED_DOCS):
 	cp -r $(TOPCAT_SRC)/build/docs/$@ .
@@ -83,6 +85,11 @@ index.html: topcat.xhtml xhtml.xslt \
             $(COPIED_ARCHIVES) $(BUILT_ARCHIVES) sun253.zip
 	xmllint -noout topcat.xhtml
 	$(XSLTPROC) xhtml.xslt topcat.xhtml >$@
+
+tcfaq.html: tcfaq.xml faqdoc.dtd faqToHTML.xslt version-string
+	xmllint -noout -valid tcfaq.xml
+	$(XSLTPROC) -param SOFTWARE_VERSION `cat version-string` \
+                faqToHTML.xslt tcfaq.xml >$@
 
 screenshots.html: screenshots.xhtml xhtml.xslt $(COPIED_DOCS)
 	xmllint -noout screenshots.xhtml
@@ -116,4 +123,12 @@ topcat_src.zip: topcat_src
 
 sun253.zip: sun253 figures images
 	jar cfM sun253.zip sun253 figures images
+
+version-string: topcat-full.jar
+	( rm -rf tmp; \
+	  mkdir tmp; \
+	  cd tmp; \
+	  jar xf ../topcat-full.jar uk/ac/starlink/topcat/version-string; \
+	  cp uk/ac/starlink/topcat/version-string ../$@ )
+	rm -rf tmp
 
