@@ -41,6 +41,9 @@ install: build
 	rm -rf $(WWW_DIR)/*
 	cp -r $(WWW_FILES) $(WWW_DIR)
 
+update: build
+	cp index.html tcfaq.html $(WWW_DIR)
+
 test: build
 	xmllint -noout topcat.xhtml
 	xmllint -noout screenshots.xhtml
@@ -124,11 +127,12 @@ topcat_src.zip: topcat_src
 sun253.zip: sun253 figures images
 	jar cfM sun253.zip sun253 figures images
 
-version-string: topcat-full.jar
+version-string: starjava.tar.gz
 	( rm -rf tmp; \
 	  mkdir tmp; \
 	  cd tmp; \
-	  jar xf ../topcat-full.jar uk/ac/starlink/topcat/version-string; \
+	  tar zxfO ../starjava.tar.gz starjava/lib/topcat/topcat.jar \
+              | jar x uk/ac/starlink/topcat/version-string; \
 	  cp uk/ac/starlink/topcat/version-string ../$@ )
 	rm -rf tmp
 
