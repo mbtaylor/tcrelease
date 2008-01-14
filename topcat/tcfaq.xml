@@ -13,6 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
+<docversion>$Id: tcfaq.xml,v 1.2 2008/01/14 12:33:58 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
