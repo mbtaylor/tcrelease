@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: tcfaq.xml,v 1.4 2008/01/14 15:01:55 mbt Exp $</docversion>
+<docversion>$Id: tcfaq.xml,v 1.5 2008/01/23 10:30:19 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -622,6 +622,22 @@ making any explicit changes can result in loss of data.
 </p>
 <p>To put it a third way, TOPCAT is (amongst other things) a table editor,
 but if you think of it as a VOTable editor you may be disappointed.
+</p></a>
+</question>
+
+<question>
+<q>I edited my VOTable and now it's broken!</q>
+<a><p>The general answer to this question is that just because it's
+possible to load a VOTable into a text editor, doesn't mean that it's
+a good idea - there are various things you can do to a VOTable document
+which will introduce non-fatal or fatal errors.
+</p>
+<p>There are various things you can do however which might sort it out.
+A good start is to run the STILTS 
+<docxref doc="sun253" loc="votlint"><code>votlint</code></docxref>
+command on the VOTable document.  This may give you some clues about
+what's wrong with it.  Using these clues you may be able to fix the
+document with a text editor.
 </p></a>
 </question>
 
