@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: tcfaq.xml,v 1.5 2008/01/23 10:30:19 mbt Exp $</docversion>
+<docversion>$Id: tcfaq.xml,v 1.6 2008/01/23 10:47:48 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -604,6 +604,30 @@ for any such boolean columns.
 </question>
 
 <question>
+<q>TOPCAT won't read my VOTable</q>
+<a><p>It is <em>possible</em> that there is a bug in TOPCAT, but it's
+<em>much</em> more likely that there is an error in the VOTable.
+The best thing to do in this case is to diagnose the problem by using
+the STILTS <docxref doc="sun256" loc="votlint"><code>votlint</code></docxref>
+tool.  Do not be afraid, this is very easy to do, something like:
+<verbatim>
+   % stilts votlint foo.xml
+</verbatim>
+or
+<verbatim>
+   % java -jar stilts.jar votlint foo.xml
+</verbatim>
+This will print WARNING or ERROR messages to the terminal describing 
+questionable or illegal aspects of the file.  You may be able to see
+what's wrong, and possibly fix it with careful use of a text editor
+from this information.  Either way, if there are errors it would be
+a good idea to contact the originator of the VOTable with the 
+<code>votlint</code> output and tell them that they are generating
+broken VOTables.
+</p></a>
+</question>
+
+<question>
 <q>Where has my VOTable metadata gone?</q>
 <a><p>TOPCAT's data access is <em>format-neutral</em> -
 it has its own model of what constitutes table data and metadata
@@ -622,22 +646,6 @@ making any explicit changes can result in loss of data.
 </p>
 <p>To put it a third way, TOPCAT is (amongst other things) a table editor,
 but if you think of it as a VOTable editor you may be disappointed.
-</p></a>
-</question>
-
-<question>
-<q>I edited my VOTable and now it's broken!</q>
-<a><p>The general answer to this question is that just because it's
-possible to load a VOTable into a text editor, doesn't mean that it's
-a good idea - there are various things you can do to a VOTable document
-which will introduce non-fatal or fatal errors.
-</p>
-<p>There are various things you can do however which might sort it out.
-A good start is to run the STILTS 
-<docxref doc="sun253" loc="votlint"><code>votlint</code></docxref>
-command on the VOTable document.  This may give you some clues about
-what's wrong with it.  Using these clues you may be able to fix the
-document with a text editor.
 </p></a>
 </question>
 
