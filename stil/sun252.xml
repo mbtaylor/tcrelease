@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.76 2007/12/06 11:53:48 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.77 2008/01/24 10:57:38 mbt Exp $</px></version></history>
 <docdate>30 October 2007</docdate>
 
 <contactlist>
@@ -4651,6 +4651,16 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>FITS reader now imports table HDU header cards as table parameters.</li>
     <li>Embedded spaces in output ASCII format table column names 
         are now substituted with underscores.</li>
+    <li>Added quoting of SQL identifiers for JDBC statement execution.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next Version</dt>
+<dd><p>
+    <ul>
+    <li>Downgraded from WARNING to INFO log messages about 
+        the (extremely common) VOTable syntax error of omitting 
+        a FIELD/PARAM element's <code>datatype</code> attribute.</li>
     </ul>
     </p></dd>
 
