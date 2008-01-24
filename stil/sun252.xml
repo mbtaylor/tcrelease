@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.77 2008/01/24 10:57:38 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.78 2008/01/24 16:22:32 mbt Exp $</px></version></history>
 <docdate>30 October 2007</docdate>
 
 <contactlist>
@@ -4661,6 +4661,8 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Downgraded from WARNING to INFO log messages about 
         the (extremely common) VOTable syntax error of omitting 
         a FIELD/PARAM element's <code>datatype</code> attribute.</li>
+    <li>Avoid some truncations of double (and float?) fields in 
+        <code>text</code>-mode output (may result in longer fields too).</li>
     </ul>
     </p></dd>
 
