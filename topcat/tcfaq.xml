@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: tcfaq.xml,v 1.6 2008/01/23 10:47:48 mbt Exp $</docversion>
+<docversion>$Id: tcfaq.xml,v 1.7 2008/01/25 18:03:10 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -758,6 +758,22 @@ by starting up TOPCAT with the <code>-hub</code> flag, or using the
 <label>Interop</label> menu in the Control Window - select
 <label>Start Internal PLASTIC Hub</label> followed by 
 <label>Register with PLASTIC</label>.
+</p></a>
+</question>
+
+<question>
+<q>Can I select the image viewer for TOPCAT to send images to?</q>
+<a><p>Currently it is possible to choose the image viewer only for
+the <label>View URL as Image</label> option in the 
+<docxref doc="sun253" loc="ActivationQueryWindow">Activation Window</docxref>
+by using the <label>Image Viewer</label> selector in that panel -
+PLASTIC and non-PLASTIC options are available.
+You cannot currently select the image viewer for the
+<label>Display Cutout Image</label> option or else where in TOPCAT,
+a non-PLASTIC viewer is chosen automatically.
+</p>
+<p>It is hoped that this situation will be rationalised and improved in
+a future version.
 </p></a>
 </question>
 
