@@ -14,7 +14,7 @@ LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
             aux_cube5.gif v3_banner.gif v3.1_banner.gif \
             topcat-full.dmg 
             
-BUILT_FILES = index.html screenshots.html tcfaq.html screenshots_v3.html \
+BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
               topcat_src.zip sun253.zip topcat
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.gif
 COPIED_LIBS = topcat-full.jar topcat-lite.jar
@@ -42,12 +42,12 @@ install: build
 	cp -r $(WWW_FILES) $(WWW_DIR)
 
 update: build
-	cp index.html tcfaq.html $(WWW_DIR)
+	cp index.html faq.html $(WWW_DIR)
 
 test: build
 	xmllint -noout topcat.xhtml
 	xmllint -noout screenshots.xhtml
-	xmllint -noout -valid tcfaq.xml
+	xmllint -noout -valid faq.xml
 	xmllint -noout screenshots_v3.xhtml
 	xmllint -noout topcat-lite.jnlp
 	xmllint -noout topcat-full.jnlp
@@ -55,7 +55,7 @@ test: build
 	$(CHECK_LINKS) xhtml.xslt topcat.xhtml
 	$(CHECK_LINKS) xhtml.xslt screenshots.xhtml
 	$(CHECK_LINKS) xhtml.xslt screenshots_v3.xhtml
-	$(CHECK_LINKS) faqToHTML.xslt tcfaq.xml
+	$(CHECK_LINKS) faqToHTML.xslt faq.xml
 
 clean:
 	rm -rf $(COPIED_DOCS) $(COPIED_LIBS) $(COPIED_ARCHIVES) \
@@ -89,10 +89,10 @@ index.html: topcat.xhtml xhtml.xslt \
 	xmllint -noout topcat.xhtml
 	$(XSLTPROC) xhtml.xslt topcat.xhtml >$@
 
-tcfaq.html: tcfaq.xml faqdoc.dtd faqToHTML.xslt version-string
-	xmllint -noout -valid tcfaq.xml
+faq.html: faq.xml faqdoc.dtd faqToHTML.xslt version-string
+	xmllint -noout -valid faq.xml
 	$(XSLTPROC) -param SOFTWARE_VERSION `cat version-string` \
-                faqToHTML.xslt tcfaq.xml >$@
+                faqToHTML.xslt faq.xml >$@
 
 screenshots.html: screenshots.xhtml xhtml.xslt $(COPIED_DOCS)
 	xmllint -noout screenshots.xhtml
