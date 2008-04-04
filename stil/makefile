@@ -1,8 +1,8 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = "2.6-6"
-PKG_DATE = "28 Jan 2007"
+PKG_VERS = "2.6-7"
+PKG_DATE = "4 Apr 2007"
 
 STARJAVA = /mbt/starjava/java
 STARJAVA_SRC = $(STARJAVA)/source
@@ -139,8 +139,10 @@ stil_src:
                       -not \( -name '*.java' -o -name '*.html' \) \
                       -exec rm '{}' ';'
 	rmdir `find stil_src -name CVS -type d`
-	cd stil_src; rm -r uk/ac/starlink/fits/*Array* \
-                           uk/ac/starlink/fits/*Ndx* \
+	cd stil_src; rm -r uk/ac/starlink/fits/FitsArrayBuilder.java \
+                           uk/ac/starlink/fits/ReadableFitsArrayImpl.java \
+                           uk/ac/starlink/fits/WritableFitsArrayImpl.java \
+                           uk/ac/starlink/fits/FitsNdxHandler.java \
                            uk/ac/starlink/util/TestCase*
 	find stil_src/uk/ac/starlink/util/gui/ \
              -type f \
@@ -161,8 +163,10 @@ stil.jar:
            done \
         done
 	cp $(STARJAVA)/source/src/etc/LICENCE.txt tmp/
-	cd tmp; rm -rf uk/ac/starlink/fits/*Array* \
-                       uk/ac/starlink/fits/*Ndx* \
+	cd tmp; rm -rf uk/ac/starlink/fits/FitsArrayBuilder* \
+                       uk/ac/starlink/fits/ReadableFitsArrayImpl* \
+                       uk/ac/starlink/fits/WritableFitsArrayImpl* \
+                       uk/ac/starlink/fits/FitsNdxBuilder* \
                        package?cache \
                        test \
                        HTMIndexTest.class \
