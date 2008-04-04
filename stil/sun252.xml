@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.80 2008/01/28 15:36:30 mbt Exp $</px></version></history>
-<docdate>28 January 2008</docdate>
+<history><version><px>$Id: sun252.xml,v 1.81 2008/04/04 09:26:33 mbt Exp $</px></version></history>
+<docdate>4 April 2008</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -4663,6 +4663,14 @@ Additionally, there are the following minor improvements and bugfixes:
         a FIELD/PARAM element's <code>datatype</code> attribute.</li>
     <li>Avoid some truncations of double (and float?) fields in 
         <code>text</code>-mode output (may result in longer fields too).</li>
+    </ul>
+    </p></dd>
+
+<dt>Version 2.6-7 (4 Apr 2008)</dt>
+<dd><p>
+    <ul>
+    <li>Some missing classes reinstated in the stil.jar file.</li>
+    <li>Minor changes to matching classes.</li>
     </ul>
     </p></dd>
 
