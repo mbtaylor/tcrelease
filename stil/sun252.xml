@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.81 2008/04/04 09:26:33 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.82 2008/06/23 15:23:41 mbt Exp $</px></version></history>
 <docdate>4 April 2008</docdate>
 
 <contactlist>
@@ -4671,6 +4671,16 @@ Additionally, there are the following minor improvements and bugfixes:
     <ul>
     <li>Some missing classes reinstated in the stil.jar file.</li>
     <li>Minor changes to matching classes.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
+    <li>Fixes to <code>JDBCFormatter</code> - safer checks on column and table 
+        name syntax.</li>
+    <li>Sexagesimal field identification for ASCII input files less stringent
+        (now permits minutes or seconds equal to 60).</li>
     </ul>
     </p></dd>
 
