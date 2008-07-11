@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.82 2008/06/23 15:23:41 mbt Exp $</px></version></history>
-<docdate>4 April 2008</docdate>
+<history><version><px>$Id: sun252.xml,v 1.83 2008/07/11 16:34:59 mbt Exp $</px></version></history>
+<docdate>11 July 2008</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -1320,7 +1320,9 @@ otherwise specified, result in writing FITS format).
     Format string         Format written               Associated file extension
     -------------         --------------               -------------------------
     jdbc                  SQL database
-    fits                  FITS binary table              .fits, .fit, .fts
+    fits, fits-plus       FITS-plus binary table         .fits, .fit, .fts
+    fits-basic            FITS binary table
+    fits-var              FITS with var-length arrays
     colfits               Column-oriented FITS           .colfits
     votable-tabledata     TABLEDATA-format VOTable       .xml, .vot
     votable-binary-inline Inline BINARY-format VOTable
@@ -1359,6 +1361,16 @@ will output a two-HDU FITS file; the first
 (the first extension) is of type BINTABLE.
 </p>
 
+<p>A variant handler,
+<javadoc class="uk.ac.starlink.fits.VariableFitsTableWriter"/>
+is also provided.  This behaves in much the same way,
+but in the case of columns which contain variable-shaped arrays
+(ones for which the last element of ColumnInfo.getShape() is negative)
+it will store the array data in the 'heap' following the table data
+in the BINTABLE HDU, using the 'P' or 'Q' data type specifiers in the
+relevant TFORMn header cards.
+</p>
+
 <p>To write the FITS header for the table extension, certain things
 need to be known which may not be available from the <code>StarTable</code>
 object being written; in particular the number of rows and the
@@ -1367,7 +1379,13 @@ in the table.  This may necessitate two passes through the data to
 do the write.
 </p>
 
-<p><code>StarTableOutput</code> will write in FITS format if a
+<p>See the "Binary Table Extension" section of the 
+<webref url="http://fits.gsfc.nasa.gov/fits_standard.html"
+        >FITS standard</webref> for more details of the FITS BINTABLE format.
+</p>
+
+<p><code>StarTableOutput</code> will write in FITS format 
+(without variable length array-valued columns) if a
 format string "fits" is used, or the format string is null and
 the destination string ends in ".fits".
 </p>
@@ -4674,9 +4692,32 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 2.7-</dt>
 <dd><p>
     <ul>
+    <li>Variable-length arrays are now mostly supported for FITS binary tables:
+        <ul>
+        <li>Columns with TFORM cards containing the 'P' or 'Q' 
+            data type descriptors will be read correctly for FITS BINTABLE
+            extensions read from random access sources 
+            (which basically means from disk).
+            Tables read from a sequential-only stream will, as before, 
+            fail to read variable length array-valued columns.
+            </li>
+        <li>The new
+            <javadoc class="uk.ac.starlink.fits.VariableFitsTableWriter"/>
+            TableWriter implementation can write tables in which variable-length
+            columns are represented in the FITS BINTABLE extension by columns
+            with the 'P' or 'Q' data type descriptors.
+            </li>
+        </ul>
+    </li>
+    <li>New method <javadoc class="uk.ac.starlink.table.StoragePolicy"
+                            member="makeByteStore()"/>
+        introduced in class <code>StoragePolicy</code>.</li>
+    <li>Various <code>ValueInfo</code> keys for FITS-specific 
+        column auxiliary metadata items are now available as static members of 
+        <javadoc class="uk.ac.starlink.fits.BintableStarTable"/>.</li>
     <li>Fixes to <code>JDBCFormatter</code> - safer checks on column and table 
         name syntax.</li>
     <li>Sexagesimal field identification for ASCII input files less stringent
