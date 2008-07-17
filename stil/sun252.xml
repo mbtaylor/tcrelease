@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.83 2008/07/11 16:34:59 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.84 2008/07/17 10:21:28 mbt Exp $</px></version></history>
 <docdate>11 July 2008</docdate>
 
 <contactlist>
@@ -4722,6 +4722,11 @@ Additionally, there are the following minor improvements and bugfixes:
         name syntax.</li>
     <li>Sexagesimal field identification for ASCII input files less stringent
         (now permits minutes or seconds equal to 60).</li>
+    <li>HEALPix bug fix
+        (<webref url="http://home.fnal.gov/~kuropat/HEALPIX/PixTools.html"
+                 >PixTools</webref> bug fix update).</li>
+    <li>Take more steps to use <code>StoragePolicy</code> when loading JDBC
+        tables, avoiding some JDBC-driver-based out of memory issues.</li>
     </ul>
     </p></dd>
 
