@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.85 2008/08/19 13:52:29 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.86 2008/08/19 14:04:29 mbt Exp $</px></version></history>
 <docdate>19 August 2008</docdate>
 
 <contactlist>
@@ -3898,8 +3898,8 @@ are now packaged as part of STILTS instead.
 <subhead><title>Release Notes</title></subhead>
 
 <p>STIL is released under the terms of the 
-<webref url="http://www.gnu.org/copyleft/gpl.html" plaintextref="yes"
-        >GNU General Public License</webref>.
+<webref url="http://www.gnu.org/copyleft/lgpl.html" plaintextref="yes"
+        >GNU Lesser General Public License</webref>.
 It has been developed and tested under Sun's Java J2SE1.4.1, 
 but is believed to run under other 1.4 or 1.5/5.0 versions of the J2SE.
 </p>
