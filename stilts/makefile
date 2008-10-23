@@ -85,7 +85,7 @@ test: docs.dtd $(USER_DOC_XML)
 
 test_links: toHTML1.xslt xhtml.xslt stilts.xhtml $(USER_DOC_XML)
 	$(CHECK_LINKS) xhtml.xslt stilts.xhtml
-	$(CHECK_LINKS) toHTML1.xslt $(USER_DOC_XML)
+	cd $(USER_DOC)/; $(CHECK_LINKS) ../toHTML1.xslt $(USER_DOC_XML)
 
 install: build
 	rm -rf $(INSTALL_DIR)/*
