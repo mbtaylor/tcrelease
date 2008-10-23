@@ -26,29 +26,38 @@
                    <u>T</u>ool
                    <u>S</u>et</h2>
 <hr/>
-<h2 align="center">Latest
-   <font size="-1">
-      (see <a href="sun&docnum;/versions.html">Version History</a>)
-   </font>
-</h2>
-<dl>
-<dt><strong>STILTS v1.4 released 6 December 2007</strong></dt>
-<dd>New crossmatching tools
-    <code><a href="sun&docnum;/tmatch1.html">tmatch1</a></code>,
-    <code><a href="sun&docnum;/tmatchn.html">tmatchn</a></code>,
-    <code><a href="sun&docnum;/tskymatch2.html">tskymatch2</a></code>.
-    </dd>
-<dt><strong>STILTS v1.4-1 released 25 January 2008</strong></dt>
-<dd>New RDBMS interface tools
-    <code><a href="sun&docnum;/sqlclient.html">sqlclient</a></code>,
-    <code><a href="sun&docnum;/sqlupdate.html">sqlupdate</a></code>,
-    more crossmatching improvements.
-    </dd>
-<dt><strong>STILTS v1.4-2 released 26 March 2008</strong></dt>
-<dd>Mostly bugfixes.
-    </dd>
-</dl>
+<center>
+  <h2>
+    <font size="5">Latest</font>
+  </h2>
+  <h3>
+  <strong>Version 2.0b released</strong> 23 October 2008
+  </h3>
+</center>
+<font size="+1">
+  <div>
+    <dl>
+    <dt><strong><a href="sun256/plot.html">Plotting</a>:</strong></dt>
+    <dd>New commands
+        <a href="sun256/plot2d.html"><code>plot2d</code></a>,
+        <a href="sun256/plot3d.html"><code>plot3d</code></a>,
+        <a href="sun256/plothist.html"><code>plothist</code></a>
+        provide full 
+        <a href="http://www.starlink.ac.uk/topcat/">TOPCAT</a>-like
+        plotting from the command line.
+        </dd>
+
+    <dt><strong><a href="sun256/server.html">Server mode</a>:</strong></dt>
+    <dd>New command
+        <a href="sun256/server.html"><code>server</code></a> allows running
+        all STILTS commands over HTTP for local or remote use.
+        Servlet option also available.
+        </dd>
+    </dl>
+  </div>
+</font>
 <hr/>
+
 <ul>
 <li><a href="#intro">What is STILTS?</a></li>
 <li><a href="#commands">Commands</a></li>
@@ -82,6 +91,7 @@ large datasets.
 <ul>
 <li>format conversion</li>
 <li>crossmatching</li>
+<li>plotting <font color="red"><em>(new from Oct 2008)</em></font></li>
 <li>column calculation and rearrangement</li>
 <li>row selections</li>
 <li>data and metadata manipulation and display</li>
@@ -140,6 +150,20 @@ tables usually do not present a problem.
     - Multiple-table concatenaters</li>
 
 </ul>
+three plotting commands:
+<ul>
+
+<li><strong><code><a href="sun&docnum;/plot2d.html">plot2d</a></code></strong>
+    - 2d scatter plot</li>
+
+<li><strong><code><a href="sun&docnum;/plot3d.html">plot3d</a></code></strong>
+    - 3d scatter plot</li>
+
+<li><strong><code><a href="sun&docnum;/plothist.html"
+                                       >plothist</a></code></strong>
+    - Histogram plot</li>
+
+</ul>
 two VOTable-specific commands:
 <ul>
 
@@ -180,8 +204,11 @@ three SQL-specific commands:
     - Updates data in existing cells of an RDBMS table</li>
 </ul>
 
-and two miscellaneous utilities:
+and three miscellaneous items:
 <ul>
+
+<li><strong><code><a href="sun&docnum;/server.html">server</a></code></strong>
+    - HTTP server which executes STILTS commands</li>
 
 <li><strong><code><a href="sun&docnum;/calc.html">calc</a></code></strong>
     - Quick expression evaluator</li>
@@ -191,6 +218,9 @@ and two miscellaneous utilities:
 
 </ul>
 
+</p>
+<p>See also the <a href="sun&docnum;/classified.html">Commands by Category</a>
+section of the manual.
 </p>
 
 <p>More commands and facilities may be added in the future.
@@ -245,7 +275,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v1.4-2, released 26 March 2008.
+<p>The current release of STILTS is v2.0b, released 23 October 2008.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
