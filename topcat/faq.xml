@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.2 2008/08/19 14:25:49 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.3 2008/12/03 10:24:43 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -45,6 +45,8 @@ of tabular data.  Its manifesto is:
 <q>What is a table?</q>
 <a><p>A table, for TOPCAT's purposes, is a data structure with columns,
 so that all the values in a given column are of the same kind.
+The types of value in each column are usually, but not necessarily,
+numbers, strings, or arrays of these.
 The most important example in astronomy of a table is an object or source
 catalogue.  Two- or multi-dimensional arrays, such as images or data cubes
 are not tables - TOPCAT will not be able to help you with these.
@@ -216,23 +218,17 @@ at compile time, but that's not really recommended.
 </p>
 
 <p>The proper way to build the application from scratch is to
-check out the starjava build system from the anonymous CVS repository.
-You can use anonymous pserver access using the password "starlink".
+check out the starjava build system from the subversion repository.
+No password is required for read access.
 Do something like:
 <verbatim>
-   % mkdir starjava
-   % cd starjava
-   cvs -d :pserver:anonymous@cvs.starlink.ac.uk:/cvs login
-   Logging in to :pserver:anonymous@cvs.starlink.ac.uk:2401/cvs
-   CVS password: starlink
-   % cvs -d :pserver:anonymous@cvs.starlink.ac.uk:/cvs checkout starjava/source
-       ...
+   % svn checkout https://starjava.jach.hawaii.edu/svn/trunk starjava/source
 </verbatim>
-You can then read the file <code>java/source/README</code> for instructions
+You can then read the file <code>starjava/source/README</code> for instructions
 on what to do next.
 Your mileage may vary somewhat, but the sequence will be along these lines:
 <verbatim>
-   % cd java/source
+   % cd starjava/source
    % setenv STAR_JAVA /usr/java/jdk1.5.0/bin/java <em>.. or wherever</em>
    % cd ant
    % bin/ant build install
@@ -251,8 +247,6 @@ Your JDK may be any version &gt;=1.4, and must have
         >JAI</webref> (Java Advanced Imaging) installed.
 Note that this process builds the whole starjava suite of software,
 which includes more than just TOPCAT.
-There is more detail on the CVS repository at 
-<webref url="http://www.starlink.ac.uk/Download/getcvs.html"/>.
 </p></a>
 </question>
 
@@ -358,7 +352,7 @@ in Cambridge).
 
 <question>
 <q>What are its future prospects?</q>
-<a><p>At time of writing (Jan 2008), TOPCAT is being actively supported
+<a><p>At time of writing (Dec 2008), TOPCAT is being actively supported
 and developed.  Funding for astronomical software in the UK has been somewhat
 precarious over the past few years so it's hard to predict with confidence
 how long this will continue, but my hope is that I will continue being
@@ -720,7 +714,7 @@ You can do this by setting SExtractor's CATALOG_TYPE parameter to "FITS_1.0".
 <li>by giving arguments (including tables to load at startup)
     on the command line</li>
 <li>by pointing and clicking</li>
-<li>using PLASTIC messages from other applications</li>
+<li>using PLASTIC or SAMP messages from other applications</li>
 </ol>
 </p>
 <p><strong>However</strong> TOPCAT's sister application
@@ -734,30 +728,41 @@ that TOPCAT can do.
 
 <question>
 <q>Can TOPCAT talk to other tools/processes?</q>
-<a><p>Yes, by using PLASTIC.
+<a><p>Yes, by using SAMP or PLASTIC.
 </p></a>
 </question>
 
 <question id="plastic">
-<q>What's PLASTIC all about then?</q>
+<q>What's PLASTIC and/or SAMP all about then?</q>
 <a><p><webref url="http://plastic.sourceforge.net/">PLASTIC</webref> 
 is the PLatform for AStronomical Tool InterConnection.
-It allows different tools, usually running on the same desktop, to
+<webref url="http://www.ivoa.net/Documents/latest/SAMP.html">SAMP</webref>
+is the Simple Application Messaging Protocol.
+The two protocols do basically the same job in basically the same way,
+but with some differences - SAMP is an evolution of PLASTIC,
+and can in many ways be thought of as PLASTIC "version 2".
+PLASTIC is being deprecated - 
+you should use SAMP instead unless you need to interoperate with tools which
+only have PLASTIC support.
+</p>
+
+<p>The job they do is to 
+allow different tools, usually running on the same desktop, to
 talk to each other, for instance by sending tables from one to another.
-It's discussed in more detail in 
+This topic is discussed in more detail in 
 <docxref doc="sun253" loc="interop">&sun253;</docxref>.
 </p>
-<p>Briefly, if a PLASTIC hub is running then some of TOPCAT's controls
+<p>Briefly, if a SAMP/PLASTIC "hub" is running then some of TOPCAT's controls
 allow you to send instructions or data to other tools.
 Usually these options are controlled from an <label>Interop</label>
 menu on the relevant window.
 </p>
-<p>A PLASTIC hub may already be running as part of another application
+<p>A SAMP/PLASTIC hub may already be running as part of another application
 (such as the AstroGrid VODesktop).  If it is not, you can start one
 by starting up TOPCAT with the <code>-hub</code> flag, or using the
 <label>Interop</label> menu in the Control Window - select
-<label>Start Internal PLASTIC Hub</label> followed by 
-<label>Register with PLASTIC</label>.
+<label>Start Internal Hub</label> followed by 
+<label>Register</label>.
 </p></a>
 </question>
 
@@ -767,10 +772,10 @@ by starting up TOPCAT with the <code>-hub</code> flag, or using the
 the <label>View URL as Image</label> option in the 
 <docxref doc="sun253" loc="ActivationQueryWindow">Activation Window</docxref>
 by using the <label>Image Viewer</label> selector in that panel -
-PLASTIC and non-PLASTIC options are available.
+SAMP/PLASTIC and non-SAMP/PLASTIC options are available.
 You cannot currently select the image viewer for the
 <label>Display Cutout Image</label> option or else where in TOPCAT,
-a non-PLASTIC viewer is chosen automatically.
+a non-SAMP/PLASTIC viewer is chosen automatically.
 </p>
 <p>It is hoped that this situation will be rationalised and improved in
 a future version.
