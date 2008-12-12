@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.3 2008/12/03 10:24:43 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.4 2008/12/12 09:32:49 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -451,6 +451,70 @@ invoking <code>topcat &lt;flags&gt;</code> should do the trick.
 <p><em>Note: I *think* the above is correct, but I'm by no means a Mac expert.
 If someone can correct/improve this advice, please do!</em>
 </p></a>
+</question>
+
+<question id="winXP">
+<q>How do I set up TOPCAT to run on Windows XP?</q>
+<a>
+<p>The following instructions have kindly been supplied by Clive Page:
+<ol>
+<li>Download Java (the JRE) from Sun's website as explained 
+    <webref url="index.html#install">elsewhere</webref> in the 
+    TOPCAT instructions.
+    The remaining instructions assume that the java.exe file is installed as 
+    <code>C:\WINDOWS\System32\java.exe</code> 
+    and they should be modified in the obvious way if 
+    this is not the case.
+    </li>
+<li>Download either 
+    <webref url="topcat-lite.jar"><code>topcat-lite.jar</code></webref> or
+    <webref url="topcat-full.jar"><code>topcat-full.jar</code></webref>
+    to a suitable location; 
+    the following instructions assume <code>topcat-full.jar</code> 
+    and that you put it in your 
+    own "<code>My Documents</code>" folder, but any folder will do.
+    </li>
+<li>With the cursor in any blank area of your desktop,
+    right-click the mouse and 
+    select <label>New|Shortcut</label>.
+    A window appears asking for the location of this item:
+    what is needed is of the following form, assuming that you put the 
+    <code>topcat-full.jar</code> in your own "<code>My Documents</code>"
+    folder:
+    <verbatim>
+    C:\WINDOWS\System32\java.exe -jar "C:\Documents and Settings\your name\My Documents\topcat-full.jar"
+    </verbatim>
+    If you don't get this right first time it can be altered later,
+    using the <label>Properties</label> window as described below.  
+    Note that you need quotation marks around the string after the 
+    <code>-jar</code> switch if it contains spaces, as it does in the 
+    example above.
+    If you want to provide a switch for example to specify more memory,
+    such as <code>-Xmx100M</code> for 100 Megabytes, 
+    then this switch should be inserted before the <code>-jar</code> switch.
+    Click <label>NEXT</label>, 
+    then you get prompted for a name: enter "Topcat" or whatever seems 
+    appropriate.
+    Click <label>FINISH</label> and a new icon should appear on your 
+    desktop (with a Java logo).
+    </li>
+<li>Right click on this icon and select <label>Properties</label>.
+    You will see a box labelled <label>Start in</label>
+    which will be filled by default with the location of your 
+    <code>java.exe</code> file.
+    You will probably find it convenient to alter this to some other folder, 
+    such as the one where your FITS files are generally located, 
+    or where your browser downloads them from the web.  
+    After editing it, finish by clicking <label>Apply</label> 
+    and <label>OK</label>.
+    </li>
+</ol>
+When you click on the Topcat icon, it puts up first a text window, and then 
+after a short interval the usual main Topcat window appears on top.  You can 
+minimise this text window, but do not delete it as this also deletes the Topcat 
+window.
+</p>
+</a>
 </question>
 
 <question>
