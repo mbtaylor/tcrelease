@@ -112,6 +112,7 @@ topcat_src:
                        vo votable; do \
            tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
+	rm -rf `find topcat_src -type d -name .svn`
 	find topcat_src -type f \
                         -not \( -name '*.java' -o -name '*.html' \) \
                         -exec rm '{}' ';'
@@ -120,7 +121,6 @@ topcat_src:
 	rm -rf topcat_src/uk/ac/starlink/topcat/doc
 	rm -rf topcat_src/uk/ac/starlink/topcat/func/Splat.java
 	rm -rf topcat_src/uk/ac/starlink/util/TestCase.java
-	rmdir `find topcat_src -name CVS -type d`
 
 topcat_src.zip: topcat_src
 	( cd topcat_src; jar cM . ) >$@
