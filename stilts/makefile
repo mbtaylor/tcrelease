@@ -59,10 +59,10 @@ $(PKG_NAME)_src.zip:
                        util vo votable; do \
             tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
+	rm -rf `find . -type d -name .svn`
 	find tmp -type f \
                  -not \( -name '*.java' -o -name '*.html' \) \
                  -exec rm '{}' ';'
-	rmdir `find tmp -name CVS -type d`
 	cd tmp; rm -rf uk/ac/starlink/fits/*Array* \
                        uk/ac/starlink/fits/*Ndx* \
                        uk/ac/starlink/util.TestCase* \
