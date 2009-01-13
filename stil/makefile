@@ -135,10 +135,11 @@ stil_src:
         for package in connect fits mirage table util votable; do \
            tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
+	find stil_src -name .svn -type d -prune \
+                      -exec rm -rf '{}' ';'
 	find stil_src -type f \
                       -not \( -name '*.java' -o -name '*.html' \) \
                       -exec rm '{}' ';'
-	rmdir `find stil_src -name CVS -type d`
 	cd stil_src; rm -r uk/ac/starlink/fits/FitsArrayBuilder.java \
                            uk/ac/starlink/fits/ReadableFitsArrayImpl.java \
                            uk/ac/starlink/fits/WritableFitsArrayImpl.java \
