@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.5 2009/01/26 10:23:37 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.6 2009/01/26 10:50:46 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -790,17 +790,29 @@ that TOPCAT can do.
 </question>
 
 <question>
+<q>Can I save/restore the state of a TOPCAT session?</q>
+<a><p>No, sorry.  The only state you can save is that contained in tables.
+</p></a>
+</question>
+
+<question>
+<q>Can I see a log of the actions TOPCAT has performed during a session?</q>
+<a><p>No, you can't do that either.
+</p></a>
+</question>
+
+<question>
 <q>Can TOPCAT talk to other tools/processes?</q>
 <a><p>Yes, by using SAMP or PLASTIC.
 </p></a>
 </question>
 
 <question id="plastic">
-<q>What's PLASTIC and/or SAMP all about then?</q>
-<a><p><webref url="http://plastic.sourceforge.net/">PLASTIC</webref> 
-is the PLatform for AStronomical Tool InterConnection.
-<webref url="http://www.ivoa.net/Documents/latest/SAMP.html">SAMP</webref>
+<q>What's SAMP and/or PLASTIC all about then?</q>
+<a><p><webref url="http://www.ivoa.net/Documents/latest/SAMP.html">SAMP</webref>
 is the Simple Application Messaging Protocol.
+<webref url="http://plastic.sourceforge.net/">PLASTIC</webref> 
+is the PLatform for AStronomical Tool InterConnection.
 The two protocols do basically the same job in basically the same way,
 but with some differences - SAMP is an evolution of PLASTIC,
 and can in many ways be thought of as PLASTIC "version 2".
@@ -822,10 +834,8 @@ menu on the relevant window.
 </p>
 <p>A SAMP/PLASTIC hub may already be running as part of another application
 (such as the AstroGrid VODesktop).  If it is not, you can start one
-by starting up TOPCAT with the <code>-hub</code> flag, or using the
-<label>Interop</label> menu in the Control Window - select
-<label>Start Internal Hub</label> followed by 
-<label>Register</label>.
+by starting up TOPCAT with the <code>-hub</code> flag, or from within
+the application.
 </p></a>
 </question>
 
