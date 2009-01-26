@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.4 2008/12/12 09:32:49 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.5 2009/01/26 10:23:37 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -440,16 +440,15 @@ command line to load at startup etc
 more information on command-line arguments).
 </p>
 <p>To do that, you will have to run it from the command line.
-The <code>topcat</code> script should be present at the location:
+Depending where you have installed the <code>.dmg</code> file,
+the <code>topcat</code> script should be present at a location like:
 <verbatim>
-   /Volumes/topcat/bin/topcat
+   /Applications/TOPCAT.app/bin/topcat
 </verbatim>
-so invoking <code>/Volumes/topcat/bin/topcat &lt;flags&gt;</code> or
-putting <code>/Volumes/topcat/bin</code> on your path and 
+so invoking <code>/Applications/TOPCAT.app/bin/topcat &lt;flags&gt;</code> or
+putting <code>/Applications/TOPCAT.app/bin</code> on your path and 
 invoking <code>topcat &lt;flags&gt;</code> should do the trick.
-</p>
-<p><em>Note: I *think* the above is correct, but I'm by no means a Mac expert.
-If someone can correct/improve this advice, please do!</em>
+<em>(thanks to Frank Primini for help with this)</em>)
 </p></a>
 </question>
 
