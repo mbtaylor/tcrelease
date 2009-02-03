@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.8 2009/02/03 12:18:49 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.9 2009/02/03 12:21:43 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -550,7 +550,11 @@ Running "<code>java -version</code>" should enable you
 to work out if this is the case.  If you are using GNU java, then 
 download a JRE from <webref url="http://java.sun.com">java.sun.com</webref>
 and make sure the <code>java</code> from that is first on your path.
-If that doesn't seem to be the problem, please mail me and ask for help.
+Apparently on Debian and Ubuntu, you can install Sun's JRE directly 
+simply by doing "<code>sudo apt-get install sun-java6-jre</code>".
+Other distributions may have their own shortcuts.
+</p>
+<p>If that doesn't seem to be the problem, please mail me and ask for help.
 </p></a>
 </question>
 
