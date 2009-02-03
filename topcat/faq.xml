@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.7 2009/01/28 14:00:06 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.8 2009/02/03 12:18:49 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -406,7 +406,8 @@ then upgrade to a more recent one.
 
 <p><strong>Note:</strong> Do <em>not</em> use GNU's <code>gcj</code>.  
 It is a very incomplete version of Java.
-Unfortunately gcj is distributed as <code>/usr/bin/java</code> in some Linux 
+Unfortunately <code>gij</code> is distributed as 
+<code>/usr/bin/java</code> in some Linux 
 distributions.
 </p></a>
 </question>
@@ -531,6 +532,25 @@ you to make one click on a web page and start the application
 (downloading it automatically first if necessary).  
 You can see an example at
 <webref url="topcat-lite.jnlp"/>.
+</p></a>
+</question>
+
+<question>
+<q>It doesn't seem to work!</q>
+<a><p>Installing a java application such as TOPCAT is usually pretty
+straightforward, and there's not too much that can go wrong - at least
+compared to applications written in compiled languages such as C.
+If it's not starting, or failing to complete even very simple actions,
+the most likely explanation is that the version of Java you are using
+is broken or incomplete.  The most likely cause of this is that you are
+using GNU Java, which at time of writing is not nearly complete enough
+to run TOPCAT.  Unfortunately it is distributed as the default java
+in some Linux distributions.  
+Running "<code>java -version</code>" should enable you
+to work out if this is the case.  If you are using GNU java, then 
+download a JRE from <webref url="http://java.sun.com">java.sun.com</webref>
+and make sure the <code>java</code> from that is first on your path.
+If that doesn't seem to be the problem, please mail me and ask for help.
 </p></a>
 </question>
 
