@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.87 2009/01/13 11:35:33 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.88 2009/02/16 11:03:33 mbt Exp $</px></version></history>
 <docdate>19 August 2008</docdate>
 
 <contactlist>
@@ -4755,6 +4755,18 @@ Additionally, there are the following minor improvements and bugfixes:
     <ul>
     <li>More careful header consistency checks in fits-plus files -
         corrupted/modified fits-plus less likely to generate errors.</li>
+    <li>Fits BINTABLE TZERO/TSCAL value reading improvements:
+       <ul>
+       <li>Columns with integer TZERO values now read as integers 
+           rather than floating point values where possible.  
+           This includes unsigned longs ('K'), which were previously 
+           represented as doubles with lost precision.  
+           Unsigned longs which are too large however (&gt;2<sup>63</sup>)
+           are read as nulls.</li>
+       <li>More comprehensive testing.</li>
+       <li>Fixed bug in calculating value scaled double ('D') values.</li>
+       <li>Fixed bug in typing value for scaled float ('E') arrays.</li>
+       </ul></li>
     </ul>
     </p></dd>
 
