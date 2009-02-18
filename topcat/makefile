@@ -1,4 +1,4 @@
-STARJAVA = /mbt/starjava/java
+STARJAVA = /mbt/starjava
 STARJAVA_SRC = $(STARJAVA)/source
 TOPCAT_SRC = $(STARJAVA)/source/topcat
 STARJAVA_EXPORT = /mbt/user/ftp/pub/star/starjava
