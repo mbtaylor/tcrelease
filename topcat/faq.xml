@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.9 2009/02/03 12:21:43 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.10 2009/03/11 14:18:25 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -340,7 +340,8 @@ organisations.  In chronological order:
 <li>AstroGrid (funded by PPARC/STFC)</li>
 </ul>
 The work has mostly been done in the 
-<webref url="http://www.star.bris.ac.uk/">Astrophysics group</webref> of the 
+<webref url="http://www.phy.bris.ac.uk/groups/astrophysics/"
+           >Astrophysics Group</webref> of the 
 <webref url="http://www.physics.bristol.ac.uk/">Physics Department</webref> at 
 <webref url="http://www.bris.ac.uk/">Bristol University</webref> in the UK
 (though some was done in various senses at the 
