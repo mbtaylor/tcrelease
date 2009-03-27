@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.92 2009/03/27 10:31:30 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.93 2009/03/27 11:11:59 mbt Exp $</px></version></history>
 <docdate>19 August 2008</docdate>
 
 <contactlist>
@@ -1198,7 +1198,7 @@ astronomical software packages including Starlink's
 <webref url="http://archive.eso.org/skycat/">SkyCat</webref>
 on which it is based.  
 A definition of the format can be found in
-<webref url="http://www.starlink.ac.uk/star/docs/ssn75.htx/node38.html"
+<webref url="http://starlink.jach.hawaii.edu/docs/ssn75.htx/node38.html"
         >Starlink Software Note 75</webref>.
 The implementation here ignores all comment lines: special comments
 such as the "<code>#column-units:</code>" are not processed.
