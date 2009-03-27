@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.91 2009/03/25 17:41:52 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.92 2009/03/27 10:31:30 mbt Exp $</px></version></history>
 <docdate>19 August 2008</docdate>
 
 <contactlist>
@@ -4750,7 +4750,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next Version</dt>
+<dt>Version 2.7-1 (27 Mar 2009)</dt>
 <dd><p>
     <ul>
     <li>More careful header consistency checks in fits-plus files -
