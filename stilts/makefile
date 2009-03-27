@@ -2,7 +2,7 @@
 PKG_NAME = stilts
 USER_DOC = sun256
 
-STARJAVA = /mbt/starjava/java
+STARJAVA = /mbt/starjava
 TTOOLS_DOC = $(STARJAVA)/docs/ttools
 STARJAVA_SRC = $(STARJAVA)/source
 STARJAVA_LIB = $(STARJAVA)/lib
