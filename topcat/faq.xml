@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.10 2009/03/11 14:18:25 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.11 2009/04/24 13:35:15 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -919,6 +919,33 @@ Here is a STILTS command which effectively does what is described above:
 
 <sect id="knownIssues">
 <subhead><title>Known Bugs and Issues</title></subhead>
+
+<question>
+<q>It crashes immediately on startup, or when I open the Load window</q>
+<a><p>There is a bug which may be seen by people who are set up to use
+Starlink applications as well as TOPCAT.
+It may provoke messages like:
+<verbatim>
+   no such constant AST__KYCIR
+</verbatim>
+or
+<verbatim>
+   #
+   # An unexpected error has been detected by HotSpot Virtual Machine:
+   #
+   #  SIGSEGV (0xb) at pc=0xf79af28b, pid=5153, tid=3888896928
+</verbatim>
+</p>
+<p>You should be able to fix it by unsetting the LD_LIBRARY_PATH environment
+variable, for instance if you use a C-like shell:
+<verbatim>
+   % unsetenv LD_LIBRARY_PATH
+</verbatim>
+If you continue to have problems, please contact me and I'll try to 
+provide more help.
+</p></a>
+
+</question>
 
 <question>
 <q>3D error bars extending outside the box are invisible</q>
