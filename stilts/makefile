@@ -50,6 +50,7 @@ $(PKG_NAME).jar:
 $(PKG_NAME): $(PKG_NAME).jar
 	unzip $(PKG_NAME).jar $(PKG_NAME)
 	touch $(PKG_NAME)
+	chmod +x $(PKG_NAME)
 
 $(PKG_NAME)_src.zip:
 	rm -rf tmp
