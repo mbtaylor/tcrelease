@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.93 2009/03/27 11:11:59 mbt Exp $</px></version></history>
-<docdate>19 August 2008</docdate>
+<history><version><px>$Id: sun252.xml,v 1.94 2009/07/16 15:10:43 mbt Exp $</px></version></history>
+<docdate>20 July 2009</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -4772,6 +4772,15 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>The fixed length Substring Array Convention for string arrays
         (<code>TFORMnn=rAw</code>) 
         is now understood for FITS binary tables.</li>
+    </ul>
+    </p></dd>
+
+<dt>Version 2.7-2 (20 July 2009)</dt>
+<dd><p>
+    <ul>
+    <li>VOTable <code>xtype</code> and <code>ref</code> column attributes
+        can be read and written by use of suitable ColumnInfo aux data keys,
+        defined as static members of VOStarTable.</li>
     </ul>
     </p></dd>
 
