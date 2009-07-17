@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.94 2009/07/16 15:10:43 mbt Exp $</px></version></history>
-<docdate>20 July 2009</docdate>
+<history><version><px>$Id: sun252.xml,v 1.95 2009/07/17 10:59:05 mbt Exp $</px></version></history>
+<docdate>17 July 2009</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -4775,7 +4775,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Version 2.7-2 (20 July 2009)</dt>
+<dt>Version 2.7-2 (17 July 2009)</dt>
 <dd><p>
     <ul>
     <li>VOTable <code>xtype</code> and <code>ref</code> column attributes

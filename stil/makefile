@@ -2,7 +2,7 @@
 
 PKG_NAME = stil
 PKG_VERS = "2.7-2"
-PKG_DATE = "20 July 2009"
+PKG_DATE = "17 July 2009"
 
 STARJAVA = /mbt/starjava
 STARJAVA_SRC = $(STARJAVA)/source
