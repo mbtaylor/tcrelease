@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.11 2009/04/24 13:35:15 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.12 2009/07/17 10:47:20 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -353,14 +353,15 @@ in Cambridge).
 
 <question>
 <q>What are its future prospects?</q>
-<a><p>At time of writing (Dec 2008), TOPCAT is being actively supported
-and developed.  Funding for astronomical software in the UK has been somewhat
-precarious over the past few years so it's hard to predict with confidence
-how long this will continue, but my hope is that I will continue being
-able to support it, and hopefully add new features as required as well,
-for several years into the future.
+<a><p>At time of writing (July 2009), prospects for continued support
+by the author look poor.
+Funding for the AstroGrid project was terminated at the end of June 2009,
+with no expectation of a follow-on project.
+A few months of funding remain, but beyond November, unless additional
+funding can be secured from somewhere, central support and development
+is unlikely to continue.
 </p>
-<p>If that turns out not to be the case, another project or individual
+<p>If that turns out to be the case, another project or individual
 could take on the support in my absence.  I like to think that the
 code is sufficiently well organised and documented that this is a
 realistic possibility (feel free to <ref id="sourceCode">take a look</ref>
