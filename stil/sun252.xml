@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.95 2009/07/17 10:59:05 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.96 2009/07/20 12:04:11 mbt Exp $</px></version></history>
 <docdate>17 July 2009</docdate>
 
 <contactlist>
@@ -4781,6 +4781,14 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>VOTable <code>xtype</code> and <code>ref</code> column attributes
         can be read and written by use of suitable ColumnInfo aux data keys,
         defined as static members of VOStarTable.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next Version</dt>
+<dd><p>
+    <ul>
+    <li>HTML table output is now HTML 4.01 by default
+        (includes THEAD and TBODY tags).</li>
     </ul>
     </p></dd>
 
