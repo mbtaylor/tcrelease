@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.12 2009/07/17 10:47:20 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.13 2009/08/20 08:42:28 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -455,10 +455,11 @@ invoking <code>topcat &lt;flags&gt;</code> should do the trick.
 </p></a>
 </question>
 
-<question id="winXP">
-<q>How do I set up TOPCAT to run on Windows XP?</q>
+<question id="msWindows">
+<q>How do I set up TOPCAT to run on Microsoft Windows?</q>
 <a>
-<p>The following instructions have kindly been supplied by Clive Page:
+<p>The following instructions have kindly been supplied by Clive Page
+for use with Windows XP:
 <ol>
 <li>Download Java (the JRE) from Sun's website as explained 
     <webref url="index.html#install">elsewhere</webref> in the 
@@ -515,6 +516,23 @@ When you click on the Topcat icon, it puts up first a text window, and then
 after a short interval the usual main Topcat window appears on top.  You can 
 minimise this text window, but do not delete it as this also deletes the Topcat 
 window.
+</p>
+<p>Christopher Bishop adds some notes relating to Vista and Firefox downloads:
+<blockquote>
+If you are downloading Topcat using Firefox on Vista it is important that
+you make sure that you set the Firefox download to the folder you want to
+save it in. If you don't then  the topcat-full.jar will end up by default in
+a temporary file. 
+If you then follow steps 3 and 4 above a Topcat icon will be created,
+but  you may find Vista will have deleted your download in the temp file.
+At least it did in mine!
+The solution I found was  to go to Firefox Tools - Options - Main  and then
+look at the downloads window.    In the downloads window there is a box that
+enables you  to specify where you want the download to go.  So I put
+<code>C:\user\yourname\documents</code>
+(I would check in your documents folder that
+topcat-full.jar is really there and that Vista hasn't deleted it!)
+</blockquote>
 </p>
 </a>
 </question>
