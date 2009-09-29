@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.14 2009/08/25 10:09:35 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.15 2009/09/29 08:12:31 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -959,6 +959,11 @@ or
 variable, for instance if you use a C-like shell:
 <verbatim>
    % unsetenv LD_LIBRARY_PATH
+</verbatim>
+or for bash/sh:
+<verbatim>
+   $ unset LD_LIBRARY_PATH
+   $ export LD_LIBRARY_PATH
 </verbatim>
 If you continue to have problems, please contact me and I'll try to 
 provide more help.
