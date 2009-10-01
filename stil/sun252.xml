@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.98 2009/08/25 15:14:42 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.99 2009/10/01 16:15:20 mbt Exp $</px></version></history>
 <docdate>17 July 2009</docdate>
 
 <contactlist>
@@ -3878,6 +3878,47 @@ handler list.
 
 </subsect>
 
+<subsect id="property.vonamespacing">
+<subhead><title>votable.namespacing</title></subhead>
+
+<p>The <code>votable.namespacing</code> property determines how XML
+namespacing is handled in VOTable documents.
+It may take one of the following fixed values:
+<ul>
+<li><code>none</code>:
+    No namespace handling is done.  If the VOTable document contains 
+    <code>xmlns</code> declarations, the parser will probably become confused.
+    (<javadoc class="uk.ac.starlink.votable.Namespacing" member="NONE"/>)
+    </li>
+<li><code>lax</code>:
+    Anything that looks like it is probably a VOTable element is treated as
+    a VOTable element, regardless of whether the namespacing has been 
+    declared correctly or not.
+    (<javadoc class="uk.ac.starlink.votable.Namespacing" member="LAX"/>)
+    </li>
+<li><code>strict</code>:
+    Only elements declared to be in one of the official VOTable namespaces
+    are treated as VOTable elements.
+    If the VOTable document does not contain appropriate <code>xmlns</code>
+    declarations, the parser may not treat it as a VOTable.
+    (<javadoc class="uk.ac.starlink.votable.Namespacing" member="STRICT"/>)
+    </li>
+</ul>
+Alternatively, the property value may be the fully qualified classname
+of an implementation of the
+<javadoc class="uk.ac.starlink.votable.Namespacing"/> class which
+has a no-arg constructor; in this case that class will be instantiated
+and it will be used for VOTable namespace handling.
+</p>
+
+<p>If no value is given, the default is currently <code>lax</code> handling.
+In versions of STIL prior to 2.8, the behaviour was not configurable,
+and corresponded approximately to a value for this property of 
+<code>none</code>.
+</p>
+
+</subsect>
+
 <subsect id="property.vostrict">
 <subhead><title>votable.strict</title></subhead>
 
@@ -4793,6 +4834,53 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Be more careful in XML, including VOTable, output; 
         fix VOTable output encoding to be UTF-8,
         and ensure no illegal XML characters are written.</li>
+    <li>VOTable namespace handling has been improved.
+        Previously VOTable documents with <code>xmlns</code> namespacing
+        declarations were mostly rejected by STIL.
+        Now the behaviour is configurable.
+        <ul>
+        <li>A new class <javadoc class="uk.ac.starlink.votable.Namespacing"/>
+            is introduced which takes care of pluggable namespace handling.
+            </li>
+        <li>The default is now <em>lax</em> handling; anything that looks
+            like it is probably a VOTable element is treated as such.
+            This means that documents both with and without xmlns 
+            declarations should work.
+            The behaviour of previous versions was approximately that
+            corresponding to <em>none</em>.
+            </li>
+        <li>A new system property 
+            <ref id="property.vonamespacing">votable.namespacing</ref>
+            has been introduced to control behaviour from outside the JVM.
+            </li>
+        <li>New VOElement methods
+            <code>getElementsByVOTagName</code> and
+            <code>getVOTagName</code> have been introduced
+            for convenience of use of elements in the VOTable namespace.
+            </li>
+        <li>The semantics of the VOElement methods
+            <code>getChildByName</code> and <code>getChildrenByName</code>
+            are slightly changed (now return only elements in VOTable
+            namespace.
+            </li>
+        </ul>
+        </li>
+    <li>VOTable 1.2 is now fully supported.  API changes are:
+        <ul>
+        <li><code>FieldRefElement</code> and <code>ParamRefElement</code>
+            have new <code>getUcd</code> and <code>getUtype</code> methods.
+            </li>
+        <li><code>FieldElement</code> has new <code>getXtype</code> method.
+            </li>
+        </ul>
+        </li>
+    <li>Bug fixed in crossmatching output: entries which should have been 
+        null were sometimes written as non-null (typically large negative
+        numbers) in FITS and in non-TABLEDATA VOTable output.
+        This affected cells in otherwise non-nullable columns
+        where the entire row was absent.  The previous behaviour is not
+        likely to have been mistaken for genuine results.
+        </li>
     </ul>
     </p></dd>
 
