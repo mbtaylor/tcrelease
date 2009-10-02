@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.100 2009/10/02 08:43:21 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.101 2009/10/02 08:59:25 mbt Exp $</px></version></history>
 <docdate>2 October 2009</docdate>
 
 <contactlist>
@@ -903,7 +903,7 @@ format detection mode.
     -------------  -----------                          ----------------------
     FITS           FITS BINTABLE or ASCII extension            yes
     FITS-plus      FITS with VOTable metadata in HDU#0         yes
-    VOTable        VOTable 1.0/1.1                             yes
+    VOTable        VOTable 1.0/1.1/1.2                         yes
     colfits-plus   Column-oriented FITS with VOTable metadata  yes
     colfits-basic  Column-oriented FITS                         no
     ASCII          Whitespace-separated ASCII                   no
@@ -1000,7 +1000,7 @@ uncompressed file in the file system (not, for instance, from a URL).
 
 <p>The <javadoc class="uk.ac.starlink.votable.VOTableBuilder"/> class
 reads VOTables; it should handle any table
-which conforms to the VOTable 1.0 or 1.1 specifications (as well as quite
+which conforms to the VOTable 1.0, 1.1 or 1.2 specifications (as well as quite
 a few which violate them).
 In particular, it can deal with 
 a DATA element whose content is encoded using any of the formats
@@ -2757,8 +2757,8 @@ who make available the schema
 (<webref url="http://www.ivoa.net/xml/VOTable/v1.1"/>)
 and documentation
 (<webref url="http://www.ivoa.net/Documents/latest/VOT.html"/>).
-The current version of STIL provides full support for versions 1.0 and 1.1
-of the format.
+The current version of STIL provides full support for versions 1.0, 1.1
+and 1.2 of the format.
 </p>
 
 <p>As with the other handlers tabular data can be read from and
@@ -3461,7 +3461,8 @@ in a VOTable stream.
 <subhead><title>Standards Conformance</title></subhead>
 
 <p>The VOTable parser provided is believed to be able to parse correctly
-any VOTable document which conforms to the 1.0 or 1.1 VOTable recommendations.
+any VOTable document which conforms to the 1.0, 1.1 or 1.2 
+VOTable recommendations.
 In addition, it will happily cope with documents which violate the
 standard in that they contain extra elements or attributes; such 
 elements or attributes will be inserted into the resulting DOM but
