@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.101 2009/10/02 08:59:25 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.102 2009/10/02 09:10:33 mbt Exp $</px></version></history>
 <docdate>2 October 2009</docdate>
 
 <contactlist>
@@ -3810,20 +3810,20 @@ table data will be cached.
 The recognised values are:
 <ul>
 <li><code>memory</code>: table data will normally be stored in memory
-    (<javadoc class="uk.ac.starlink.table.StoragePolicy"
-              member="PREFER_MEMORY"/>)</li>
+    (<javadoc class="uk.ac.starlink.table.StoragePolicy" member="PREFER_MEMORY"
+              codetext="StoragePolicy.PREFER_MEMORY"/>)</li>
 <li><code>disk</code>: table data will normally be stored in 
     temporary disk files
-    (<javadoc class="uk.ac.starlink.table.StoragePolicy"
-              member="PREFER_DISK"/>)</li>
+    (<javadoc class="uk.ac.starlink.table.StoragePolicy" member="PREFER_DISK"
+              codetext="StoragePolicy.PREFER_DISK"/>)</li>
 <li><code>sideways</code>: table data will normally be stored in
     temporary disk files using a column-oriented arrangement
-    (<javadoc class="uk.ac.starlink.table.StoragePolicy"
-              member="SIDEWAYS"/>)</li>
+    (<javadoc class="uk.ac.starlink.table.StoragePolicy" member="SIDEWAYS"
+              codetext="StoragePolicy.SIDEWAYS"/>)</li>
 <li><code>discard</code>: table data will normally be thrown away,
     leaving only metadata
-    (<javadoc class="uk.ac.starlink.table.StoragePolicy"
-              member="DISCARD"/>)</li>
+    (<javadoc class="uk.ac.starlink.table.StoragePolicy" member="DISCARD"
+              codetext="StoragePolicy.DISCARD"/>)</li>
 </ul>
 The default setting is equivalent to "<code>memory</code>".
 </p>
@@ -3889,20 +3889,23 @@ It may take one of the following fixed values:
 <li><code>none</code>:
     No namespace handling is done.  If the VOTable document contains 
     <code>xmlns</code> declarations, the parser will probably become confused.
-    (<javadoc class="uk.ac.starlink.votable.Namespacing" member="NONE"/>)
+    (<javadoc class="uk.ac.starlink.votable.Namespacing" member="NONE"
+              codetext="Namespacing.NONE"/>)
     </li>
 <li><code>lax</code>:
     Anything that looks like it is probably a VOTable element is treated as
     a VOTable element, regardless of whether the namespacing has been 
     declared correctly or not.
-    (<javadoc class="uk.ac.starlink.votable.Namespacing" member="LAX"/>)
+    (<javadoc class="uk.ac.starlink.votable.Namespacing" member="LAX"
+              codetext="Namespacing.LAX"/>)
     </li>
 <li><code>strict</code>:
     Only elements declared to be in one of the official VOTable namespaces
     are treated as VOTable elements.
     If the VOTable document does not contain appropriate <code>xmlns</code>
     declarations, the parser may not treat it as a VOTable.
-    (<javadoc class="uk.ac.starlink.votable.Namespacing" member="STRICT"/>)
+    (<javadoc class="uk.ac.starlink.votable.Namespacing" member="STRICT"
+              codetext="Namespacing.STRICT"/>)
     </li>
 </ul>
 Alternatively, the property value may be the fully qualified classname
