@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.99 2009/10/01 16:15:20 mbt Exp $</px></version></history>
-<docdate>17 July 2009</docdate>
+<history><version><px>$Id: sun252.xml,v 1.100 2009/10/02 08:43:21 mbt Exp $</px></version></history>
+<docdate>2 October 2009</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -4825,15 +4825,9 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next Version</dt>
+<dt>Version 2.8 (2 Oct 2009)</dt>
 <dd><p>
     <ul>
-    <li>HTML table output is now HTML 4.01 by default
-        (includes THEAD and TBODY tags).</li>
-    <li>Work around illegally truncated type declarations in IPAC tables.</li>
-    <li>Be more careful in XML, including VOTable, output; 
-        fix VOTable output encoding to be UTF-8,
-        and ensure no illegal XML characters are written.</li>
     <li>VOTable namespace handling has been improved.
         Previously VOTable documents with <code>xmlns</code> namespacing
         declarations were mostly rejected by STIL.
@@ -4865,7 +4859,10 @@ Additionally, there are the following minor improvements and bugfixes:
             </li>
         </ul>
         </li>
-    <li>VOTable 1.2 is now fully supported.  API changes are:
+    <li>VOTable 1.2 is now supported.  The supported version is
+        the PR 2009-09-29, which is not expected to differ significantly
+        from the REC when it is approved.  Support for versions 1.0 and 1.1
+        is unaffected.  API changes are:
         <ul>
         <li><code>FieldRefElement</code> and <code>ParamRefElement</code>
             have new <code>getUcd</code> and <code>getUtype</code> methods.
@@ -4874,6 +4871,12 @@ Additionally, there are the following minor improvements and bugfixes:
             </li>
         </ul>
         </li>
+    <li>Be more careful in XML, including VOTable, output; 
+        fix VOTable output encoding to be UTF-8,
+        and ensure no illegal XML characters are written.</li>
+    <li>HTML table output is now HTML 4.01 by default
+        (includes THEAD and TBODY tags).</li>
+    <li>Work around illegally truncated type declarations in IPAC tables.</li>
     <li>Bug fixed in crossmatching output: entries which should have been 
         null were sometimes written as non-null (typically large negative
         numbers) in FITS and in non-TABLEDATA VOTable output.
