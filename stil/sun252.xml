@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.102 2009/10/02 09:10:33 mbt Exp $</px></version></history>
-<docdate>2 October 2009</docdate>
+<history><version><px>$Id: sun252.xml,v 1.103 2009/11/06 13:59:43 mbt Exp $</px></version></history>
+<docdate>6 November 2009</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -1857,6 +1857,13 @@ are as follows:
 <dd><p>Generally attempts to store data in a temporary disk file,
     using row-oriented storage (elements of each row are 
     mostly contiguous on disk).
+    </p></dd>
+
+<dt><javadoc class="uk.ac.starlink.table.StoragePolicy"
+             member="ADAPTIVE"/></dt>
+<dd><p>Stores table data in memory for relatively small tables,
+    and in a temporary disk file for larger ones.  Storage is
+    row-oriented.
     </p></dd>
 
 <dt><javadoc class="uk.ac.starlink.table.StoragePolicy"
@@ -4887,6 +4894,72 @@ Additionally, there are the following minor improvements and bugfixes:
         This affected cells in otherwise non-nullable columns
         where the entire row was absent.  The previous behaviour is not
         likely to have been mistaken for genuine results.
+        </li>
+    </ul>
+    </p></dd>
+
+<dt>Version 2.9x (6 November 2009)</dt>
+<dd><p>This version contains some backward incompatibilities since the
+    previous release.  There may be more in the next release.
+    It is not being made public (put on the web site) in the usual way,
+    because the changing nature of the API means it would be better to
+    wait until all the changes are done.  But it does have a defined
+    release number so that it can form part of a TOPCAT release.
+    <ul>
+    <li>Changes to StarTableFactory:
+        <ul>
+        <li>Methods <code>makeStarTable(URL)</code> and
+                    <code>makeStarTable(URL,String)</code>
+            deprecated.  
+            They are very thin utility wrappers around existing methods
+            which may be replaced easily in calling code using the
+            <javadoc class="uk.ac.starlink.util.URLDataSource"/> class.
+            These methods may be removed in a future release.
+            </li>
+        <li>Two new <code>makeStarTables</code> methods added.
+            These return a <code>StarTable[]</code> array rather than the
+            single <code>StarTable</code> returned by the various
+            <code>makeStarTable</code> methods.
+            Multiple tables are only a possibility if the relevant handler
+            implements the new
+            <javadoc class="uk.ac.starlink.table.MultiTableBuilder"/>
+            interface (of the supplied handlers, FITS and VOTable).
+            </li>
+        <li>Implementation changes in disk StoragePolicy to reduce memory 
+            footprint.</li>
+        </ul>
+        </li>
+    <li>New <javadoc class="uk.ac.starlink.table.MultiTableBuilder"/>
+        interface which <javadoc class="uk.ac.starlink.table.TableBuilder"/>s
+        may implement if they know how to load multiple tables from the
+        same source.  The FITS and VOTable handlers now implement this.
+        </li>
+    <li>New StoragePolicy <javadoc class="uk.ac.starlink.table.StoragePolicy"
+                                   member="ADAPTIVE"/>.
+        This is the default.</li>
+    <li>Added method <javadoc class="uk.ac.starlink.table.ByteStore"
+                              member="toByteBuffer()"/>
+        to <code>ByteStore</code> class.
+        </li>
+    <li>Some efficiency improvements in StoragePolicy implementations?
+        </li>
+    <li>Add getIcon method to 
+        <javadoc class="uk.ac.starlink.table.gui.TableLoadDialog"/> class.
+        </li>
+    <li>Successful load methods in 
+        <javadoc class="uk.ac.starlink.table.gui.TableConsumer"/>,
+        <javadoc class="uk.ac.starlink.table.gui.BasicTableConsumer"/> and
+        <javadoc class="uk.ac.starlink.table.gui.PasteLoader"/>
+        signature changes: now return <code>boolean</code> 
+        not <code>void</code>.
+        </li>
+    <li>New table output handler
+        <javadoc class="uk.ac.starlink.fits.HduFitsTableWriter"/>
+        which can be used to write multi-extension FITS files.
+        </li>
+    <li>Fixed an obscure bug which could under rare circumstances cause
+        truncation of strings with leading/trailing whitespace read
+        from text-format files.
         </li>
     </ul>
     </p></dd>
