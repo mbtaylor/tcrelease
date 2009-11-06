@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.15 2009/09/29 08:12:31 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.16 2009/11/06 15:27:16 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1044,20 +1044,14 @@ including GATOR which means that some table data type declarations
 are truncated 
 (e.g. type "<code>doub</code>" rather than "<code>double</code>"
 or "<code>d</code>").
-Up to and including version 3.4-3 TOPCAT treats these as invalid tables
-and refuses to load them;
-it may issue an error like
+Before version 3.5 TOPCAT treated these as invalid tables
+and refuses to load them, issuing an error like
 <blockquote>
    Unknown IPAC data type doub
 </blockquote>
 </p>
 <p>This bug may be fixed at the IPAC end one day; in the mean time 
-versions of TOPCAT after 3.4-3 will work round it.
-If the public release is still 3.4-3 when you read this, 
-see the 
-<webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/pre/"
-        >pre-release area</webref>
-or contact the author for a bleeding-edge version.
+versions of TOPCAT from 3.5 will work round it.
 </p>
 <p>Of course in order to load IPAC format tables you must specify that
 they are in IPAC format, e.g. by selecting "IPAC" from the 
