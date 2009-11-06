@@ -44,21 +44,29 @@
   <br />
 
   <h3>
-  <u><strong>Version 2.0-5 released</strong> 2 October 2009</u>
+  <u><strong>Version 2.1 released</strong> 6 November 2009</u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em> VOTable 1.2 support</strong></dt>
-    <dd>Full parsing and <a href="sun256/votlint.html"><code>votlint</code></a>
-        validation of version 1.2 VOTable documents.
+    <dt><strong><em>New:</em>
+                SIA and SSA for <code>coneskymatch</code></strong></dt>
+    <dd>The <a href="sun256/coneskymatch.html"><code>coneskymatch</code></a>
+        command can now make multiple 
+        <a href="http://www.ivoa.net/Documents/latest/SIA.html"
+           >Simple Image Access</a> or 
+        <a href="http://www.ivoa.net/Documents/latest/SSA.html"
+           >Simple Spectral Access</a>
+        queries against remote services as well as 
+        <a href="http://www.ivoa.net/Documents/latest/ConeSearch.html"
+           >Cone Search</a> ones.
         </dd>
-    <dt><strong><em>New:</em> VOTable namespace handling</strong></dt>
-    <dd>Improvements in handling of <code>xmlns</code> namespace declarations
-        in VOTable documents; see new
-        <a href="sun256/sysProperties.html"><code>votable.namespacing</code></a>
-        system property.
+    <dt><strong><em>New:</em> Adaptive Storage Policy</strong></dt>
+    <dd>STILTS is smarter about where it stores bulk table data;
+        can work with large non-streaming tables without needing the 
+        <code>-disk</code> flag
+        (unlimited size streaming processing is not affected).
         </dd>
     </dl>
   </div>
@@ -98,7 +106,7 @@ large datasets.
 <ul>
 <li>format conversion</li>
 <li>crossmatching</li>
-<li>plotting <font color="red"><em>(new from Oct 2008)</em></font></li>
+<li>plotting</li>
 <li>column calculation and rearrangement</li>
 <li>row selections</li>
 <li>data and metadata manipulation and display</li>
@@ -192,7 +200,7 @@ two Virtual Observatory service access commands:
 <li><strong><code><a href="sun&docnum;/coneskymatch.html"
                      >coneskymatch</a></code></strong>
     (formerly <code>multicone</code>)
-    - Match local table with one behind a Cone Search service</li>
+    - Match local table with one behind a Cone Search/SIA/SSA service</li>
 
 </ul>
 
@@ -261,7 +269,8 @@ This is available in the following formats:
 <li><a href="stilts_src.zip"
        reportfilesize="true">Source code zip file</a></li>
 <li>Source code subversion
-    <a href="http://starjava.jach.hawaii.edu/viewvc/trunk/">web interface</a> or
+    <a href="http://starjava.jach.hawaii.edu/viewvc/trunk/"
+       >svn web interface</a> or
     <code>svn checkout https://starjava.jach.hawaii.edu/svn/trunk</code>
     (see <code>ttools</code> package)</li>
 <li><a href="ftp://andromeda.star.bris.ac.uk/pub/star/stilts/"
@@ -282,7 +291,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v2.0-5, released 2 October 2009.
+<p>The current release of STILTS is v2.1, released 9 November 2009.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
