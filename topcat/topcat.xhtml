@@ -26,6 +26,8 @@
 <center>
   <h3>
     <font size="5">Latest</font>
+    <font size="3">(see <a href="sun253/versions.html"
+                           >Version History</a>)</font>
   </h3>
 
   <div style="background-color: #fbb; border: 2px solid #ff0000">
@@ -34,14 +36,12 @@
         <a href="../future.html">Support at Risk</a>
       </strong>
     </font>
-    <br />
-    20 July 2009
   </div>
   <br />
 
   <font size="+1">
     <div>
-      <strong>Version 3.4-3 released</strong> 31 July 2009
+      <strong>Version 3.5 released</strong> 6 November 2009
     </div>
 
     <div>
@@ -65,7 +65,7 @@
     <li><a href="#osx">MacOS X</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 3.4-3 released 31 July 2009</i></li>
+    &#8212; <i>Version 3.5 released 6 November 2009</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -95,13 +95,13 @@ can be written out in a wide range of output formats.
 <p>It is a stand-alone application which works quite happily
 with no network connection.
 However, because it uses Virtual Observatory (VO) standards,
-it can cooperate smoothly with other tools in the VO world,
-such as AstroGrid's 
-<a href="http://www.astrogrid.org/wiki/Help/IntroVODesktop">VODesktop</a>
-and CDS's
-<a href="http://aladin.u-strasbg.fr/">Aladin</a>.
-TOPCAT is currently developed within the AstroGrid project, and is
-offered as part of a standard suite of applications on the
+it can cooperate smoothly with other tools in the VO world and beyond,
+such as
+<a href="http://www.astrogrid.org/wiki/Help/IntroVODesktop">VODesktop</a>,
+<a href="http://aladin.u-strasbg.fr/">Aladin</a> and
+<a href="http://hea-www.harvard.edu/RD/ds9/">ds9</a>.
+Between 2006 and 2009 TOPCAT was developed within the AstroGrid project, 
+and is offered as part of a standard suite of applications on the
 <a href="http://www.astrogrid.org/">AstroGrid web site</a>,
 where you can find information on several other VO tools.
 </p>
@@ -110,7 +110,7 @@ where you can find information on several other VO tools.
 GNU <a href="http://www.gnu.org/copyleft/gpl.html">General Public Licence</a>.
 It was initially developed within the now-terminated
 <a href="http://www.starlink.ac.uk/">Starlink</a> project in the UK,
-and is currently developed and supported by its author 
+and was more recently developed and supported by its author 
 as part of the <a href="http://www.astrogrid.org/">AstroGrid</a> project.
 Its underlying table processing facilities
 are provided by 
@@ -173,9 +173,16 @@ The hyperlinks are to the relevant parts of the user document.
     <a href="sun253/FilestoreTableLoadDialog.html"
        >file</a> (local disk, MySpace, SRB), URL,
     <a href="sun253/SQLReadDialog.html">SQL query</a>,
+    <a href="sun253/VizierTableLoadDialog.html">VizieR</a>
     <a href="sun253/ConeSearchDialog.html">cone search</a>,
-    <a href="sun253/DalTableLoadDialog.html">SIA/SSA</a> services, 
+    <a href="sun253/SiapTableLoadDialog.html">SIA</a> or
+    <a href="sun253/SsapTableLoadDialog.html">SSA</a> services, 
     etc</li>
+<li>Perform multiple (per-row)
+    <a href="sun253/ConeMultiWindow.html">cone search</a>,
+    <a href="sun253/SiaMultiWindow.html">SIA</a> or
+    <a href="sun253/SsaMultiWindow.html">SSA</a> queries,
+    to join a local to a remote catalogue or image/spectrum archive.</li>
 <li><a href="sun253/SaveQueryWindow.html">Write</a> 
     modified tables out in original or different 
     <a href="sun253/outFormats.html">format</a> to
@@ -231,8 +238,7 @@ the distribution or on the web:
 <hr/>
 <h2><a name="faq"/>&bullet;Frequently Asked Questions</h2>
 
-<p>A list of frequently asked questions has belatedly
-(January 2008) been introduced.
+<p>A list of frequently asked questions is available.
 If you want to suggest additional questions and/or answers,
 please get in touch.
 <ul>
@@ -269,10 +275,7 @@ version 1.4 and should run on any J2SE 1.4, 1.5 or 1.6 system.
 This means it can be run on a wide range of platforms, without requiring
 any recompilation - you just need to ensure that you have a
 suitable Java Runtime Environment (JRE).
-If you have Java installed, but are unsure which version, you can find
-out by doing something like "<code>java -version</code>" - if it says
-1.4.<i>something</i> or 1.5.<i>something</i> you should be OK.
-If you don't have Java installed, or have the wrong version, 
+If you don't have Java installed, or have an unsuitable version, 
 you can obtain it for Linux, Solaris and MS Windows from
 <a href="http://java.sun.com/javase/downloads/">Sun's web site</a>
 (you only need the "JRE" rather than the "SDK" download,
@@ -283,10 +286,12 @@ in particular TOPCAT is known to run (though not currently exhaustively
 tested) on MacOS X (see <a href="http://developer.apple.com/java/">here</a>).
 </p>
 
-<p><strong>Note</strong> GNU's java (<code>gij</code>) 
-does not work well at time
-of writing - this is sometimes bundled with Linux distributions.  
-If you have this, you are advised to get the Sun implementation instead.
+<p><strong>Note</strong> Various open-source java implementations
+(GNU's <code>gij</code>, OpenJDK-based implementations) tend not to
+work well at time of writing - these are sometimes bundled
+with Linux distributions.  
+If you have one of these (try <code>java -version</code> to find out), 
+you are advised to get the Sun implementation instead.
 </p>
 
 <p>Having got Java, There are several ways to download TOPCAT, 
@@ -341,7 +346,7 @@ they need.  The optional extras provided by <code>topcat-full</code> include:
 <li>MySpace and SRB remote file browsing for table load/save</li>
 <li>VO-related load dialogues for Cone Search, SIAP &amp; Registry Query</li>
 </ul>
-Even <code>topcat-full</code> lacks a few of the full set of features 
+Even <code>topcat-full</code> lacks a few of the niche features 
 (SPLAT spectrum viewer, proper coordinate handling in SoG),
 since these require native libraries; for these you will need the
 Full Starjava installation described below.
@@ -417,8 +422,8 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 3.4-3</strong>, 
-released 31 July 2009.
+<p>The most recent public release of TOPCAT is <strong>version 3.5</strong>, 
+released 6 November 2009.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
@@ -450,7 +455,7 @@ section of SUN/253.
         (see <a href="faq.html#sourceCode">FAQ</a>)</li>
     <li>Source code subversion
         <a href="http://starjava.jach.hawaii.edu/viewvc/trunk/"
-           >web interface</a> or
+           >svn web interface</a> or
         <code>svn checkout https://starjava.jach.hawaii.edu/svn/trunk</code>
         (see <a href="faq.html#compileFromSource">FAQ</a>)</li>
     <li><a href="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/"
