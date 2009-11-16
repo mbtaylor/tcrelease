@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.103 2009/11/06 13:59:43 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.104 2009/11/16 14:49:16 mbt Exp $</px></version></history>
 <docdate>6 November 2009</docdate>
 
 <contactlist>
@@ -4960,6 +4960,15 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Fixed an obscure bug which could under rare circumstances cause
         truncation of strings with leading/trailing whitespace read
         from text-format files.
+        </li>
+    </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
+    <li>Updated VOTable 1.2 schema to final version
+        (elementFormDefault="qualified").
         </li>
     </ul>
     </p></dd>
