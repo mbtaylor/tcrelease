@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.17 2009/11/19 13:14:17 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.18 2009/12/18 11:49:26 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -338,6 +338,8 @@ organisations.  In chronological order:
 <li>PPARC grant PP/D002486/1</li>
 <li>VOTech (funded by EU FP6)</li>
 <li>AstroGrid (funded by PPARC/STFC)</li>
+<li>AIDA (funded by EU FP7)</li>
+<li>STFC</li>
 </ul>
 The work has mostly been done in the 
 <webref url="http://www.phy.bris.ac.uk/groups/astrophysics/"
@@ -353,19 +355,24 @@ in Cambridge).
 
 <question>
 <q>What are its future prospects?</q>
-<a><p>At time of writing (July 2009), prospects for continued support
-by the author look poor.
-Funding for the AstroGrid project was terminated at the end of June 2009,
-with no expectation of a follow-on project.
-A few months of funding remain, but beyond November, unless additional
-funding can be secured from somewhere, central support and development
-is unlikely to continue.
+<a><p>Funding for astronomical software in the UK has been shaky since
+the demise of Starlink in 2005.  TOPCAT has managed so far to hop from
+one funding source to another without falling between the cracks.
+At time of writing (November 2009) it has just been awarded another
+10 months of funding by STFC (the UK's main funding body for astronomical
+research), until the end of September 2010.
+It's anybody's guess whether it will extend further.
+Under the circumstances, I am, reluctantly, considering a move out of 
+astronomy to some more reliable form of employment.
 </p>
-<p>If that turns out to be the case, another project or individual
-could take on the support in my absence.  I like to think that the
-code is sufficiently well organised and documented that this is a
-realistic possibility (feel free to <ref id="sourceCode">take a look</ref>
-to see whether you agree).
+
+<p>If because of terminated funding or for some other reason 
+I cease work on it, another project or individual
+could take on some level of maintenance, support and/or development 
+in my absence.
+I like to think that the code is sufficiently well organised and 
+documented that this is a realistic possibility.
+Feel free to <ref id="sourceCode">take a look</ref> to see whether you agree.
 </p></a>
 </question>
 
