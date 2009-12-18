@@ -30,10 +30,10 @@
                            >Version History</a>)</font>
   </h3>
 
-  <div style="background-color: #fbb; border: 2px solid #ff0000">
+  <div style="background-color: #cfc; border: 2px solid #0d0">
     <font size="6">
       <strong>
-        <a href="../future.html">Support at Risk</a>
+        <a href="../future.html">Support Reprieve!</a>
       </strong>
     </font>
   </div>
@@ -83,6 +83,27 @@
     </dl>
   </div>
 </font>
+<center>
+  <font size="+1">
+    <div>
+      <strong>Version 3.5-1 released</strong> 21 December 2009
+      <br/>
+    </div>
+  </font>
+</center>
+<font size="+0">
+  <div>
+    <dl>
+      <dt><strong><em>New:</em> PDF output</strong></dt>
+      <dd>Plots can now output to PDF format as well as EPS, GIF, JPEG etc.
+          </dd>
+      <dt><strong><em>New:</em> Further performance enhancements</strong></dt>
+      <dd>Better memory management, faster multi-table loads,
+          faster registry searches
+          </dd>
+    </dl>
+  </div>
+</font>
 
 <hr/>
 <ul>
@@ -99,7 +120,7 @@
     <li><a href="#osx">MacOS X</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 3.5 released 6 November 2009</i></li>
+    &#8212; <i>Version 3.5-1 released 21 December 2009</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -207,7 +228,7 @@ The hyperlinks are to the relevant parts of the user document.
     <a href="sun253/FilestoreTableLoadDialog.html"
        >file</a> (local disk, MySpace, SRB), URL,
     <a href="sun253/SQLReadDialog.html">SQL query</a>,
-    <a href="sun253/VizierTableLoadDialog.html">VizieR</a>
+    <a href="sun253/VizierTableLoadDialog.html">VizieR</a>,
     <a href="sun253/ConeSearchDialog.html">cone search</a>,
     <a href="sun253/SiapTableLoadDialog.html">SIA</a> or
     <a href="sun253/SsapTableLoadDialog.html">SSA</a> services, 
@@ -344,10 +365,10 @@ can be found in SUN/253's section on
 pick up a single Jar file containing
 the required classes:
 <ul>
-<li><a href="topcat-lite.jar" reportfilesize="true">topcat-lite.jar</a>
-    - core facilities</li>
 <li><a href="topcat-full.jar" reportfilesize="true">topcat-full.jar</a>
     - core facilities plus some optional extras</li>
+<li><a href="topcat-lite.jar" reportfilesize="true">topcat-lite.jar</a>
+   - core facilities</li>
 </ul>
 <small>
   (Note: if you try to download these directly your browser may
@@ -378,10 +399,9 @@ they need.  The optional extras provided by <code>topcat-full</code> include:
     <a href="http://java.sun.com/products/java-media/jai/">JAI</a>
     for it to work)</li>
 <li>MySpace and SRB remote file browsing for table load/save</li>
-<li>VO-related load dialogues for Cone Search, SIAP &amp; Registry Query</li>
 </ul>
 Even <code>topcat-full</code> lacks a few of the niche features 
-(SPLAT spectrum viewer, proper coordinate handling in SoG),
+(proper coordinate handling in SoG, NDF viewing in hierachy view),
 since these require native libraries; for these you will need the
 Full Starjava installation described below.
 </p>
@@ -434,9 +454,7 @@ unpack the full starjava tree in one of the following forms:
 These archives include related applications such as
 <a href="http://www.starlink.ac.uk/splat/">SPLAT</a>,
 <a href="http://www.starlink.ac.uk/sog/">SoG</a> and
-<a href="http://www.starlink.ac.uk/treeview/">Treeview</a>,
-some of which form optional plugins for TOPCAT 
-(e.g. SPLAT as a spectrum viewer).
+<a href="http://www.starlink.ac.uk/treeview/">Treeview</a>.
 You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 (Unix) or by running <code>java -jar starjava/lib/topcat/topcat.jar</code>.
 </p>
@@ -456,8 +474,8 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 3.5</strong>, 
-released 6 November 2009.
+<p>The most recent public release of TOPCAT is <strong>version 3.5-1</strong>, 
+released 21 December 2009.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
@@ -506,7 +524,7 @@ section of SUN/253.
 </dl>
 </p>
 
-<p>TOPCAT is currently (2009) under active, though intermittent, development, 
+<p>TOPCAT is currently (2010) under active, though intermittent, development, 
 and I'm very open to user feedback.  
 Any comments, questions, requests, bugs, job offers etc, please contact me:
 <ul>
