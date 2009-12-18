@@ -15,5 +15,7 @@
   </resources>
   <application-desc main-class="uk.ac.starlink.topcat.Driver">
     <argument>-demo</argument>
+    <argument>-noserv</argument>
+    <argument>-memory</argument>
   </application-desc>
 </jnlp>
