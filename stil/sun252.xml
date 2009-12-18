@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.104 2009/11/16 14:49:16 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.105 2009/12/18 11:33:22 mbt Exp $</px></version></history>
 <docdate>6 November 2009</docdate>
 
 <contactlist>
@@ -4964,11 +4964,22 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 2.9-1x (21 December 2009)</dt>
 <dd><p>
     <ul>
     <li>Updated VOTable 1.2 schema to final version
         (elementFormDefault="qualified").
+        </li>
+    <li><code>VOTableBuilder.makeStarTable</code> now works in a streaming
+        fashion.  This should be much faster in the case of a VOTable document
+        containing many TABLE elements.  There is a possibility that 
+        behaviour will change slightly (some post-positioned INFO/PARAM
+        elements may not get picked up, tables may be correctly loaded from
+        invalid XML documents) - I don't believe these are likely
+        to cause trouble, but please alert me if you disagree.
+        </li>
+    <li>Significant performance improvements to the (default) 
+        Adaptive storage policy implementation.
         </li>
     </ul>
     </p></dd>
