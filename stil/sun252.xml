@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.105 2009/12/18 11:33:22 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.106 2010/01/08 17:37:40 mbt Exp $</px></version></history>
 <docdate>6 November 2009</docdate>
 
 <contactlist>
@@ -4981,6 +4981,17 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Significant performance improvements to the (default) 
         Adaptive storage policy implementation.
         </li>
+    </ul>
+    </p></dd>
+
+<dt>Next Version</dt>
+<dd><p>
+    <ul>
+    <li>Memory management adjusted further - default (Adaptive) storage policy
+        now uses direct allocation (=<code>malloc()</code>)
+        to avoid running out of java heap space.</li>
+    <li>Further performance improvement for VOTable documents with
+        very many TABLEs.</li>
     </ul>
     </p></dd>
 
