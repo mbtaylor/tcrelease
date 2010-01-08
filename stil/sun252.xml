@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.106 2010/01/08 17:37:40 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.107 2010/01/08 17:51:19 mbt Exp $</px></version></history>
 <docdate>6 November 2009</docdate>
 
 <contactlist>
@@ -4992,6 +4992,10 @@ Additionally, there are the following minor improvements and bugfixes:
         to avoid running out of java heap space.</li>
     <li>Further performance improvement for VOTable documents with
         very many TABLEs.</li>
+    <li>Library now distributed as zip of jars (<code>stil_jars.zip</code>)
+        as an alternative to monolithic jar file (<code>stil.jar</code>.
+        This may be more appropriate for those using the library in a 
+        framework that contains other third party class libraries.</li>
     </ul>
     </p></dd>
 
