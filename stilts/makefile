@@ -18,7 +18,8 @@ USER_DOC_XML = $(STARJAVA_SRC)/ttools/build/docs/$(USER_DOC).xml
 default: build
 
 BUILT_FILES = index.html \
-              $(PKG_NAME).jar $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip \
+              $(PKG_NAME).jar $(PKG_NAME)_jars.zip \
+              $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip \
               $(PKG_NAME) \
               $(USER_DOC)/ $(USER_DOC).pdf
 
@@ -33,24 +34,13 @@ $(STIL_COPIED): ../stil/$@
 $(XDOC_ETC_FILES): $(XDOC_ETC)/$@
 	cp $(XDOC_ETC)/$@ .
 
-$(PKG_NAME).jar:
-	rm -rf tmp
-	mkdir tmp
-	cp $(STARJAVA)/source/src/etc/LICENCE.txt tmp/
-	cd tmp; \
-        jar xf $(STARJAVA)/lib/ttools/$(PKG_NAME).jar; \
-	rm -rf uk/ac/starlink/fits/*FitsArray* \
-               uk/ac/starlink/fits/*FitsNdx* \
-               uk/ac/starlink/util/gui \
-               *.properties; \
-        chmod +x stilts; \
-        jar cmf META-INF/MANIFEST.MF ../$(PKG_NAME).jar .
-	rm -r tmp
-
 $(PKG_NAME): $(PKG_NAME).jar
 	unzip $(PKG_NAME).jar $(PKG_NAME)
 	touch $(PKG_NAME)
 	chmod +x $(PKG_NAME)
+
+$(PKG_NAME).jar $(PKG_NAME)_jars.zip:
+	cp $(STARJAVA_LIB)/ttools/$@ .
 
 $(PKG_NAME)_src.zip:
 	rm -rf tmp
@@ -91,20 +81,21 @@ test_links: toHTML1.xslt xhtml.xslt stilts.xhtml $(USER_DOC_XML)
 install: build
 	rm -rf $(INSTALL_DIR)/*
 	cp index.html $(IMAGES) $(INSTALL_DIR)/
-	cp $(PKG_NAME).jar $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip \
+	cp $(PKG_NAME).jar $(PKG_NAME)_jars.zip \
+           $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip \
            $(PKG_NAME) $(INSTALL_DIR)/
 	cd $(INSTALL_DIR); jar xf $(PKG_NAME)_doc.zip
 
 clean:
 	rm -rf tmp
 	rm -rf $(BUILT_FILES)
-	rm -f $(PKG_NAME).jar
 	rm -f $(STIL_COPIED)
 	rm -f $(XDOC_ETC_FILES)
 	rm -f $(SCRIPTS)
 
 index.html: stilts.xhtml xhtml.xslt $(USER_DOC).pdf \
-            $(PKG_NAME).jar $(PKG_NAME)_src.zip $(PKG_NAME)_doc.zip \
+            $(PKG_NAME).jar $(PKG_NAME)_jars.zip \
+            $(PKG_NAME)_src.zip $(PKG_NAME)_doc.zip \
             $(USER_DOC)/
 	$(XSLTPROC) xhtml.xslt stilts.xhtml >$@
 
