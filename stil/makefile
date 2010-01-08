@@ -1,7 +1,7 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = "2.9-1x"
+PKG_VERS = "2.9-1+"
 PKG_DATE = "21 December 2009"
 
 STARJAVA = /mbt/starjava
@@ -51,8 +51,8 @@ $(COVERIMAGE).gif: $(COVERIMAGE).png
 	$(PNG2GIF) -transparent '#ffffff' $(COVERIMAGE).png $(COVERIMAGE).gif
 
 
-BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_src.zip \
-              sun252.html index.html sun252.pdf stil.version \
+BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_jars.zip \
+              stil_src.zip sun252.html index.html sun252.pdf stil.version \
               $(COVERIMAGE).gif
 
 XDOC_ETC_FILES = toHTML1.xslt toHTML.xslt toFo.xslt xhtml.xslt docs.dtd \
@@ -65,7 +65,7 @@ build: $(BUILT_FILES) $(IMAGES)
 
 install: build
 	rm -rf $(INSTALL_DIR)/*
-	cp stil_doc.zip stil.jar stil_src.zip $(INSTALL_DIR)
+	cp stil_doc.zip stil.jar stil_jars.zip stil_src.zip $(INSTALL_DIR)
 	cd $(INSTALL_DIR); jar xf stil_doc.zip
 
 test: build toHTML.xslt toHTML1.xslt xhtml.xslt docs.dtd $(TEST_JAR)
@@ -92,7 +92,8 @@ stil.version: makefile
 	echo $(PKG_VERS) > $@
 	cp $@ $(STARJAVA_SRC)/table/src/resources/uk/ac/starlink/table/
 
-index.html: stil.xhtml xhtml.xslt stil.version stil_src.zip stil.jar
+index.html: stil.xhtml xhtml.xslt stil.version stil_src.zip stil.jar \
+            stil_jars.zip
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
                     -param DATE $(PKG_DATE) \
                     xhtml.xslt stil.xhtml >$@
@@ -153,26 +154,22 @@ stil_src:
 stil_src.zip: stil_src
 	( cd stil_src; jar cM . ) > $@
 
-stil.jar:
-	rm -rf tmp
-	mkdir tmp
-	cd tmp; \
-	for package in connect fits mirage table tamfits util votable;\
-        do \
-           for jar in $(STARJAVA)/lib/$$package/*.jar; do \
-              jar xf $$jar; \
-           done \
-        done
-	cp $(STARJAVA)/source/src/etc/LICENCE.txt tmp/
-	cd tmp; rm -rf uk/ac/starlink/fits/FitsArrayBuilder* \
-                       uk/ac/starlink/fits/ReadableFitsArrayImpl* \
-                       uk/ac/starlink/fits/WritableFitsArrayImpl* \
-                       uk/ac/starlink/fits/FitsNdxBuilder* \
-                       package?cache \
-                       test \
-                       HTMIndexTest.class \
-                       META-INF
-	jar cf $@ -C tmp .
+stil.jar stil_jars.zip:
+	java -classpath $(STARJAVA_LIB)/util/util.jar \
+                        uk.ac.starlink.util.SuperJar \
+            $(STARJAVA_LIB)/table/table.jar \
+            $(STARJAVA_LIB)/fits/fits.jar \
+            $(STARJAVA_LIB)/votable/votable.jar \
+            $(STARJAVA_LIB)/connect/connect.jar \
+            $(STARJAVA_LIB)/mirage/mirage.jar \
+	    -file $(STARJAVA)/source/src/etc/LICENCE.txt \
+            -xjar junit.jar \
+            -xjar hdx.jar \
+            -xjar ndx.har \
+            -xjar jniast.jar \
+            -xjar array.jar \
+            -oj stil.jar \
+            -oz stil_jars.zip
 
 javadocs: stil.jar stil_src
 	rm -rf javadocs
