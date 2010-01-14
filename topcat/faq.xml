@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.18 2009/12/18 11:49:26 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.19 2010/01/14 11:07:22 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -159,7 +159,7 @@ facilities.
 <a><p>Why thank you.
 The best thing you can do is to help publicise its use by telling
 your colleagues how you've found it useful.
-Acknowledging its use in published papers
+<ref id="acknowledgement">Acknowledging</ref> its use in published papers
 and talks is also very helpful.
 Telling me what you've used it for can
 <em>(a)</em> give me a warm fuzzy feeling inside and 
@@ -172,9 +172,23 @@ e.g. to funding agencies.
 <q>How should I acknowledge TOPCAT?</q>
 <a><p>It is much appreciated if you can acknowledge TOPCAT in your 
 publications and presentations.
-There is currently no definitive published paper on the program
-(largely because its feature set continues to evolve), so please
-cite the permanent URL <webref url="http://www.starlink.ac.uk/topcat/"/>.
+The recommended way to do this is to cite one or more of the following
+permanent URLs:
+<ul>
+<li><webref url="http://www.starlink.ac.uk/topcat/"/> (TOPCAT)</li>
+<li><webref url="http://www.starlink.ac.uk/stilts/"/> (STILTS)</li>
+</ul>
+If you would rather use a published paper you can cite
+<ul>
+<li><webref url="http://adsabs.harvard.edu/abs/2005ASPC..347...29T"
+            >2005ASPC..347...29T</webref> (TOPCAT)</li>
+<li><webref url="http://adsabs.harvard.edu/abs/2006ASPC..351..666T"
+            >2006ASPC..351..666T</webref> (STILTS)</li>
+<li><webref url="http://adsabs.harvard.edu/abs/2009ASPC..411..510T"
+            >2009ASPC..411..510T</webref> (STILTS plotting)</li>
+</ul>
+Note, however that because the software continues to evolve,
+these papers do not document up to date versions.
 </p></a>
 </question>
 
