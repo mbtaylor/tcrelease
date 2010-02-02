@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.107 2010/01/08 17:51:19 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.108 2010/02/02 15:16:13 mbt Exp $</px></version></history>
 <docdate>6 November 2009</docdate>
 
 <contactlist>
@@ -4996,6 +4996,14 @@ Additionally, there are the following minor improvements and bugfixes:
         as an alternative to monolithic jar file (<code>stil.jar</code>.
         This may be more appropriate for those using the library in a 
         framework that contains other third party class libraries.</li>
+    <li>Added configurable JDBC type conversion framework for reading results
+        from SQL queries.  By default JDBC results with Date-type contents
+        will now be turned into String values, but this can be configured
+        by supplying a custom 
+        <javadoc class="uk.ac.starlink.table.jdbc.TypeMapper"/>.
+        Previously they were left as Date-type objects, which meant that
+        without special attention they could not be written by 
+        general-purpose table output handlers.</li>
     </ul>
     </p></dd>
 
