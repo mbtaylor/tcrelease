@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.19 2010/01/14 11:07:22 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.20 2010/02/11 09:49:42 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -172,23 +172,27 @@ e.g. to funding agencies.
 <q>How should I acknowledge TOPCAT?</q>
 <a><p>It is much appreciated if you can acknowledge TOPCAT in your 
 publications and presentations.
-The recommended way to do this is to cite one or more of the following
-permanent URLs:
+You can cite one or both of the following permanent URLs:
 <ul>
 <li><webref url="http://www.starlink.ac.uk/topcat/"/> (TOPCAT)</li>
 <li><webref url="http://www.starlink.ac.uk/stilts/"/> (STILTS)</li>
 </ul>
-If you would rather use a published paper you can cite
+If you would rather use a published paper you can cite one or more of
+these papers:
 <ul>
 <li><webref url="http://adsabs.harvard.edu/abs/2005ASPC..347...29T"
-            >2005ASPC..347...29T</webref> (TOPCAT)</li>
+            ><code>2005ASPC..347...29T</code></webref> (TOPCAT)</li>
 <li><webref url="http://adsabs.harvard.edu/abs/2006ASPC..351..666T"
-            >2006ASPC..351..666T</webref> (STILTS)</li>
+            ><code>2006ASPC..351..666T</code></webref> (STILTS)</li>
 <li><webref url="http://adsabs.harvard.edu/abs/2009ASPC..411..510T"
-            >2009ASPC..411..510T</webref> (STILTS plotting)</li>
+            ><code>2009ASPC..411..510T</code></webref> (STILTS plotting)</li>
 </ul>
-Note, however that because the software continues to evolve,
-these papers do not document up to date versions.
+Note that because the software continues to evolve,
+the papers do not document up to date versions.
+</p>
+<p>If you publish papers or preprints acknowledging this software,
+it would be both interesting and helpful for me if you could let me
+know where to find them.
 </p></a>
 </question>
 
@@ -421,6 +425,13 @@ If you do not already have this, you can obtain it from
         >Sun's Java SE page</webref> "Java Runtime Environment"
 is what you want.
 </p>
+
+<p>OpenJDK versions of Java appear to work reasonably well, but not 
+perfectly, for most things at time of writing (Feb 2010);
+one issue is that the placement of components on windows looks ugly.
+You are encouraged to install and use Sun's Java instead.
+</p>
+
 <p>Some problems are known with earlier versions of IBM's JRE - if you have one
 for which "java -version" says 
 "IBM JRE Classic VM (build 1.4.2, J2RE 1.4.2 IBM build cxia32142-20050609"
@@ -432,6 +443,30 @@ It is a very incomplete version of Java.
 Unfortunately <code>gij</code> is distributed as 
 <code>/usr/bin/java</code> in some Linux 
 distributions.
+</p></a>
+</question>
+
+<question id="ubuntuJava">
+<q>I'm running Ubuntu and my TOPCAT windows look ugly</q>
+<a><p>The implementation of Java that runs by default on current versions of
+Ubuntu at time of writing is based on OpenJDK.
+This works to some extent, but various things, including the size and
+shape of some graphical elements, is substandard
+(see the <ref id="jreVersion">previous question</ref>).
+You are advised to use Sun's java instead.
+This can be done on Ubuntu as follows:
+<blockcode>
+   % sudo update-java-alternatives -s java-6-sun
+</blockcode>
+If that doesn't work, try "<code>update-java-alternatives -l</code>"
+to see what options are available, and try to find one with "<code>sun</code>"
+in the name.
+</p>
+<p>If no such java version is offered, you might need to install it,
+using the Adept package installer.  From the Universe repository.
+Or something. (Note: I'm not really up to speed on Ubuntu workings - 
+I'm happy to accept more authoritative text from somebody who is 
+better informed).
 </p></a>
 </question>
 
