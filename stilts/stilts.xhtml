@@ -13,7 +13,6 @@
 </head>
 
 <body bgcolor="white">
-<hr/>
 <h1 align="center">
 <img src="http://andromeda.star.bris.ac.uk/~mbt/stilts/stilts4.gif"
      align="middle"
@@ -25,15 +24,6 @@
                    <u>L</u>ibrary
                    <u>T</u>ool
                    <u>S</u>et</h2>
-<hr/>
-<center>
-  <h2>
-    <font size="5">Latest</font>
-    <font size="3">(see <a href="sun256/versions.html"
-                           >Version History</a>)</font>
-  </h2>
-  <br />
-</center>
 
 <center>
   <div style="background-color: #fea; border: 2px solid #fc0">
@@ -44,20 +34,30 @@
     </font>
   </div>
 </center>
-<br />
+
+<center>
+  <h2>
+    <font size="5">Latest</font>
+    <font size="3">(see <a href="sun256/versions.html"
+                           >Version History</a>)</font>
+  </h2>
+</center>
 
 <center>
   <h3>
-  <u><strong>Version 2.1-1 released</strong> 21 December 2009</u>
+  <u><strong>Version 2.1-2 released</strong> 24 March 2010</u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em> PDF output</strong></dt>
-    <dd>Plotting commands can now write to PDF files as well as EPS, GIF, JPEG 
-        etc.
+    <dt><strong><em>New:</em> JyStilts</strong></dt>
+    <dd>Jython/Python interface to STILTS commands - see
+        <a href="sun256/jystilts.html">JyStilts manual section</a> for details
         </dd>
+    <dt><strong><em>New:</em> Crossmatching Improvements</strong></dt>
+    <dd>Scalability, performance and tunability improvements to crossmatching
+        algorithms - now match up to ~10,000,000 rows</dd>
     </dl>
   </div>
 </font>
@@ -106,7 +106,7 @@ large datasets.
 <li>statistical calculations</li>
 <li>histogram calculation</li>
 <li>data validation</li>
-<li>VO service access (experimental)</li>
+<li>VO service access</li>
 </ul>
 A powerful and extensible expression language is used for specifying
 data calculations.
@@ -118,8 +118,10 @@ can process is effectively unlimited.  For other tasks, million-row
 tables usually do not present a problem.
 </p>
 
-<p>STILTS is written in pure Java (J2SE1.4 or later), and released under the
-<a href="http://www.gnu.org/copyleft/gpl.html">GPL</a>.
+<p>STILTS is written in pure Java (J2SE1.4 or later),
+and can be run from the command line or from Jython,
+or embedded into java applications.
+It is released under the <a href="http://www.gnu.org/copyleft/gpl.html">GPL</a>.
 </p>
 
 
@@ -263,8 +265,12 @@ belatedly (Feb 2010), been set up:
     Low-volume read-only list for release announcements and news items.
     </li>
 </ul>
-Subscription and archives are available from the links above
-(use the "<code>subscribe</code>" link on the left of the page).
+To subscribe, send a message with the Subject line
+"<code>subscribe topcat-user</code>" or
+"<code>subscribe topcat-announce</code>" to
+<a href="mailto:sympa@sympa.bristol.ac.uk">sympa@sympa.bristol.ac.uk</a>,
+or use the <b>Subscribe</b> link on the pages linked above.
+Archives are available from those pages.
 </p>
 
 <p>If you have queries or support enquiries you are encouraged to
@@ -314,7 +320,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v2.1-1, released 21 December 2009.
+<p>The current release of STILTS is v2.1-2, released 24 March 2010.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
