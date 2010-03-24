@@ -35,6 +35,7 @@ $(XDOC_ETC_FILES): $(XDOC_ETC)/$@
 	cp $(XDOC_ETC)/$@ .
 
 $(PKG_NAME): $(PKG_NAME).jar
+	rm -f $(PKG_NAME)
 	unzip $(PKG_NAME).jar $(PKG_NAME)
 	touch $(PKG_NAME)
 	chmod +x $(PKG_NAME)
@@ -69,6 +70,22 @@ $(PKG_NAME)_doc.zip: $(TTOOLS_DOC)/$(USER_DOC)/ \
 
 $(USER_DOC)/ $(USER_DOC).pdf: $(PKG_NAME)_doc.zip
 	jar xf $(PKG_NAME)_doc.zip $@
+
+# Build standalone jystilts - but help doesn't work
+jystilts.jar: $(PKG_NAME).jar
+	rm -rf tmp
+	mkdir tmp
+	/usr/java/jdk1.5.0_10/bin/java -jar \
+            /mbt/local/src/jython_installer-2.5.1.jar \
+            -s -d tmp -t standalone
+	cd tmp; jar xf ../$(PKG_NAME).jar
+	cd tmp; jar xf jython.jar
+	# cd tmp; /usr/java/jdk1.5.0_10/bin/java -jar jython.jar -c 'import stilts'
+	rm tmp/jython.jar
+	cp tmp/stilts.py tmp/Lib/
+	# mv 'tmp/stilts$$py.class' tmp/Lib/
+	cd tmp; jar cfm ../jystilts.jar META-INF/MANIFEST.MF .
+	rm -rf tmp
 
 test: docs.dtd $(USER_DOC_XML)
 	xmllint -noout stilts.xhtml
