@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.108 2010/02/02 15:16:13 mbt Exp $</px></version></history>
-<docdate>6 November 2009</docdate>
+<history><version><px>$Id: sun252.xml,v 1.109 2010/03/24 15:58:38 mbt Exp $</px></version></history>
+<docdate>24 March 2010</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -4984,7 +4984,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next Version</dt>
+<dt>Version 2.9-2x (24 March 2010)</dt>
 <dd><p>
     <ul>
     <li>Memory management adjusted further - default (Adaptive) storage policy
@@ -5004,6 +5004,7 @@ Additionally, there are the following minor improvements and bugfixes:
         Previously they were left as Date-type objects, which meant that
         without special attention they could not be written by 
         general-purpose table output handlers.</li>
+    <li>Crossmatch scalability, performance, and tuneablity enhancements.</li>
     </ul>
     </p></dd>
 
