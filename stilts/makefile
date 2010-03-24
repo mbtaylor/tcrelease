@@ -109,6 +109,7 @@ clean:
 	rm -f $(STIL_COPIED)
 	rm -f $(XDOC_ETC_FILES)
 	rm -f $(SCRIPTS)
+	rm -f jystilts.jar
 
 index.html: stilts.xhtml xhtml.xslt $(USER_DOC).pdf \
             $(PKG_NAME).jar $(PKG_NAME)_jars.zip \
