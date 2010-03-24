@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.20 2010/02/11 09:49:42 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.21 2010/03/24 15:42:51 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -72,7 +72,8 @@ are not tables - TOPCAT will not be able to help you with these.
     </p></dd>
 <dt>Crossmatching</dt>
 <dd><p>The crossmatching facilities are very flexible and pretty fast.
-    They work well up to around a million rows.
+    They work well up to around between a million and ten million rows,
+    depending on the details.
     </p></dd>
 <dt>Interactive Graphics</dt>
 <dd><p>You can do a number of different 1-, 2- and 3-dimensional plots of
