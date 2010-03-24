@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.21 2010/03/24 15:42:51 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.22 2010/03/24 15:57:37 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -199,7 +199,12 @@ know where to find them.
 
 <question>
 <q>Where can I find old/new versions?</q>
-<a><p>The most recent public release is available from the web page.
+<a><p>Subscribe to the <code>topcat-announce</code> mailing list -
+see 
+<webref url="http://www.star.bris.ac.uk/~mbt/topcat-lists.html"
+        >list information here</webref>.
+</p>
+<p>The most recent public release is available from the web page.
 Previous versions can be found in the 
 <webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/"
         >release archive</webref>.
@@ -706,7 +711,8 @@ and any others were silently ignored.
 <q>What size tables can TOPCAT cope with?</q>
 <a><p>This depends a bit on one thing and another, but as a rule of thumb
 a million rows and a few tens of columns should be quite usable while
-maintaining quite good performance.  If you're having trouble
+maintaining quite good performance.  Larger tables are not out of the question.
+If you're having trouble
 with much smaller tables than this, there is almost certainly 
 something you can do about it.  For more details see 
 <ref id="memory"/>.
@@ -724,8 +730,9 @@ Some good tips are:
 <ul>
 <li>Use FITS files rather than other formats such as ASCII or VOTable
     (this will also make loading large tables much faster).</li>
-<li>If you are <em>not</em> using FITS files, start TOPCAT with the
-    <code>-disk</code> flag.</li>
+<li>If you are <em>not</em> using FITS files, it may help to 
+    start TOPCAT with the <code>-disk</code> flag
+    (this is less important since v3.5).</li>
 <li>Allocate more heap memory to java.  You can do this using the
     <code>-Xmx</code> flag.</li>
 </ul>
@@ -1119,7 +1126,13 @@ in the window you're in for some context-specific documentation.
 
 <question>
 <q>It's not in/I'm too lazy to read the manual.</q>
-<a><p>Then by all means contact me.
+<a><p>The best thing is to subscribe to, then send a message to,
+the <webref url="http://www.star.bris.ac.uk/~mbt/topcat-lists.html"
+            >topcat-user</webref> mailing list.
+I am usually monitoring this, and you will probably get a reply quite soon.
+</p>
+<p>If for some reason you don't want to do that, then by all means
+contact me by mail.
 I'd rather answer questions on usage than have people assume something
 doesn't work when it does.
 </p></a>
