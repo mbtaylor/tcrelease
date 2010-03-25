@@ -118,10 +118,10 @@ where you can find information on several other VO tools.
 
 <p>The program is written in pure Java and available under the
 GNU <a href="http://www.gnu.org/copyleft/gpl.html">General Public Licence</a>.
-It was initially developed within the now-terminated
-<a href="http://www.starlink.ac.uk/">Starlink</a> project in the UK,
-and was more recently developed and supported by its author 
-as part of the <a href="http://www.astrogrid.org/">AstroGrid</a> project.
+It has been developed in the UK within the now-terminated
+<a href="http://www.starlink.ac.uk/">Starlink</a> and
+<a href="http://www.astrogrid.org/">AstroGrid</a> projects,
+and under PPARC and STFC grants.
 Its underlying table processing facilities
 are provided by 
 <a href="http://www.starlink.ac.uk/stil/">STIL</a>.
@@ -310,7 +310,7 @@ to answer mail directly to
 <h2><a name="install"/>&bullet;Obtaining TOPCAT</h2>
 
 <p>TOPCAT is written in the Java language using the Java 2 Standard Edition
-version 1.4 and should run on any J2SE 1.4, 1.5 or 1.6 system.
+version 1.4 and should run on any J2SE 1.4 or more recent system.
 This means it can be run on a wide range of platforms, without requiring
 any recompilation - you just need to ensure that you have a
 suitable Java Runtime Environment (JRE).
@@ -357,13 +357,13 @@ the required classes:
 <small>
   (Note: if you try to download these directly your browser may
   say something about a failed security check.  Make sure that
-  you save it to a file, for instance by using shift-click in Netscape).
+  you save it to a file, for instance by right-clicking in Firefox).
 </small>
 </p>
 
 <p>On Unix-like operating systems, download one or other of these
 jar files and the startup script <a href="topcat"><code>topcat</code></a> 
-into the same directory <code>chmod +x topcat</code>, 
+into the same directory, then "<code>chmod +x topcat</code>", 
 and you can just run the command:
 <pre>
    topcat
@@ -424,6 +424,14 @@ See the comments in the previous item for the difference between
 </p>
 </dd>
 
+<dt><a name="osx"/><b><u>MacOS X</u></b></dt>
+
+<dd><p>If you have a Macintosh, you can pick up the following for 
+    easy installation:
+    <blockquote><a href="topcat-full.dmg"
+                   reportfilesize="true">topcat-full.dmg</a></blockquote>
+    </p></dd>
+
 <dt><a name="starjava"/><b><u>Full Starjava Installation</u></b></dt>
 
 <dd>
@@ -443,14 +451,6 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 (Unix) or by running <code>java -jar starjava/lib/topcat/topcat.jar</code>.
 </p>
 </dd>
-
-<dt><a name="osx"/><b><u>MacOS X</u></b></dt>
-
-<dd><p>If you have a Macintosh, you can pick up the following for 
-    easy installation:
-    <blockquote><a href="topcat-full.dmg"
-                   reportfilesize="true">topcat-full.dmg</a></blockquote>
-    </p></dd>
 
 </dl>
 
@@ -476,7 +476,8 @@ section of SUN/253.
 <dd>TOPCAT's sister package is 
     <a href="http://www.starlink.ac.uk/stilts/">STILTS</a>, the STIL Tool Set.  
     STILTS offers many of the same facilities as TOPCAT (and some additional
-    ones) in the form of command-line tools.
+    ones) in the form of command-line tools, which can be invoked
+    from the Unix/DOS command-line prompt, or from Jython.
     </dd>
 
 <dt><strong>Other Resources relating to the code</strong></dt>
@@ -489,10 +490,10 @@ section of SUN/253.
     <li><a href="topcat_src.zip">Source code zip file</a>
         for the TOPCAT classes
         (see <a href="faq.html#sourceCode">FAQ</a>)</li>
-    <li>Source code subversion
-        <a href="http://starjava.jach.hawaii.edu/viewvc/trunk/"
-           >svn web interface</a> or
-        <code>svn checkout https://starjava.jach.hawaii.edu/svn/trunk</code>
+    <li><a href="http://starjava.jach.hawaii.edu/viewvc/trunk/"
+           >svn web interface</a> for subversion source code repository,
+        or get it using
+        "<code>svn checkout https://starjava.jach.hawaii.edu/svn/trunk</code>"
         (see <a href="faq.html#compileFromSource">FAQ</a>)</li>
     <li><a href="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/"
            >FTP archive</a> containing old, and perhaps
@@ -510,7 +511,7 @@ section of SUN/253.
 </dl>
 </p>
 
-<p>TOPCAT is currently (2010) under active, though intermittent, development, 
+<p>TOPCAT is currently (2010) under active development, 
 and I'm very open to user feedback.  
 Any comments, questions, requests, bugs, job offers etc, 
 please either post to the <a href="#lists">topcat-user</a> list
