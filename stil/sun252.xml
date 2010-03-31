@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.109 2010/03/24 15:58:38 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.110 2010/03/31 16:45:27 mbt Exp $</px></version></history>
 <docdate>24 March 2010</docdate>
 
 <contactlist>
@@ -5005,6 +5005,13 @@ Additionally, there are the following minor improvements and bugfixes:
         without special attention they could not be written by 
         general-purpose table output handlers.</li>
     <li>Crossmatch scalability, performance, and tuneablity enhancements.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next Version</dt>
+<dd><p>
+    <ul>
+    <li>Fixed bug in TST table output.</li>
     </ul>
     </p></dd>
 
