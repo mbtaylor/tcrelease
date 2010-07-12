@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.23 2010/03/25 16:14:19 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.24 2010/07/12 09:49:29 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -242,7 +242,9 @@ at compile time, but that's not really recommended.
 </p>
 
 <p>The proper way to build the application from scratch is to
-check out the starjava build system from the subversion repository.
+check out the starjava build system from the subversion repository
+(there's also a <webref url="http://starjava.jach.hawaii.edu/viewvc/trunk/"
+                        >web interface</webref>).
 No password is required for read access.
 Do something like:
 <verbatim>
@@ -358,7 +360,7 @@ of &sun253;.
 lifetime, all ultimately funded by UK or European astronomy research 
 organisations.  In chronological order:
 <ul>
-<li>2003/01 - 2005/06: Starlink (funded by PPARC)</li>
+<li>2003/01 - 2005/06: Starlink (funded by PPARC (or CCLRC?))</li>
 <li>2005/07 - 2006/06: PPARC grant PP/D002486/1</li>
 <li>2006/07 - 2007/12: VOTech (funded by EU FP6)</li>
 <li>2008/01 - 2009/06: AstroGrid (funded by PPARC/STFC)</li>
@@ -831,6 +833,53 @@ magic value "<code>$0</code>" for the <label>Matched Value Column</label>
 for each input table.  <code>$0</code> evaluates to the row index in 
 each case, so that all the row 1's will be joined together, as will all
 the row 2's etc.
+</p></a>
+</question>
+
+<question>
+<q>The crossmatching is giving the wrong results!</q>
+<a><p>The crossmatching code in TOPCAT/STILTS is quite well tested,
+and no bugs have been reported for several years.  However, I take the
+correctness seriously, and if you think you've found an anomaly, 
+please report it.
+</p>
+
+<p>One thing which can be confusing is matching objects in crowded regions,
+since in crowded regions (where the typical distance between positions is
+similar to or less than the match radius) the results depend strongly on the
+details of the matching criteria.
+</p>
+
+<p>TOPCAT's matching is symmetric between tables.
+If you select "Best Match Only" for the Match Selection toggle
+(or equivalently "<code>find=best</code>" in STILTS <code>tmatch*</code> 
+tasks), then each row from either table will only appear a maximum
+of once in the output table.  That means if object A in table 1 is a 
+match for object B in table 2, it cannot be a match for any other objects
+in table 2.  This may lead to fewer matches than you were expecting.
+If you want to know all the matches for each object in the other table,
+select "All Matches" in the Match Selection toggle 
+(or "<code>find=all</code>").
+</p>
+
+<p>A common requirement is to find, for each object in table 1, the
+closest match in table 2.  TOPCAT does not currently provide a simple
+way to perform this asymmetric type of match (it may do in the future -
+if you're keen, let me know).  It can be done in STILTS by doing a
+<code>find=all</code> match, then sorting the result by table-1 identifier
+and by match score (closeness), and then picking only the first 
+output row in each table-1-ID group.  Such a command would look something
+like this:
+<verbatim>
+   stilts tmatch2 in1=table1.fits in2=table2.fits out=join12.fits \
+                  matcher=sky values1='ra dec' values2='ra dec' params=10 \
+                  join=1and2 find=all \
+                  ocmd='sort "id_1 separation"' \
+                  ocmd='uniq id_1'
+</verbatim>
+See the <docxref doc="sun256" loc="filterSteps">documentation</docxref>
+for discussion of the <code>ocmd</code> post-processing filters used
+in this example.
 </p></a>
 </question>
 
