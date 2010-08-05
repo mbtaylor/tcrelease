@@ -1,8 +1,8 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = "2.9-2x"
-PKG_DATE = "24 March 2010"
+PKG_VERS = "2.9-3x"
+PKG_DATE = "6 August 2010"
 
 STARJAVA = /mbt/starjava
 STARJAVA_SRC = $(STARJAVA)/source
@@ -178,7 +178,7 @@ javadocs: stil.jar stil_src
                 -quiet \
                 -windowtitle STIL \
                 -doctitle "STIL<br>Starlink Tables Infrastructure Library" \
-                -link http://java.sun.com/j2se/1.4.2/docs/api \
+                -link http://java.sun.com/j2se/1.5.0/docs/api \
                 -source 1.4 \
                 -overview stil_overview.html \
                 -footer "Copyright &#169; 2004 CLRC: \

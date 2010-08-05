@@ -1,8 +1,8 @@
 <?xml version='1.0'?>
 <!DOCTYPE sun SYSTEM "docs.dtd" [
-  <!ENTITY coredocs       "http://java.sun.com/j2se/1.4.2/docs/api/">
+  <!ENTITY coredocs       "http://java.sun.com/j2se/1.5.0/docs/api/">
   <!ENTITY starjavadocs   "http://andromeda.star.bris.ac.uk/starjavadocs/">
-  <!ENTITY j2se           "http://java.sun.com/j2se/1.4.2/docs/guide/">
+  <!ENTITY j2se           "http://java.sun.com/j2se/1.5.0/docs/guide/">
 ]>
 
 <sun>
@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.110 2010/03/31 16:45:27 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.111 2010/08/05 16:51:24 mbt Exp $</px></version></history>
 <docdate>24 March 2010</docdate>
 
 <contactlist>
@@ -2077,7 +2077,7 @@ and
 as well.
 For some Swing components 
 (see the
-<webref url="&j2se;swing/1.4/dnd.html"
+<webref url="&j2se;swing/1.5/dnd.html"
         >Swing Data Transfer documentation</webref> for a list), 
 this is all that is required.
 For others, you will need to arrange to recognise the drag gesture
@@ -3972,8 +3972,8 @@ are now packaged as part of STILTS instead.
 <p>STIL is released under the terms of the 
 <webref url="http://www.gnu.org/copyleft/lgpl.html" plaintextref="yes"
         >GNU Lesser General Public License</webref>.
-It has been developed and tested under Sun's Java J2SE1.4.1, 
-but is believed to run under other 1.4 or 1.5/5.0 versions of the J2SE.
+It has been developed and tested under Sun's Java J2SE1.5.0 
+but is believed to run under other 1.5/5.0 or later versions of the J2SE.
 </p>
 
 <p>An attempt is made to keep backwardly-incompatible changes to 
@@ -5004,14 +5004,44 @@ Additionally, there are the following minor improvements and bugfixes:
         Previously they were left as Date-type objects, which meant that
         without special attention they could not be written by 
         general-purpose table output handlers.</li>
-    <li>Crossmatch scalability, performance, and tuneablity enhancements.</li>
+    <li>Crossmatch scalability, performance, and tuneability enhancements.</li>
     </ul>
     </p></dd>
 
-<dt>Next Version</dt>
+<dt>Version 2.9-3x</dt>
 <dd><p>
     <ul>
     <li>Fixed bug in TST table output.</li>
+    <li>Better behaviour (warn + failover) when attempting to read large
+        files on 32-bit OS or JVM.</li>
+    <li>Fixed bug in CSV file parsing that could ignore header row in
+        absence of non-numeric columns.</li>
+    <li>New interface
+        <javadoc class="uk.ac.starlink.table.MultiStarTableWriter"/>,
+        which extends <javadoc class="uk.ac.starlink.table.StarTableWriter"/>,
+        for output handlers which can write multiple tables to the same 
+        container.
+        Corresponding methods added to <code>StarTableOutput</code>.</li>
+    <li>Save dialogue-related classes in package
+        <javadoc class="uk.ac.starlink.table.gui."/> have been adjusted to
+        save multiple tables.
+        This has backwardly-incompatible effects on the APIs of 
+        <code>SaveWorker</code>, <code>TableSaveChooser</code>
+        and <code>TableSaveDialogue</code> and its implementations.</li>
+    <li>LoadWorker:
+        method <code>attemptLoad</code> returning <code>StarTable</code>
+        has been replaced by
+        method <code>attemptLoads</code> returning <code>StarTable[]</code>.
+        </li>
+    <li>New attribute Utype for ValueInfos.
+        ValueInfo has new method <code>getUtype</code>,
+        DefaultValueInfo has new method <code>setUtype</code>,
+        and <code>Tables.get</code>/<code>setUtype</code> is deprecated.</li>
+    <li>Fixed minor bug in CSV file parsing which ignored first row in
+        no-header CSV file when calculating column Element Size values.</li>
+    <li>VOTable PARAM output now works out nullability and unspecified
+        array and element size values from the data rather than leaving
+        them as unspecified.</li>
     </ul>
     </p></dd>
 
