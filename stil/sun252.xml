@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.111 2010/08/05 16:51:24 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.112 2010/08/05 17:09:44 mbt Exp $</px></version></history>
 <docdate>24 March 2010</docdate>
 
 <contactlist>
@@ -26,7 +26,6 @@
 <contact>Author email:
          <webref url="mailto:m.b.taylor@bristol.ac.uk"
                  >m.b.taylor@bristol.ac.uk</webref></contact>
-<contact>Starlink: <webref url="http://www.starlink.ac.uk/"/></contact>
 </contactlist>
 
 </docinfo>
