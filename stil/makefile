@@ -35,7 +35,7 @@ $(TEST_JAR): $(TEST_JSRC) stil.jar
 	rm -rf tmp
 	mkdir tmp
 	javac -sourcepath . \
-              -source 1.4 \
+              -source 1.5 \
               -d tmp \
               -classpath $(EXT_CLASSPATH):stil.jar \
               $(TEST_JSRC)
@@ -179,7 +179,7 @@ javadocs: stil.jar stil_src
                 -windowtitle STIL \
                 -doctitle "STIL<br>Starlink Tables Infrastructure Library" \
                 -link http://java.sun.com/j2se/1.5.0/docs/api \
-                -source 1.4 \
+                -source 1.5 \
                 -overview stil_overview.html \
                 -footer "Copyright &#169; 2004 CLRC: \
                          Central Laboratory of the Research Councils. \
