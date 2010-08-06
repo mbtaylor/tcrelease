@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.24 2010/07/12 09:49:29 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.25 2010/08/06 16:04:17 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -836,7 +836,7 @@ the row 2's etc.
 </p></a>
 </question>
 
-<question>
+<question id="xmatchIssues">
 <q>The crossmatching is giving the wrong results!</q>
 <a><p>The crossmatching code in TOPCAT/STILTS is quite well tested,
 and no bugs have been reported for several years.  However, I take the
