@@ -13,12 +13,16 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.26 2010/08/06 16:24:54 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.27 2010/08/06 17:18:53 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
 <contact>TOPCAT manual:
          <webref url="sun253/index.html">SUN/253</webref></contact>
+<contact>TOPCAT mailing lists:
+         <webref url="http://www.star.bris.ac.uk/~mbt/topcat-lists.html"
+                 >topcat-user@bristol.ac.uk,
+                  topcat-announce@bristol.ac.uk</webref></contact>
 <contact>Author email:
          <webref url="mailto:m.b.taylor@bristol.ac.uk"
                  >m.b.taylor@bristol.ac.uk</webref></contact>
@@ -409,8 +413,8 @@ Feel free to <ref id="sourceCode">take a look</ref> to see whether you agree.
 
 <question>
 <q>What do I need to run TOPCAT?</q>
-<a><p>You need a J2SE1.4 (Java 2 Standard Edition) runtime environment 
-version 1.4 or above
+<a><p>You need a J2SE (Java 2 Standard Edition) runtime environment 
+version 1.5 or above
 (see <ref id="jreVersion"/>) and one of the TOPCAT jar files
 (<webref url="topcat-lite.jar">topcat-lite.jar</webref> or
  <webref url="topcat-full.jar">topcat-full.jar</webref>).
@@ -422,28 +426,25 @@ Mac OSX and MS Windows.
 
 <question id="jreVersion">
 <q>What version of Java do I need?</q>
-<a><p>The short answer is that any version of Java 1.4 or greater should
+<a><p>The short answer is that any version of the Java 2 Standard Edition
+(J2SE) of 1.5 (a.k.a. 5.0) or greater should
 be OK - run "java -version" or possibly "java --version"
-to find out what you have.  
-On Mac OS X the supplied version of Java 1.4 or 1.5 
-(and 1.6 when it becomes available) should work fine.
+to find out what you have.
+On Mac OS X the supplied version of Java 1.5 or 1.6
+should work fine.
 On other platforms, Sun's JRE is recommended.
 If you do not already have this, you can obtain it from
 <webref url="http://java.sun.com/javase/downloads/index.jsp"
         >Sun's Java SE page</webref> "Java Runtime Environment"
 is what you want.
+If you need to run using Java 1.4, you can use a TOPCAT version older
+than version 3.6.
 </p>
 
-<p>OpenJDK versions of Java appear to work reasonably well, but not 
+<p>OpenJDK versions of Java appear to work tolerably well, but not 
 perfectly, for most things at time of writing (Feb 2010);
 one issue is that the placement of components on windows looks ugly.
 You are encouraged to install and use Sun's Java instead.
-</p>
-
-<p>Some problems are known with earlier versions of IBM's JRE - if you have one
-for which "java -version" says 
-"IBM JRE Classic VM (build 1.4.2, J2RE 1.4.2 IBM build cxia32142-20050609"
-then upgrade to a more recent one.
 </p>
 
 <p><strong>Note:</strong> Do <em>not</em> use GNU's <code>gcj</code>.  
@@ -749,14 +750,28 @@ since it can <em>stream</em> data in some circumstances.
 
 <question>
 <q>Can I save a Row Subset?</q>
-<a><p>Not directly.  What you can do is to create a new boolean column
-representing that subset, and save the table with that column.
-Create the new column from the 
+<a><p>Since version 3.6 (August 2010), the <label>Session</label> save option
+in the <docxref doc="sun253" loc="SaveQueryWindow">Save Window</docxref>
+can be used to save your entire session (for some or all of the loaded
+tables).  Unlike the <label>Current Table</label> save option,
+this saves things like lists of subsets, hidden columns, etc, 
+in addition to the usual table data and metadata.
+It can be used to save a single table or several in the same file.
+To reload the session data, simply reload the saved file into TOPCAT
+like a normal table.
+Note however that this saves information about which rows are in which
+subsets as flags, rather than the rule for subset inclusion
+(such as an algebraic expression).
+</p>
+<p>In previous versions, the only way you could do this was to create
+a new boolean column representing the subset(s) to save, 
+and save the table with that column.
+You could create the new column from the 
 <docxref doc="sun253" loc="SubsetWindow">Subset Window</docxref>
 using the <label>Subsets|To Column</label> menu item or 
-equivalent toolbar button.  This will contain true/false according
+equivalent toolbar button; this column then contained true/false according
 to whether each row is/is not in the subset in question.
-When you reload the table into TOPCAT, new subsets will be created
+When the table was reloaded into TOPCAT, new subsets will be created
 for any such boolean columns.
 </p></a>
 </question>
@@ -939,7 +954,14 @@ that TOPCAT can do.
 
 <question>
 <q>Can I save/restore the state of a TOPCAT session?</q>
-<a><p>No, sorry.  The only state you can save is that contained in tables.
+<a><p>Since version 3.6 (August 2010), yes you can.
+Use the <label>Session</label> option in the 
+<docxref doc="sun253" loc="SaveQueryWindow">Save Window</docxref>
+to save, and load the table that outputs in the normal way to restore.
+</p>
+<p>Note however that this saves (most of) per-table state, and not
+everything, so for instance currently displayed plots will be lost.
+This may be improved in a future release.
 </p></a>
 </question>
 
