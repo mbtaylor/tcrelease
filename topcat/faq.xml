@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.25 2010/08/06 16:04:17 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.26 2010/08/06 16:24:54 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -384,10 +384,10 @@ in Cambridge).
 <a><p>Funding for astronomical software in the UK has been shaky since
 the demise of Starlink in 2005.  TOPCAT has managed so far to hop from
 one funding source to another without falling between the cracks.
-At time of writing (November 2009) it has just been awarded another
-10 months of funding by STFC (the UK's main funding body for astronomical
-research), until the end of September 2010.
-It's anybody's guess whether it will extend further.
+At time of writing (August 2010) it is funded on a 10-month grant from
+STFC (the UK's main funding body for astronomical research), which runs
+until the end of September 2010.
+It is unclear whether this will be extended.
 Under the circumstances, I am, reluctantly, considering a move out of 
 astronomy to some more reliable form of employment.
 </p>
