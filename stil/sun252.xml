@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.112 2010/08/05 17:09:44 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.113 2010/08/19 14:01:48 mbt Exp $</px></version></history>
 <docdate>24 March 2010</docdate>
 
 <contactlist>
@@ -5041,6 +5041,9 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>VOTable PARAM output now works out nullability and unspecified
         array and element size values from the data rather than leaving
         them as unspecified.</li>
+    <li>The <code>wantRandom</code> parameter of 
+        <code>TableBuilder.makeStarTable</code> has been deprecated in
+        the documentation.</li>
     </ul>
     </p></dd>
 
