@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.113 2010/08/19 14:01:48 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.114 2010/08/23 15:59:00 mbt Exp $</px></version></history>
 <docdate>24 March 2010</docdate>
 
 <contactlist>
@@ -5044,6 +5044,9 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>The <code>wantRandom</code> parameter of 
         <code>TableBuilder.makeStarTable</code> has been deprecated in
         the documentation.</li>
+    <li>ByteStore <code>toByteBuffer</code> method is now
+        <code>toByteBuffers</code>, and returns an array.
+        This means a ByteStore can now store amounts in excess of 2Gb.</li>
     </ul>
     </p></dd>
 
