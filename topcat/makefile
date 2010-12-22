@@ -16,7 +16,7 @@ LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
             topcat-full.dmg 
             
 BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
-              topcat_src.zip sun253.zip topcat
+              topcat_src.zip sun253.zip topcat-status topcat
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.gif
 COPIED_LIBS = topcat-full.jar topcat-lite.jar
 COPIED_ARCHIVES = starjava.tar.gz
@@ -102,6 +102,12 @@ screenshots.html: screenshots.xhtml xhtml.xslt $(COPIED_DOCS)
 screenshots_v3.html: screenshots_v3.xhtml xhtml.xslt $(COPIED_DOCS)
 	xmllint -noout screenshots_v3.xhtml
 	$(XSLTPROC) xhtml.xslt screenshots_v3.xhtml >$@
+
+topcat-status: version-string
+	rm -f $@
+	echo >>$@ "# This file is in java.util.Properties format." 
+	echo >>$@ "topcat.latest.version: `cat version-string`"
+	echo >>$@ "topcat.latest.date: `date +%Y-%m-%d`"
 
 topcat_src:
 	rm -rf topcat_src
