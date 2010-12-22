@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.114 2010/08/23 15:59:00 mbt Exp $</px></version></history>
-<docdate>24 March 2010</docdate>
+<history><version><px>$Id: sun252.xml,v 1.115 2010/12/22 16:35:15 mbt Exp $</px></version></history>
+<docdate>23 December 2010</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -4897,157 +4897,205 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Version 2.9x (6 November 2009)</dt>
-<dd><p>This version contains some backward incompatibilities since the
-    previous release.  There may be more in the next release.
-    It is not being made public (put on the web site) in the usual way,
-    because the changing nature of the API means it would be better to
-    wait until all the changes are done.  But it does have a defined
-    release number so that it can form part of a TOPCAT release.
+<dt>Versions 2.9*x</dt>
+<dd><p>STIL versions 2.9x, 2.9-1x, 2.9-2x, 2.9-3x did not get a public
+    release, since the backwardly-incompatible changes they contained
+    were not stable, but were present in some versions of TOPCAT and STILTS.
+    Details of what changed in which of these versions
+    are only available by examining relevant versions of the
+    XML sources for SUN/252 (sun252.xml) in the version control system.
+    All the changes are amalgamaged into version 3.0.
+    </p></dd>
+
+<dt>Version 3.0 (23 December 2010)</dt>
+<dd><p>This major release contains some new capabilities and 
+    some backward incompatibilities with respect to
+    the previous public release, version 2.8.
+    The major changes are in the following areas:
     <ul>
-    <li>Changes to StarTableFactory:
+    <li>Multiple table read (new capability)</li>
+    <li>Multiple table write (new capability)</li>
+    <li>GUI load/save dialogues (major overhaul)</li>
+    <li>New Adaptive storage policy as default</li>
+    </ul>
+    Anyone implementing a table read handler, write handler, 
+    load dialogue or save dialogue
+    will need to make some adjustments since the relevant 
+    interfaces have changed.
+    Anyone using the GUI load dialogue classes in package
+    <javadoc class="uk.ac.starlink.table.gui."/>
+    (as far as I know, nobody apart from me is)
+    will require significant rewriting.
+    Other users of the library will probably find no or only minor issues
+    if compiling against the new version.
+    In most cases significant changes will be marked by compilation errors
+    rather than silent changes in behaviour.
+    The exception is use of the new Adaptive storage policy which is now
+    the default; this change is expected to be beneficial rather than
+    problematic in most cases.
+    </p>
+    <p>If you experience any difficulties in upgrading from a previous version
+    to this one, please contact the author, who will be happy to advise or
+    assist.
+    </p>
+    <p>The changes in more detail are as follows:
+    <dl>
+    <dt>Multiple table read:</dt>
+    <dd><p>
         <ul>
-        <li>Methods <code>makeStarTable(URL)</code> and
-                    <code>makeStarTable(URL,String)</code>
-            deprecated.  
-            They are very thin utility wrappers around existing methods
-            which may be replaced easily in calling code using the
-            <javadoc class="uk.ac.starlink.util.URLDataSource"/> class.
-            These methods may be removed in a future release.
+        <li>New <javadoc class="uk.ac.starlink.table.MultiTableBuilder"/>
+            interface which
+            <javadoc class="uk.ac.starlink.table.TableBuilder"/>s
+            may implement if they know how to load multiple tables from the
+            same source.  The FITS and VOTable handlers now implement this.
             </li>
-        <li>Two new <code>makeStarTables</code> methods added.
-            These return a <code>StarTable[]</code> array rather than the
-            single <code>StarTable</code> returned by the various
-            <code>makeStarTable</code> methods.
+        <li>Three new <code>makeStarTables</code> methods added to
+            StarTableFactory.
+            These return a <javadoc class="uk.ac.starlink.table.TableSequence"/>            which make contain multiple tables.
             Multiple tables are only a possibility if the relevant handler
             implements the new
             <javadoc class="uk.ac.starlink.table.MultiTableBuilder"/>
             interface (of the supplied handlers, FITS and VOTable).
             </li>
-        <li>Implementation changes in disk StoragePolicy to reduce memory 
-            footprint.</li>
+        <li>StarTableFactory methods <code>makeStarTable(URL)</code> and
+                                     <code>makeStarTable(URL,String)</code>
+            are deprecated.
+            They are very thin utility wrappers around existing methods
+            which may be replaced easily in calling code using the
+            <javadoc class="uk.ac.starlink.util.URLDataSource"/> class.
+            These methods may be removed in a future release.
+            </li>
         </ul>
-        </li>
-    <li>New <javadoc class="uk.ac.starlink.table.MultiTableBuilder"/>
-        interface which <javadoc class="uk.ac.starlink.table.TableBuilder"/>s
-        may implement if they know how to load multiple tables from the
-        same source.  The FITS and VOTable handlers now implement this.
-        </li>
-    <li>New StoragePolicy <javadoc class="uk.ac.starlink.table.StoragePolicy"
-                                   member="ADAPTIVE"/>.
-        This is the default.</li>
-    <li>Added method <javadoc class="uk.ac.starlink.table.ByteStore"
-                              member="toByteBuffer()"/>
-        to <code>ByteStore</code> class.
-        </li>
-    <li>Some efficiency improvements in StoragePolicy implementations?
-        </li>
-    <li>Add getIcon method to 
-        <javadoc class="uk.ac.starlink.table.gui.TableLoadDialog"/> class.
-        </li>
-    <li>Successful load methods in 
-        <javadoc class="uk.ac.starlink.table.gui.TableConsumer"/>,
-        <javadoc class="uk.ac.starlink.table.gui.BasicTableConsumer"/> and
-        <javadoc class="uk.ac.starlink.table.gui.PasteLoader"/>
-        signature changes: now return <code>boolean</code> 
-        not <code>void</code>.
-        </li>
-    <li>New table output handler
-        <javadoc class="uk.ac.starlink.fits.HduFitsTableWriter"/>
-        which can be used to write multi-extension FITS files.
-        </li>
-    <li>Fixed an obscure bug which could under rare circumstances cause
-        truncation of strings with leading/trailing whitespace read
-        from text-format files.
-        </li>
-    </ul>
-    </p></dd>
-
-<dt>Version 2.9-1x (21 December 2009)</dt>
-<dd><p>
-    <ul>
-    <li>Updated VOTable 1.2 schema to final version
-        (elementFormDefault="qualified").
-        </li>
-    <li><code>VOTableBuilder.makeStarTable</code> now works in a streaming
-        fashion.  This should be much faster in the case of a VOTable document
-        containing many TABLE elements.  There is a possibility that 
-        behaviour will change slightly (some post-positioned INFO/PARAM
-        elements may not get picked up, tables may be correctly loaded from
-        invalid XML documents) - I don't believe these are likely
-        to cause trouble, but please alert me if you disagree.
-        </li>
-    <li>Significant performance improvements to the (default) 
-        Adaptive storage policy implementation.
-        </li>
-    </ul>
-    </p></dd>
-
-<dt>Version 2.9-2x (24 March 2010)</dt>
-<dd><p>
-    <ul>
-    <li>Memory management adjusted further - default (Adaptive) storage policy
-        now uses direct allocation (=<code>malloc()</code>)
-        to avoid running out of java heap space.</li>
-    <li>Further performance improvement for VOTable documents with
-        very many TABLEs.</li>
-    <li>Library now distributed as zip of jars (<code>stil_jars.zip</code>)
-        as an alternative to monolithic jar file (<code>stil.jar</code>.
-        This may be more appropriate for those using the library in a 
-        framework that contains other third party class libraries.</li>
-    <li>Added configurable JDBC type conversion framework for reading results
-        from SQL queries.  By default JDBC results with Date-type contents
-        will now be turned into String values, but this can be configured
-        by supplying a custom 
-        <javadoc class="uk.ac.starlink.table.jdbc.TypeMapper"/>.
-        Previously they were left as Date-type objects, which meant that
-        without special attention they could not be written by 
-        general-purpose table output handlers.</li>
-    <li>Crossmatch scalability, performance, and tuneability enhancements.</li>
-    </ul>
-    </p></dd>
-
-<dt>Version 2.9-3x</dt>
-<dd><p>
-    <ul>
-    <li>Fixed bug in TST table output.</li>
-    <li>Better behaviour (warn + failover) when attempting to read large
-        files on 32-bit OS or JVM.</li>
-    <li>Fixed bug in CSV file parsing that could ignore header row in
-        absence of non-numeric columns.</li>
-    <li>New interface
-        <javadoc class="uk.ac.starlink.table.MultiStarTableWriter"/>,
-        which extends <javadoc class="uk.ac.starlink.table.StarTableWriter"/>,
-        for output handlers which can write multiple tables to the same 
-        container.
-        Corresponding methods added to <code>StarTableOutput</code>.</li>
-    <li>Save dialogue-related classes in package
-        <javadoc class="uk.ac.starlink.table.gui."/> have been adjusted to
-        save multiple tables.
-        This has backwardly-incompatible effects on the APIs of 
+        </p></dd>
+    <dt>Multiple table write:</dt>
+    <dd><p>
+        <ul>
+        <li>New interface
+            <javadoc class="uk.ac.starlink.table.MultiStarTableWriter"/>,
+            which extends
+            <javadoc class="uk.ac.starlink.table.StarTableWriter"/>,
+            for output handlers which can write multiple tables to the same
+            container.
+            Corresponding methods added to <code>StarTableOutput</code>.
+            </li>
+        <li>MultiStarTableWriter is implemented for most variants of the 
+            FITS and VOTable output handlers, to generate multi-extension
+            FITS and multi-TABLE VOTable outputs respectively.
+            Implementations for some other output handlers generating
+            output that may not be machine-readable as a multi-table file
+            are provided as well.
+            </li>
+        </ul>
+        </p></dd>
+    <dt>GUI load/save dialogues:</dt>
+    <dd><p>There have been substantial changes to the GUI load framework,
+        mainly to support multiple table load and non-modal load dialogues.
+        The main interface is still called 
+        <javadoc class="uk.ac.starlink.table.gui.TableLoadDialog"/>,
+        but its definition has changed considerably.
+        See the javadocs for details.
+        </p>
+        <p>The save dialogue framework has also undergone some
+        incompatible changes to support writing of multiple files,
+        though these are less dramatic.  There are backwardly incompatible
+        effects on the APIs of
         <code>SaveWorker</code>, <code>TableSaveChooser</code>
-        and <code>TableSaveDialogue</code> and its implementations.</li>
-    <li>LoadWorker:
-        method <code>attemptLoad</code> returning <code>StarTable</code>
-        has been replaced by
-        method <code>attemptLoads</code> returning <code>StarTable[]</code>.
-        </li>
-    <li>New attribute Utype for ValueInfos.
-        ValueInfo has new method <code>getUtype</code>,
-        DefaultValueInfo has new method <code>setUtype</code>,
-        and <code>Tables.get</code>/<code>setUtype</code> is deprecated.</li>
-    <li>Fixed minor bug in CSV file parsing which ignored first row in
-        no-header CSV file when calculating column Element Size values.</li>
-    <li>VOTable PARAM output now works out nullability and unspecified
-        array and element size values from the data rather than leaving
-        them as unspecified.</li>
-    <li>The <code>wantRandom</code> parameter of 
-        <code>TableBuilder.makeStarTable</code> has been deprecated in
-        the documentation.</li>
-    <li>ByteStore <code>toByteBuffer</code> method is now
-        <code>toByteBuffers</code>, and returns an array.
-        This means a ByteStore can now store amounts in excess of 2Gb.</li>
-    </ul>
+        and <code>TableSaveDialogue</code> and its implementations.
+        </p></dd>
+    <dt>Storage policies:</dt>
+    <dd><p>
+        <ul>
+        <li>New StoragePolicy
+            <javadoc class="uk.ac.starlink.table.StoragePolicy"
+                     member="ADAPTIVE"/>,
+            which effectively uses memory for relatively small tables
+            and scratch disk files for relatively large ones.
+            The intention is that for most purposes this can be used
+            without the user or the programmer having to guess whether
+            small or large tables are likely to be present.
+            The implementation makes use in some circumstances of
+            direct byte buffer allocation (=<code>malloc()</code>),
+            which means that the size of the controlling java process can
+            grow beyond the size of the maximum specified java heap.
+            The Adaptive storage policy is the new default.
+            </li>
+        <li>Added method <javadoc class="uk.ac.starlink.table.ByteStore"
+                                  member="toByteBuffers()"/>
+            to <code>ByteStore</code> class.
+            </li>
+        <li>Implementation changes in Disk storage policy to reduce memory
+            footprint.
+            </li>
+        </ul>
+        </p></dd>
+    <dt>Other:</dt>
+    <dd><p>
+        <ul>
+        <li>Library now distributed as zip of jars (<code>stil_jars.zip</code>)
+            as an alternative to monolithic jar file (<code>stil.jar</code>.
+            This may be more appropriate for those using the library in a
+            framework that contains other third party class libraries.
+            </li>
+        <li><code>VOTableBuilder.makeStarTable</code> now works in a streaming
+            fashion.
+            This should be much faster in the case of a VOTable document
+            containing many TABLE elements.  There is a possibility that
+            behaviour will change slightly (some post-positioned INFO/PARAM
+            elements may not get picked up, tables may be successfully 
+            loaded from invalid XML documents) - I don't believe these
+            are likely to cause trouble, but please alert me if you disagree.
+            </li>
+        <li>Further performance improvement for VOTable documents with
+            very many TABLEs.
+            </li>
+        <li>Updated VOTable 1.2 schema to final version
+            (elementFormDefault="qualified").
+            </li>
+        <li>Fixed an obscure bug which could under rare circumstances cause
+            truncation of strings with leading/trailing whitespace read
+            from text-format files.
+            </li>
+        <li>Added configurable JDBC type conversion framework for reading
+            results from SQL queries.
+            By default JDBC results with Date-type contents will now be
+            turned into String values, but this can be configured
+            by supplying a custom
+            <javadoc class="uk.ac.starlink.table.jdbc.TypeMapper"/>.
+            Previously they were left as Date-type objects, which meant that
+            without special attention they could not be written by
+            general-purpose table output handlers.
+            </li>
+        <li>Crossmatch scalability, performance, and tuneability enhancements.
+            </li>
+        <li>Fixed bug in TST table output.
+            </li>
+        <li>Better behaviour (warn + failover) when attempting to read large
+            files on 32-bit OS or JVM.
+            </li>
+        <li>Fixed bug in CSV file parsing that could ignore header row in
+            absence of non-numeric columns.
+            </li>
+        <li>New attribute Utype for ValueInfos.
+            ValueInfo has new method <code>getUtype</code>,
+            DefaultValueInfo has new method <code>setUtype</code>,
+            and <code>Tables.get</code>/<code>setUtype</code> is deprecated.
+            </li>
+        <li>Fixed minor bug in CSV file parsing which ignored first row in
+            no-header CSV file when calculating column Element Size values.
+            </li>
+        <li>VOTable PARAM output now works out nullability and unspecified
+            array and element size values from the data rather than leaving
+            them as unspecified.
+            </li>
+        <li>The <code>wantRandom</code> parameter of
+            <code>TableBuilder.makeStarTable</code> has been deprecated in
+            the documentation.
+            </li>
+        <li>FITS files now store table names in EXTNAME (and possibly EXTVAR)
+            header cards.</li>
+        </ul>
+        </p></dd>
+    </dl>
     </p></dd>
 
 </dl>
