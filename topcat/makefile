@@ -31,11 +31,6 @@ WWW_FILES = \
    $(COPIED_ARCHIVES) \
    $(BUILT_ARCHIVES)
 
-topcat: topcat-lite.jar
-	jar xf topcat-lite.jar topcat
-	chmod 755 topcat
-	touch topcat
-
 build: $(WWW_FILES)
 
 install: build
@@ -102,6 +97,11 @@ screenshots.html: screenshots.xhtml xhtml.xslt $(COPIED_DOCS)
 screenshots_v3.html: screenshots_v3.xhtml xhtml.xslt $(COPIED_DOCS)
 	xmllint -noout screenshots_v3.xhtml
 	$(XSLTPROC) xhtml.xslt screenshots_v3.xhtml >$@
+
+topcat: topcat-lite.jar
+	jar xf topcat-lite.jar topcat
+	chmod 755 topcat
+	touch topcat
 
 topcat-status: version-string
 	rm -f $@
