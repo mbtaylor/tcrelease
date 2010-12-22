@@ -33,7 +33,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 3.6 released</strong> 6 August 2010</u>
+      <u><strong>Version 3.7 released</strong> 23 December 2010</u>
       <br/>
     </div>
   </font>
@@ -41,31 +41,23 @@
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em> Session save/load</strong></dt>
-    <dd>The <a href="sun253/SaveQueryWindow.html">Save Window</a>
-        now provides <label>Multiple Table</label> and <label>Session</label>
-        save options as well as the old <label>Current Table</label>
-        behaviour.
-        This means you can save multiple tables to one container file,
-        either in their <em>apparent</em> state, or with TOPCAT session
-        information like defined row subsets, hidden columns etc.
-        </dd>
-    <dt><strong><em>New:</em> System Browser</strong></dt>
-    <dd>The <a href="sun253/LoadQueryWindow.html">Load</a>
-        and <a href="sun253/SaveQueryWindow.html">Save</a>
-        windows now feature a
-        <a href="sun253/SystemTableSaveDialog.html">System Browser</a> button,
-        giving Mac and Windows users the option to use their OS-specific
-        file browsers for load/save.
-        </dd>
-    <dt><strong><em>New:</em> Rename/Delete Row Subsets</strong></dt>
-    <dd>At long last, the <a href="sun253/SubsetWindow.html">Subset Window</a>
-        allows subsets to be renamed or deleted.
-        </dd>
-    <dt><strong><em>New:</em> JSAMP Upgrade</strong></dt>
-    <dd>The SAMP hub now places itself as an icon in the "System Tray"
-        where possible.
-        </dd>
+    <dt><strong><em>New:</em> Load Dialogue Overhaul</strong></dt>
+    <dd>The <a href="sun253/LoadWindow.html">Load Window</a> has changed,
+        so that load dialogues no longer block other GUI activity,
+        progress (row count) is reported for each load in progress,
+        you can load multiple tables at once, and
+        load cancelling works better.</dd>
+    <dt><strong><em>New:</em> Registry Query Improvements</strong></dt>
+    <dd>When using the
+        <a href="sun253/RegistryPanel.html">Registry Panel</a> to
+        search the VO Registry for cone, image or spectral services,
+        you have more options for configuring what you mean,
+        and the default configuration is more likely to give the
+        results you want.</dd>
+    <dt><strong><em>New:</em> Searchable Help</strong></dt>
+    <dd>The online <a href="sun253/HelpWindow.html">Help Window</a>
+        now has a text search option so you can
+        locate help on particular topics.</dd>
     </dl>
   </div>
 </font>
@@ -86,7 +78,7 @@
     <li><a href="#osx">MacOS X</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 3.6 released 6 August 2010</i></li>
+    &#8212; <i>Version 3.7 released 23 December 2010</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -190,7 +182,7 @@ The hyperlinks are to the relevant parts of the user document.
     when a row or plotted point is selected.</li>
 <li><a href="sun253/interop.html">Communicate</a> with other applications
     using SAMP or PLASTIC</li>
-<li><a href="sun253/LoadQueryWindow.html">Acquire</a> tables from a
+<li><a href="sun253/LoadWindow.html">Acquire</a> tables from a
     <a href="sun253/FilestoreTableLoadDialog.html"
        >file</a> (local disk, MySpace, SRB), URL,
     <a href="sun253/SQLReadDialog.html">SQL query</a>,
@@ -246,7 +238,7 @@ and supported <a href="sun253/outFormats.html">output formats</a> include:
 <p>Full tutorial and reference documentation for TOPCAT is provided by
 <strong>SUN/253</strong>, the user document.
 This is available within the program at runtime via the 
-context-sensitive help system, or in the following forms within 
+context-sensitive and searchable help system, or in the following forms within 
 the distribution or on the web:
 <ul>
 <li><a href="sun253/index.html">Multi-page HTML document</a></li>
@@ -335,8 +327,8 @@ you can obtain it for Linux, Solaris and MS Windows from
 unless you will be doing development work).
 J2SE Runtime Enviroments (sometimes called JVM or Java Virtual Machines)
 for other platforms may be available from operating system vendors;
-in particular TOPCAT is known to run (though not currently exhaustively
-tested) on MacOS X (see <a href="http://developer.apple.com/java/">here</a>).
+in particular TOPCAT is known to run
+on MacOS X.
 </p>
 
 <p><strong>Note</strong> Various open-source java implementations
@@ -472,8 +464,8 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 3.6</strong>, 
-released 6 August 2010.
+<p>The most recent public release of TOPCAT is <strong>version 3.7</strong>, 
+released 23 December 2010.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
@@ -530,7 +522,7 @@ section of SUN/253.
 </dl>
 </p>
 
-<p>TOPCAT is currently (2010) under active development, 
+<p>TOPCAT is currently (2011) under active development, 
 and I'm very open to user feedback.  
 Any comments, questions, requests, bugs, job offers etc, 
 please either post to the <a href="#lists">topcat-user</a> list
