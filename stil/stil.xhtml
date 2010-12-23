@@ -49,9 +49,9 @@ This is well suited to astronomical data, though it can be of use
 in other fields as well.
 </p>
 
-<p>STIL comes with a large range of supported input and output formats
+<p>STIL comes with a range of supported input and output formats
 (including <b>VOTable</b>, <b>FITS</b>, <b>SQL</b>, <b>ASCII</b>, <b>CSV</b>)
-and can be extended to cope with still others.
+and can be extended to cope with others.
 </p>
 
 
@@ -65,8 +65,11 @@ and can be extended to cope with still others.
 <li>Pluggable architecture allows addition of new formats</li>
 <li>Any-to-any format conversion is trivial</li>
 <li>Access to large tables is possible (not constrained by memory)</li>
+<li>Multi-table read and write for appropriate formats</li>
 <li>Full javadocs and programmer's tutorial/overview documentation</li>
-<li>GUI components provided including full table drag and drop support</li>
+<li>GUI components provided including table drag and drop support</li>
+<li>Sophisticated crossmatching capabilities
+    <em>(not documented apart from javadocs)</em></li>
 </ul>
 </p>
 
@@ -90,20 +93,6 @@ As well as the general features listed above this has the following features:
 </ul>
 One section of the user guide is dedicated to
 <a href="sun252/votable.html">STIL's VOTable-specific features</a>.
-</p>
-
-<h3><a name="experimental-features"/>Experimental and Future Features</h3>
-
-<p>STIL development is ongoing.  Some features, such as versatile and
-efficient facilities for table joins based on exact or fuzzy coordinate
-matches, are present in the library but not fully documented.
-Others, such as more I/O handlers and better handling for 
-astronomical coordinates are planned but not yet included.
-</p>
-
-<p>If you have requests, or would like to see specific features in STIL 
-sooner rather than later, please get in touch and I may be able to
-oblige.
 </p>
 
 <hr/>
