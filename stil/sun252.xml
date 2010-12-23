@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.116 2010/12/23 10:59:45 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.117 2010/12/23 14:21:59 mbt Exp $</px></version></history>
 <docdate>23 December 2010</docdate>
 
 <contactlist>
@@ -48,6 +48,8 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.util.Arrays;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.JComponent;
 import javax.swing.TransferHandler;
 import javax.xml.parsers.SAXParserFactory;
@@ -73,6 +75,7 @@ import uk.ac.starlink.table.StarTableFactory;
 import uk.ac.starlink.table.StarTableOutput;
 import uk.ac.starlink.table.StarTableWriter;
 import uk.ac.starlink.table.StoragePolicy;
+import uk.ac.starlink.table.TableSequence;
 import uk.ac.starlink.table.TableSink;
 import uk.ac.starlink.table.Tables;
 import uk.ac.starlink.table.URLValueInfo;
@@ -524,9 +527,10 @@ table reading and writing using an SQL database.
 
 <p>STIL can deal with externally-stored tables in a number of different
 formats.  It does this using a set of handlers each of which knows
-about turning an external table into a java 
-<javadoc class="uk.ac.starlink.table.StarTable"/> object 
-or turning a <code>StarTable</code> object into an external table.
+about turning an external data source into one or more java 
+<javadoc class="uk.ac.starlink.table.StarTable"/> objects
+or serializing one or more <code>StarTable</code> objects into 
+an external form.
 Such an "external table" will typically be a file on a local disk,
 but might also be a URL pointing to a file on a remote host, 
 or an SQL query on a remote database, or something else.
@@ -551,6 +555,9 @@ stands, you can do one or both of the following:
 <dd><p>Implement the <javadoc class="uk.ac.starlink.table.TableBuilder"/>
     interface to take a stream of data and return a
     <code>StarTable</code> object.
+    Optionally, you can also implement the
+    <javadoc class="uk.ac.starlink.table.MultiTableBuilder"/> subinterface
+    if the format can contain multiple tables per file.
     Install it in a 
     <javadoc class="uk.ac.starlink.table.StarTableFactory"/>,
     either programmatically using the
@@ -572,6 +579,9 @@ stands, you can do one or both of the following:
 <dd><p>Implement the <javadoc class="uk.ac.starlink.table.StarTableWriter"/>
     interface to take a <code>StarTable</code> and write it to a given
     destination.
+    Optionally, you can also implement the
+    <javadoc class="uk.ac.starlink.table.MultiStarTableWriter"/> subinterface
+    if the format can contain multiple tables per file.
     Install it in a 
     <javadoc class="uk.ac.starlink.table.StarTableOutput"/>
     either programmatically using the
@@ -605,7 +615,7 @@ handlers; refer to the javadocs for the relevant classes.
 <subsect id="genericInput">
 <subhead><title>Generic Table Resource Input</title></subhead>
 
-<p>This section describes the usual way of reading a table from
+<p>This section describes the usual way of reading a table or tables from
 an external resource such as a file, URL, 
 <javadoc class="uk.ac.starlink.util.DataSource"/> etc, and
 converting it into a <code>StarTable</code> object whose data
@@ -624,11 +634,15 @@ such resource usage.
 <javadoc class="uk.ac.starlink.table.StarTableFactory"/>.
 The job of this class is to keep track of which input handlers are
 registered and to use one of them to read data from an input stream and
-turn it into a <code>StarTable</code>.
+turn it into one or more <code>StarTable</code>s.
 The basic rule is that you use one of the <code>StarTableFactory</code>'s 
-<code>makeStarTable</code> methods to turn what you've got
+<code>makeStarTable</code> or <code>makeStarTables</code>
+methods to turn what you've got
 (e.g. String, URL, <code>DataSource</code>) 
-into a StarTable, and away you go.
+into a 
+<javadoc class="uk.ac.starlink.table.StarTable"/> or a
+<javadoc class="uk.ac.starlink.table.TableSequence"/>
+(which represents a collection of <code>StarTable</code>s) and away you go.
 If no StarTable can be created (for instance because the file named doesn't
 exist, or because it is not in any of the supported formats)
 then some sort of 
@@ -810,6 +824,13 @@ Again, this only works with a table input handler which is capable
 of streamed input.
 </p>
 
+<p>Writing multiple tables to the same place (for instance, to multiple
+extensions of the same multi-extension FITS file) works in a similar way,
+but you use instead one of the <code>writeStarTables</code> methods
+of <code>StarTableOutput</code>.  These take an array of tables rather
+than a single one.
+</p>
+
 </subsect>
 
 
@@ -896,17 +917,17 @@ the table is located.
 format strings they use, and whether they are tried in automatic
 format detection mode.
 <verbatim>
-    Format string  Format Read                          Automatic Format Mode?
-    -------------  -----------                          ----------------------
-    FITS           FITS BINTABLE or ASCII extension            yes
-    FITS-plus      FITS with VOTable metadata in HDU#0         yes
-    VOTable        VOTable 1.0/1.1/1.2                         yes
-    colfits-plus   Column-oriented FITS with VOTable metadata  yes
-    colfits-basic  Column-oriented FITS                         no
-    ASCII          Whitespace-separated ASCII                   no
-    CSV            Comma-separated values                       no
-    IPAC           IPAC Table Format                            no
-    WDC            World Data Centre format                     no
+    Format string  Format Read                          Automatic Format Mode?  Multiple Tables?
+    -------------  -----------                          ----------------------  ----------------
+    FITS           FITS BINTABLE or ASCII extension            yes                 yes
+    FITS-plus      FITS with VOTable metadata in HDU#0         yes                 yes
+    VOTable        VOTable 1.0/1.1/1.2                         yes                 yes
+    colfits-plus   Column-oriented FITS with VOTable metadata  yes                  no
+    colfits-basic  Column-oriented FITS                         no                  no
+    ASCII          Whitespace-separated ASCII                   no                  no
+    CSV            Comma-separated values                       no                  no
+    IPAC           IPAC Table Format                            no                  no
+    WDC            World Data Centre format                     no                  no
 </verbatim>
 </p>
 
@@ -915,13 +936,19 @@ format detection mode.
 
 <p>The <javadoc class="uk.ac.starlink.fits.FitsTableBuilder"/> class
 can read FITS binary (BINTABLE) and ASCII (TABLE) table extensions.
-Unless told otherwise, the first table extension in the named FITS
-file will be used.  If the name supplied to the <code>StarTableFactory</code>
+Unless told otherwise the <code>StarTableFactory.makeStarTable</code> method
+will find the first table extension in the named FITS file.
+If the name supplied to the <code>StarTableFactory</code>
 ends in a # sign followed by a number however, it means that the
 requested table is in the indicated extension of a multi-extension FITS file.
 Hence 'spec23.fits#3' refers to the 3rd extension (4th HDU) in the
 file spec23.fits.  The suffix '#0' is never used in this context for
 a legal FITS file, since the primary HDU cannot contain a table.
+</p>
+
+<p>To retrieve all the tables in a multi-extension FITS files,
+use one of the <code>makeStarTables</code> methods of 
+<code>StarTableFactory</code> instead.
 </p>
 
 <p>If the table is stored in a FITS binary table extension in a file
@@ -1007,7 +1034,7 @@ TABLEDATA, BINARY or FITS.
 <p>While VOTable documents often contain a single table, the format
 describes a hierarchical structure which can contain zero or more
 TABLE elements.
-By default, the <code>StarTableFactory</code>
+By default, the <code>StarTableFactory.makeStarTable</code> method
 will find the first one in the document for you, which in the 
 (common) case that the document contains only one table is just
 what you want.
@@ -1024,6 +1051,11 @@ So if the following document is called 'cats.xml':
 ]]></verbatim>
 then 'cats.xml' or 'cats.xml#0' refers to the "Star Catalogue" and
 'cats.xml#1' refers to the "Galaxy Catalogue".
+</p>
+
+<p>To retrieve all of the tables from a given VOTable document,
+use one of the <code>makeStarTables</code> methods of StarTableFactory
+instead.
 </p>
 
 <p>Much more detailed information about the VOTable I/O facilities,
@@ -1314,27 +1346,27 @@ is supplied, the name of the destination string may be used
 to select a format (e.g. a destination ending ".fits" will, unless
 otherwise specified, result in writing FITS format).
 <verbatim>
-    Format string         Format written               Associated file extension
-    -------------         --------------               -------------------------
-    jdbc                  SQL database
-    fits, fits-plus       FITS-plus binary table         .fits, .fit, .fts
-    fits-basic            FITS binary table
-    fits-var              FITS with var-length arrays
-    colfits               Column-oriented FITS           .colfits
-    votable-tabledata     TABLEDATA-format VOTable       .xml, .vot
-    votable-binary-inline Inline BINARY-format VOTable
-    votable-binary-href   External BINARY-format VOTable
-    votable-fits-inline   Inline FITS-format VOTable
-    votable-fits-href     External FITS-format VOTable
-    text                  Human-readable plain text      .txt
-    ascii                 Machine-readable text
-    csv                   Comma-separated value          .csv
-    csv-noheader          Comma-sep. values, no header
-    html                  Standalone HTML document       .html, .htm
-    html-element          HTML TABLE element
-    latex                 LaTeX tabular environment      .tex
-    latex-document        LaTeX freestanding document
-    mirage                Mirage input format
+    Format string         Format written               Associated file extension  Multiple Tables?
+    -------------         --------------               -------------------------  ----------------
+    jdbc                  SQL database                                                 no
+    fits, fits-plus       FITS-plus binary table         .fits, .fit, .fts            yes
+    fits-basic            FITS binary table                                           yes
+    fits-var              FITS with var-length arrays                                 yes
+    colfits               Column-oriented FITS           .colfits                      no
+    votable-tabledata     TABLEDATA-format VOTable       .xml, .vot                   yes
+    votable-binary-inline Inline BINARY-format VOTable                                yes
+    votable-binary-href   External BINARY-format VOTable                              yes
+    votable-fits-inline   Inline FITS-format VOTable                                  yes
+    votable-fits-href     External FITS-format VOTable                                yes
+    text                  Human-readable plain text      .txt                         yes
+    ascii                 Machine-readable text                                        no
+    csv                   Comma-separated value          .csv                          no
+    csv-noheader          Comma-sep. values, no header                                 no
+    html                  Standalone HTML document       .html, .htm                  yes
+    html-element          HTML TABLE element                                          yes
+    latex                 LaTeX tabular environment      .tex                          no
+    latex-document        LaTeX freestanding document                                  no
+    mirage                Mirage input format                                          no
 </verbatim>
 More detail on all these formats is given in the following sections.
 </p>
@@ -1353,9 +1385,9 @@ especially if this is being done by the user at runtime.
 
 <p>The FITS handler,
 <javadoc class="uk.ac.starlink.fits.FitsTableWriter"/>,
-will output a two-HDU FITS file; the first
-(primary) HDU has no interesting content, and the second one
-(the first extension) is of type BINTABLE.
+will output a FITS file with N+1 HDUs for N tables; the first
+(primary) HDU has no interesting content, and subsequent ones
+(the extensions) are of type BINTABLE, one for each output table.
 </p>
 
 <p>A variant handler,
@@ -1397,9 +1429,9 @@ the destination string ends in ".fits".
 This is the same as the <ref id="outFits">basic form</ref>,
 except that the primary HDU (HDU#0)
 contains a 1-d array of characters which form the text of a DATA-less
-VOTable.  The FITS table in the first extension (HDU#1) is understood to 
+VOTable.  The FITS tables in the subsequent extensions are understood to 
 contain the data.  The point of this is that the VOTable can contain
-all the rich metadata about the table, but the bulk data are in a form 
+all the rich metadata about the table(s), but the bulk data are in a form 
 which can be read efficiently.  Crucially, the resulting FITS file
 is a perfectly good FITS table on its own, so non-VOTable-aware readers
 can read it in just the usual way, though of course they do not 
@@ -1438,14 +1470,14 @@ which writes a blank primary HDU.
 can write VOTables in a variety of flavours
 (see <ref id="voFormats"/>).  In all cases, a <code>StarTableOutput</code>
 will write a well-formed VOTable document with a single RESOURCE element
-holding a single TABLE element.  The different output formats
+holding one or more TABLE elements.  The different output formats
 (TABLEDATA/FITS/BINARY, inline/href) are determined by configuration
 options on the handler instance.  The default handler writes to
 inline TABLEDATA format.
 </p>
 
-<p>The href-type formats write a (short) XML file and a FITS or binary
-file with a similar name 
+<p>The href-type formats write a (short) XML file and FITS or binary
+files with a similar name 
 into the same directory, holding the metadata and bulk data
 respectively.  The reference from the one to the other is a relative
 URL, so if one is moved, they both should be.
@@ -1550,7 +1582,8 @@ many columns.
            plaintextref="yes">Mirage</webref>
 is a powerful standalone tool developed at Bell Labs for
 interactive analysis
-of multidimensional data.  It uses its own file format for input.
+of multidimensional data.  It has not however been developed in recent years.
+It uses its own file format for input.
 The <javadoc class="uk.ac.starlink.mirage.MirageTableWriter"/>
 class can write tables in this format.
 </p>
@@ -2698,9 +2731,6 @@ It has the following features:
 <li>Optional disk-based caching of table data when read</li>
 </ul>
 Most of these are described in subsequent sections.
-Many of them, particularly handling of BINARY and FITS format data, 
-are at time of writing not believed to be 
-available in any other VOTable libraries.
 </p>
 
 <subsect id="voMapping">
@@ -2720,10 +2750,10 @@ the following subsections go through these mappings in detail.
 <subsubsect>
 <subhead><title>Structure</title></subhead>
 
-<p>It is important to understand that when STIL reads in a table from
+<p>It is important to understand that when STIL reads in a
 a VOTable document, 
-it creates a <ref id="starTable">StarTable</ref> from 
-one of the TABLE elements and then discards the document.
+it creates one or more <ref id="starTable">StarTable</ref>s from 
+one or all of the TABLE elements and then discards the document.
 This means that information in the document's structure which does not
 map naturally onto the StarTable model may be lost.
 Such information currently includes COOSYS elements, 
@@ -2770,21 +2800,20 @@ or determined (for writing) in a number of different ways:
 <li><code>datatype</code> and <code>arraysize</code> values depend
     on the class and shape of objects held in the column.
     </li>
-<li><code>name</code>, <code>unit</code> and <code>ucd</code> values
+<li><code>name</code>, <code>unit</code> <code>ucd</code> and
+    <code>Utype</code> values
     can be accessed using the corresponding methods on the 
     <code>ColumnInfo</code> object 
-    (<code>get/set</code> <code>Name()</code>, <code>UnitString()</code>
-    and <code>UCD</code> respectively).
+    (<code>get/set</code> <code>Name()</code>, <code>UnitString()</code>,
+    <code>UCD()</code> and <code>Utype()</code> respectively).
     </li>
-<li><code>ID</code>, <code>utype</code>, <code>width</code>, 
+<li><code>ID</code> <code>width</code>, 
     <code>precision</code> and <code>type</code>
     are held as String-type <em>auxiliary metadata</em> items in the 
     <code>ColumnInfo</code> object, keyed by constants defined by
     the <code>VOStarTable</code> class
     (<javadoc class="uk.ac.starlink.votable.VOStarTable"
               member="ID_INFO"/>,
-     <javadoc class="uk.ac.starlink.votable.VOStarTable"
-              member="UTYPE_INFO"/>,
      <javadoc class="uk.ac.starlink.votable.VOStarTable"
               member="WIDTH_INFO"/>,
      <javadoc class="uk.ac.starlink.votable.VOStarTable"
@@ -2989,26 +3018,28 @@ In the case of writing, you can choose which format is used.
 
 <p>STIL offers a number of options for reading a VOTable document,
 described in the following sections. 
-If you just want to read a single table which is stored in a VOTable document, 
-obtaining the result as a <ref id="starTable">StarTable</ref>,
+If you just want to read one table or all of the tables
+stored in a VOTable document, 
+obtaining the result as one or more <ref id="starTable">StarTable</ref>,
 the most convenient way is to use the VOTable handler's versions
 of the STIL generic table reading methods, 
-as described in <ref id="voSingle"/>.  
+as described in <ref id="voGeneric"/>.  
 If you need access to the
 structure of the VOTable document however, you can use the DOM or
 SAX-like facilites described in the sections <ref id="votableDom"/> and
 <ref id="votableSax"/> below.
 </p>
 
-<subsubsect id="voSingle">
-<subhead><title>Read a Single Table</title></subhead>
+<subsubsect id="voGeneric">
+<subhead><title>Generic VOTable Read</title></subhead>
 
-<p>The simplest way to read a VOTable is to use 
+<p>The simplest way to read tables from a VOTable document is to use 
 the generic table reading method described in <ref id="genericInput"/> 
 (or <ref id="genericStreamInput"/> for streaming)
 in which you just submit the location of a document to a 
 <javadoc class="uk.ac.starlink.table.StarTableFactory"/>,
-and get back a <javadoc class="uk.ac.starlink.table.StarTable"/> object.  
+and get back one or more 
+<javadoc class="uk.ac.starlink.table.StarTable"/> objects.
 If you're after one of several TABLE elements in a document,
 you can specify this by giving its number as the URL's
 fragment ID (the bit after the '#' sign, or the third argument of
@@ -3046,7 +3077,23 @@ Note this will perform two separate parses of the document,
 one for each table built.
 </p>
 
-<p>All the data and metadata from the TABLE in the 
+<p>If you want all the tables in the document, do this:
+<blockcode>
+<hidden>void dummy4b() throws IOException {</hidden>
+    VOTableBuilder votBuilder = new VOTableBuilder();
+    DataSource datsrc = DataSource.makeDataSource( "tabledoc.xml" );
+    StoragePolicy policy = StoragePolicy.getDefaultPolicy();
+    TableSequence tseq = votBuilder.makeStarTables( datsrc, policy );
+    List tList = new ArrayList();
+    for ( StarTable table; ( table = tseq.nextTable() ) != null; ) {
+        tList.add( table );
+    }
+<hidden>}</hidden>
+</blockcode>
+which only performs a single pass and so is more efficient.
+</p>
+
+<p>All the data and metadata from the TABLEs in the 
 VOTable document are available from the resulting 
 <code>StarTable</code> objects,
 as table parameters, <javadoc class="uk.ac.starlink.table.ColumnInfo"/>s
@@ -3642,11 +3689,10 @@ in this case STIL will silently ignore any such settings.
 <subhead><title>java.io.tmpdir</title></subhead>
 
 <p><code>java.io.tmpdir</code> is a standard Java system property which
-is used by the "<code>disk</code>" storage policy.
-It determines where temporary files stored by the 
-<javadoc class="uk.ac.starlink.table.StoragePolicy" member="PREFER_DISK"/>
-("<code>disk</code>")
-storage policy will be written (see <ref id="property.storage"/>).
+is used by the disk-based storage policies.
+It determines where the JVM writes temporary files, including those 
+written by these storage policies
+(see <ref id="storagePolicy"/> and <ref id="property.storage"/>).
 The default value is typically "<code>/tmp</code>" on Unix-like platforms.
 </p>
 
@@ -3728,6 +3774,10 @@ The recognised values are:
     temporary disk files
     (<javadoc class="uk.ac.starlink.table.StoragePolicy" member="PREFER_DISK"
               codetext="StoragePolicy.PREFER_DISK"/>)</li>
+<li><code>adaptive</code>: table data will be stored in memory for small
+    tables and on disk for larger ones
+    (<javadoc class="uk.ac.starlink.table.StoragePolicy" member="ADAPTIVE"
+              codetext="StoragePolicy.ADAPTIVE"/>)</li>
 <li><code>sideways</code>: table data will normally be stored in
     temporary disk files using a column-oriented arrangement
     (<javadoc class="uk.ac.starlink.table.StoragePolicy" member="SIDEWAYS"
@@ -3737,7 +3787,7 @@ The recognised values are:
     (<javadoc class="uk.ac.starlink.table.StoragePolicy" member="DISCARD"
               codetext="StoragePolicy.DISCARD"/>)</li>
 </ul>
-The default setting is equivalent to "<code>memory</code>".
+The default setting is equivalent to "<code>adaptive</code>".
 </p>
 
 <p>You may also give the name of a subclass of
@@ -3843,11 +3893,6 @@ packages:
     GUI application for table visualisation and manipulation.
     </p></dd>
 </dl>
-Two command-line tools formerly packaged with STIL,
-<docxref doc="sun256" loc="tcopy">tcopy</docxref> 
-(formerly known as <code>tablecopy</code>)
-and <docxref doc="sun256" loc="tpipe">tpipe</docxref> 
-are now packaged as part of STILTS instead.
 </p>
 
 </sect>
@@ -4790,7 +4835,7 @@ Additionally, there are the following minor improvements and bugfixes:
     Details of what changed in which of these versions
     are only available by examining relevant versions of the
     XML sources for SUN/252 (sun252.xml) in the version control system.
-    All the changes are amalgamaged into version 3.0.
+    All the changes are amalgamated into version 3.0.
     </p></dd>
 
 <dt>Version 3.0 (23 December 2010)</dt>
@@ -4837,7 +4882,7 @@ Additionally, there are the following minor improvements and bugfixes:
             </li>
         <li>Three new <code>makeStarTables</code> methods added to
             StarTableFactory.
-            These return a <javadoc class="uk.ac.starlink.table.TableSequence"/>            which make contain multiple tables.
+            These return a <javadoc class="uk.ac.starlink.table.TableSequence"/>            which contains multiple tables.
             Multiple tables are only a possibility if the relevant handler
             implements the new
             <javadoc class="uk.ac.starlink.table.MultiTableBuilder"/>
@@ -4879,14 +4924,15 @@ Additionally, there are the following minor improvements and bugfixes:
         The main interface is still called 
         <javadoc class="uk.ac.starlink.table.gui.TableLoadDialog"/>,
         but its definition has changed considerably.
-        See the javadocs for details.
+        See the <javadoc class="uk.ac.starlink.table.gui.">javadocs</javadoc>
+        for details.
         </p>
         <p>The save dialogue framework has also undergone some
         incompatible changes to support writing of multiple files,
         though these are less dramatic.  There are backwardly incompatible
         effects on the APIs of
         <code>SaveWorker</code>, <code>TableSaveChooser</code>
-        and <code>TableSaveDialogue</code> and its implementations.
+        and <code>TableSaveDialog</code> and its implementations.
         </p></dd>
     <dt>Storage policies:</dt>
     <dd><p>
@@ -4898,7 +4944,7 @@ Additionally, there are the following minor improvements and bugfixes:
             and scratch disk files for relatively large ones.
             The intention is that for most purposes this can be used
             without the user or the programmer having to guess whether
-            small or large tables are likely to be present.
+            small or large tables are likely to be in use.
             The implementation makes use in some circumstances of
             direct byte buffer allocation (=<code>malloc()</code>),
             which means that the size of the controlling java process can
@@ -4918,7 +4964,7 @@ Additionally, there are the following minor improvements and bugfixes:
     <dd><p>
         <ul>
         <li>Library now distributed as zip of jars (<code>stil_jars.zip</code>)
-            as an alternative to monolithic jar file (<code>stil.jar</code>.
+            as an alternative to monolithic jar file (<code>stil.jar</code>).
             This may be more appropriate for those using the library in a
             framework that contains other third party class libraries.
             </li>
@@ -4961,7 +5007,8 @@ Additionally, there are the following minor improvements and bugfixes:
         <li>Fixed bug in CSV file parsing that could ignore header row in
             absence of non-numeric columns.
             </li>
-        <li>New attribute Utype for ValueInfos.
+        <li>New attribute Utype for 
+            <javadoc class="uk.ac.starlink.table.ValueInfo"/>s.
             ValueInfo has new method <code>getUtype</code>,
             DefaultValueInfo has new method <code>setUtype</code>,
             and <code>Tables.get</code>/<code>setUtype</code> is deprecated.
