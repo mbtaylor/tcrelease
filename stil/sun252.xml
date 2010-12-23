@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.117 2010/12/23 14:21:59 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.118 2010/12/23 14:24:27 mbt Exp $</px></version></history>
 <docdate>23 December 2010</docdate>
 
 <contactlist>
@@ -4977,16 +4977,17 @@ Additionally, there are the following minor improvements and bugfixes:
             loaded from invalid XML documents) - I don't believe these
             are likely to cause trouble, but please alert me if you disagree.
             </li>
-        <li>Further performance improvement for VOTable documents with
-            very many TABLEs.
-            </li>
         <li>Updated VOTable 1.2 schema to final version
             (elementFormDefault="qualified").
             </li>
-        <li>Fixed an obscure bug which could under rare circumstances cause
-            truncation of strings with leading/trailing whitespace read
-            from text-format files.
+        <li>New attribute Utype for 
+            <javadoc class="uk.ac.starlink.table.ValueInfo"/>s.
+            ValueInfo has new method <code>getUtype</code>,
+            DefaultValueInfo has new method <code>setUtype</code>,
+            and <code>Tables.get</code>/<code>setUtype</code> is deprecated.
             </li>
+        <li>FITS files now store table names in EXTNAME (and possibly EXTVAR)
+            header cards.</li>
         <li>Added configurable JDBC type conversion framework for reading
             results from SQL queries.
             By default JDBC results with Date-type contents will now be
@@ -4997,24 +4998,8 @@ Additionally, there are the following minor improvements and bugfixes:
             without special attention they could not be written by
             general-purpose table output handlers.
             </li>
-        <li>Crossmatch scalability, performance, and tuneability enhancements.
-            </li>
-        <li>Fixed bug in TST table output.
-            </li>
         <li>Better behaviour (warn + failover) when attempting to read large
             files on 32-bit OS or JVM.
-            </li>
-        <li>Fixed bug in CSV file parsing that could ignore header row in
-            absence of non-numeric columns.
-            </li>
-        <li>New attribute Utype for 
-            <javadoc class="uk.ac.starlink.table.ValueInfo"/>s.
-            ValueInfo has new method <code>getUtype</code>,
-            DefaultValueInfo has new method <code>setUtype</code>,
-            and <code>Tables.get</code>/<code>setUtype</code> is deprecated.
-            </li>
-        <li>Fixed minor bug in CSV file parsing which ignored first row in
-            no-header CSV file when calculating column Element Size values.
             </li>
         <li>VOTable PARAM output now works out nullability and unspecified
             array and element size values from the data rather than leaving
@@ -5024,8 +5009,18 @@ Additionally, there are the following minor improvements and bugfixes:
             <code>TableBuilder.makeStarTable</code> has been deprecated in
             the documentation.
             </li>
-        <li>FITS files now store table names in EXTNAME (and possibly EXTVAR)
-            header cards.</li>
+        <li>Fixed an obscure bug which could under rare circumstances cause
+            truncation of strings with leading/trailing whitespace read
+            from text-format files.
+            </li>
+        <li>Fixed bug in TST table output.
+            </li>
+        <li>Fixed bug in CSV file parsing that could ignore header row in
+            absence of non-numeric columns.
+            </li>
+        <li>Fixed minor bug in CSV file parsing which ignored first row in
+            no-header CSV file when calculating column Element Size values.
+            </li>
         </ul>
         </p></dd>
     </dl>
