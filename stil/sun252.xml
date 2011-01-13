@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.118 2010/12/23 14:24:27 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.119 2011/01/13 16:10:24 mbt Exp $</px></version></history>
 <docdate>23 December 2010</docdate>
 
 <contactlist>
@@ -5024,6 +5024,14 @@ Additionally, there are the following minor improvements and bugfixes:
         </ul>
         </p></dd>
     </dl>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
+    <li>Random Groups HDUs are now tolerated, though not interpreted,
+        within FITS files.</li>
+    </ul>
     </p></dd>
 
 </dl>
