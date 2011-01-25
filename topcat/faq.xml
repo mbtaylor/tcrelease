@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.29 2011/01/19 14:57:14 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.30 2011/01/25 13:54:53 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -371,6 +371,7 @@ organisations.  In chronological order:
 <li>2009/06 - 2009/11: AIDA (funded by EU FP7)</li>
 <li>2009/12 - 2010/09: STFC grant ST/H008470/1</li>
 <li>2011/01 - 2011/06: GAVO (BMBF Biwilligungsnummer 05A08VHA)</li>
+<li>2011/07 - 2013/06: STFC grant</li>
 </ul>
 The work has mostly been done in the 
 <webref url="http://www.phy.bris.ac.uk/groups/astrophysics/"
@@ -379,7 +380,8 @@ The work has mostly been done in the
 <webref url="http://www.bris.ac.uk/">Bristol University</webref> in the UK
 (though some was done in various senses at the 
 <webref url="http://www.ast.cam.ac.uk/">Institute of Astronomy</webref>
-in Cambridge).
+in Cambridge and the
+<webref url="http://www.ari.uni-heidelberg.de/">ARI</webref> in Heidelberg).
 </p>
 </a>
 </question>
@@ -389,12 +391,10 @@ in Cambridge).
 <a><p>Funding for astronomical software in the UK has been shaky since
 the demise of Starlink in 2005.  TOPCAT has managed so far to hop from
 one funding source to another without falling between the cracks.
-At time of writing (August 2010) it is funded on a 10-month grant from
-STFC (the UK's main funding body for astronomical research), which runs
-until the end of September 2010.
-It is unclear whether this will be extended.
-Under the circumstances, I am, reluctantly, considering a move out of 
-astronomy to some more reliable form of employment.
+At time of writing (January 2011) things are looking good for the near
+future: it is funded until June 2011 by GAVO, the German Astrophysical
+Virtual Observatory, and following that for two years by the STFC,
+the UK's main funding body for astronomical research.
 </p>
 
 <p>If because of terminated funding or for some other reason 
