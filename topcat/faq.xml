@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.30 2011/01/25 13:54:53 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.31 2011/03/01 11:08:54 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -203,12 +203,7 @@ know where to find them.
 
 <question>
 <q>Where can I find old/new versions?</q>
-<a><p>Subscribe to the <code>topcat-announce</code> mailing list -
-see 
-<webref url="http://www.star.bris.ac.uk/~mbt/topcat-lists.html"
-        >list information here</webref>.
-</p>
-<p>The most recent public release is available from the web page.
+<a><p>The most recent public release is available from the web page.
 Previous versions can be found in the 
 <webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/"
         >release archive</webref>.
@@ -304,16 +299,9 @@ tables, and things which would require non-Java code to be introduced.
 
 <question>
 <q>How can I find out when new versions are released?</q>
-<a><p>New versions are currently announced on the
-<code>apps@ivoa.net</code> mailing list
-(see the <webref url="http://www.ivoa.net/forum/">IVOA mailing lists</webref> 
-page),
-however this list is not necessarily recommended reading for all TOPCAT users.
-Other than that, check the 
-<webref url="http://www.starlink.ac.uk/topcat/">web page</webref>.
-If you would like to be notified of new releases, you can let me know
-and I will mail you.  If there is sufficient demand, I will start
-a low-volume mailing list for the purpose.
+<a><p>Subscribe to the <code>topcat-announce</code> mailing list - see 
+<webref url="http://www.star.bris.ac.uk/~mbt/topcat-lists.html"
+        >list information here</webref>.
 </p></a>
 </question>
 
