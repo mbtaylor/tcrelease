@@ -43,7 +43,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 3.7 released</strong> 23 December 2010</u>
+      <u><strong>Version 3.8 released</strong> 9 May 2011</u>
       <br/>
     </div>
   </font>
@@ -51,23 +51,14 @@
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em> Load Dialogue Overhaul</strong></dt>
-    <dd>The <a href="sun253/LoadWindow.html">Load Window</a> has changed,
-        so that load dialogues no longer block other GUI activity,
-        progress (row count) is reported for each load in progress,
-        you can load multiple tables at once, and
-        load cancelling works better.</dd>
-    <dt><strong><em>New:</em> Registry Query Improvements</strong></dt>
-    <dd>When using the
-        <a href="sun253/RegistryPanel.html">Registry Panel</a> to
-        search the VO Registry for cone, image or spectral services,
-        you have more options for configuring what you mean,
-        and the default configuration is more likely to give the
-        results you want.</dd>
-    <dt><strong><em>New:</em> Searchable Help</strong></dt>
-    <dd>The online <a href="sun253/HelpWindow.html">Help Window</a>
-        now has a text search option so you can
-        locate help on particular topics.</dd>
+    <dt><strong><em>New:</em> TAP Client</strong></dt>
+    <dd><a href="sun253/TapTableLoadDialog.html">TAP Load Window</a>
+        </dd>
+    <dt><strong><em>New:</em> SAMP Hub Auto-Start</strong></dt>
+    <dd>A SAMP hub is now normally started when TOPCAT starts up.
+        This means that communications with other SAMP-aware tools
+        (ds9, Aladin, WWT, GAIA, SPLAT, ...) can take place without
+        any additional setup.</dd>
     </dl>
   </div>
 </font>
@@ -88,7 +79,7 @@
     <li><a href="#osx">MacOS X</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 3.7 released 23 December 2010</i></li>
+    &#8212; <i>Version 3.8 released 9 May 2011</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -198,6 +189,7 @@ The hyperlinks are to the relevant parts of the user document.
     <a href="sun253/SQLTableLoadDialog.html">SQL query</a>,
     <a href="sun253/VizierTableLoadDialog.html">VizieR</a>,
     <a href="sun253/ConeSearchDialog.html">cone search</a>,
+    <a href="sun253/TapTableLoadDialog.html">TAP</a>,
     <a href="sun253/SiapTableLoadDialog.html">SIA</a> or
     <a href="sun253/SsapTableLoadDialog.html">SSA</a> services, 
     etc</li>
@@ -474,8 +466,8 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 3.7</strong>, 
-released 23 December 2010.
+<p>The most recent public release of TOPCAT is <strong>version 3.8</strong>, 
+released 9 May 2011.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
