@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.32 2011/04/28 13:08:43 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.33 2011/05/09 16:54:02 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -702,7 +702,7 @@ and any others were silently ignored.
 <question>
 <q>What size tables can TOPCAT cope with?</q>
 <a><p>This depends a bit on one thing and another, but as a rule of thumb
-a million rows and a few tens of columns should be quite usable while
+a few million rows and a few tens of columns should be quite usable while
 maintaining quite good performance.  Larger tables are not out of the question.
 If you're having trouble
 with much smaller tables than this, there is almost certainly 
@@ -714,7 +714,7 @@ something you can do about it.  For more details see
 <question id="memory">
 <q>Help!  I've run out of memory.</q>
 <a><p>A lot of effort has gone into making TOPCAT scalable.  Some data sets may 
-simply be too large to process, but up to a million rows or so it should
+simply be too large to process, but up to a few million rows it should
 be possible to use the program with good performance and without 
 running out of resources.
 You may have to take some steps to ensure that this is so however.
