@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.120 2011/04/01 23:58:57 mbt Exp $</px></version></history>
-<docdate>23 December 2010</docdate>
+<history><version><px>$Id: sun252.xml,v 1.121 2011/05/09 14:34:16 mbt Exp $</px></version></history>
+<docdate>9 May 2011</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -5026,7 +5026,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </dl>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 3.0-1 (9 May 2011)</dt>
 <dd><p>
     <ul>
     <li>Random Groups HDUs are now tolerated, though not interpreted,
