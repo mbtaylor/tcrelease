@@ -10,7 +10,7 @@
     <offline-allowed/>
   </information>
   <resources>
-    <j2se version="1.4.2+"/>
+    <j2se version="1.5+"/>
     <jar href="topcat-lite.jar"/>
   </resources>
   <application-desc main-class="uk.ac.starlink.topcat.Driver">

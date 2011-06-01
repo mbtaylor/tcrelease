@@ -18,10 +18,8 @@
     <all-permissions/>
   </security>
   <resources>
-    <j2se version="1.4+"/>
+    <j2se version="1.5+"/>
     <jar href="topcat-lite.jar"/>
   </resources>
-  <application-desc main-class="uk.ac.starlink.topcat.Driver">
-    <argument>-disk</argument>
-  </application-desc>
+  <application-desc main-class="uk.ac.starlink.topcat.Driver"/>
 </jnlp>
