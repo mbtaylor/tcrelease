@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.33 2011/05/09 16:54:02 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.34 2011/06/01 16:03:47 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -843,9 +843,23 @@ the row 2's etc.
 <question id="xmatchIssues">
 <q>The crossmatching is giving the wrong results!</q>
 <a><p>The crossmatching code in TOPCAT/STILTS is quite well tested,
-and no bugs have been reported for several years.  However, I take the
+and reports of actual bugs are rare.  However, I take the
 correctness seriously, and if you think you've found an anomaly, 
 please report it.
+</p>
+
+<p>A bug was reported on 23 May 2011 by Yannick Roehlly concerning
+sky matches near the line RA=0.
+If all the points in one table are on one side of this line, but
+some are within an error radius of it, the matcher may fail to 
+identify the corresponding matches on the other side of the line.
+A related bug means that matches may be missed if tables in a match 
+do not use a single normalised range for RA (e.g. 0&lt;=RA&lt;=360).
+This bug exists in versions of TOPCAT &lt;=3.8 and STILTS &lt;=2.3;
+it will be fixed in later releases.
+</p>
+
+<p>No other crossmatching bug has been reported in recent years.
 </p>
 
 <p>One thing which can be confusing is matching objects in crowded regions,
