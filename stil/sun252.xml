@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.122 2011/05/24 13:54:20 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.123 2011/06/10 16:04:13 mbt Exp $</px></version></history>
 <docdate>9 May 2011</docdate>
 
 <contactlist>
@@ -5056,6 +5056,11 @@ Additionally, there are the following minor improvements and bugfixes:
         (e.g. -180..180 in one case and 0..360 in another).
         This fix may in some, but not most, cases result in slower matching
         than previously.
+        </li>
+    <li>Added new public class
+        <javadoc class="uk.ac.starlink.votable.VOTableDOMBuilder"/>
+        which provides a SAX <code>ContentHandler</code> implementation
+        with similar functionality to <code>VOElementFactory</code>.
         </li>
     </ul>
     </p></dd>
