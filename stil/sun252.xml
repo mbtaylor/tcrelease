@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.123 2011/06/10 16:04:13 mbt Exp $</px></version></history>
-<docdate>9 May 2011</docdate>
+<history><version><px>$Id: sun252.xml,v 1.124 2011/06/30 13:13:38 mbt Exp $</px></version></history>
+<docdate>30 June 2011</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -5045,7 +5045,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next Version</dt>
+<dt>Version 3.0-2 (30 June 2011)</dt>
 <dd><p>
     <ul>
     <li>Fixed a significant crossmatching bug in SkyMatchEngine.
