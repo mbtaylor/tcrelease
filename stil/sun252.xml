@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.124 2011/06/30 13:13:38 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.125 2011/07/01 14:55:00 mbt Exp $</px></version></history>
 <docdate>30 June 2011</docdate>
 
 <contactlist>
@@ -5064,6 +5064,15 @@ Additionally, there are the following minor improvements and bugfixes:
         </li>
     </ul>
     </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
+    <li>PARAMref with no referent no longer causes uncaught
+        NullPointerException.</li>
+    </ul>
+    </p>
+    </dd>
 
 </dl>
 </p>
