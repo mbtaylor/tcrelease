@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.37 2011/08/18 16:20:42 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.38 2011/08/18 16:30:16 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -511,7 +511,7 @@ to use on a regular basis is to edit the <code>Info.plist</code>
 file associated with the application bundle.  You should find this
 file at <code>TOPCAT.app/Contents/Info.plist</code>;
 Apple provides documentation on the
-<webref url="http://developer.apple.com/library/mac/#documentation/Java/Reference/Java_InfoplistRef/Articles/JavaDictionaryInfo.plistKeys.html"
+<webref url="http://developer.apple.com/library/mac/documentation/Java/Reference/Java_InfoplistRef/Articles/JavaDictionaryInfo.plistKeys.html"
    >Info.plist file format</webref>
 <em>(thanks to Juan de Dios Santander Vela for help with this)</em>.
 </p></a>
