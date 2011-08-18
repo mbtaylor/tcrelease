@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.35 2011/07/05 16:56:15 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.36 2011/08/18 16:06:07 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -866,6 +866,12 @@ since in crowded regions (where the typical distance between positions is
 similar to or less than the match radius) the results depend strongly on the
 details of the matching criteria.
 </p>
+
+<p><em><strong>Note:</strong> the following applies only to 
+TOPCAT v3.8/STILTS v2.3-1 and earlier versions.
+In later versions asymmetric crossmatching is/will be available,
+which can make life much easier.
+</em></p>
 
 <p>TOPCAT's matching is symmetric between tables.
 If you select "Best Match Only" for the Match Selection toggle
