@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.36 2011/08/18 16:06:07 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.37 2011/08/18 16:20:42 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -489,8 +489,8 @@ instead - it is missing only a few less important facilities.
 <a><p>If you have downloaded the <code>topcat.dmg</code> file from the
 web page and installed it on your Mac, you will be able to run it in a
 Mac-like way by pointing and clicking.  However, this does not permit
-you to specify important command-line flags such as <code>-disk</code>
-and <code>-Xmx256M</code>, not to mention specifying tables on the
+you to specify important command-line flags such as
+<code>-Xmx256M</code>, not to mention specifying tables on the
 command line to load at startup etc
 (see <docxref doc="sun253" loc="topcatArgs">&sun253;</docxref> for
 more information on command-line arguments).
@@ -503,8 +503,17 @@ the <code>topcat</code> script should be present at a location like:
 </verbatim>
 so invoking <code>/Applications/TOPCAT.app/bin/topcat &lt;flags&gt;</code> or
 putting <code>/Applications/TOPCAT.app/bin</code> on your path and 
-invoking <code>topcat &lt;flags&gt;</code> should do the trick.
-<em>(thanks to Frank Primini for help with this)</em>)
+invoking <code>topcat &lt;flags&gt;</code> should do the trick
+<em>(thanks to Frank Primini for help with this)</em>.
+</p>
+<p>Another possibility if there are command-line flags that you want
+to use on a regular basis is to edit the <code>Info.plist</code>
+file associated with the application bundle.  You should find this
+file at <code>TOPCAT.app/Contents/Info.plist</code>;
+Apple provides documentation on the
+<webref url="http://developer.apple.com/library/mac/#documentation/Java/Reference/Java_InfoplistRef/Articles/JavaDictionaryInfo.plistKeys.html"
+   >Info.plist file format</webref>
+<em>(thanks to Juan de Dios Santander Vela for help with this)</em>.
 </p></a>
 </question>
 
