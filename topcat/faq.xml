@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.38 2011/08/18 16:30:16 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.39 2011/10/24 09:22:27 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -177,13 +177,7 @@ e.g. to funding agencies.
 <q>How should I acknowledge TOPCAT?</q>
 <a><p>It is much appreciated if you can acknowledge TOPCAT in your 
 publications and presentations.
-You can cite one or both of the following permanent URLs:
-<ul>
-<li><webref url="http://www.starlink.ac.uk/topcat/"/> (TOPCAT)</li>
-<li><webref url="http://www.starlink.ac.uk/stilts/"/> (STILTS)</li>
-</ul>
-If you would rather use a published paper you can cite one or more of
-these papers:
+The preferred method is to cite one or more of these papers:
 <ul>
 <li><webref url="http://adsabs.harvard.edu/abs/2005ASPC..347...29T"
             ><code>2005ASPC..347...29T</code></webref> (TOPCAT)</li>
@@ -192,8 +186,14 @@ these papers:
 <li><webref url="http://adsabs.harvard.edu/abs/2009ASPC..411..510T"
             ><code>2009ASPC..411..510T</code></webref> (STILTS plotting)</li>
 </ul>
-Note that because the software continues to evolve,
+though note that because the software continues to evolve,
 the papers do not document up to date versions.
+</p>
+<p>Alternatively, you can cite one or both of the following permanent URLs:
+<ul>
+<li><webref url="http://www.starlink.ac.uk/topcat/"/> (TOPCAT)</li>
+<li><webref url="http://www.starlink.ac.uk/stilts/"/> (STILTS)</li>
+</ul>
 </p>
 <p>If you publish papers or preprints acknowledging this software,
 it would be both interesting and helpful for me if you could let me
@@ -267,7 +267,7 @@ To build the standalone TOPCAT jar files <code>topcat-full.jar</code> and
    % cd topcat
    % ../../bin/ant build-standalone install
 </verbatim>
-Your JDK may be any version &gt;=1.4, and must have 
+Your JDK may be any version &gt;=1.5, and must have 
 <webref url="http://java.sun.com/products/java-media/jai/downloads/download-1_1_1_01.html"
         >JAI</webref> (Java Advanced Imaging) installed.
 Note that this process builds the whole starjava suite of software,
@@ -368,7 +368,7 @@ The work has mostly been done in the
 <webref url="http://www.bris.ac.uk/">Bristol University</webref> in the UK
 (though some was done in various senses at the 
 <webref url="http://www.ast.cam.ac.uk/">Institute of Astronomy</webref>
-in Cambridge and the
+in Cambridge and
 <webref url="http://www.ari.uni-heidelberg.de/">ARI</webref> in Heidelberg).
 </p>
 </a>
@@ -429,17 +429,16 @@ If you need to run using Java 1.4, you can use a TOPCAT version older
 than version 3.6.
 </p>
 
-<p>OpenJDK versions of Java appear to work tolerably well, but not 
-perfectly, for most things at time of writing (Feb 2010);
-one issue is that the placement of components on windows looks ugly.
-You are encouraged to install and use Sun's Java instead.
+<p>Recent versions of OpenJDK have been reported to work well,
+though some people have also experienced problems with them.
+For the present I will continue to develop using Sun's Java,
+so it remains the recommended platform on non-Mac platforms.
 </p>
 
-<p><strong>Note:</strong> Do <em>not</em> use GNU's <code>gcj</code>.  
-It is a very incomplete version of Java.
+<p>At the time of writing GNU's <code>gcj</code>/<code>gij</code>
+does not appear to work well.
 Unfortunately <code>gij</code> is distributed as 
-<code>/usr/bin/java</code> in some Linux 
-distributions.
+<code>/usr/bin/java</code> in some Linux distributions.
 </p></a>
 </question>
 
@@ -449,7 +448,8 @@ distributions.
 Ubuntu at time of writing is based on OpenJDK.
 This works to some extent, but various things, including the size and
 shape of some graphical elements, is substandard
-(see the <ref id="jreVersion">previous question</ref>).
+(see the <ref id="jreVersion">previous question</ref> -
+but this may only apply to older Ubuntu versions?).
 You are advised to use Sun's java instead.
 This can be done on Ubuntu as follows:
 <blockcode>
