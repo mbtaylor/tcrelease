@@ -43,7 +43,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 3.8 released</strong> 9 May 2011</u>
+      <u><strong>Version 3.9 released</strong> 27 October 2011</u>
       <br/>
     </div>
   </font>
@@ -51,16 +51,28 @@
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em> TAP Client</strong></dt>
-    <dd><a href="sun253/TapTableLoadDialog.html">TAP Load Window</a>
-        -- using the VO Table Access Protocol lets you make 
-        SQL-like queries of many remote databases
+    <dt><strong><em>New:</em> Crossmatching enhancements</strong></dt>
+    <dd>New asymmetric
+        <a href="sun253/matchRowSelect.html">match selections</a>
+        (good for crowded fields) and 
+        ellipse-based
+        <a href="sun253/matchCriteria.html">match criteria</a>.
         </dd>
-    <dt><strong><em>New:</em> SAMP Hub Auto-Start</strong></dt>
-    <dd>A SAMP hub is now normally started when TOPCAT starts up.
-        This means that communications with other SAMP-aware tools
-        (ds9, Aladin, WWT, GAIA, SPLAT, ...) can take place without
-        any additional setup.</dd>
+    <dt><strong><em>New:</em> Usability improvements</strong></dt>
+    <dd>Drag columns in
+        <a href="sun253/ColumnInfoWindow.html">Column Window</a>,
+        angle functions in
+        <a href="sun253/CoordsDegrees.html">degrees</a> not radians,
+        delete multiple tables,
+        ADQL <a href="sun253/TapTableLoadDialog_query.html">syntax checking</a>,
+        ...)
+        </dd>
+    <dt><strong><em>New:</em> Web SAMP</strong></dt>
+    <dd><a href="http://www.star.bristol.ac.uk/~mbt/websamp/"
+           >SAMP Web Profile</a> is now running by default
+        in the hub launched at startup, alllowing suitable
+        web pages to send data to/from TOPCAT and other tools.
+        </dd>
     </dl>
   </div>
 </font>
@@ -81,7 +93,7 @@
     <li><a href="#osx">MacOS X</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 3.8 released 9 May 2011</i></li>
+    &#8212; <i>Version 3.9 released 27 October 2011</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -262,7 +274,7 @@ please get in touch.
 <h2><a name="lists"/>&bullet;Mailing Lists</h2>
 
 <p>Two mailing lists for TOPCAT and related software have, 
-belatedly (Feb 2010), been set up:
+since Feb 2010, been set up:
 <ul>
 <li><a href="http://sympa.bristol.ac.uk/sympa/info/topcat-user"
        >topcat-user@bristol.ac.uk</a>:
@@ -331,10 +343,11 @@ on MacOS X.
 </p>
 
 <p><strong>Note</strong> Various open-source java implementations
-(GNU's <code>gij</code>, OpenJDK-based implementations) tend not to
+(GNU's <code>gij</code>, OpenJDK-based implementations) do not always
 work well at time of writing - these are sometimes bundled
 with Linux distributions.  
-If you have one of these (try <code>java -version</code> to find out), 
+If you have one of these (try <code>java -version</code> to find out)
+and are experiencing trouble with TOPCAT,
 you are advised to get the Sun implementation instead.
 </p>
 
@@ -463,8 +476,8 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 3.8</strong>, 
-released 9 May 2011.
+<p>The most recent public release of TOPCAT is <strong>version 3.9</strong>, 
+released 27 October 2011.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
