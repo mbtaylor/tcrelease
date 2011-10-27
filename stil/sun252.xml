@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.125 2011/07/01 14:55:00 mbt Exp $</px></version></history>
-<docdate>30 June 2011</docdate>
+<history><version><px>$Id: sun252.xml,v 1.126 2011/10/27 13:58:00 mbt Exp $</px></version></history>
+<docdate>27 October 2011</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -5065,7 +5065,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 3.0-3 (27 October 2011)</dt>
 <dd><p>
     <ul>
     <li>PARAMref with no referent no longer causes uncaught
