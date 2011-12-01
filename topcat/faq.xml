@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.40 2011/12/01 09:55:58 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.41 2011/12/01 11:19:53 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -503,8 +503,7 @@ the <code>topcat</code> script should be present at a location like:
 </verbatim>
 so invoking <code>/Applications/TOPCAT.app/bin/topcat &lt;flags&gt;</code> or
 putting <code>/Applications/TOPCAT.app/bin</code> on your path and 
-invoking <code>topcat &lt;flags&gt;</code> should do the trick
-<em>(thanks to Frank Primini for help with this)</em>.
+invoking <code>topcat &lt;flags&gt;</code> should do the trick.
 </p>
 <p>Another possibility if there are command-line flags that you want
 to use on a regular basis is to edit the <code>Info.plist</code>
@@ -512,8 +511,15 @@ file associated with the application bundle.  You should find this
 file at <code>TOPCAT.app/Contents/Info.plist</code>;
 Apple provides documentation on the
 <webref url="http://developer.apple.com/library/mac/documentation/Java/Reference/Java_InfoplistRef/Articles/JavaDictionaryInfo.plistKeys.html"
-   >Info.plist file format</webref>
-<em>(thanks to Juan de Dios Santander Vela for help with this)</em>.
+   >Info.plist file format</webref>.
+In particular if you want to 
+<webref url="sun253/jvmMemory.html">increase the heap memory</webref>
+you can fill in the
+<code>&lt;string&gt;</code> value of the <code>VMOptions</code> key
+in the <code>Java</code> section with a value like "<code>-Xmx512M</code>".
+</p>
+<p><em>Thanks to Frank Primini, Juan de Dios Santander Vela and
+Klaus R&#xFC;bke for help with this question.</em>
 </p></a>
 </question>
 
