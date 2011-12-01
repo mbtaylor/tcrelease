@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.39 2011/10/24 09:22:27 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.40 2011/12/01 09:55:58 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -484,7 +484,7 @@ instead - it is missing only a few less important facilities.
 </p></a>
 </question>
 
-<question>
+<question id="macFlags">
 <q>How do I set command-line flags from Mac OS X?</q>
 <a><p>If you have downloaded the <code>topcat.dmg</code> file from the
 web page and installed it on your Mac, you will be able to run it in a
