@@ -1,7 +1,7 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = "3.0-3"
+PKG_VERS = "3.0-3+"
 PKG_DATE = "27 October 2011"
 
 STARJAVA = /mbt/starjava
@@ -23,7 +23,7 @@ FOP = java -classpath \
       $(XDOC_LIB)/fop.jar:$(XDOC_LIB)/avalon-framework-cvs-20020806.jar \
       org.apache.fop.apps.Fop -q
 
-EXT_CLASSPATH = $(STARJAVA_LIB)/util/util.jar:$(STARJAVA_LIB)/junit/junit.jar
+EXT_CLASSPATH = $(STARJAVA_LIB)/util/util.jar:$(STARJAVA_LIB)/xdoc/xdoc.jar:$(STARJAVA_LIB)/junit/junit.jar
 
 CODE_TEST = CodeTest
 TEST_JAR = stil_test.jar
@@ -108,7 +108,7 @@ sun252.html: sun252.xml toHTML1.xslt docs.dtd $(COVERIMAGE).gif $(STYLESHEET)
 sun252: sun252.xml toHTML.xslt toHTML1.xslt docs.dtd $(COVERIMAGE).gif \
         $(STYLESHEET)
 	rm -rf sun252
-	java -classpath $(EXT_CLASSPATH) uk.ac.starlink.util.MultiXML \
+	java -classpath $(EXT_CLASSPATH) uk.ac.starlink.xdoc.MultiXML \
              -style toHTML.xslt \
              -param JAVADOCS=../javadocs/ \
              -param VERSION=$(PKG_VERS) \
