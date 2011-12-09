@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.126 2011/10/27 13:58:00 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.127 2011/12/09 16:31:11 mbt Exp $</px></version></history>
 <docdate>27 October 2011</docdate>
 
 <contactlist>
@@ -938,12 +938,33 @@ format detection mode.
 can read FITS binary (BINTABLE) and ASCII (TABLE) table extensions.
 Unless told otherwise the <code>StarTableFactory.makeStarTable</code> method
 will find the first table extension in the named FITS file.
-If the name supplied to the <code>StarTableFactory</code>
-ends in a # sign followed by a number however, it means that the
+</p>
+
+<p>If the name supplied to the <code>StarTableFactory</code>
+ends in a "#" sign followed by an identifier however, it means that the
 requested table is in the indicated extension of a multi-extension FITS file.
-Hence 'spec23.fits#3' refers to the 3rd extension (4th HDU) in the
-file spec23.fits.  The suffix '#0' is never used in this context for
-a legal FITS file, since the primary HDU cannot contain a table.
+This identifier may be given in one of two forms:
+<ul>
+<li>The numeric index of the HDU.  The first extension
+    (first HDU after the primary HDU) is numbered 1.
+    Thus in a compressed FITS table named "spec23.fits.gz"
+    with one primary HDU and two BINTABLE extensions,
+    you would view the first one using the name "spec23.fits.gz"
+    or "spec23.fits.gz#1" and the second one using the name "spec23.fits.gz#2".
+    The suffix "#0" is never used for a legal
+    FITS file, since the primary HDU cannot contain a table.
+    </li>
+<li>The name of the extension.  This is the value of the EXTNAME header
+    in the HDU, or alternatively the value of EXTNAME followed by "-"
+    followed by the value of EXTVER.  This follows the recommendation in
+    the FITS standard that EXTNAME and EXTVER headers can be used to
+    identify an HDU.
+    So in a multi-extension FITS file "cat.fits" where a table extension
+    has EXTNAME='UV_DATA' and EXTVER=1, it could be referenced as
+    "cat.fits#UV_DATA" or "cat.fits#UV_DATA-1".
+    Matching of these names is case-insensitive.
+    </li>
+</ul>
 </p>
 
 <p>To retrieve all the tables in a multi-extension FITS files,
@@ -5073,6 +5094,14 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p>
     </dd>
+
+<dt>Next Version</dt>
+<dd><p>
+    <ul>
+    <li>You can now reference tables in multi-extension FITS files by name
+        (EXTNAME or EXTNAME-EXTVER) as an alternative to by HDU index.</li>
+    </ul>
+    </p></dd>
 
 </dl>
 </p>
