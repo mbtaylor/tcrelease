@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.127 2011/12/09 16:31:11 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.128 2011/12/14 21:12:57 mbt Exp $</px></version></history>
 <docdate>27 October 2011</docdate>
 
 <contactlist>
@@ -5100,6 +5100,8 @@ Additionally, there are the following minor improvements and bugfixes:
     <ul>
     <li>You can now reference tables in multi-extension FITS files by name
         (EXTNAME or EXTNAME-EXTVER) as an alternative to by HDU index.</li>
+    <li>Fix bug which failed when attempting to read FITS files with 
+        complex array columns (<code>TFORMn=rC/rM</code>).</li>
     </ul>
     </p></dd>
 
