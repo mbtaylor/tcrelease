@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.41 2011/12/01 11:19:53 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.42 2012/01/03 10:11:55 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -358,7 +358,7 @@ organisations.  In chronological order:
 <li>2008/01 - 2009/06: AstroGrid (funded by PPARC/STFC)</li>
 <li>2009/06 - 2009/11: AIDA (funded by EU FP7)</li>
 <li>2009/12 - 2010/09: STFC grant ST/H008470/1</li>
-<li>2011/01 - 2011/06: GAVO (BMBF Biwilligungsnummer 05A08VHA)</li>
+<li>2011/01 - 2011/06: GAVO (BMBF Bewilligungsnummer 05A08VHA)</li>
 <li>2011/07 - 2013/06: STFC grant ST/I00176X/1</li>
 </ul>
 The work has mostly been done in the 
