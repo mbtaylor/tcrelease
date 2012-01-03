@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.42 2012/01/03 10:11:55 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.43 2012/01/03 14:57:42 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -360,8 +360,12 @@ organisations.  In chronological order:
 <li>2009/12 - 2010/09: STFC grant ST/H008470/1</li>
 <li>2011/01 - 2011/06: GAVO (BMBF Bewilligungsnummer 05A08VHA)</li>
 <li>2011/07 - 2013/06: STFC grant ST/I00176X/1</li>
+<li>2013/07 - 2015/03: (50%) STFC grant ST/J001414/1</li>
 </ul>
-The work has mostly been done in the 
+(some of these grants cover projects additional to TOPCAT/STILTS/STIL,
+but included support for that work).
+</p>
+<p>The work has mostly been done in the 
 <webref url="http://www.phy.bris.ac.uk/groups/astrophysics/"
            >Astrophysics Group</webref> of the 
 <webref url="http://www.physics.bristol.ac.uk/">Physics Department</webref> at 
@@ -380,7 +384,8 @@ in Cambridge and
 the demise of Starlink in 2005.  TOPCAT has managed so far to hop from
 one funding source to another without falling between the cracks.
 At time of writing things are looking good for the near future: 
-it is funded for two years until June 2013 by the STFC,
+it is funded at 100% until June 2013, and at 50% from then until
+March 2015, by the STFC,
 the UK's main funding body for astronomical research.
 </p>
 
