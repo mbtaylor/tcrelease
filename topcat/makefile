@@ -44,6 +44,7 @@ test: build
 	xmllint -noout topcat.xhtml
 	xmllint -noout screenshots.xhtml
 	xmllint -noout -valid faq.xml
+	xmllint -noout -valid to-do.xml
 	xmllint -noout screenshots_v3.xhtml
 	xmllint -noout topcat-lite.jnlp
 	xmllint -noout topcat-full.jnlp
