@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<!DOCTYPE list SYSTEM "to-do.dtd" [
+]>
+
+<list>
+
+  <list name="TOPCAT etc">
+    <item summary="Sign TOPCAT jar/JNLP" desirability="" effort="">
+      <detail>
+        Waiting for Keith to say if VO-ICE will pay or not.  Andy reckons yes.
+      </detail>
+      <request person="Felix Stoehr" date="19 Sep 2011"/>
+    </item>
+
+    <item summary="Voronoi cells"/>
+
+    <item summary="Cardinality subset button">
+      <detail>
+        Hit a button to generate a new subset for each distinct value of a
+        (hopefully low-cardinality) column.  STILTS too?
+        Maybe obsoleted by GGO?
+      </detail>
+      <request person="Sebastien Derriere" date="20 Mar 2008"/>
+    </item>
+
+    <item summary="Pluggable object name resolution">
+      <detail>
+        Currently object name resolution is from SIMBAD.
+        Should be optionally NED
+        (or possibly NED->SIMBAD fallback or something).
+      </detail>
+    </item>
+
+    <item summary="Opaque PNG background"/>
+
+    <item summary="Reload table"/>
+
+    <item summary="Tilepix">
+      <request person="avon"/>
+    </item>
+
+    <item summary="NED/SIMBAD object classification"/>
+
+    <item summary="Replace bad values">
+      <detail>
+         Button to replace bad values in a column; possibly automatically
+         identifying magic bad values (9999 etc).
+         Similar filter in STILTS.
+      </detail>
+    </item>
+
+    <item summary="Calculator options in TOPCAT">
+      <detail>
+        Name resolution, Object classification, PixSample and other things 
+        should be applicable to table columns from TOPCAT GUI.
+        See uk.ac.starlink.ttools.calc framework, which needs improvement
+        if it's going to be used for anything serious.
+      </detail>
+    </item>
+
+    <item summary="Registry facade">
+      <detail>
+        Registry interface (RI 1.0) is suboptimal for various reasons,
+        but it's not clear what is going to replace it.
+        Possibly GLoTS for TAP, some new VAO or ARI prototype reg standard
+        for other stuff?  I should abstract away the implementation used
+        by the VO package service search GUIs so I can slot in different
+        implementations as required.
+        This should be usable/used by SPLAT as well as TOPCAT.
+      </detail>
+    </item>
+
+    <item summary="Histogram bin-per-pixel mode"/>
+  </list>
+
+  <item summary="Generics in starjava">
+    <detail>
+      Go through some or all of starjava codebase and use J2SE5 generics.
+      API too or not?
+    </detail>
+  </item>
+
+  <item summary="samp.js">
+    <detail>
+      Tidy/rewrite, document and rehost Javascript web SAMP library.
+      Or offload it onto somebody else.
+    </detail>
+  </item>
+</list>

@@ -1,0 +1,12 @@
+<!ENTITY % text "#PCDATA">
+<!ELEMENT list ( item | list )*>
+<!ATTLIST list name    CDATA  #IMPLIED>
+<!ELEMENT item ( detail?, request*, progress? )>
+<!ATTLIST item summary      CDATA  #IMPLIED
+               desirability CDATA  #IMPLIED
+               effort       CDATA  #IMPLIED>
+<!ELEMENT detail ( %text; )>
+<!ELEMENT request ( %text; )>
+<!ATTLIST request person    CDATA  #REQUIRED
+                  date      CDATA  #IMPLIED>
+<!ELEMENT progress ( %text; )>
