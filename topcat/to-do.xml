@@ -58,6 +58,60 @@
       </detail>
     </item>
 
+    <item summary="Service-specific TAP examples">
+      <detail>
+        TAP services can provide example ADQL queries specific to their data
+        (GAVO service does this currently in TAP_SCHEMA, possibly elsewhere in
+        the future, see "Server specific examples" thread DAL list Jan 2012).
+        These should be presented to the user alongside the existing static
+        example queries.
+        Service-provided annotation is probably going to be available/required.
+        Maybe something like a web page is the most appropriate thing?
+        How will that fit in?
+        Is TAP just too complicated for TOPCAT to provide a decent
+        (one-window) load dialogue?
+      </detail>
+      <request person="Markus" date="Jan 2012"/>
+      <ref item="tap-ex-gui"/>
+    </item>
+
+    <item summary="ObsTAP examples">
+      <detail>
+        The TAP window example query list should contain some
+        ObsTAP-friendly static TAP queries.
+      </detail>
+      <ref item="tap-ex-gui"/>
+    </item>
+
+    <item summary="TAP Examples presentation" id="tap-ex-gui">
+      <detail>
+        Rearrange the display of the example TAP queries to accommodate
+        more of them.
+        Hierarchical menu/sub-menu structure?  Or something more involved?
+      </detail>
+    </item>
+
+    <item summary="TAP Table presentation">
+      <detail>
+        When there are too many tables for a given TAP service it's hard
+        to find the one you want.  At the moment the only option is
+        a JComboBox with fixed order.
+        New tab for table display (with selection affecting query tab?)?
+        Sort contents of combo box?
+      </detail>
+      <ref item="tap-schemas"/>
+    </item>
+
+    <item summary="TAP Schema awareness" id="tap-schemas">
+      <detail>
+        vo.TapSchemaInterrogator currently only reads VODataService tables
+        as a flat list of TableMeta objects,
+        but in VODataService they are actually grouped
+        into schema elements.  This should probably be represented somewhere,
+        at least for taplint, maybe for TAP load GUI.
+      </detail>
+    </item>
+
     <item summary="Registry facade">
       <detail>
         Registry interface (RI 1.0) is suboptimal for various reasons,
