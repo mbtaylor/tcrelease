@@ -5,6 +5,7 @@
 <list>
 
   <list name="TOPCAT etc">
+
     <item summary="Sign TOPCAT jar/JNLP" desirability="" effort="">
       <detail>
         Waiting for Keith to say if VO-ICE will pay or not.  Andy reckons yes.
@@ -12,7 +13,13 @@
       <request person="Felix Stoehr" date="19 Sep 2011"/>
     </item>
 
-    <item summary="Voronoi cells"/>
+    <item summary="Voronoi cells">
+      <detail>
+        Add capability to add column containing Voronoi cell area.
+        2d Cartesian and sphere surface at least.
+        Probably use calculator framework.
+      </detail>
+    </item>
 
     <item summary="Cardinality subset button">
       <detail>
@@ -31,7 +38,15 @@
       </detail>
     </item>
 
-    <item summary="Opaque PNG background"/>
+    <item summary="Opaque PNG background">
+      <detail>
+        Transparent backgrounds for PNG graphics output is cute, but in
+        most cases not what you want.  Either turn it off or make it
+        configurable.
+      </detail>
+      <request person="Ben Maughan"/>
+      <request person="Jon Zwart"/>
+    </item>
 
     <item summary="Reload table"/>
 
@@ -124,7 +139,69 @@
       </detail>
     </item>
 
-    <item summary="Histogram bin-per-pixel mode"/>
+    <item summary="Histogram bin-per-pixel mode">
+      <detail>
+        Would be nice to have a button that draws histograms with one
+        bin per pixel so that the curve is smooth on pixellated output
+        media.
+      </detail>
+    </item>
+
+    <item summary="votlint ref/id errors" type="bug">
+      <detail>
+        When a VOTable TABLE element has a ref attribute, it should be
+        interpreted as saying that the table has the same structure 
+        (FIELD list) as the referenced TABLE, see VOTable 1.2 sec 3.6
+        (I don't think this is a particularly sensible feature of the standard,
+        but it's there).
+        votlint does not respect this rule, it erroneously reports an error
+        (no columns).
+        Note the rest of STIL behaves correctly, it's just votlint that is
+        a problem.
+        Not easy to fix.
+
+        Example table:
+        <![CDATA[
+          <VOTABLE version="1.1" xmlns="http://www.ivoa.net/xml/VOTable/v1.1">
+            <RESOURCE>
+              <TABLE ID="t1">
+                <FIELD name="c" datatype="int"/>
+                <DATA>
+                  <TABLEDATA><TR><TD>1</TD></TR></TABLEDATA>
+                </DATA>
+              </TABLE>
+              <TABLE ref="t1">
+                <DATA>
+                  <TABLEDATA><TR><TD>2</TD></TR></TABLEDATA>
+                </DATA>
+              </TABLE>
+            </RESOURCE>
+          </VOTABLE>
+      ]]>
+      </detail>
+      <request person="Gilles Landais" date="14 Sep 2010, 30 Sep 2010"/>
+    </item>
+
+    <item summary="Density map all-sky output">
+      <detail>
+        tcube can write a (FITS) density map using N-dimensional Cartesian
+        coordinates.
+        It would be nice to have similar tools for all-sky (lon/lat) data
+        which writes a HEALPix table and/or a MOC file as output.
+        CDS have some tech to do this already (see mail from Mark Holliman
+        24 Nov 2011) but I could probably improve on it.
+      </detail>
+    </item>
+
+    <item summary="Whole-row hash">
+      <detail>
+        Introduce a function that hashes a whole row.
+        Easy in STILTS, hard in TOPCAT.
+        Not very useful I don't think.
+      </detail>
+      <request person="Jesus Varela Lopez" date="24 Sep 2010, 26 Aug 2010"/>
+    </item>
+ 
   </list>
 
   <item summary="Generics in starjava">
