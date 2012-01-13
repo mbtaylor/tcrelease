@@ -8,7 +8,12 @@
 
     <item summary="Sign TOPCAT jar/JNLP" desirability="" effort="">
       <detail>
-        Waiting for Keith to say if VO-ICE will pay or not.  Andy reckons yes.
+        Waiting for Keith to say if VO-ICE will pay or not.
+        Andy reckons yes (28 Oct 2011).
+        (see mails to Keith 28 Oct 2011, 4 Jan 2012).
+        If not, how much cash do I have left in my grant(s)?
+        (see mail to Yvonne 4 Jan 2012).
+        See also Felix's mail 28 Oct 2011 for some tips.
       </detail>
       <request person="Felix Stoehr" date="19 Sep 2011"/>
     </item>
@@ -25,9 +30,13 @@
       <detail>
         Hit a button to generate a new subset for each distinct value of a
         (hopefully low-cardinality) column.  STILTS too?
+        Maybe ranges for non-integer columns (from histogram window).
+        Is this something like a pivot table??
         Maybe obsoleted by GGO?
       </detail>
       <request person="Sebastien Derriere" date="20 Mar 2008"/>
+      <request person="Jon Zwart" date="3 Sep 2010"/>
+      <request person="Hauke Worpel" date="12 Sep 2010"/>
     </item>
 
     <item summary="Pluggable object name resolution">
@@ -111,10 +120,30 @@
         When there are too many tables for a given TAP service it's hard
         to find the one you want.  At the moment the only option is
         a JComboBox with fixed order.
+        Essential for HEASARC.
         New tab for table display (with selection affecting query tab?)?
         Sort contents of combo box?
       </detail>
+      <request person="Mark Holliman" date="11 May 2011"/>
       <ref item="tap-schemas"/>
+    </item>
+
+    <item summary="TAP metadata scalability">
+      <detail>
+        When there are many tables, slurping the whole of the /tables endpoint
+        is too slow.  HEASARC has &gt;600 tables/3 Mb metadata doc.
+        Need to be able to get table list first, and acquire
+        per-table data (columns etc) on demand when table is selected.
+        Maybe cache metadata per service as well?
+      </detail>
+    </item>
+
+    <item summary="TAP status updates">
+      <detail>
+        Currently TOPCAT and STILTS monitor a running TAP job every N seconds.
+        A smarter scheme would be better.
+      </detail>
+      <request person="Markus" date="6 Sep 2011"/>
     </item>
 
     <item summary="TAP Schema awareness" id="tap-schemas">
@@ -124,6 +153,18 @@
         but in VODataService they are actually grouped
         into schema elements.  This should probably be represented somewhere,
         at least for taplint, maybe for TAP load GUI.
+      </detail>
+    </item>
+
+    <item summary="TAP upload efficiency">
+      <detail>
+        There's no point uploading the whole of a wide table to a TAP service.
+        Only those columns which are required for whatever match is requested
+        need to go.  So the software should be able to extract only the
+        relevant columns, upload the stripped table, and join the results
+        back together for final output when it gets the answer.
+        Wait and see if upload/retrieval of wide tables is an actual
+        bottleneck before doing the implementation.
       </detail>
     </item>
 
@@ -201,6 +242,125 @@
       </detail>
       <request person="Jesus Varela Lopez" date="24 Sep 2010, 26 Aug 2010"/>
     </item>
+
+    <item summary="Sky position conversion extensions">
+      <detail>
+        Add more options to the sky position coordinate window in TOPCAT:
+        proper motion values (in and out),
+        position angle conversions.
+        Not much call for it?
+      </detail>
+    </item>
+
+    <item summary="Numeric format configuration">
+      <detail>
+        The output format (stringification) for numeric values is not
+        configurable.  This shows up in the display in the table viewer
+        in TOPCAT and in some ASCII output formats.
+        Could add some GUI/hook to change the output format (number of
+        sig figs/dec places).
+        Not sure if the two targets need a single configuration option or
+        different ones.
+        ValueInfo.formatValue() ought to be where this happens, but
+        I think there's something (I forget what) about the design of the 
+        ValueInfo/DefaultValueInfo/ColumnInfo classes that make this hard
+        to change.
+      </detail>
+      <request person="Enno Middelberg" date="4 Jan 2012"/>
+      <request person="Shawn Usman" date="10 Jan 2012"/>
+    </item>
+
+    <item summary="Delete columns">
+      <detail>
+        Allow to delete columns from a TOPCAT table permanently.
+      </detail>
+      <request person="Enno Middelberg" date="4 Jan 2012"/>
+    </item> 
+
+    <item summary="Save activation actions">
+      <detail>
+        Can activation actions be stored somehow so that users don't need
+        to type them in every time?
+        Could be a well-known table parameter, or maybe just in session save
+        format.
+      </detail>
+      <request person="J-B Marquette" date="9 Dec 2011"/>
+    </item>
+
+    <item summary="Reload table">
+      <detail>
+        Some button in TOPCAT to discard the current table and reload the
+        table from the same place that the first one came from.
+        Would be nice to keep all the subsets, added columns and parameters,
+        maybe plots, but that would be harder.
+      </detail>
+      <request person="Jesus Varela" date="13 Sep 2010"/>
+      <request person="Hauke Worpel" date="12 Sep 2010?"/>
+      <request person="Jon Zwart" date="10 Sep 2010"/>
+    </item>
+
+    <item summary="Ugly buttons on MacOS">
+      <detail>
+        From a forwarded screenshot (Zwart 17 Nov 2011) it looks like
+        the TOPCAT toolbar buttons on MacOS are rendered badly - some have
+        borders and some don't.  What's that about?  Need to investigate
+        to see if I can reproduce.
+      </detail>
+    </item>
+
+    <item summary="VOSpace">
+      <detail>
+        Should have VOSpace access from TOPCAT GUI and possibly STILTS
+        command line (URL protocol handler?).
+      </detail>
+      <request person="JJ Kavelaars" date="8 Dec 2011"/>
+    </item>
+
+    <item summary="TOPCAT/STILTS integration">
+      <detail>
+        For some/most/all TOPCAT windows, have a button to push which
+        shows you the corresponding STILTS command(s).
+        JyStilts/classic STILTS options?
+      </detail>
+    </item>
+
+    <item summary="Missing STILTS plot types">
+      <detail>
+        Some plot types are not available from STILTS: spherical, density map,
+        stacked lines.
+      </detail>
+      <request person="Thomas Boch" date="2 Dec 2011"/>
+    </item>
+
+    <item summary="Improved metadata for generated tables">
+      <detail>
+        Add match metadata (radius etc) to matched table result, maybe some
+        other things too.
+      </detail>
+      <request person="Jon Zwart" date="1 Nov 2011"/>
+    </item>
+
+    <item summary="Improve column search">
+      <detail>
+        Right-click search on column contents is rubbish - it uses regexps
+        and only works on strings.  Make it better.
+      </detail>
+      <request person="Christophe Deil" date="12 Jul 2010"/>
+    </item>
+
+    <item summary="Sort by header click">
+      <detail>
+        It's common to sort a JTable by clicking (or possibly double-clicking)
+        on the column header.  This exists in some places in TOPCAT
+        (e.g. registry resource list) but not in others
+        (e.g. table data display).  There are problems with providing it
+        everywhere: first scalability (sort is expensive for very large tables)
+        and second UI confusion (dragging a table might look like a sort-click).
+        Not sure if it's a good idea.
+      </detail>
+      <request person="Thomas Boch" date="3 Jun 2010"/>
+      <request person="Caroline Bot" date="8 Jun 2010"/>
+    </item>
  
   </list>
 
@@ -217,4 +377,11 @@
       Or offload it onto somebody else.
     </detail>
   </item>
+
+  <item summary="to-do display">
+    <detail>
+      Write display stylesheet for this to-do list.
+    </detail>
+  </item>
+
 </list>
