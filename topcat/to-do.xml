@@ -361,6 +361,18 @@
       <request person="Thomas Boch" date="3 Jun 2010"/>
       <request person="Caroline Bot" date="8 Jun 2010"/>
     </item>
+
+    <item summary="Check xmatch column compatibility">
+      <detail>
+        You can specify an Exact match type in STILTS/TOPCAT crossmatching
+        with incompatible column types (e.g. Long vs. String).
+        No matches will be found, but there's no indication of this.
+        Less serious chance of something similar for other match types.
+        Would be nice if the user could get notified that they're doing
+        something stupid.
+      </detail>
+      <request person="Javier Blasco Herrera" date="26 Jan 2012"/>
+    </item>
  
   </list>
 
