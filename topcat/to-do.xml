@@ -373,6 +373,23 @@
       </detail>
       <request person="Javier Blasco Herrera" date="26 Jan 2012"/>
     </item>
+
+    <item summary="Extensibility Documentation">
+      <detail>
+        Should add a section to SUN/253 and maybe SUN/256 gathering together
+        the options for user extensions of TOPCAT/STILTS.
+      </detail>
+    </item>
+
+    <item summary="STILTS add column consistency">
+      <detail>
+        Since refactoring in Dec 2011 some STILTS filters
+        (addskycoords, addresolve)
+        could benefit from some capabilities that other column-adding
+        filters provide, like -before/-after flags
+        and use of JEL expressions rather than column IDs.
+      </detail>
+    </item>
  
   </list>
 
@@ -395,5 +412,36 @@
       Write display stylesheet for this to-do list.
     </detail>
   </item>
+
+  <item summary="jsamp non-localhost access">
+    <detail>
+      Configurable on-request access to explicitly named non-local
+      hosts for SAMP registration.
+      Use case: reg from tablet device physically close to the hub-bearing
+      display for additional control/interaction.
+    </detail>
+    <request person="Hugo Buddelmeijer" date="24 Jan 2012"/>
+  </item>
+
+  <item summary="Rehost JSAMP">
+    <detail>
+      JSAMP should probably be hosted somewhere other than the (moribund)
+      AstroGrid server.  This might make it easier to build and distribute.
+      Maybe provide write access to other developers (e.g. Laurent/JMMC).
+      See notes from 8 Dec 2011.
+    </detail>
+  </item>
+
+  <item summary="VOTable format">
+    <detail>
+      Apps WG is (maybe) tasked with overseeing VOTable standard changes
+      to accommodate null-related issues.
+      Provisional decision at Pune (me, Markus, Pat, others??),
+      but sine then Francois (absent from Pune) has indicated to me that
+      he's not happy.  At least get him to note this on the mailing list
+      so we can discuss it openly.  What about Tom?
+    </detail>
+  </item>
+
 
 </list>
