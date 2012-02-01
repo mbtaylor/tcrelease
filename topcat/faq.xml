@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.43 2012/01/03 14:57:42 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.44 2012/02/01 10:30:51 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -874,8 +874,7 @@ some are within an error radius of it, the matcher may fail to
 identify the corresponding matches on the other side of the line.
 A related bug means that matches may be missed if tables in a match 
 do not use a single normalised range for RA (e.g. 0&lt;=RA&lt;=360).
-This bug exists in versions of TOPCAT &lt;=3.8 and STILTS &lt;=2.3;
-it will be fixed in later releases.
+This bug is fixed at TOPCAT v3.9 and STILTS v2.3-1.
 </p>
 
 <p>No other crossmatching bug has been reported in recent years.
@@ -887,43 +886,27 @@ similar to or less than the match radius) the results depend strongly on the
 details of the matching criteria.
 </p>
 
-<p><em><strong>Note:</strong> the following applies only to 
-TOPCAT v3.8/STILTS v2.3-1 and earlier versions.
-In later versions asymmetric crossmatching is/will be available,
-which can make life much easier.
-</em></p>
-
-<p>TOPCAT's matching is symmetric between tables.
+<p>Note in particular that TOPCAT's "Best Match Only" mode
+is symmetric between tables.
 If you select "Best Match Only" for the Match Selection toggle
 (or equivalently "<code>find=best</code>" in STILTS <code>tmatch*</code> 
 tasks), then each row from either table will only appear a maximum
 of once in the output table.  That means if object A in table 1 is a 
 match for object B in table 2, it cannot be a match for any other objects
 in table 2.  This may lead to fewer matches than you were expecting.
-If you want to know all the matches for each object in the other table,
-select "All Matches" in the Match Selection toggle 
-(or "<code>find=all</code>").
 </p>
 
-<p>A common requirement is to find, for each object in table 1, the
-closest match in table 2.  TOPCAT does not currently provide a simple
-way to perform this asymmetric type of match (it may do in the future -
-if you're keen, let me know).  It can be done in STILTS by doing a
-<code>find=all</code> match, then sorting the result by table-1 identifier
-and by match score (closeness), and then picking only the first 
-output row in each table-1-ID group.  Such a command would look something
-like this:
-<verbatim>
-   stilts tmatch2 in1=table1.fits in2=table2.fits out=join12.fits \
-                  matcher=sky values1='ra dec' values2='ra dec' params=10 \
-                  join=1and2 find=all \
-                  ocmd='sort "id_1 separation"' \
-                  ocmd='uniq id_1'
-</verbatim>
-See the <docxref doc="sun256" loc="filterSteps">documentation</docxref>
-for discussion of the <code>ocmd</code> post-processing filters used
-in this example.
-</p></a>
+<p>If what you want to do is to find, for each object in table 1, the
+closest match in table 2, you should use one of the asymmetric options:
+"Best match for each Table 1 row" (or "Table 2 row") in TOPCAT's
+Match Selection chooser, or "<code>find=best1</code> (or "<code>best2</code>")
+in STILTS.
+Note that these options were only introduced in TOPCAT v3.9/STILTS v2.4,
+prior to that only symmetric best and all options were available.
+So, if you have an earlier version and want to do this, you should upgrade.
+</p>
+</a>
+
 </question>
 
 <question>
