@@ -376,8 +376,10 @@
 
     <item summary="Extensibility Documentation">
       <detail>
-        Should add a section to SUN/253 and maybe SUN/256 gathering together
+        Should add a section to SUN/253 and SUN/256 gathering together
         the options for user extensions of TOPCAT/STILTS.
+        Include discussion of how to invoke STILTS tasks programmatically.
+        See e.g. my mail to Michael Preciado 6 Feb 2012.
       </detail>
     </item>
 
