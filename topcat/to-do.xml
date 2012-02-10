@@ -392,6 +392,15 @@
         and use of JEL expressions rather than column IDs.
       </detail>
     </item>
+
+    <item summary="prefix not suffix option for match tasks">
+      <detail>
+        tmatchn and other STILTS commands (and TOPCAT too) should have options
+        for prepending as an alternative to appending table ID
+        (suffixN parameter).  Maybe even more naming flexibility.
+      </detail>
+      <request person="Christoph Deil" date="10 Feb 2012"/>
+    </item>
  
   </list>
 
@@ -431,6 +440,15 @@
       AstroGrid server.  This might make it easier to build and distribute.
       Maybe provide write access to other developers (e.g. Laurent/JMMC).
       See notes from 8 Dec 2011.
+    </detail>
+  </item>
+
+  <item summary="Rationalise mailing lists">
+    <detail>
+      Relationship of topcat-user and topcat-announce lists is not entirely
+      clear.  I should announce that topcat-user will receive all messages
+      from topcat-announce, and purge topcat-announce membership of
+      topcat-user members.
     </detail>
   </item>
 
