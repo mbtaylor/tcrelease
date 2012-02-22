@@ -401,6 +401,17 @@
       </detail>
       <request person="Christoph Deil" date="10 Feb 2012"/>
     </item>
+
+    <item summary="save synthetic subets/columns in session">
+      <detail>
+        Synthetic subsets and columns when saved are saved as data not
+        as the expressions.  This probably has to be the case for normal
+        table saves, but for session saves it might be possible to save
+        the expressions instead.  This would be cheaper on disk space
+        and would save more state.
+      </detail>
+      <request person="Aina Palau" date="22 Feb 2012"/>
+    </item>
  
   </list>
 
