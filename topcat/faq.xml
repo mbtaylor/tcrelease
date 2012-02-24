@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.44 2012/02/01 10:30:51 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.45 2012/02/24 13:02:15 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -876,6 +876,11 @@ A related bug means that matches may be missed if tables in a match
 do not use a single normalised range for RA (e.g. 0&lt;=RA&lt;=360).
 This bug is fixed at TOPCAT v3.9 and STILTS v2.3-1.
 </p>
+
+<p>Another minor bug was reported by Martin Hennemann in Feb 2012
+that could result in some unwanted single-table output rows in
+multi-table group-mode matches; this was fairly harmless since it was obvious
+from the output table what was wrong.</p>
 
 <p>No other crossmatching bug has been reported in recent years.
 </p>
