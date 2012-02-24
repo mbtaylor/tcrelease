@@ -168,6 +168,14 @@
       </detail>
     </item>
 
+    <item summary="TAP language handling">
+      <detail>
+        The TAP window displays non-ADQL-like langages (e.g. PQL) and allows
+        them to be selected, but does not make sensible queries using them.
+        Do something about it?   HEASARC offers PQL.
+      </detail>
+    </item>
+
     <item summary="Registry facade">
       <detail>
         Registry interface (RI 1.0) is suboptimal for various reasons,
