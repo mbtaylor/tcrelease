@@ -420,6 +420,16 @@
       </detail>
       <request person="Aina Palau" date="22 Feb 2012"/>
     </item>
+
+    <item summary="fix -noserv">
+      <detail>
+        If -noserv is specified on the TOPCAT command line, some options
+        fail with stack dumps (they expect PLASTIC/SAMP),
+        which should be fixed.
+        Also, it starts up an HTTP server anyway for serving docs etc.
+        It maybe shouldn't do that.
+      </detail>
+    </item>
  
   </list>
 
