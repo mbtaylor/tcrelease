@@ -324,6 +324,28 @@
       <request person="JJ Kavelaars" date="8 Dec 2011"/>
     </item>
 
+    <item summary="Aggregate function capability">
+      <detail>
+        Aggregate functions like from SQL (average of column values from
+        rows grouped by, e.g., object type) would be nice.
+        Markus pointed out to me this could be done by providing an
+        alternative match type (Match1Type) for internal matches that
+        gives you a table with one row per group, and each cell has an
+        array of all the values from the input table rows that correspond
+        to that group.  The Array functions can then be used to gather stats.
+        There are a couple of difficulties: array-valued input columns with
+        indeterminate shapes need to be shaped in an initial pass before the
+        output table can be written; and null values in integer columns
+        can't be coped with well.  Started to write code for this
+        (~/archive/aggregate), but stopped when I hit the array-valued column
+        thing.  Not insurmountable though.
+      </detail>
+      <request person="Markus" date="10 May 2012">
+        Markus suggested this at the VO-ICE tech forum in Strasbourg.
+        Mike Watson also asked for aggregate functions years and years ago.
+      </request>
+    </item>
+
     <item summary="TOPCAT/STILTS integration">
       <detail>
         For some/most/all TOPCAT windows, have a button to push which
