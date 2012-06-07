@@ -196,6 +196,16 @@
       </detail>
     </item>
 
+    <item summary="Wide FITS tables">
+      <detail>
+        FITS BINTABLE can only cope with &lt;=999 columns.
+        Perhaps I should implement a FITS-alike format that can cope with this.
+        Had some moderately robust discussion on the fitsbits list
+        (http://listmgr.cv.nrao.edu/pipermail/fitsbits/2012-June/thread.html).
+      </detail>
+      <request person="Antonio Cava" date="5 Jun 2012"/>
+    </item>
+
     <item summary="votlint ref/id errors" type="bug">
       <detail>
         When a VOTable TABLE element has a ref attribute, it should be
