@@ -206,6 +206,23 @@
       <request person="Antonio Cava" date="5 Jun 2012"/>
     </item>
 
+    <item summary="GUI memory leaks">
+      <detail>
+        Most/all TOPCAT windows cannot be garbage collected.
+        I think this is to do with listeners on the application wide lists of
+        tables, columns and row subsets, though there may be other things too.
+        There are serious consequences, for instance every time an
+        (old-style) plot window is created and disposed, the associated
+        cached data stays in the heap - ouch.  I've worked round this in
+        the new plot windows.
+        This will take quite a bit of fixing - either weak refs for
+        all the relevant listeners or careful removal of listeners at
+        window disposal.  Either way, it's very easy to miss something.
+        Use (java 6) jmap -dump:live,format=b,file=m.dump and jhat to
+        diagnose/fix.
+      </detail>
+    </item>
+
     <item summary="votlint ref/id errors" type="bug">
       <detail>
         When a VOTable TABLE element has a ref attribute, it should be
