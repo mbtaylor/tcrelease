@@ -393,8 +393,10 @@
       <detail>
         Add match metadata (radius etc) to matched table result, maybe some
         other things too.
+        Same applies to multi-cone search etc (even single cone search).
       </detail>
       <request person="Jon Zwart" date="1 Nov 2011"/>
+      <request person="Hristo Stoev" date="8 Aug 2012"/>
     </item>
 
     <item summary="Improve column search">
@@ -468,6 +470,7 @@
         and would save more state.
       </detail>
       <request person="Aina Palau" date="22 Feb 2012"/>
+      <request person="Hristo Stoev" date="8 Aug 2012"/>
     </item>
 
     <item summary="fix -noserv">
