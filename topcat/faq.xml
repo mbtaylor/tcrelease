@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.45 2012/02/24 13:02:15 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.46 2012/09/03 09:44:49 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1082,6 +1082,26 @@ Here is a STILTS command which effectively does what is described above:
 <subhead><title>Known Bugs and Issues</title></subhead>
 
 <question>
+<q>I can't find a resource in the NVO/VAO registry from the Cone/SIA/SSA/TAP
+   window</q>
+<a><p>Searching the NVO (a.k.a. VAO) registry at STSci does not, at time
+of writing (Mar 2012), work.  It claims to support the standard Registry
+Interface 1.0 protocol used by TOPCAT, and it used to do so,
+but since mid-2010 the service has stopped responding to these queries.
+Despite several bug reports and at least one VAO helpdesk ticket
+no fix has been forthcoming.
+</p></a>
+</question>
+
+<question>
+<q>I can't find a resource in the Euro-VO registry from the TAP window</q>
+<a><p>The Euro-VO registry is not currently capable of supporting searches
+for TAP services.  It might possibly gain this ability in the future,
+but its support is only on a best-efforts basis, so don't hold your breath.
+</p></a>
+</question>
+
+<question>
 <q>It crashes immediately on startup, or when I open the Load window</q>
 <a><p>There is a bug which may be seen by people who are set up to use
 Starlink applications as well as TOPCAT.
@@ -1194,7 +1214,7 @@ versions of TOPCAT from 3.5 will work round it.
 </p>
 <p>Of course in order to load IPAC format tables you must specify that
 they are in IPAC format, e.g. by selecting "IPAC" from the 
-<strong>Format</strong> selector box; you knew that anway.
+<strong>Format</strong> selector box; you knew that anyway.
 </p></a>
 </question>
 
