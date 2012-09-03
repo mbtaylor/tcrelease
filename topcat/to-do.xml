@@ -442,6 +442,17 @@
       </detail>
     </item>
 
+    <item summary="Fix unprivileged demo JNLP file">
+      <detail>
+        The topcat-lite-demo.jnlp file on the web page simply doesn't work,
+        it fails with a security exception on startup
+        (setProperty for apple.laf.useScreenMenuBar).
+        This may be a java 1.7 issue.
+        For now I've just removed this from the web page.
+      </detail>
+      <request person="Christophe Deil" date="29 Aug 2012"/>
+    </item>
+
     <item summary="STILTS add column consistency">
       <detail>
         Since refactoring in Dec 2011 some STILTS filters
