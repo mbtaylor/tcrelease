@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.131 2012/09/05 21:17:51 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.132 2012/09/15 03:08:59 mbt Exp $</px></version></history>
 <docdate>27 October 2011</docdate>
 
 <contactlist>
@@ -5109,6 +5109,7 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>IPAC format "long"/"l" column type, apparently now official,
         now accepted without warning.  IPAC headers may now use minus
         signs instead of whitespace.</li>
+    <li>Now copes with 1-column CSV files.</li>
     </ul>
     </p></dd>
 
