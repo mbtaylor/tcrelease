@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.46 2012/09/03 09:44:49 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.47 2012/09/21 21:24:14 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -526,6 +526,55 @@ in the <code>Java</code> section with a value like "<code>-Xmx512M</code>".
 <p><em>Thanks to Frank Primini, Juan de Dios Santander Vela and
 Klaus R&#xFC;bke for help with this question.</em>
 </p></a>
+</question>
+
+<question id="macRetina">
+<q>I have a Retina hi-res display on my Mac and TOPCAT looks blurry</q>
+<a>
+<p><em>Thanks to Christophe Deil for supplying this answer.</em></p>
+
+<p>TOPCAT does work on Macbook Pro with Retina display, although some 
+plots are drawn as bitmaps by the application and then scaled by 2x
+by the java implementation before being rendered to the Retina screen,
+resulting in unsharp image and text. Everything else (text, buttons,
+other plots) will look Retina-sharp if you start TOPCAT in high-resolution
+mode.
+</p>
+
+<p>From the command line TOPCAT will start in high-resolution mode
+automatically. To  make TOPCAT start in high-resolution mode when
+double-clicked on the icon in Applications or the Dock, you have to manually
+declare TOPCAT to be high-resolution capable. 
+Add
+<verbatim><![CDATA[
+   <key>NSHighResolutionCapable</key>
+   <true/>
+]]></verbatim>
+toward the end of the <code>/Applications/TOPCAT.app/Contents/Info.plist</code>
+file with the text editor of
+your choice, right before the closing <code><![CDATA[</dict></plist>]]></code>
+lines (see also <ref id="macFlags">the previous question</ref>).
+Because Mac OS X caches the Info.plist content you have do a little trick to
+make it reload the Info.plist content change. Go to Applications in Finder
+and select TOPCAT. Type CMD+C, then CMD+V and you'll get a copy called
+"TOPCAT copy". Delete the original TOPCAT, then rename "TOPCAT copy" to
+TOPCAT. This seems fishy, but it is the standard suggestion for plist
+changes.
+</p>
+
+<p>Finally you can check by right-clicking on TOPCAT and selecting "Get Info"
+in Applications, you should see the "Open in Low Resolution" checkbox
+disabled. A simpler check is to just start TOPCAT, if low-resolution mode is
+enabled you will see it right away because then everything in TOPCAT (text,
+buttons, plots) will look unsharp.
+</p>
+
+<p>I may decide to change the default in the future, but for now there
+seems a question about whether setting hi-res might cause problems.
+Any feedback about positive or negative experiences with this is very
+welcome.
+</p>
+</a>
 </question>
 
 <question id="msWindows">
