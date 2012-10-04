@@ -433,6 +433,14 @@
       <request person="Javier Blasco Herrera" date="26 Jan 2012"/>
     </item>
 
+    <item summary="Add find parameter to coneskymatch">
+      <detail>
+        Why doesn't coneskymatch STILTS command (and similar ones)
+        have "find=1not2" parameter?
+      </detail>
+      <request person="Alexandra Truebenbach" date="4 Oct 2012"/>
+    </item>
+
     <item summary="Extensibility Documentation">
       <detail>
         Should add a section to SUN/253 and SUN/256 gathering together
