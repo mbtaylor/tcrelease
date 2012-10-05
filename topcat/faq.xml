@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.47 2012/09/21 21:24:14 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.48 2012/10/05 13:51:35 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1264,6 +1264,27 @@ versions of TOPCAT from 3.5 will work round it.
 <p>Of course in order to load IPAC format tables you must specify that
 they are in IPAC format, e.g. by selecting "IPAC" from the 
 <strong>Format</strong> selector box; you knew that anyway.
+</p></a>
+</question>
+
+<question id="SizingScrollPane">
+<q>I get an error about a SizingScrollPane on my Java 1.7 Mac</q>
+<a><p>On some Macs running java 1.7 (Mountain Lion??),
+doing things like trying to open the table or
+statistics windows can give you a stack trace like:
+<verbatim>
+   Exception in thread "AWT-EventQueue-0" java.lang.NullPointerException
+           at uk.ac.starlink.topcat.SizingScrollPane.getConfig(SizingScrollPane.java:81)
+           at uk.ac.starlink.topcat.SizingScrollPane.getPreferredSize(SizingScrollPane.java:40)
+           ...
+</verbatim>
+I can't tell if this is my fault or OSX's, but it will be fixed in the
+next release after v3.9.  Until then, you can use a pre-release version
+with the 
+<webref url="http://starjava.jach.hawaii.edu/viewvc?view=rev&amp;revision=10308"
+        >fix</webref>, from
+<webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/pre/"
+            >the usual place</webref>.
 </p></a>
 </question>
 
