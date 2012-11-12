@@ -535,6 +535,17 @@
     </detail>
   </item>
 
+  <item summary="JSAMP Message GUI">
+    <detail>
+      JSAMP message display needs a couple of improvements.
+      It should be possible to purge the message display with a button.
+      It should also be possible to configure the auto-purge timeout.
+      And, it should be possible to configure it so that the details
+      of the most recently sent/received message are optionally shown
+      (rather than the one clicked on most recently).
+    </detail>
+  </item>
+
   <item summary="Rationalise mailing lists">
     <detail>
       Relationship of topcat-user and topcat-announce lists is not entirely
