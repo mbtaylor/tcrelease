@@ -576,5 +576,15 @@
     </detail>
   </item>
 
+  <item summary="Mean Absolute Deviation">
+    <detail>
+      Eric Feigelson suggested I should add the MAD to the stats window.
+      Can't do it in one pass, but I probably could do it by adapting
+      the existing median calculation (QuantCalc), which is already expensive.
+      Multiply it by 1.4826 to get an good estimate for the population SD.
+    </detail>
+    <request person="Eric Feigelson" date="5 Nov 2012 (at ADASS)"/>
+  </item>
+
 
 </list>
