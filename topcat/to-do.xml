@@ -176,6 +176,15 @@
       </detail>
     </item>
 
+    <item summary="TAP query history">
+      <detail>
+        Should be possible to go back to a previously made query
+        from the same session.
+      </detail>
+      <request person="Florian Rothmaier (feedback from VO tutorial)"
+               date="13 Nov 2012"/>
+    </item>
+
     <item summary="Registry facade">
       <detail>
         Registry interface (RI 1.0) is suboptimal for various reasons,
