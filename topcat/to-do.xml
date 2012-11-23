@@ -185,6 +185,14 @@
                date="13 Nov 2012"/>
     </item>
 
+    <item summary="TAP result format negotiation">
+      <detail>
+        Having done the work of getting BINARY2 available, I should
+        query with TAP result format with serialization=BINARY2 where
+        available.
+      </detail>
+    </item>
+
     <item summary="Registry facade">
       <detail>
         Registry interface (RI 1.0) is suboptimal for various reasons,
