@@ -115,6 +115,18 @@
       </detail>
     </item>
 
+    <item summary="Handle weird table/column names in TAP">
+      <detail>
+        Some tables and columns have names which are not syntactically
+        ADQL identifiers.  Make sure these are handled sensibly.
+        In particular, fix it so that they are quoted in the examples.
+        Note that TAPVizier has particular issues here.
+        At time of writing (5 Dec 2012) the experimental TAPVizier service
+        reports such names with quotes around them, which is wrong.
+        See email to Gilles Landais 5 Dec 2012.
+      </detail>
+    </item>
+
     <item summary="TAP Table presentation">
       <detail>
         When there are too many tables for a given TAP service it's hard
