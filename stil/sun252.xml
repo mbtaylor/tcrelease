@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.136 2012/11/22 15:04:22 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.137 2012/12/17 13:02:45 mbt Exp $</px></version></history>
 <docdate>27 October 2011</docdate>
 
 <contactlist>
@@ -93,6 +93,7 @@ import uk.ac.starlink.votable.VOElementFactory;
 import uk.ac.starlink.votable.VOSerializer;
 import uk.ac.starlink.votable.VOStarTable;
 import uk.ac.starlink.votable.VOTableBuilder;
+import uk.ac.starlink.votable.VOTableVersion;
 import uk.ac.starlink.votable.VOTableWriter;
 </imports>
 </blockcode>
@@ -1045,11 +1046,11 @@ uncompressed file in the file system (not, for instance, from a URL).
 
 <p>The <javadoc class="uk.ac.starlink.votable.VOTableBuilder"/> class
 reads VOTables; it should handle any table
-which conforms to the VOTable 1.0, 1.1 or 1.2 specifications (as well as quite
-a few which violate them).
+which conforms to the VOTable 1.0, 1.1, 1.2 or 1.3 specifications
+(as well as quite a few which violate them).
 In particular, it can deal with 
-a DATA element whose content is encoded using any of the formats
-TABLEDATA, BINARY or FITS.
+a DATA element whose content is encoded using any of the serialization formats
+TABLEDATA, BINARY, FITS or (for VOTable version 1.3+) BINARY2.
 </p>
 
 <p>While VOTable documents often contain a single table, the format
@@ -1504,6 +1505,14 @@ respectively.  The reference from the one to the other is a relative
 URL, so if one is moved, they both should be.
 </p>
 
+<p>If the default VOTable output version is set to version 1.3 or greater,
+then the default options
+"<code>votable-binary-inline</code>" and "<code>votable-binary-href</code>"
+will be replaced by
+"<code>votable-binary2-inline</code>" and "<code>votable-binary2-href</code>".
+See <ref id="voOutVersion"/> for more explanation.
+</p>
+
 <p>For more control over writing VOTables, consult <ref id="voOutput"/>.
 </p>
 
@@ -1540,6 +1549,20 @@ detail in <ref id="inCSV"/>.
 class writes to the text-based Tab-Separated Table format.
 It can be read in by the TST input handler, and is described in more
 detail in <ref id="inTst"/>.
+</p>
+
+</subsubsect>
+
+<subsubsect id="outIpac">
+<subhead><title>IPAC</title></subhead>
+
+<p>The <javadoc class="uk.ac.starlink.table.formats.IpacTableWriter"/>
+class writes tables in the text-based format used by
+CalTech's Infrared Processing and Analysis Center, which is defined at
+<webref 
+   url="http://irsa.ipac.caltech.edu/applications/DDGEN/Doc/ipac_tbl.html"/>.
+It can be read in by the IPAC input handler, and is described in more
+detail in <ref id="inIpac"/>.
 </p>
 
 </subsubsect>
@@ -2722,8 +2745,8 @@ who make available the schema
 (<webref url="http://www.ivoa.net/xml/VOTable/v1.1"/>)
 and documentation
 (<webref url="http://www.ivoa.net/Documents/latest/VOT.html"/>).
-The current version of STIL provides full support for versions 1.0, 1.1
-and 1.2 of the format.
+The current version of STIL provides full support for versions 1.0, 1.1,
+1.2 and 1.3 of the format.
 </p>
 
 <p>As with the other handlers tabular data can be read from and
@@ -2945,26 +2968,31 @@ type but with an extra dimension of size two (the most rapidly varying).
 </subsect>
 
 <subsect id='voFormats'>
-<subhead><title>DATA Element Formats</title></subhead>
+<subhead><title>DATA Element Serialization Formats</title></subhead>
 
 <p>The actual table data (the cell contents, as opposed to metadata
 such as column names and characteristics) 
 in a VOTable are stored in a TABLE's DATA element.
 The VOTable standard allows it to be stored in a number of ways;
 It may be present as XML elements in a TABLEDATA element, 
-or as binary data in one of two formats, BINARY or FITS;
+or as binary data in one of two serialization formats, BINARY or FITS;
 if binary the data may either be available externally from a given URL
 or present in a STREAM element encoded as character data using the
 Base64 scheme
 (Base64 is defined in
 <webref url="http://www.ietf.org/rfc/rfc2045.txt">RFC2045</webref>).
+For VOTable version &gt;=1.3, BINARY is deprecated in favour of the
+new BINARY2 format.  See the VOTable 1.3 standard for discussion
+of the differences.
 </p>
 
 <p>To summarise, the possible formats are:
 <ul>
 <li>TABLEDATA</li>
-<li>BINARY at external URL</li>
-<li>BINARY inline (base64-encoded)</li>
+<li>BINARY at external URL <em>(deprecated at VOTable 1.3+)</em></li>
+<li>BINARY inline (base64-encoded) <em>(deprecated at VOTable 1.3+)</em></li>
+<li>BINARY2 at external URL <em>(VOTable 1.3+ only)</em></li>
+<li>BINARY2 inline (base64-encoded) <em>(VOTable 1.3+ only)</em></li>
 <li>FITS at external URL</li>
 <li>FITS inline (base64-encoded)</li>
 </ul>
@@ -3563,7 +3591,8 @@ here is how you could write it out in two of the possible formats:
         StarTableOutput sto = new StarTableOutput();
 
         // Obtain a writer for inline TABLEDATA output.
-        VOTableWriter voWriter = new VOTableWriter( DataFormat.TABLEDATA, true );
+        VOTableWriter voWriter =
+            new VOTableWriter( DataFormat.TABLEDATA, true, VOTableVersion.V13 );
 
         // Use it to write the table to a named file.
         voWriter.writeStarTable( table, "tabledata-inline.xml", sto );
@@ -3683,6 +3712,48 @@ Here is an example of that:
         out.write( "</RESOURCE>\n" );
         out.write( "</VOTABLE>" );
 ]]><hidden>}</hidden></blockcode>
+</p>
+
+</subsubsect>
+
+<subsubsect id="voOutVersion">
+<subhead><title>VOTable Version</title></subhead>
+
+<p>There are a number of versions of the VOTable standard.
+These do not differ very much, but there are some changes between
+the versions - see for instance the change list in the appendix
+of the most recent
+<webref url="http://www.ivoa.net/Documents/latest/VOT.html"
+        >VOTable document</webref>.
+When writing VOTables, you can either specify explicitly which
+version you want to write, or use the current default.
+</p>
+
+<p>The hard-coded default for VOTable output version
+is given by the value of the
+<javadoc class="uk.ac.starlink.votable.VOTableVersion"
+         member="DEFAULT_VERSION_STRING"
+         codetext="VOTableVersion.DEFAULT_VERSION_STRING"/> constant,
+currently "<code>1.2</code>", but this can be overridden at runtime
+by setting the "<code>votable.version</code>" system property,
+e.g. to "1.3".
+</p>
+
+<p>To set the output version programmatically, you can supply one of the
+provided static instances of the 
+<javadoc class="uk.ac.starlink.votable.VOTableVersion"/>
+in an appropriate context, e.g.:
+<blockcode>
+<hidden>void dummy9() {</hidden>
+    new VOTableWriter( DataFormat.BINARY2, true, VOTableVersion.V13 )
+<hidden>;}</hidden>
+</blockcode>
+or
+<blockcode>
+<hidden>void dummy10( StarTable table ) throws IOException {</hidden>
+    VOSerializer.makeSerializer( DataFormat.TABLEDATA, VOTableVersion.V10, table )
+<hidden>;}</hidden>
+</blockcode>
 </p>
 
 </subsubsect>
@@ -3893,6 +3964,21 @@ and corresponded approximately to a value for this property of
 <p>The <code>votable.strict</code> property determines whether
 VOTable parsing is done strictly according to the letter of the standard.
 See <ref id="voStandard"/> for details.
+</p>
+
+</subsect>
+
+<subsect id="property.voversion">
+<subhead><title>votable.version</title></subhead>
+
+<p>The <code>votable.version</code> property selects the version of the
+VOTable standard which output VOTables will conform to by default.
+May take the values
+"<code>1.0</code>",
+"<code>1.1</code>",
+"<code>1.2</code>" or
+"<code>1.3</code>".
+By default, version 1.2 VOTables are written.
 </p>
 
 </subsect>
@@ -5095,31 +5181,42 @@ Additionally, there are the following minor improvements and bugfixes:
     </p>
     </dd>
 
-<dt>Next Version</dt>
+<dt>Version 3.0-4 (17 December 2012)</dt>
 <dd><p>
     <ul>
+    <li>Support for VOTable version 1.3 is now implemented.
+        When reading version-1.3 VOTables, empty <code>TD</code>
+        elements, indicating null values, are permitted for all data types,
+        and the new BINARY2 serialization format is supported.
+        When writing version-1.3 VOTables in the TABLEDATA serialization
+        format, empty TD elements are used rather than marking magic
+        values with the <code>VALUES</code>/<code>null</code> attribute.</li>
+    <li>Selection of VOTable version for output is now done on a more
+        configurable basis;
+        see the new subsection <ref id="voOutVersion"/>.</li>
+    <li>VOTable output no longer writes schemaLocation 
+        attribute by default.</li>
+    <li>Infinite values are now encoded correctly in VOTable output
+        ("<code>+Inf</code>"/"<code>-Inf</code>",
+        not "<code>Infinity</code>"/"<code>-Infinity</code>").</li>
+    <li>The VOTable MIME type is now parameterised
+        with the (standard, VOTable 1.3) parameter "serialization"
+        rather than the (non-standard) parameter "encoding"
+        to indicate serialization type (TABLEDATA, BINARY etc)</li>
     <li>You can now reference tables in multi-extension FITS files by name
         (EXTNAME or EXTNAME-EXTVER) as an alternative to by HDU index.</li>
+    <li>IPAC output format is now supported.</li>
+    <li>IPAC format "<code>long</code>"/"<code>l</code>" column type,
+        which has apparently now become official,
+        is now accepted in input without warning.</li>
+    <li>IPAC headers may now use minus signs instead of whitespace.</li>
+    <li>Now copes with 1-column CSV files.</li>
     <li>Fix bug which failed when attempting to read FITS files with 
         complex array columns (<code>TFORMn=rC/rM</code>).</li>
     <li>Fix integer arithmetic bug in <code>FileByteStore</code> which failed
         when attempting to cache very large (multi-Gb) buffers.</li>
     <li>Fix serious and long-standing bug (bad TZERO header, causes subsequent
         reads to fail) for FITS output of boolean array columns.</li>
-    <li>IPAC format "long"/"l" column type, apparently now official,
-        now accepted without warning.  IPAC headers may now use minus
-        signs instead of whitespace.</li>
-    <li>IPAC output format now supported.</li>
-    <li>Now copes with 1-column CSV files.</li>
-    <li>The VOTable MIME type is now parameterised
-        with the (standard, VOTable 1.3) parameter "serialization"
-        rather than the (non-standard) parameter "encoding"
-        to indicate serialization type (TABLEDATA, BINARY etc)</li>
-    <li>Encode infinite values correctly in VOTable output
-        ("<code>+Inf</code>"/"<code>-Inf</code>",
-        not "<code>Infinity</code>"/"<code>-Infinity</code>").</li>
-    <li>VOTable output no longer writes schemaLocation 
-        attribute by default.</li>
     </ul>
     </p></dd>
 
