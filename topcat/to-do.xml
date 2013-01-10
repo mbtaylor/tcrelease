@@ -471,6 +471,14 @@
       </detail>
     </item>
 
+    <item summary="Expression language documentation">
+      <detail>
+        Should expand the section on the expression language a bit to cover
+        some of the things I declared out of scope about java syntax.
+        For instance: ternary conditional operator, single/double quotes.
+      </detail>
+    </item>
+
     <item summary="Fix unprivileged demo JNLP file">
       <detail>
         The topcat-lite-demo.jnlp file on the web page simply doesn't work,
