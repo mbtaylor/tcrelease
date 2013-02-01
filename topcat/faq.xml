@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.49 2012/12/05 10:48:30 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.50 2013/02/01 11:25:57 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1068,9 +1068,8 @@ Usually these options are controlled from an <label>Interop</label>
 menu on the relevant window.
 </p>
 <p>A SAMP/PLASTIC hub may already be running as part of another application
-(such as the AstroGrid VODesktop).  If it is not, you can start one
-by starting up TOPCAT with the <code>-hub</code> flag, or from within
-the application.
+(such as the AstroGrid VODesktop).  If it is not, TOPCAT usually starts
+one internally when it starts up.
 </p></a>
 </question>
 
@@ -1297,6 +1296,23 @@ with the
 <webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/pre/"
             >the usual place</webref>.
 </p></a>
+</question>
+
+<question id="vizier-webstart">
+<!-- see email exchange with Francois Ochsenbein in July 2012 -->
+<q>VizieR keyword searches don't work</q>
+<a><p>The output of the VizieR keyword search web service changed
+in July 2012 in a backwardly incompatible way, and TOPCAT couldn't
+make sense of the new output.  The people at CDS made a partial 
+fix, so that if the service recognises a query from TOPCAT it serves
+the old format, but this doesn't always work.
+In particular if you are running from WebStart there seem to be problems.
+</p>
+
+<p>This problem should go away in versions later than v3.9.
+Either upgrade, or use a non-WebStart version.
+</p>
+</a>
 </question>
 
 </sect>
