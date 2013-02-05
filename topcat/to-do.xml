@@ -436,6 +436,16 @@
       <request person="Christophe Deil" date="12 Jul 2010"/>
     </item>
 
+    <item summary="Locate columns in wide tables">
+      <detail>
+        For very wide tables it's hard to find a column by name.
+        Search for column by name in columns window?
+        Order columns alphabetically?  Do something.
+      </detail>
+      <!-- Came up at ESAC CoSADIE VO School. -->
+      <request person="Pablo Ramirez" date="5 Feb 2013"/>
+    </item>
+
     <item summary="Sort by header click">
       <detail>
         It's common to sort a JTable by clicking (or possibly double-clicking)
