@@ -633,5 +633,15 @@
     <request person="Eric Feigelson" date="5 Nov 2012 (at ADASS)"/>
   </item>
 
+  <item summary="Stacked line plot bug">
+    <detail>
+      Kian Jek provided a FITS file for which the stacked line plot
+      looks scribbly.  Reordering the rows fixes it, but it still
+      looks like a bug.  Work out what's up with it - I suspect
+      to do with indeterminate row sorting or something.
+    </detail>
+    <request person="Kian Jek" date="16 Mar 2013"/>
+  </item>
+
 
 </list>
