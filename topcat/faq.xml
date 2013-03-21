@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.50 2013/02/01 11:25:57 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.51 2013/03/21 15:01:16 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1311,6 +1311,48 @@ In particular if you are running from WebStart there seem to be problems.
 
 <p>This problem should go away in versions later than v3.9.
 Either upgrade, or use a non-WebStart version.
+</p>
+</a>
+</question>
+
+<question id="damaged-dmg-yeah-right">
+<q>On MacOS Mountain Lion the .dmg file is reported "damaged" or
+   "can't be opened"</q>
+<a><p>On the Mountain Lion release of Mac OS X, attempting to install
+the topcat-full.dmg file apparently can result in the message:
+<blockquote>
+   "TOPCAT is damaged and can't be opened, you should eject the disk image"
+</blockquote>
+or possibly (not so far reported, but looks like it might happen):
+<blockquote>
+   "TOPCAT can't be opened because it is from an unidentified developer"
+</blockquote>
+</p>
+
+<p>It seems that this is because Apple don't want you
+to download anything from anywhere other than the Mac App Store
+(which is pretty questionable) and reports things which are not from
+there as "damaged" (which is downright misleading and irresponsible).
+</p>
+
+<p>The fix for now is to change one of the security settings.
+Go to the
+<strong>Apple menu
+      | "System Preferences..."
+      | "Personal" section
+      | "Security &amp; Privacy"
+      | "General" pane'</strong>
+Then change the setting
+<strong>Allow applications downloaded from: Anywhere'</strong>.
+Here is a
+<webref url="https://www.my-private-network.co.uk/knowledge-base/apple-related-questions/osx-unsigned-apps.html"
+   >more detailed explanation</webref>
+(for a different application, but you get the idea).
+</p>
+
+<p>I may be able to fix this one day if I can work out how to sign an
+OS X application (I think I have a resepectable certificate, but don't
+know how to use <code>codesign</code>).  Offers of help welcome.
 </p>
 </a>
 </question>
