@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.51 2013/03/21 15:01:16 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.52 2013/03/21 15:11:35 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1353,6 +1353,20 @@ Here is a
 <p>I may be able to fix this one day if I can work out how to sign an
 OS X application (I think I have a resepectable certificate, but don't
 know how to use <code>codesign</code>).  Offers of help welcome.
+</p>
+</a>
+</question>
+
+<question id="sdrawkcab">
+<q>My plot axis labels come out backwards on OS X!</q>
+<a><p>It seems that in recent versions (java 1.7?) of MacOS X,
+the text written sideways up the Y axis of plots sometimes
+comes out written backwards, e.g. it appears to read
+"<code>EDUTINGAM_B</code>" rather than "<code>B_MAGNITUDE</code>".
+I think this must be a Mac Java bug, which I hope will fix itself
+at some point.  If it seems to be persistent/pervasive/painful,
+I may attempt to implement a workaround (i.e. complain if you feel
+strongly about it).
 </p>
 </a>
 </question>
