@@ -16,6 +16,7 @@ LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
             topcat-full.dmg 
             
 BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
+              v4_graphics.html \
               topcat_src.zip sun253.zip topcat-status topcat
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.gif
 COPIED_LIBS = topcat-full.jar topcat-lite.jar
@@ -46,12 +47,14 @@ test: build
 	xmllint -noout -valid faq.xml
 	xmllint -noout -valid to-do.xml
 	xmllint -noout screenshots_v3.xhtml
+	xmllint -noout v4_graphics.xhtml
 	xmllint -noout topcat-lite.jnlp
 	xmllint -noout topcat-full.jnlp
 	xmllint -noout topcat-demo.jnlp
 	$(CHECK_LINKS) xhtml.xslt topcat.xhtml
 	$(CHECK_LINKS) xhtml.xslt screenshots.xhtml
 	$(CHECK_LINKS) xhtml.xslt screenshots_v3.xhtml
+	$(CHECK_LINKS) xhtml.xslt v4_graphics.xhtml
 	$(CHECK_LINKS) faqToHTML.xslt faq.xml
 
 clean:
@@ -98,6 +101,10 @@ screenshots.html: screenshots.xhtml xhtml.xslt $(COPIED_DOCS)
 screenshots_v3.html: screenshots_v3.xhtml xhtml.xslt $(COPIED_DOCS)
 	xmllint -noout screenshots_v3.xhtml
 	$(XSLTPROC) xhtml.xslt screenshots_v3.xhtml >$@
+
+v4_graphics.html: v4_graphics.xhtml xhtml.xslt $(COPIED_DOCS)
+	xmllint -noout v4_graphics.xhtml
+	$(XSLTPROC) xhtml.xslt v4_graphics.xhtml >$@
 
 topcat: topcat-lite.jar
 	jar xf topcat-lite.jar topcat
