@@ -1,0 +1,431 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE html [
+  <!ENTITY nbsp ' '>
+]>
+<html>
+<head>
+<title>TOPCAT 4 Graphics</title>
+</head>
+
+<body bgcolor="white">
+<hr/>
+<h1 align="center">
+<img src="http://andromeda.star.bris.ac.uk/~mbt/topcat/tc_sok.gif"
+     />&nbsp;&nbsp;TOPCAT V4.0b
+</h1>
+
+<h2 align="center">Experimental Visualisation Enhancements in Version 4</h2>
+
+<p>This page gives a short introduction including some screenshots
+to the visualisation features in TOPCAT Version 4 (beta release March 2013).
+The main things on show here are:
+</p>
+<dl>
+
+<dt><strong>Better support for large datasets</strong></dt>
+<dd>
+Several features have been introduced to provide more meaningful
+visualisation of large datasets.  Improved density-like plots
+and contours give you better ways to understand plots containing
+many more points than there are pixels to plot them on.
+There is separately some improvement in scalability:
+up to roughly 10 million points is currently feasible depending
+on available memory etc, though it depends what you're doing.
+However, I hope to improve this limit in future.
+</dd>
+
+<dt><strong>New Sky Coordinate Plot</strong></dt>
+<dd>
+<ul>
+<li>Choice of projection: Sin (rotatable), Aitoff, Plate Carree</li>
+<li>Data and view sky coordinate systems selected separately:
+    options are equatorial, galactic, supergalactic, ecliptic</li>
+<li>Sky coordinate grid labelled and visible at all zooms</li>
+</ul>
+</dd>
+
+<dt><strong>New data plot options</strong></dt>
+<dd>
+<ul>
+<li>vectors</li>
+<li>ellipses (with position angle)</li>
+<li>pair, triple, ... data point lines/polygons</li>
+<li>contours</li>
+<li>variable size markers</li>
+</ul>
+</dd>
+
+<dt><strong>New plot colouring modes</strong></dt>
+<dd>Density colour coding for all plot types,
+    with density colour map based either on dataset colour or
+    chosen from a fixed set.
+    Flat, transparent and aux colour coding still available as before.</dd>
+
+<dt><strong>Improved axis labelling</strong></dt>
+<dd>
+<ul>
+<li>Choice of font size and style</li>
+<li>Option of LaTeX input for non-ASCII characters etc</li>
+<li>Log axes labelled better</li>
+<li>Minor tick option</li>
+</ul>
+</dd>
+
+<dt><strong>Legend options</strong></dt>
+<dd>External or manually positioned internal placement</dd>
+<dt><strong>Analytic function plotting in 2D</strong></dt>
+<dd>Plot functions of X or Y coordinate using TOPCAT expression language</dd>
+
+</dl>
+
+
+<hr/>
+<h2 align="center">Example Screenshots</h2>
+
+<hr/>
+<h3>Density Scatter Plot</h3>
+
+<p>This is a colour-magnitude diagram of 8 million points from the
+Gaia Universe Model Snapshot simulation of the Large Magellanic Cloud.
+Points are plotted individually, but where multiple points are
+overplotted, the colour is darkened.
+This colouring mode, known as "<strong>auto</strong>", is now the default
+for 2d, so scatter plots will initially look like this.
+For non-overlapping points (in a crowded plot, outliers),
+it's exactly the same as a normal plot with opaque markers
+("<strong>flat</strong>" mode), but it's also easy to see where
+the overdense regions are.
+It is something like what the density map (2d histogram)
+or plot with transparency
+did in classic TOPCAT plots, but with those capabilities
+it was hard to see both the overdense regions and the outliers
+at the same time.
+</p>
+
+<div align="center"><img src="tc4_colormag0.png" /></div>
+
+<p>Below is the same data with some adjustments to the plotting.
+The colouring mode "<strong>density</strong>" is now used,
+with a rainbow colour map.  This makes it easier to see
+the density structure for a single-component plot, but can be
+confusing if multiple datasets or row subsets are being plotted
+at once.
+</p>
+
+<p>Additionally, density contours have been overplotted in black.
+Slider controls make it easy to change the scaling and position of
+both the contour and colourmap scaling, so you can sweep the
+lines and colouring around to see where the interesting features lie.
+</p>
+
+<p>The axes have been labelled using LaTeX typesetting to get subscripts etc.
+</p>
+<div align="center"><img src="tc4_colormag.png" /></div>
+
+<hr/>
+<h3>Sky Density Plot</h3>
+
+<p>Positional plot of the same data as the previous item.
+This plot is similar, but this time showing Galactic Longitude/Latitude
+on sky axes.
+Although the supplied data coordinates are equatorial (RA/Dec),
+an option in the <strong>Projection</strong> tab of the <strong>Axes</strong>
+control projects them into galactic coordinates.
+It's easy to see here various artifacts of the simulation.
+</p>
+
+<div align="center"><img src="tc4_lmc3.png" /></div>
+
+
+<hr/>
+<h3>3d Density Plot</h3>
+
+<p>Density shading can be done on 3d plots as well
+(it looks better when you can rotate it).
+</p>
+
+<p>Note that the use of density shading in 3d presents some problems
+that do not arise in 2d, to do with where in the depth direction the
+opaque density pixels are considered to lie.
+As a rule of thumb, only use density shading for single-dataset plots,
+or prepare to be visually confused.
+The default colouring mode for 3d plots is therefore <strong>flat</strong>,
+not <strong>auto</strong> as it is for 2d.
+</p>
+
+<div align="center"><img src="tc4_simcube.png" /></div>
+
+<hr/>
+<h3>3d Vector Plot</h3>
+
+<p>This shows some 3D simulation data with positions and velocity vectors.
+Points are also coloured by an ID value.
+</p>
+
+<p>To look closer at a particular part of the plot you can right-click
+on the relevant point to recenter it in the cube,
+then you can zoom in and out with the mouse wheel (the wireframe cube
+stays the same size, but the data volume in it gets bigger or smaller).
+This makes it quite easy to navigate around the data at various scales.
+Dragging the cube with the left mouse button rotates it.
+</p>
+
+<p>The <strong>Auto Scale</strong> toggle in the control window means
+that the arrow lengths are automatically scaled to be a sensible
+size for the plot; this scaling can be adjusted interactively using the
+<strong>Scale</strong> slider.
+</p>
+
+<p>Here the control panel has been floated out of the plot display
+window into a separate window for convenience,
+using the leftmost button in the toolbar
+(<img src="images/float1.gif" alt="float toolbar button" />).
+</p>
+
+<div align="center"><img src="tc4_cube_vectors.png" /></div>
+
+<hr/>
+<h3>Sky Ellipses</h3>
+
+<p>This shows part of a sky plot with galaxy positions and ellipses
+(defined by major radius, minor radius and position angle).
+Here the ellipse sizes have been artificially inflated
+(using the <strong>Scale</strong> slider) for effect.
+</p>
+
+<div align="center"><img src="tc4_first2.png" /></div>
+
+<hr/>
+<h3>All sky plot</h3>
+
+<p>This is an all sky plot using the Aitoff projection into a 
+galactic sky system.
+Three data sets are overplotted;
+the 2MASS extended source catalogue as a density plot with a
+yellow/purple colour map;
+the IRAS Point Source Catalogue using cyan contours,
+and Messier catalogue point sources plotted and labelled in blue.
+</p>
+
+<div align="center"><img src="tc4_allsky3.png"/></div>
+
+
+<hr />
+<h3>Cross-match links</h3>
+
+<p>This shows the input catalogues and results for a crossmatch.
+The input catalogues are plotted in red and green respectively.
+For the output rows representing a match only, three additional
+items are plotted: the names of the two input objects in red and
+green, and a black line between the two matched input objects.
+This can be very useful to see which correspondences the crossmatch
+actually made; in this case it's clear that it is not always the
+nearest object (there may have been additional non-positional
+constraints on the match).
+In future versions, there will be an option to make a plot like this
+automatically following a crossmatch.
+</p>
+
+<div align="center"><img src="tc4_xmatch3.png"/></div>
+
+<hr/>
+<h3>Size coding and Analytic function</h3>
+
+<p>This plot shows markers scaled in size by one of the table
+columns.  Two different subsets of the same table are shown.
+A sine curve has been gratuitously plotted over the result to show how
+analytic functions can be displayed.
+</p>
+
+<div align="center"><img src="tc4_function.png"/></div>
+
+
+<hr/>
+<h2 align="center">User Interface</h2>
+<hr/>
+<h3>Plot Controls</h3>
+
+<p>The new plots can currently be found in the <strong>Graphics</strong>
+menu of the main TOPCAT Control Window.
+This rather hidden location reflects their experimental nature;
+they will be moved to a more prominent place in the GUI at some point.
+</p>
+
+<p>As in the classic plots, as soon as you open one of the plot windows,
+as long as you have a table loaded and selected, you will usually see
+a starting plot, and you can play around with the controls to get what
+you want.</p>
+
+<p>The control stack on the bottom left has three fixed entries,
+for configuring plot <strong>Axes</strong>,
+the <strong>Aux Axis</strong> (shading), and the <strong>Legend</strong>.
+Below that is a list of plot layer controls.  To start with,
+one is automatically present,
+but you can add more using the controls in the plot window tool bar.
+Selecting any of these controls by clicking on the list entry on
+the left shows a panel with multiple tabs on the right.
+Explore these tabs for configuration of the plot.
+Some of these tabs in turn (<strong>Subsets</strong>, <strong>Form</strong>)
+have similar control stacks: click on the entry in the list on the left
+to see the corresponding configuration panel on the right.
+</p>
+
+<p>Each of the control stack items in the list has a checkbox,
+which you can (un)check to (de)activate that control,
+and a grab handle, which you can use to drag it up and down
+to change the position of the corresponding plot layer(s);
+items lower down the stack are plotted over (and hence may obscure)
+items higher up.
+</p>
+
+<p>The data plot controls have three tabs:
+</p>
+<dl>
+<dt><strong>Position:</strong></dt>
+<dd>Selects the table and basic positional coordinates.</dd>
+<dt><strong>Subsets:</strong></dt>
+<dd>Selects per-subset characteristics for each subset in the table
+    (there may be only one);
+    principally colour, but also the label to use in the legend, if any.</dd>
+<dt><strong>Form:</strong></dt>
+<dd>Provides another control stack and a load of toolbar buttons for
+    adding different marker types etc.
+    All of these use the basic positions in the <strong>Position</strong>
+    tab and the subset characteristics in the <strong>Subsets</strong> tab.
+    You get a <strong>Mark</strong> form to start with,
+    but you can add more by clicking on the mini-toolbar.
+    Select the control to configure it.
+    Some of these options require you to enter more data coordinates
+    to specify them, so the plot will not change until you enter those.
+    Play with the Colouring Mode to adjust appearance.
+    Most of the controls in this tab are <strong>Global</strong>,
+    i.e. affect all subsets but at the bottom is a
+    <strong>Subset Style</strong> to set style items differently
+    for different subsets.  Note that setting colour per-subset is usually
+    best done in the <strong>Subsets</strong> tab though.
+    </dd>
+</dl>
+
+<p>The whole control panel at the bottom of the plot window
+can be floated out into
+a separate window by using the first button in the plot window toolbar.
+This may be particularly useful if you have a screen with not many
+pixels vertically.  Once floated, the control panel can be returned
+to the plot window by closing it, or by hitting the same button again.
+</p>
+
+<p>The controls are generally more responsive than in classic plots:
+any change to the controls updates the plot immediately.
+</p>
+
+<p>The GUI is somewhat more complicated to drive than for the classic plots,
+and may be changed in a future release depending on user feedback.
+However, the hope it should be easy to make straightforward plots,
+and with a bit of playing around it should be possible to work out
+how to make more sophisticated plots.
+</p>
+
+<h3>Pan/Zoom</h3>
+
+<p>Mouse interaction with the plots have changed.
+</p>
+
+<p>In most cases zooming is best done with the mouse wheel if you have one.
+If you don't have a mouse wheel, some machines can simulate it by
+doing a two-fingered slide up/down the touchpad.
+<em>(Do these options leave many people without wheely functionality?)</em>
+</p>
+
+<p>You can also use the +/- zoom buttons in the toolbar.
+The disadvantage for these in 2-d plots is that they zoom around
+the center of the plot, rather than around the position of the mouse.
+</p>
+
+<p>An alternative way to zoom is in the <strong>Range</strong> tab of
+the <strong>Axis</strong> configuration panel - as well as being able
+to enter min/max values for the axes, there are <strong>Subrange</strong>
+double-slider controls that can effect pan/zoom actions.
+If you want to change the aspect ratio of the plot, this is the way to do it,
+since the wheel and toolbar zooms are isotropic.
+</p>
+
+<dl>
+<dt><strong>2-d pan/zoom (Plane or Sky):</strong></dt>
+<dd>
+<ul>
+<li>Mouse wheel zoom is around the position of the mouse
+    (the position under the mouse stays under the mouse)
+    so it's easy to zoom in on a region of interest.</li>
+<li>Dragging on the plot will move the plot around;
+    the position under the mouse stays under the mouse.
+    <i>(In the Sin projection sky plot if you drag the mouse from inside
+       the sphere to outside it that can't happen;
+       in that case pan can be jerky.)</i></li>
+<li>The drag zoom from the old-style scatter plot no longer operates.
+    If there's demand I may re-instate this as a middle-button control.</li>
+</ul>
+</dd>
+<dt><strong>3-d pan/zoom (Cartesian or Spherical Polar):</strong></dt>
+<dd>
+<ul>
+<li>Zoom leaves the axis cube in place, but changes the data volume inside
+    the cube, unlike classic plot.</li>
+<li>Mouse wheel or toolbar button zoom is around the center of the cube.</li>
+<li>Right-click re-centers the plot at the mouse position.
+    <i>(The mouse position represents a line not a point,
+       so there is a degeneracy here - the new centre is actually
+       the average of data point positions near the mouse click.
+       The upshot is that if you click on a point or clump of interest,
+       it should do what you want.)</i></li>
+<li>Dragging on the plot rotates the cube, as before.</li>
+</ul>
+</dd>
+</dl>
+
+
+<hr/>
+<h2 align="center">Finally</h2>
+
+<p>Note this is currently <strong>experimental</strong> functionality.
+There may be bugs, and some of the capabilities need to be
+developed further.
+</p>
+
+<p>For many things, the code is in better shape
+for future improvements than the classic plots
+(which is another way of saying that much of the benefit delivered
+by this plotting overhaul hasn't happened yet).
+I have a lot of things on the to-do list, but the priority of
+different items is still to be worked out.
+If there are things not here or insufficiently developed that
+you'd like to see, please get in touch either on the
+<a href="http://www.star.bris.ac.uk/~mbt/topcat-lists.html">mailing list</a>
+or direct to <a href="mailto:m.b.taylor@bristol.ac.uk">me</a>.
+Some of the things on the drawing board for near or far future are:
+</p>
+<ul>
+<li>Automatic visualisation of crossmatch results</li>
+<li>STILTS plot commands for the new plot functionality
+    (actually these exist but are not documented)</li>
+<li>STILTS integration with TOPCAT</li>
+<li>External control of TOPCAT plots</li>
+<li>True RGB density map option alongside scatter plot variants</li>
+<li>Other standard plot types (histogram, stacked lines)</li>
+<li>Novel plot types (scatter plot grid, embedded images)</li>
+<li>Further scalability improvements</li>
+<li>Sky coverage/footprint display</li>
+<li>Export of animations</li>
+<li>(Slightly) improved time series support</li>
+<li>Dynamic subsets</li>
+<li>...</li>
+</ul>
+
+
+<hr/>
+Back to <a href="index.html">TOPCAT page</a>.
+
+
+</body>
+
+</html>
