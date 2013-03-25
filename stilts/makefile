@@ -18,7 +18,7 @@ USER_DOC_XML = $(STARJAVA_SRC)/ttools/build/docs/$(USER_DOC).xml
 default: build
 
 BUILT_FILES = index.html \
-              $(PKG_NAME).jar $(PKG_NAME)_jars.zip \
+              $(PKG_NAME).jar $(PKG_NAME)_jars.zip jystilts.jar \
               $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip \
               $(PKG_NAME) \
               $(USER_DOC)/ $(USER_DOC).pdf
@@ -71,19 +71,12 @@ $(PKG_NAME)_doc.zip: $(TTOOLS_DOC)/$(USER_DOC)/ \
 $(USER_DOC)/ $(USER_DOC).pdf: $(PKG_NAME)_doc.zip
 	jar xf $(PKG_NAME)_doc.zip $@
 
-# Build standalone jystilts - but help doesn't work
 jystilts.jar: $(PKG_NAME).jar
 	rm -rf tmp
 	mkdir tmp
-	/usr/java/jdk1.5.0_10/bin/java -jar \
-            /mbt/local/src/jython_installer-2.5.1.jar \
-            -s -d tmp -t standalone
 	cd tmp; jar xf ../$(PKG_NAME).jar
-	cd tmp; jar xf jython.jar
-	# cd tmp; /usr/java/jdk1.5.0_10/bin/java -jar jython.jar -c 'import stilts'
-	rm tmp/jython.jar
+	cd tmp; jar xf /mbt/local/jars/jython-standalone-2.5.3.jar
 	cp tmp/stilts.py tmp/Lib/
-	# mv 'tmp/stilts$$py.class' tmp/Lib/
 	cd tmp; jar cfm ../jystilts.jar META-INF/MANIFEST.MF .
 	rm -rf tmp
 
@@ -98,7 +91,7 @@ test_links: toHTML1.xslt xhtml.xslt stilts.xhtml $(USER_DOC_XML)
 install: build
 	rm -rf $(INSTALL_DIR)/*
 	cp index.html $(IMAGES) $(INSTALL_DIR)/
-	cp $(PKG_NAME).jar $(PKG_NAME)_jars.zip \
+	cp $(PKG_NAME).jar $(PKG_NAME)_jars.zip jystilts.jar \
            $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip \
            $(PKG_NAME) $(INSTALL_DIR)/
 	cd $(INSTALL_DIR); jar xf $(PKG_NAME)_doc.zip
@@ -114,6 +107,6 @@ clean:
 index.html: stilts.xhtml xhtml.xslt $(USER_DOC).pdf \
             $(PKG_NAME).jar $(PKG_NAME)_jars.zip \
             $(PKG_NAME)_src.zip $(PKG_NAME)_doc.zip \
-            $(USER_DOC)/
+            jystilts.jar $(USER_DOC)/
 	$(XSLTPROC) xhtml.xslt stilts.xhtml >$@
 
