@@ -47,34 +47,38 @@
 
 <center>
   <h3>
-  <u><strong>Version 2.4 released</strong> 27 Oct 2011</u>
+  <u><strong>Version 2.5 released</strong> 28 Mar 2013</u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em> Additional crossmatch criteria</strong></dt>
-    <dd>Per-object circular 
-        (<a href="sun256/ErrorCartesianMatchEngine.html">Nd_err</a>)
-        and elliptical
-        (<a href="sun256/EllipseSkyMatchEngine.html">skyellipse</a>,
-         <a href="sun256/EllipseCartesianMatchEngine.html">2d_ellipse</a>)
-        object crossmatching now available.
+
+    <dt><strong><em>New:</em> Sky pixel tools</strong></dt>
+    <dd>New tools
+        <a href="sun256/pixfoot.html"><code>pixfoot</code></a>
+        (generates MOC files from sky position tables)
+        and
+        <a href="sun256/pixsample.html"><code>pixsample</code></a>
+        (samples pixel data from HEALPix table files).
         </dd>
-    <dt><strong><em>New:</em> Asymmetric crossmatching</strong></dt>
-    <dd>New <code>best1</code> and <code>best2</code> values for
-        <code>find</code> parameter in
-        <a href="sun256/tmatch2.html">tmatch2</a> etc
-        makes matching easier in crowded fields.
+
+     <dt><strong><em>New:</em> K-Correction functions</strong></dt>
+     <dd>New class
+         <a href="sun256/uk.ac.starlink.ttools.func.KCorrections.html"
+                                                   >KCorrections</a>
+         for Chilingarian/Zolotukhin K-Correction calculations.
+         </dd>
+
+     <dt><strong><em>New:</em> VOTable 1.3 support</strong></dt>
+     <dd>Read/write all versions up to 1.3 of VOTable;
+         configure which version to write on output.
+         </dd>
+
+    <dt><strong><em>New:</em> IPAC table output format</strong></dt>
+    <dd>You can now write as well as read IPAC tables.
         </dd>
-    <dt><strong><em>New:</em> Functions in degrees</strong></dt>
-    <dd>Most angular expression language functions now available with
-        degrees not just radians
-        (<a href="sun256/uk.ac.starlink.ttools.func.CoordsDegrees.html"
-                                                   >CoordsDegrees</a>,
-         <a href="sun256/uk.ac.starlink.ttools.func.TrigDegrees.html"
-                                                   >TrigDegrees</a>).
-        </dd>
+
     </dl>
   </div>
 </font>
@@ -368,7 +372,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v2.4, released 27 October 2011.
+<p>The current release of STILTS is v2.5, released 28 March 2013.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
