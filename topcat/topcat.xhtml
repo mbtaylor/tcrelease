@@ -2,17 +2,18 @@
 
 <!DOCTYPE html [
   <!ENTITY nbsp ' '>
-  <!ENTITY bullet '<img src="TopCat2.gif" alt="* "/>&nbsp;'>
+  <!ENTITY bullet '<img src="images/tc_sok_24.gif" alt="* "/>&nbsp;'>
 ]>
 
 <html>
 <head>
 <title>TOPCAT</title>
+<link rel="shortcut icon" href="tc_sok_16.ico"/>
 </head>
 
 <body bgcolor="white">
 <h1 align="center">
-<img src="tc3.gif"
+<img src="images/tc_sok.gif"
      />&nbsp;&nbsp;TOPCAT</h1>
 <h2 align="center"><u>T</u>ool for 
                    <u>OP</u>erations on 
@@ -43,7 +44,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 3.9 released</strong> 27 October 2011</u>
+      <u><strong>Version 4.0b released</strong> 28 March 2013</u>
       <br/>
     </div>
   </font>
@@ -51,27 +52,27 @@
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em> Crossmatching enhancements</strong></dt>
-    <dd>New asymmetric
-        <a href="sun253/matchRowSelect.html">match selections</a>
-        (good for crowded fields) and 
-        ellipse-based
-        <a href="sun253/matchCriteria.html">match criteria</a>.
+    <dt><strong><em>New:</em> New Plot Windows</strong></dt>
+    <dd>Complete overhaul of visualisation windows:
+        see <a href="v4_graphics.html">introduction</a> and
+        <a href="sun253/plot2.html">full documentation</a>
+        Note this is currently experimental, existing plot windows
+        are still in place.
         </dd>
-    <dt><strong><em>New:</em> Usability improvements</strong></dt>
-    <dd>Drag columns in
-        <a href="sun253/ColumnInfoWindow.html">Column Window</a>,
-        angle functions in
-        <a href="sun253/CoordsDegrees.html">degrees</a> not radians,
-        delete multiple tables,
-        ADQL <a href="sun253/TapTableLoadDialog_query.html">syntax checking</a>,
-        ...)
+    <dt><strong><em>New:</em> New Logo!</strong></dt>
+    <dd>A fond farewell to the Hannah-Barbera logo I never had any legal
+        right to use.  Hello nice new logo.  It's still a yellow cat!
         </dd>
-    <dt><strong><em>New:</em> Web SAMP</strong></dt>
-    <dd><a href="http://www.star.bristol.ac.uk/~mbt/websamp/"
-           >SAMP Web Profile</a> is now running by default
-        in the hub launched at startup, alllowing suitable
-        web pages to send data to/from TOPCAT and other tools.
+    <dt><strong><em>New:</em> K-Corrections</strong></dt>
+    <dd>Function <a href="sun253/KCorrections.html">kCorr</a> to
+        calculate K-Corrections using Chilingarian/Zolotukhin method.
+        </dd>
+    <dt><strong><em>New:</em> VOTable 1.3</strong></dt>
+    <dd>Latest version of VOTable supported for input and output.
+        </dd>
+    <dt><strong><em>New:</em> IPAC format output</strong></dt>
+    <dd>Can now write as well as read
+        <a href="sun253/outIpac.html">IPAC format</a> tables.
         </dd>
     </dl>
   </div>
@@ -85,7 +86,7 @@
 <li><a href="#docs">Documentation</a></li>
 <li><a href="#faq">Frequently Asked Questions</a></li>
 <li><a href="#lists">Mailing Lists</a></li>
-<li><a href="#install">Obtaining TOPCAT</a></li>
+<li><a href="#install">Downloads</a></li>
 <ul>
     <li><a href="#standalone">Jar File</a></li>
     <li><a href="#webstart">WebStart</a></li>
@@ -93,7 +94,7 @@
     <li><a href="#osx">MacOS X</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 3.9 released 27 October 2011</i></li>
+    &#8212; <i>Version 4.0b released 28 March 2013</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -125,10 +126,6 @@ with no network connection.
 However, because it uses Virtual Observatory (VO) standards,
 it can cooperate smoothly with other tools, services and datasets 
 in the VO world and beyond.
-Between 2006 and 2009 TOPCAT was developed within the AstroGrid project, 
-and is offered as part of a standard suite of applications on the
-<a href="http://www.astrogrid.org/">AstroGrid web site</a>,
-where you can find information on several other VO tools.
 </p>
 
 <p>The program is written in pure Java and available under the
@@ -160,12 +157,12 @@ The hyperlinks are to the relevant parts of the user document.
     on the values in a given column</li>
 <li>Define <a href="sun253/subsets.html">row subsets</a> in 
     <a href="sun253/subsetDef.html">various ways</a></li>
-<li>Draw <a href="sun253/MarkStyleEditor.html">configurable</a>
+<li>Draw and export configurable plots
     <a href="sun253/GraphicsWindow.html">plots</a>
     of column-based quantities against each other distinguishing different
     data sets:
     <ul>
-    <li>Plot types are
+    <li><a href="sun253/GraphicsWindow.html">Classic plot</a> types are
         <a href="sun253/HistogramWindow.html">histogram</a>, 
         <a href="sun253/PlotWindow.html">2-d scatter plot</a>,
         <a href="sun253/LinesWindow.html">Stacked Line Plot</a>,
@@ -178,6 +175,22 @@ The hyperlinks are to the relevant parts of the user document.
         <a href="sun253/labels.html">point labelling</a> and
         <a href="sun253/auxAxes.html">colour axes</a>
         for higher-dimensional visualisation.
+        </li>
+    <li><a href="sun253/plot2.html">Experimental layer plot</a> types are
+        <a href="sun253/PlanePlotWindow.html">plane</a>,
+        <a href="sun253/SkyPlotWindow.html">sky</a>,
+        <a href="sun253/CubePlotWindow.html">cube</a>,
+        <a href="sun253/SpherePlotWindow.html">sphere</a></li>
+    <li>Additional features include
+        <a href="sun253/SkyAxisControl.html">all-sky plots</a>,
+        <a href="sun253/ShapeMode.html">configurable density shading</a>,
+        <a href="sun253/form-vector.html">vectors</a>,
+        <a href="sun253/form-ellipse.html">ellipses</a>,
+        <a href="sun253/form-contour.html">contours</a>,
+        <a href="sun253/FunctionControl.html">analytic functions</a>,
+        <a href="sun253/PlaneAxisControl.html">plain text/LaTeX</a>
+        axis annotation,
+        ...
         </li>
     </ul>
     </li>
@@ -224,7 +237,8 @@ The hyperlinks are to the relevant parts of the user document.
 <p>Supported table <a href="sun253/inFormats.html">input formats</a> include:
 <ul>
 <li>FITS TABLE (ASCII table) or BINTABLE (binary table) extensions</li>
-<li>VOTables in any of the format variants (TABLEDATA, FITS or BINARY)</li>
+<li>VOTables in any of the format variants (TABLEDATA, FITS, BINARY, BINARY2)
+    or versions</li>
 <li>ASCII tables in a number of variations</li>
 <li>Comma-Separated Values</li>
 <li>Results of SQL queries on relational databases</li>
@@ -233,12 +247,14 @@ The hyperlinks are to the relevant parts of the user document.
 and supported <a href="sun253/outFormats.html">output formats</a> include:
 <ul>
 <li>FITS BINTABLE (binary table)</li>
-<li>VOTables in any of the format variants (TABLEDATA, FITS or BINARY)</li>
+<li>VOTables in any of the format variants (TABLEDATA, FITS, BINARY, BINARY2)
+    or versions</li>
 <li>Plain ASCII text</li>
 <li>Comma-Separated Values</li>
+<li>New table exported to an SQL-compatible relational database</li>
+<li>IPAC format</li>
 <li>HTML TABLE element</li>
 <li>LaTeX <code>tabular</code> environment</li>
-<li>New table exported to an SQL-compatible relational database</li>
 </ul>
 </p>
 
@@ -309,6 +325,9 @@ to answer mail directly to
 <ul>
 <li>The <a href="screenshots.html">TOPCAT gallery</a> 
     is a page containing lots of window screenshots</li>
+<li>The <a href="v4_graphics.html">TOPCAT V4 graphics</a> page
+    showcases some of the experimental plotting capabilities introduced
+    at version 4 (March 2013)</li>
 <li>The <a href="screenshots_v3.html">TOPCAT V3 screenshots</a> page 
     showcases some of the features introduced at version 3 
     (July, August 2007)</li>
@@ -324,7 +343,7 @@ to answer mail directly to
 </div>
 
 <hr/>
-<h2><a name="install"/>&bullet;Obtaining TOPCAT</h2>
+<h2><a name="install"/>&bullet;Downloads</h2>
 
 <p>TOPCAT is written in the Java language using the Java 2 Standard Edition
 version 1.5 and should run on any J2SE 1.5 or more recent system.
@@ -488,8 +507,8 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 3.9</strong>, 
-released 27 October 2011.
+<p>The most recent public release of TOPCAT is <strong>version 4.0b</strong>, 
+released 28 March 2013.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
@@ -498,7 +517,7 @@ section of SUN/253.
 </p>
 
 <hr/>
-<h2><a name="further"></a><img src="TopCat2.gif"/>&nbsp;Further Information</h2>
+<h2><a name="further"></a>&bullet;Further Information</h2>
 
 <p>
 <dl>
@@ -549,7 +568,7 @@ section of SUN/253.
 </dl>
 </p>
 
-<p>TOPCAT is currently (2012) under active development, 
+<p>TOPCAT is currently (2013) under active development, 
 and I'm very open to user feedback.  
 Any comments, questions, requests, bugs, job offers etc, 
 please either post to the <a href="#lists">topcat-user</a> list
