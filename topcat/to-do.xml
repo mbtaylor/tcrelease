@@ -634,4 +634,14 @@
     <request person="Eric Feigelson" date="5 Nov 2012 (at ADASS)"/>
   </item>
 
+  <item summary="Limit multicone parallelism">
+    <detail>
+      The parallelism option in multicone has made me unpopular with
+      Francois Ochsenbein, Mark Holliman, Tom McGlynn.
+      I should just reduce the maximum value.
+    </detail>
+    <request person="Francois Ochsenbein" date="19 Apr 2013"/>
+    <request person="Mark Holliman" date="18 Apr 2013"/>
+  </item>
+
 </list>
