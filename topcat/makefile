@@ -41,6 +41,23 @@ install: build
 update: build
 	cp index.html faq.html $(WWW_DIR)
 
+signed-jars: $(STARJAVA)/lib/topcat/topcat-full.jar \
+             $(STARJAVA)/lib/topcat/topcat-lite.jar
+	/usr/java/latest/bin/jarsigner \
+            -keystore /export/home/mbt/certs/mbtstore \
+            -tsa https://timestamp.geotrust.com/tsa \
+            -signedjar topcat-lite.jar \
+            $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar \
+            mbt-phys-bris
+	/usr/java/latest/bin/jarsigner \
+            -keystore /export/home/mbt/certs/mbtstore \
+            -tsa https://timestamp.geotrust.com/tsa \
+            -signedjar topcat-full.jar \
+            $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
+            mbt-phys-bris
+	jarsigner -verify topcat-full.jar
+	jarsigner -verify topcat-lite.jar
+
 test: build
 	xmllint -noout topcat.xhtml
 	xmllint -noout screenshots.xhtml
