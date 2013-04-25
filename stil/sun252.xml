@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.138 2012/12/17 13:11:42 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.139 2013/04/25 14:16:31 mbt Exp $</px></version></history>
 <docdate>17 December 2012</docdate>
 
 <contactlist>
@@ -5217,6 +5217,14 @@ Additionally, there are the following minor improvements and bugfixes:
         when attempting to cache very large (multi-Gb) buffers.</li>
     <li>Fix serious and long-standing bug (bad TZERO header, causes subsequent
         reads to fail) for FITS output of boolean array columns.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next Version</dt>
+<dd><p>
+    <ul>
+    <li>Fix CSV regression bug introduced at v3.0-4
+        - CSV files now work again with MSDOS-style line breaks.</li>
     </ul>
     </p></dd>
 
