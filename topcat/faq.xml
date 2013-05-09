@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.52 2013/03/21 15:11:35 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.53 2013/05/09 11:48:57 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -233,21 +233,20 @@ Third party library code is not included.
 <q>How can I compile TOPCAT from source code?</q>
 <a><p>Since the standalone jar file
 <webref url="topcat-full.jar">topcat-full.jar</webref>
-contains all the library classes, it is possible to compile from
+contains all the library classes, a quick and dirty way is to compile from
 the sources in the 
 <webref url="topcat_src.zip">topcat_src.zip</webref> file from the web page
-by putting <code>topcat-full.jar</code> on your classpath
-at compile time, but that's not really recommended.
+by putting <code>topcat-full.jar</code> on your classpath at compile time.
 </p>
 
 <p>The proper way to build the application from scratch is to
-check out the starjava build system from the subversion repository
-(there's also a <webref url="http://starjava.jach.hawaii.edu/viewvc/trunk/"
-                        >web interface</webref>).
+check out the starjava build system from the
+<webref url="https://github.com/Starlink/starjava/"
+        >starjava git repository</webref>.
 No password is required for read access.
 Do something like:
 <verbatim>
-   % svn checkout https://starjava.jach.hawaii.edu/svn/trunk starjava/source
+   % git clone git://github.com/Starlink/starjava.git starjava/source
 </verbatim>
 You can then read the file <code>starjava/source/README</code> for instructions
 on what to do next.
