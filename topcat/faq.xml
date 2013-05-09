@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.53 2013/05/09 11:48:57 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.54 2013/05/09 11:49:50 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -284,7 +284,7 @@ and more importantly it gives me a chance to fix it in future versions.
 </question>
 
 <question>
-<q>Why doesn't TOPCAT plot contours/show movies/speak my weight?</q>
+<q>Why doesn't TOPCAT display sky images/show movies/speak my weight?</q>
 <a><p>I have a long list of features that I'd like to add eventually,
 some of which will probably get done and some of which will probably not.
 However, I'm always interested in new suggestions.  The existing feature set
