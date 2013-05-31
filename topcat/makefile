@@ -18,6 +18,16 @@ LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
 BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
               v4_graphics.html \
               topcat_src.zip sun253.zip topcat-status topcat
+
+# Some of these files copied from starjava must be built using special
+# ant targets - a standard ant build install will not generate them.
+# The relevant targets are:
+#    export-full (top level) - builds starjava.tar.gz
+#    build-standalone install (topcat) - builds topcat-full.jar topcat-lite.jar
+#    docs-pdf install (topcat) - builds sun253.pdf
+# The docs-pdf target may need to be done with J2SE6, since there is a
+# Xerces bug in J2SE5 that can cause it to fail.
+
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.gif
 COPIED_LIBS = topcat-full.jar topcat-lite.jar
 COPIED_ARCHIVES = starjava.tar.gz
