@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.139 2013/04/25 14:16:31 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.140 2013/06/06 16:16:59 mbt Exp $</px></version></history>
 <docdate>17 December 2012</docdate>
 
 <contactlist>
@@ -5225,6 +5225,8 @@ Additionally, there are the following minor improvements and bugfixes:
     <ul>
     <li>Fix CSV regression bug introduced at v3.0-4
         - CSV files now work again with MSDOS-style line breaks.</li>
+    <li>Fixed FITS output bug which could result in badly-formed string-valued
+        header cards (no closing quote).</li>
     </ul>
     </p></dd>
 
