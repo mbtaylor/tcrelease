@@ -6,18 +6,6 @@
 
   <list name="TOPCAT etc">
 
-    <item summary="Sign TOPCAT jar/JNLP" desirability="" effort="">
-      <detail>
-        Waiting for Keith to say if VO-ICE will pay or not.
-        Andy reckons yes (28 Oct 2011).
-        (see mails to Keith 28 Oct 2011, 4 Jan 2012).
-        If not, how much cash do I have left in my grant(s)?
-        (see mail to Yvonne 4 Jan 2012).
-        See also Felix's mail 28 Oct 2011 for some tips.
-      </detail>
-      <request person="Felix Stoehr" date="19 Sep 2011"/>
-    </item>
-
     <item summary="Voronoi cells">
       <detail>
         Add capability to add column containing Voronoi cell area.
@@ -112,18 +100,6 @@
         Rearrange the display of the example TAP queries to accommodate
         more of them.
         Hierarchical menu/sub-menu structure?  Or something more involved?
-      </detail>
-    </item>
-
-    <item summary="Handle weird table/column names in TAP">
-      <detail>
-        Some tables and columns have names which are not syntactically
-        ADQL identifiers.  Make sure these are handled sensibly.
-        In particular, fix it so that they are quoted in the examples.
-        Note that TAPVizier has particular issues here.
-        At time of writing (5 Dec 2012) the experimental TAPVizier service
-        reports such names with quotes around them, which is wrong.
-        See email to Gilles Landais 5 Dec 2012.
       </detail>
     </item>
 
@@ -551,13 +527,6 @@
     </detail>
   </item>
 
-  <item summary="samp.js">
-    <detail>
-      Tidy/rewrite, document and rehost Javascript web SAMP library.
-      Or offload it onto somebody else.
-    </detail>
-  </item>
-
   <item summary="to-do display">
     <detail>
       Write display stylesheet for this to-do list.
@@ -603,17 +572,6 @@
     </detail>
   </item>
 
-  <item summary="VOTable format">
-    <detail>
-      Apps WG is (maybe) tasked with overseeing VOTable standard changes
-      to accommodate null-related issues.
-      Provisional decision at Pune (me, Markus, Pat, others??),
-      but sine then Francois (absent from Pune) has indicated to me that
-      he's not happy.  At least get him to note this on the mailing list
-      so we can discuss it openly.  What about Tom?
-    </detail>
-  </item>
-
   <item summary="Parameterised table I/O handlers">
     <detail>
       Sometimes you want to supply options to the table format.
@@ -632,16 +590,6 @@
       Multiply it by 1.4826 to get an good estimate for the population SD.
     </detail>
     <request person="Eric Feigelson" date="5 Nov 2012 (at ADASS)"/>
-  </item>
-
-  <item summary="Limit multicone parallelism">
-    <detail>
-      The parallelism option in multicone has made me unpopular with
-      Francois Ochsenbein, Mark Holliman, Tom McGlynn.
-      I should just reduce the maximum value.
-    </detail>
-    <request person="Francois Ochsenbein" date="19 Apr 2013"/>
-    <request person="Mark Holliman" date="18 Apr 2013"/>
   </item>
 
   <item summary="HTTP Basic auth popup">
