@@ -592,16 +592,4 @@
     <request person="Eric Feigelson" date="5 Nov 2012 (at ADASS)"/>
   </item>
 
-  <item summary="HTTP Basic auth popup">
-    <detail>
-      Some [VO] services use HTTP basic authorisation to protect proprietary
-      data.  It's not very VO but it works.  TOPCAT supports this using
-      system properties at present (star.basicauth.*) but it would be
-      better to have a popup window.  Shouldn't be too hard.
-    </detail>
-    <request person="Thomas Boch" date="6 Mar 2012"/>
-    <request person="Petr Skoda" date="29 Mar 2013"/>
-    <request person="Markus Demleitner" date="19 Apr 2013"/>
-  </item>
-
 </list>
