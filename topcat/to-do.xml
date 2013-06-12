@@ -592,4 +592,14 @@
     <request person="Eric Feigelson" date="5 Nov 2012 (at ADASS)"/>
   </item>
 
+  <item summary="Scatter plot matrix">
+    <detail>
+      Like R splom etc.
+      See here for some variations:
+      http://www.r-bloggers.com/five-ways-to-visualize-your-pairwise-comparisons
+    </detail>
+    <request person="Ben Maughan" date="12 Jun 2013"/>
+    <request person="Kai Polsterer" date="2011?? in person I think"/>
+  </item>
+
 </list>
