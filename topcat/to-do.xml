@@ -590,6 +590,7 @@
       Multiply it by 1.4826 to get an good estimate for the population SD.
     </detail>
     <request person="Eric Feigelson" date="5 Nov 2012 (at ADASS)"/>
+    <request person="Mattia Vaccari" date="13 Jun 2013"/>
   </item>
 
   <item summary="Scatter plot matrix">
