@@ -6,7 +6,7 @@
     <vendor>Mark Taylor, Bristol University, UK</vendor>
     <homepage href="http://www.starlink.ac.uk/topcat/"/>
     <description kind="one-line">"TOPCAT - lite version"</description>
-    <icon href="TopCat2.gif"/>
+    <icon href="images/tc_sok.gif"/>
     <offline-allowed/>
     <!-- <shortcut online="false"><desktop/></shortcut> -->
     <related-content href="sun253/index.html">
