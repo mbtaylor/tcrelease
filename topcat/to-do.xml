@@ -593,6 +593,19 @@
     <request person="Mattia Vaccari" date="13 Jun 2013"/>
   </item>
 
+  <item summary="Honour HTTP 503s">
+    <detail>
+      TOPCAT/STILTS should back off from making repeated HTTP requests
+      (essentially multi-cone etc) if they receive
+      HTTP 503 (Service Unavailable with Retry-After header) responses.
+      This was in the context of abusive users.
+      I did say I'd do this, but I have already put in place a lot of
+      improvements to stop multi-cone running amok, so it's probably
+      not all that essential.
+    </detail>
+    <request person="Francois Ochsenbein" date="16 May 2013 (at Interop)"/>
+  </item>
+
   <item summary="Scatter plot matrix">
     <detail>
       Like R splom etc.
@@ -602,5 +615,6 @@
     <request person="Ben Maughan" date="12 Jun 2013"/>
     <request person="Kai Polsterer" date="2011?? in person I think"/>
   </item>
+
 
 </list>
