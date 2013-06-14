@@ -582,17 +582,6 @@
     </detail>
   </item>
 
-  <item summary="Mean Absolute Deviation">
-    <detail>
-      Eric Feigelson suggested I should add the MAD to the stats window.
-      Can't do it in one pass, but I probably could do it by adapting
-      the existing median calculation (QuantCalc), which is already expensive.
-      Multiply it by 1.4826 to get an good estimate for the population SD.
-    </detail>
-    <request person="Eric Feigelson" date="5 Nov 2012 (at ADASS)"/>
-    <request person="Mattia Vaccari" date="13 Jun 2013"/>
-  </item>
-
   <item summary="Honour HTTP 503s">
     <detail>
       TOPCAT/STILTS should back off from making repeated HTTP requests
@@ -616,5 +605,12 @@
     <request person="Kai Polsterer" date="2011?? in person I think"/>
   </item>
 
+  <item summary="GGO bugs and miscellanea">
+    <detail>
+      - Work out why drawing lots of vectors/arrows is slow
+      - Fix vectors/arrows so they are drawn across bounds corners using
+        the region strategy from LineTracer.
+    </detail>
+  </item>
 
 </list>
