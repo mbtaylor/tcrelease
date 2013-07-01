@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.140 2013/06/06 16:16:59 mbt Exp $</px></version></history>
-<docdate>17 December 2012</docdate>
+<history><version><px>$Id: sun252.xml,v 1.141 2013/07/01 14:15:45 mbt Exp $</px></version></history>
+<docdate>1 July 2013</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -5220,9 +5220,12 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next Version</dt>
+<dt>Version 3.0-5 (1 July 2013)</dt>
 <dd><p>
     <ul>
+    <li>Add read-only support for
+        <webref url="http://cdf.gsfc.nasa.gov/">CDF</webref>
+        (NASA Common Data Format) files.</li>
     <li>Fix CSV regression bug introduced at v3.0-4
         - CSV files now work again with MSDOS-style line breaks.</li>
     <li>Fixed FITS output bug which could result in badly-formed string-valued
