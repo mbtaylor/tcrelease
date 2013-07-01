@@ -1,8 +1,8 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = "3.0-4+"
-PKG_DATE = "17 December 2012"
+PKG_VERS = "3.0-5"
+PKG_DATE = "1 July 2013"
 
 STARJAVA = /mbt/starjava
 STARJAVA_SRC = $(STARJAVA)/source
@@ -133,7 +133,7 @@ stil_src:
 	rm -rf stil_src
 	mkdir stil_src
 	cd stil_src; \
-        for package in connect fits mirage table util votable; do \
+        for package in cdf connect fits mirage table util votable; do \
            tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
 	find stil_src -name .svn -type d -prune \
@@ -160,6 +160,7 @@ stil.jar stil_jars.zip:
             $(STARJAVA_LIB)/table/table.jar \
             $(STARJAVA_LIB)/fits/fits.jar \
             $(STARJAVA_LIB)/votable/votable.jar \
+            $(STARJAVA_LIB)/cdf/cdf.jar \
             $(STARJAVA_LIB)/connect/connect.jar \
             $(STARJAVA_LIB)/mirage/mirage.jar \
 	    -file $(STARJAVA)/source/src/etc/LICENCE.txt \
@@ -186,6 +187,7 @@ javadocs: stil.jar stil_src
                          All rights reserved." \
                 -classpath stil.jar \
                 -sourcepath stil_src \
+                uk.ac.starlink.cdf \
                 uk.ac.starlink.connect \
                 uk.ac.starlink.mirage \
                 uk.ac.starlink.table \
