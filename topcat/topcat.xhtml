@@ -44,7 +44,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.0b released</strong> 28 March 2013</u>
+      <u><strong>Version 4.0-1 released</strong> 1 July 2013</u>
       <br/>
     </div>
   </font>
@@ -52,7 +52,16 @@
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em> New Plot Windows</strong></dt>
+    <dt><strong><em>New (v4.0-1):</em> CDF</strong></dt>
+    <dd>Tables in NASA's
+        <a href="http://cdf.gsfc.nasa.gov/">Common Data Format</a>
+        can now be read.
+        </dd>
+    </dl>
+  </div>
+  <div>
+    <dl>
+    <dt><strong><em>New (v4.0):</em> New Plot Windows</strong></dt>
     <dd>Complete overhaul of visualisation windows:
         see <a href="v4_graphics.html">introduction</a> and
         <a href="sun253/plot2.html">full documentation</a>.
@@ -60,20 +69,9 @@
         are still in place, but you are encouraged to try it out
         and provide feedback.
         </dd>
-    <dt><strong><em>New:</em> New Logo!</strong></dt>
-    <dd>A fond farewell to the Hannah-Barbera logo I never had any legal
-        right to use.  Hello nice new logo.  It's still a yellow cat!
-        </dd>
-    <dt><strong><em>New:</em> K-Corrections</strong></dt>
+    <dt><strong><em>New (v4.0):</em> K-Corrections</strong></dt>
     <dd>Function <a href="sun253/KCorrections.html">kCorr</a> to
         calculate K-Corrections using Chilingarian/Zolotukhin method.
-        </dd>
-    <dt><strong><em>New:</em> VOTable 1.3</strong></dt>
-    <dd>Latest version of VOTable supported for input and output.
-        </dd>
-    <dt><strong><em>New:</em> IPAC format output</strong></dt>
-    <dd>Can now write as well as read
-        <a href="sun253/outIpac.html">IPAC format</a> tables.
         </dd>
     </dl>
   </div>
@@ -107,7 +105,7 @@ Its aim is to provide most of the facilities that astronomers need
 for analysis and manipulation of source catalogues and other tables,
 though it can be used for non-astronomical data as well.
 It understands a number of different astronomically important formats
-(including FITS and VOTable) and more formats can be added.
+(including FITS, VOTable and CDF) and more formats can be added.
 </p>
 
 <p>It offers a variety of ways to view and analyse tables,
@@ -241,6 +239,7 @@ The hyperlinks are to the relevant parts of the user document.
 <li>VOTables in any of the format variants (TABLEDATA, FITS, BINARY, BINARY2)
     or versions</li>
 <li>ASCII tables in a number of variations</li>
+<li>CDF files</li>
 <li>Comma-Separated Values</li>
 <li>Results of SQL queries on relational databases</li>
 <li>IPAC format</li>
@@ -290,8 +289,7 @@ please get in touch.
 <hr/>
 <h2><a name="lists"/>&bullet;Mailing Lists</h2>
 
-<p>Two mailing lists for TOPCAT and related software have, 
-since Feb 2010, been set up:
+<p>Two mailing lists are in use for TOPCAT and related software:
 <ul>
 <li><a href="http://sympa.bristol.ac.uk/sympa/info/topcat-user"
        >topcat-user@bristol.ac.uk</a>:
@@ -314,8 +312,8 @@ There is a bit more information on the
 </p>
 
 <p>If you have queries or support enquiries you are encouraged to
-send them to <code>topcat-user</code>.  However, I'm still happy
-to answer mail directly to 
+send them to <code>topcat-user</code>.  However, I can still
+answer mail directly to 
 <a href="mailto:m.b.taylor@bristol.ac.uk">me</a> if you prefer that.
 </p>
 
@@ -461,9 +459,6 @@ that will run in a restricted environment, so it can't load or save tables.
 It also does not permit use of user-defined algebraic expressions to
 create synthetic columns or subsets; there may be other restrictions too.
 -->
-These can be used for your own data, but will prompt for
-confirmation with a dire warning that you are running untrusted code
-(it's OK - trust me!).
 See the comments in the previous item for the difference between
 <code>topcat-lite</code> and <code>topcat-full</code>.
 </p>
@@ -508,8 +503,8 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.0b</strong>, 
-released 28 March 2013.
+<p>The most recent public release of TOPCAT is <strong>version 4.0-1</strong>, 
+released 1 July 2013.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the

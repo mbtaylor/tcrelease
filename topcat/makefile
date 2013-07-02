@@ -23,8 +23,8 @@ BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
 # ant targets - a standard ant build install will not generate them.
 # The relevant targets are:
 #    export-full (top level) - builds starjava.tar.gz
-#    build-standalone install (topcat) - builds topcat-full.jar topcat-lite.jar
-#    docs-pdf install (topcat) - builds sun253.pdf
+#    build-standalone (topcat) - builds topcat-full.jar topcat-lite.jar
+#    docs-pdf (topcat) - builds sun253.pdf
 # The docs-pdf target may need to be done with J2SE6, since there is a
 # Xerces bug in J2SE5 that can cause it to fail.
 
@@ -51,8 +51,8 @@ install: build
 update: build
 	cp index.html faq.html $(WWW_DIR)
 
-signed-jars: $(STARJAVA)/lib/topcat/topcat-full.jar \
-             $(STARJAVA)/lib/topcat/topcat-lite.jar
+signed-jars: $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
+             $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar
 	/usr/java/latest/bin/jarsigner \
             -keystore /export/home/mbt/certs/mbtstore \
             -tsa https://timestamp.geotrust.com/tsa \
