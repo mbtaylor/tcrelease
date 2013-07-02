@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.141 2013/07/01 14:15:45 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.142 2013/07/02 10:30:53 mbt Exp $</px></version></history>
 <docdate>1 July 2013</docdate>
 
 <contactlist>
@@ -105,7 +105,7 @@ import uk.ac.starlink.votable.VOTableWriter;
 <px>STIL is a set of Java class libraries which allow input,
 manipulation and output of tabular data and metadata.
 Among its key features are support for many tabular formats
-(including VOTable, FITS, text-based formats and SQL databases)
+(including VOTable, FITS, CDF, text-based formats and SQL databases)
 and support for dealing with very large tables in limited memory.
 </px>
 
@@ -675,13 +675,13 @@ In this mode, you only need to specify the table location, like this:
         return new StarTableFactory().makeStarTable( file.toString() );
     }
 </blockcode>
-This mode is available for formats such as FITS and VOTable that can
+This mode is available for formats such as FITS, VOTable and CDF that can
 be easily recognised, but not for text-based formats such as 
 comma-separated values.  You can access and modify the list of 
 auto-detecting handlers using the 
 <javadoc class="uk.ac.starlink.table.StarTableFactory"
          member="getDefaultBuilders()"/> method.
-By default it contains only the FITS and VOTable handlers.
+By default it contains only handlers for VOTable, CDF, and FITS-like formats.
 </p>
 
 <p>In named format mode, you have to specify the name of the format as
@@ -925,6 +925,7 @@ format detection mode.
     VOTable        VOTable 1.0/1.1/1.2                         yes                 yes
     colfits-plus   Column-oriented FITS with VOTable metadata  yes                  no
     colfits-basic  Column-oriented FITS                         no                  no
+    CDF            NASA Common Data Format                      yes                 no
     ASCII          Whitespace-separated ASCII                   no                  no
     CSV            Comma-separated values                       no                  no
     IPAC           IPAC Table Format                            no                  no
@@ -1084,6 +1085,22 @@ instead.
 which can be used independently of the generic I/O described in
 this section, is given in <ref id="votable"/>.
 </p>
+</subsubsect>
+
+<subsubsect id="inCdf">
+<subhead><title>CDF</title></subhead>
+
+<p>The <javadoc class="uk.ac.starlink.cdf.CdfTableBuilder"/> class
+reads tables in NASA's
+<webref url="http://cdf.gsfc.nasa.gov/">Common Data Format</webref>
+(note it does not work for netCDF or other similar formats).
+It uses the external
+<webref url="http://www.star.bristol.ac.uk/~mbt/jcdf/">JCDF</webref>
+library,
+which is not based on the official CDF release,
+but should be capable of reading all single-CDF files.
+</p>
+
 </subsubsect>
 
 <subsubsect id="inAscii">
@@ -4058,6 +4075,8 @@ and contains code from the following non-Starlink libraries:
     is used for HEALPix-based table joins with astronomical coordinates</li>
 <li><webref url="http://www.skyserver.org/htm/">HTM</webref>
     is used for HTM-based table joins with astronomical coordinates</li>
+<li><webref url="http://www.star.bristol.ac.uk/~mbt/jcdf">JCDF</webref>
+    is used for reading CDF files</li>
 </ul>
 </p>
 </subsect>
@@ -4099,6 +4118,10 @@ functions:
 <dt><code>uk.ac.starlink.votable.soap</code></dt>
 <dd><p><code>StarTable</code> &lt;-&gt; VOTable serialization/deserialization
     for use with SOAP RPC methods.</p></dd>
+
+<dt><code>uk.ac.starlink.cdf</code></dt>
+<dt><code>uk.ac.bristol.cdf</code></dt>
+<dd><p>CDF table processing.</p></dd>
 
 <dt><code>org.apache.tools.bzip2</code></dt>
 <dd><p>Decompressing streams in BZIP2 format</p></dd>

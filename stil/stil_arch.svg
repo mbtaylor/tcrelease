@@ -87,20 +87,22 @@
 
   <g font-size="40" transform="translate(0,400)">
     <g text-anchor="end" transform="translate(200,0)">
-      <text y="-200">VOTable</text>
-      <text y="-120">FITS</text>
-      <text y="-40">SQL query</text>
-      <text y="40">ASCII</text>
-      <text y="120">CSV</text>
-      <text y="200">...</text>
+      <text y="-240">VOTable</text>
+      <text y="-160">FITS</text>
+      <text y="-80">CDF</text>
+      <text y="0">SQL query</text>
+      <text y="80">ASCII</text>
+      <text y="160">CSV</text>
+      <text y="240">...</text>
 
       <g transform="translate(20,-10)" marker-end="url(#arrowHead)">
-        <line x1="0" x2="80" y1="-200" y2="-150"/>
-        <line x1="0" x2="80" y1="-120" y2="-90"/>
-        <line x1="0" x2="80" y1="-40"  y2="-30"/>
-        <line x1="0" x2="80" y1="40"   y2="30"/>
-        <line x1="0" x2="80" y1="120"  y2="90"/>
-        <line x1="0" x2="80" y1="200"  y2="150"/>
+        <line x1="0" x2="80" y1="-240" y2="-180"/>
+        <line x1="0" x2="80" y1="-160" y2="-120"/>
+        <line x1="0" x2="80" y1="-80"  y2="-60"/>
+        <line x1="0" x2="80" y1="0"    y2="0"/>
+        <line x1="0" x2="80" y1="80"   y2="60"/>
+        <line x1="0" x2="80" y1="160"  y2="120"/>
+        <line x1="0" x2="80" y1="240"  y2="180"/>
       </g>
     </g>
   </g>
