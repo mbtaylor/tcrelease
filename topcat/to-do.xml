@@ -595,6 +595,20 @@
     <request person="Francois Ochsenbein" date="16 May 2013 (at Interop)"/>
   </item>
 
+  <item summary="Infrequently-asked questions">
+    <detail>
+      Go through old emails and pick out ones that are informative or
+      may be of wider interest (especially if not on the mailing list),
+      and make a list of them on a web page.  Ask the correspondents first
+      if it's OK.
+      
+      Examples: Egger 1 Jul 2013.
+    </detail>
+  </item>
+
+  <item>
+  </item>
+
   <item summary="Scatter plot matrix">
     <detail>
       Like R splom etc.
