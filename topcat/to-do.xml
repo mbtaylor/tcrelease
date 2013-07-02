@@ -607,7 +607,21 @@
     </detail>
   </item>
 
-  <item>
+  <item summary="R/TOPCAT integration">
+    <detail>
+      Some communication between R and TOPCAT.
+      Tight integration is unlikely, but getting R to send a couple of SAMP
+      messages could go a reasonably long way.  Requirements on the R side:
+      HTTP library, XML parsing, VOTable output.  The VOTable can probably
+      be done with print statements and I'm sure there are libraries for
+      the rest.   The other way around, if it made sense, would require
+      an R HTTP server (apparently exists) and VOTable parser as well.
+      This requirement has come up quite a few times over the years,
+      though it's annoying hard to grep for.
+    </detail>
+    <request person="Eric Feigelson" date="ADASS 2012"/>
+    <request person="Aaron Robotham" date="11 Jun 2013"/>
+    <request person="Maria Suveges" date="2 Jul 2013"/>
   </item>
 
   <item summary="Scatter plot matrix">
