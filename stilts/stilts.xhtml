@@ -47,36 +47,21 @@
 
 <center>
   <h3>
-  <u><strong>Version 2.5 released</strong> 28 Mar 2013</u>
+  <u><strong>Version 2.5-1 released</strong> 1 July 2013</u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
 
-    <dt><strong><em>New:</em> Sky pixel tools</strong></dt>
-    <dd>New tools
-        <a href="sun256/pixfoot.html"><code>pixfoot</code></a>
-        (generates MOC files from sky position tables)
-        and
-        <a href="sun256/pixsample.html"><code>pixsample</code></a>
-        (samples pixel data from HEALPix table files).
+    <dt><strong><em>New:</em> CDF support</strong></dt>
+    <dd>You can now read tables in NASA's
+        <a href="http://cdf.gsfc.nasa.gov/">Common Data Format</a>.
         </dd>
 
-     <dt><strong><em>New:</em> K-Correction functions</strong></dt>
-     <dd>New class
-         <a href="sun256/uk.ac.starlink.ttools.func.KCorrections.html"
-                                                   >KCorrections</a>
-         for Chilingarian/Zolotukhin K-Correction calculations.
-         </dd>
-
-     <dt><strong><em>New:</em> VOTable 1.3 support</strong></dt>
-     <dd>Read/write all versions up to 1.3 of VOTable;
-         configure which version to write on output.
-         </dd>
-
-    <dt><strong><em>New:</em> IPAC table output format</strong></dt>
-    <dd>You can now write as well as read IPAC tables.
+    <dt><strong><em>New:</em> MAD statistics</strong></dt>
+    <dd>The <code>stats</code> filter can now calculate scaled or unscaled
+        Median Absolute Deviation on request.
         </dd>
 
     </dl>
@@ -105,7 +90,7 @@ It deals with the processing of tabular data;
 the package has been designed for,
 but is not restricted to, astronomical tables such as object catalogues.
 Some of the tools are generic and can work with multiple formats
-(including FITS, VOTable, CSV, SQL and ASCII), and others
+(including FITS, VOTable, CDF, CSV, SQL and ASCII), and others
 are specific to the VOTable format.
 In some ways, STILTS forms the command-line counterpart of
 the GUI table analysis tool
@@ -370,7 +355,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v2.5, released 28 March 2013.
+<p>The current release of STILTS is v2.5-1, released 1 July 2013.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
