@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.55 2013/07/03 16:35:56 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.56 2013/07/03 21:14:12 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1390,7 +1390,7 @@ Although apparently Oracle has removed the ability to select
 Apple's Java 1.6 from it's Java preference pane,
 you may be able to launch topcat using Java 1.6 by typing:
 <blockcode>
-   export JAVA_HOME=export JAVA_HOME=`/usr/libexec/java_home -v 1.6`
+   export JAVA_HOME=`/usr/libexec/java_home -v 1.6`
    java -jar /path/to/topcat-full.jar
 </blockcode>
 </p>
