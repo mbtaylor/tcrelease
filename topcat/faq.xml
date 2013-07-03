@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.54 2013/05/09 11:49:50 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.55 2013/07/03 16:35:56 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1328,21 +1328,35 @@ or possibly (not so far reported, but looks like it might happen):
 </blockquote>
 </p>
 
-<p>It seems that this is because Apple don't want you
-to download anything from anywhere other than the Mac App Store
-(which is pretty questionable) and reports things which are not from
-there as "damaged" (which is downright misleading and irresponsible).
+<p>It seems that this is in Mountain Lion and later,
+security settings (a.k.a. GateKeeper) default to not letting you run
+anything from anywhere other than the Mac App Store or from signed
+applications.  Unfortunately, this results in it reporting java-based
+non-signed applications as "damaged".
 </p>
 
-<p>The fix for now is to change one of the security settings.
-Go to the
+<p>There are two workarounds for this.
+One is to eliminate the quarantine flag for the file from the command line.
+If TOPCAT is in the current path, you can type
+<blockcode>
+   xattr -d com.apple.quarantine TOPCAT.app
+</blockcode>
+</p>
+
+<p>Alternatively, you can (perhaps temporarily) change
+one of the security settings by going to the
 <strong>Apple menu
       | "System Preferences..."
       | "Personal" section
       | "Security &amp; Privacy"
       | "General" pane'</strong>
-Then change the setting
-<strong>Allow applications downloaded from: Anywhere'</strong>.
+and changing the setting
+<strong>Allow applications downloaded from:</strong>
+to <strong>Anywhere</strong>.
+You can run TOPCAT, and a dialog will be shown telling you the application
+is not signed. Once you accept it, you can revert, if you want, your
+security settings to the default setting, Allow applications downloaded
+from: Mac App Store and identified developers.
 Here is a
 <webref url="https://www.my-private-network.co.uk/knowledge-base/apple-related-questions/osx-unsigned-apps.html"
    >more detailed explanation</webref>
@@ -1350,9 +1364,12 @@ Here is a
 </p>
 
 <p>I may be able to fix this one day if I can work out how to sign an
-OS X application (I think I have a resepectable certificate, but don't
+OS X application (I think I have a respectable certificate, but don't
 know how to use <code>codesign</code>).  Offers of help welcome.
 </p>
+
+<p><em>Thanks to Juan de Dios Santander Vela for help
+with this question.</em></p>
 </a>
 </question>
 
@@ -1367,6 +1384,18 @@ at some point.  If it seems to be persistent/pervasive/painful,
 I may attempt to implement a workaround (i.e. complain if you feel
 strongly about it).
 </p>
+
+<p>Running on java 1.6 seems to make it work OK.
+Although apparently Oracle has removed the ability to select
+Apple's Java 1.6 from it's Java preference pane,
+you may be able to launch topcat using Java 1.6 by typing:
+<blockcode>
+   export JAVA_HOME=export JAVA_HOME=`/usr/libexec/java_home -v 1.6`
+   java -jar /path/to/topcat-full.jar
+</blockcode>
+</p>
+<p><em>Thanks to Juan de Dios Santander Vela
+for help with this question.</em></p>
 </a>
 </question>
 
