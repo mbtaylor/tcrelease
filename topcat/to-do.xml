@@ -646,6 +646,24 @@
     </detail>
   </item>
 
+  <item summary="External control of TOPCAT plots">
+    <detail>
+      Would like to be able to generate an interactive plot from outside of
+      topcat.  This falls into two categories: using STILTS API or UI, 
+      and actually forcing TOPCAT to pop up a plot.
+      Given current architecture it looks like similar infrastructure
+      (configmaps etc) is required for both options.
+      A lot of people would be really keen to see this;
+      in some cases not clear (to me or them) which would be the better
+      usage option.
+    </detail>
+    <request person="Omar Laurino" date="14 Jun 2013"/>
+    <request person="Renaud Savalle" date="Heidelberg interop"/>
+    <request person="Paul Harrison" date="Heidelberg interop etc"/>
+    <request person="Ivan Zolotukhin" date="Heidelberg interop?"/>
+    <request person="Laurent Borges" date="Heidelberg interop?"/>
+  </item>
+
   <item summary="SAMP MOC MType">
     <detail>
       Mark H is using, I think table.load.fits to pass MOCs to Aladin.
