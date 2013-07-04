@@ -639,6 +639,17 @@
       - Work out why drawing lots of vectors/arrows is slow
       - Fix vectors/arrows so they are drawn across bounds corners using
         the region strategy from LineTracer.
+      - Need floating point coordinate conversion so that scaled ellipses
+        etc aren't rubbish.
+      - Can't change axis labels for sphere plot.
+      - Move new plot button down to plot2 control panel?  Change icons?
+    </detail>
+  </item>
+
+  <item summary="SAMP MOC MType">
+    <detail>
+      Mark H is using, I think table.load.fits to pass MOCs to Aladin.
+      This really should be a MOC-specific MType.
     </detail>
   </item>
 
