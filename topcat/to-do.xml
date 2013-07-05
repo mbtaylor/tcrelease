@@ -539,6 +539,9 @@
       hosts for SAMP registration.
       Use case: reg from tablet device physically close to the hub-bearing
       display for additional control/interaction.
+      I implemented this in an un-checked-in version on 5 July 2013,
+      changes to CorsHttpServer, see mail to Maxime.  See if it works,
+      then maybe provide a more careful implementation.
     </detail>
     <request person="Hugo Buddelmeijer" date="24 Jan 2012"/>
     <request person="Maxime Heckel" date="2 Jul 2013"/>
