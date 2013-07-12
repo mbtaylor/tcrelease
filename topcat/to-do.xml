@@ -646,6 +646,8 @@
         etc aren't rubbish.
       - Can't change axis labels for sphere plot.
       - Move new plot button down to plot2 control panel?  Change icons?
+      - Add "Tips" tab to different plot types for non-obvious stuff.
+      - Overlapping axis labels
     </detail>
   </item>
 
@@ -673,6 +675,22 @@
     <detail>
       Mark H is using, I think table.load.fits to pass MOCs to Aladin.
       This really should be a MOC-specific MType.
+    </detail>
+  </item>
+
+  <item summary="Update large tables tips section">
+    <detail>
+      Update tips for large tables section, and add one to STILTS as well.
+      Something in the FAQ too?
+    </detail>
+  </item>
+
+  <item summary="Memory management issue for ASCII tables?">
+    <detail>
+      tycho2.fits is 200Mb.
+      Convert to tycho2.csv - 300Mb
+      AdaptiveByteStore - 200Mb scrach file.
+      With -memory - needs 1200Mb!
     </detail>
   </item>
 
