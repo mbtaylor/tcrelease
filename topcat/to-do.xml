@@ -648,6 +648,7 @@
       - Move new plot button down to plot2 control panel?  Change icons?
       - Add "Tips" tab to different plot types for non-obvious stuff.
       - Overlapping axis labels
+      - Progress bar for plot2 data load.
     </detail>
   </item>
 
