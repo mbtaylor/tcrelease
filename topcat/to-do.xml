@@ -695,4 +695,13 @@
     </detail>
   </item>
 
+  <item summary="64 limit on subsets in saved session">
+    <detail>
+      See "More than 64 subsets??" in TopcatCodec.
+      This currently fails with just a warning, and all subsets are
+      left out of saved file.  Just keeping the first 64, or flagging
+      the failure better, would be an improvement.
+    </detail>
+  </item>
+
 </list>
