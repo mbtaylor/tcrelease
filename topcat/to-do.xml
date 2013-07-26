@@ -649,6 +649,11 @@
       - Add "Tips" tab to different plot types for non-obvious stuff.
       - Overlapping axis labels
       - Progress bar for plot2 data load.
+      - Sort out zooming.  Region zoom a la plot1 would be good
+        (especially for large datasets).
+        So would having a Zoom panel in the axis controller to select
+        behaviour, e.g. which axes wheel zoom affects (does not need to
+        be homogeneous).  That would be great actually.
     </detail>
   </item>
 
