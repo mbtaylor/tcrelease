@@ -655,6 +655,7 @@
         behaviour, e.g. which axes wheel zoom affects (does not need to
         be homogeneous).  That would be great actually.
       - Weighted density shape mode.
+      - Each layer should have a transparency control.
     </detail>
   </item>
 
