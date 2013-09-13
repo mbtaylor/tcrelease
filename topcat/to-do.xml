@@ -156,6 +156,15 @@
       </detail>
     </item>
 
+    <item summary="TAP query building help">
+      <detail>
+        I definitely don't want to go too far with this, but a button on
+        a column in the browser that would interpolate its name
+        into the currently displayed ADQL would be a nice feature.
+        Thought of it while I was writing some long queries.
+      </detail>
+    </item>
+
     <item summary="TAP language handling">
       <detail>
         The TAP window displays non-ADQL-like langages (e.g. PQL) and allows
@@ -656,6 +665,12 @@
         be homogeneous).  That would be great actually.
       - Weighted density shape mode.
       - Each layer should have a transparency control.
+      - Old-style density map with R,G,B components - this is a single
+        opaque layer, with a custom layer control.
+        See adass2013/DensityGridPlotter.java, really needs unpicking of
+        ShapeMode if nothing else.
+      - Sharpen option for density mode.  Shrink smoothing kernel if
+        density field is monotonic over its range.
     </detail>
   </item>
 
