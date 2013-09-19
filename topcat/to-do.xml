@@ -671,6 +671,8 @@
         ShapeMode if nothing else.
       - Sharpen option for density mode.  Shrink smoothing kernel if
         density field is monotonic over its range.
+      - Text labels: have configurable density threshold for whether label
+        is plotted.
     </detail>
   </item>
 
