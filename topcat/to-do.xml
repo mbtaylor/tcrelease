@@ -595,6 +595,16 @@
     </detail>
   </item>
 
+  <item summary="Alternative ASCII file formats">
+    <detail>
+      OK maybe I should support a smorgasbord of ASCII-alike table input
+      (and output?) formats.
+      Options: R format (trivial), TSV, SExtractor format,
+      VizieR format (also apparently in use by AAS - Greg Schwarz at ADASS
+      2013 said that).
+    </detail>
+  </item>
+
   <item summary="Honour HTTP 503s">
     <detail>
       TOPCAT/STILTS should back off from making repeated HTTP requests
@@ -694,6 +704,16 @@
     <request person="Paul Harrison" date="Heidelberg interop etc"/>
     <request person="Ivan Zolotukhin" date="Heidelberg interop?"/>
     <request person="Laurent Borges" date="Heidelberg interop?"/>
+  </item>
+
+  <item summary="HTML5 plots">
+    <detail>
+      It is eminently possible to run stilts on the server, next to the
+      data, with a suitable custom shared DataStoreFactory.
+      The main thing that would be required is for ConfigKeys to have
+      a createHtmlWidget method.
+    </detail>
+    <request person="Bob Mann" date="often"/>
   </item>
 
   <item summary="SAMP MOC MType">
