@@ -683,6 +683,7 @@
         density field is monotonic over its range.
       - Text labels: have configurable density threshold for whether label
         is plotted.
+      - More stretch options for colour map - not just log or linear.
     </detail>
   </item>
 
