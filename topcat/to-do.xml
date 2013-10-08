@@ -696,6 +696,11 @@
       This is done by producing the joint image as normal then
       normalizing the rows (for x|y) or columns (for y|x).
       See Blanton et al., 2003ApJ...594..186B
+ 
+      Couple of other related things:
+       - quantile lines (see fig 3)
+       - non-tophat markers
+       - contours at fixed Gaussian-friendly levels
     </detail>
     <request person="Sean Lake" date="28 Aug 2013"/>
   </item>
