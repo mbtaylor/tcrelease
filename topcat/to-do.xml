@@ -687,6 +687,19 @@
     </detail>
   </item>
 
+  <item summary="Conditional distributions">
+    <detail>
+      Second, the 2-dimensional density this plots is essentially
+      proportional to the joint probability distribution function
+      for x and y.
+      The ability to plot a conditional probability is also useful.
+      This is done by producing the joint image as normal then
+      normalizing the rows (for x|y) or columns (for y|x).
+      See Blanton et al., 2003ApJ...594..186B
+    </detail>
+    <request person="Sean Lake" date="28 Aug 2013"/>
+  </item>
+
   <item summary="External control of TOPCAT plots">
     <detail>
       Would like to be able to generate an interactive plot from outside of
