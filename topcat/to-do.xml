@@ -177,6 +177,7 @@
       <detail>
         Should be possible to go back to a previously made query
         from the same session.
+        Also previous servers.
       </detail>
       <request person="Florian Rothmaier (feedback from VO tutorial)"
                date="13 Nov 2012"/>
@@ -408,7 +409,7 @@
       <detail>
         Add match metadata (radius etc) to matched table result, maybe some
         other things too.
-        Same applies to multi-cone search etc (even single cone search).
+        Same applies to TAP, multi-cone search etc (even single cone search).
       </detail>
       <request person="Jon Zwart" date="1 Nov 2011"/>
       <request person="Hristo Stoev" date="8 Aug 2012"/>
@@ -662,7 +663,7 @@
       - Fix vectors/arrows so they are drawn across bounds corners using
         the region strategy from LineTracer.
       - Need floating point coordinate conversion so that scaled ellipses
-        etc aren't rubbish.
+        etc aren't rubbish.  See also LineTracer and its clients.
       - Can't change axis labels for sphere plot.
       - Move new plot button down to plot2 control panel?  Change icons?
       - Add "Tips" tab to different plot types for non-obvious stuff.
@@ -689,12 +690,12 @@
 
   <item summary="Conditional distributions">
     <detail>
-      Second, the 2-dimensional density this plots is essentially
+      "Second, the 2-dimensional density this plots is essentially
       proportional to the joint probability distribution function
       for x and y.
       The ability to plot a conditional probability is also useful.
       This is done by producing the joint image as normal then
-      normalizing the rows (for x|y) or columns (for y|x).
+      normalizing the rows (for x|y) or columns (for y|x)."
       See Blanton et al., 2003ApJ...594..186B
  
       Couple of other related things:
