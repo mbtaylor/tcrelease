@@ -328,6 +328,18 @@
       <request person="Enno Middelberg" date="4 Jan 2012"/>
     </item> 
 
+    <item summary="save synthetic subets/columns in session">
+      <detail>
+        Synthetic subsets and columns when saved are saved as data not
+        as the expressions.  This probably has to be the case for normal
+        table saves, but for session saves it might be possible to save
+        the expressions instead.  This would be cheaper on disk space
+        and would save more state.
+      </detail>
+      <request person="Aina Palau" date="22 Feb 2012"/>
+      <request person="Hristo Stoev" date="8 Aug 2012"/>
+    </item>
+
     <item summary="Save activation actions">
       <detail>
         Can activation actions be stored somehow so that users don't need
@@ -506,18 +518,6 @@
       <request person="Christoph Deil" date="10 Feb 2012"/>
     </item>
 
-    <item summary="save synthetic subets/columns in session">
-      <detail>
-        Synthetic subsets and columns when saved are saved as data not
-        as the expressions.  This probably has to be the case for normal
-        table saves, but for session saves it might be possible to save
-        the expressions instead.  This would be cheaper on disk space
-        and would save more state.
-      </detail>
-      <request person="Aina Palau" date="22 Feb 2012"/>
-      <request person="Hristo Stoev" date="8 Aug 2012"/>
-    </item>
-
     <item summary="fix -noserv">
       <detail>
         If -noserv is specified on the TOPCAT command line, some options
@@ -578,8 +578,8 @@
       OK maybe I should support a smorgasbord of ASCII-alike table input
       (and output?) formats.
       Options: R format (trivial), TSV, SExtractor format,
-      VizieR format (also apparently in use by AAS - Greg Schwarz at ADASS
-      2013 said that).
+      VizieR format (also apparently in use by AAS as MRT -
+      Greg Schwarz at ADASS 2013 said that).
     </detail>
   </item>
 
