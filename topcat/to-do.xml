@@ -662,6 +662,7 @@
       - Text labels: have configurable density threshold for whether label
         is plotted.
       - More stretch options for colour map - not just log or linear.
+      - "By Subset" shape option - not necessarily exactly like colours.
     </detail>
   </item>
 
