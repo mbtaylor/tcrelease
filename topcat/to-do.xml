@@ -666,6 +666,33 @@
     </detail>
   </item>
 
+  <item summary="Contextualise GGO config keys">
+    <detail>
+      Add a context argument to ConfigKey getDefaultValue and stringToValue
+      methods, and setContext method to config.Specifier class.
+      Context object method has getTable method (possibly the context
+      could just be a StarTable, but I think the additional flexibility
+      is a good idea).  You wouldn't want to get table data, but you
+      might want table parameters, or row count, or maybe column names.
+
+      What for?
+
+      First, it would let you specify table parameters as config key values,
+      for instance in the spectrogram channel grid (CDFs).
+
+      Second, in stilts, an animate task could make use of it by adding a time
+      parameter to the context, which could then be referenced by
+      supplying expressions to stilts parameter values.
+
+      But most config keys would have no context sensitivity.
+      Keys would be required to return a value even with a null context
+      (though it might be a boring value).
+
+      There would no longer be a fixed default value.  It would affect the
+      constructor, but otherwise, does it matter?
+    </detail>
+  </item>
+
   <item summary="Conditional distributions">
     <detail>
       "Second, the 2-dimensional density this plots is essentially
