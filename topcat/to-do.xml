@@ -653,6 +653,7 @@
         be homogeneous).  That would be great actually.
       - Weighted density shape mode.
       - Each layer should have a transparency control.
+      - Refactor ShapeMode, possibly into a whole package.
       - Old-style density map with R,G,B components - this is a single
         opaque layer, with a custom layer control.
         See adass2013/DensityGridPlotter.java, really needs unpicking of
