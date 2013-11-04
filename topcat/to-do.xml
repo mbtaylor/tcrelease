@@ -683,7 +683,7 @@
 
       Second, in stilts, an animate task could make use of it by adding a time
       parameter to the context, which could then be referenced by
-      supplying expressions to stilts parameter values.
+      supplying expressions to stilts parameter values. (not needed post-tloop).
 
       But most config keys would have no context sensitivity.
       Keys would be required to return a value even with a null context
@@ -771,6 +771,14 @@
       This currently fails with just a warning, and all subsets are
       left out of saved file.  Just keeping the first 64, or flagging
       the failure better, would be an improvement.
+    </detail>
+  </item>
+
+  <item summary="Improve parameter system">
+    <detail>
+      Add generics type arguements to task.Parameter.  This allows quite
+      a bit of improvement in MapEnvironment, hence JyStilts.
+      Also investigate removing Parameter.clearValue(), I bet it's not used.
     </detail>
   </item>
 
