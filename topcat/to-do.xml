@@ -781,6 +781,8 @@
       Add generics type arguements to task.Parameter.  This allows quite
       a bit of improvement in MapEnvironment, hence JyStilts.
       Also investigate removing Parameter.clearValue(), I bet it's not used.
+      Environment is *impossible* to extend, because of the strange way that
+      acquireValue works.
     </detail>
   </item>
 
