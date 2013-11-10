@@ -664,6 +664,8 @@
         is plotted.
       - More stretch options for colour map - not just log or linear.
       - "By Subset" shape option - not necessarily exactly like colours.
+      - Brushing/live subsets.  It's really lame not to have them.
+      - Ought to have smooth motion for right-click re-center.
     </detail>
   </item>
 
