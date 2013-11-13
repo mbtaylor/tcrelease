@@ -644,13 +644,6 @@
       - Can't change axis labels for sphere plot.
       - Move new plot button down to plot2 control panel?  Change icons?
       - Add "Tips" tab to different plot types for non-obvious stuff.
-      - Overlapping axis labels
-      - Progress bar for plot2 data load.
-      - Sort out zooming.  Region zoom a la plot1 would be good
-        (especially for large datasets).
-        So would having a Zoom panel in the axis controller to select
-        behaviour, e.g. which axes wheel zoom affects (does not need to
-        be homogeneous).  That would be great actually.
       - Weighted density shape mode.
       - Each layer should have a transparency control.
       - Refactor ShapeMode, possibly into a whole package.
@@ -666,6 +659,7 @@
       - "By Subset" shape option - not necessarily exactly like colours.
       - Brushing/live subsets.  It's really lame not to have them.
       - Ought to have smooth motion for right-click re-center.
+      - Non-numeric (ordinal/cardinal) axes
     </detail>
   </item>
 
