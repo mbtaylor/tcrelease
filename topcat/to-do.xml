@@ -792,4 +792,13 @@
     </detail>
   </item>
 
+  <item summary="Image pixel extraction">
+    <detail>
+      STILTS pixsample extracts nearest-point pixel values for HEALPix images.
+      From a funcationality point of view, there's no reason it shouldn't
+      do it for FITS.  Obviously, the implementation is another matter.
+    </detail>
+    <request person="Seb Oliver" date="31 Oct 2013"/>
+  </item>
+
 </list>
