@@ -672,6 +672,7 @@
       - Brushing/live subsets.  It's really lame not to have them.
       - Ought to have smooth motion for right-click re-center.
       - Non-numeric (ordinal/cardinal) axes
+      - Plot titles.
     </detail>
   </item>
 
