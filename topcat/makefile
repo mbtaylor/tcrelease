@@ -2,7 +2,8 @@ STARJAVA = /mbt/starjava
 STARJAVA_SRC = $(STARJAVA)/source
 TOPCAT_SRC = $(STARJAVA)/source/topcat
 STARJAVA_EXPORT = /mbt/user/ftp/pub/star/starjava
-WWW_DIR = /home/mbt/public_html/topcat
+MBT_DIR = /homeb/mbt
+WWW_DIR = $(MBT_DIR)/public_html/topcat
 XSLTPROC = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
 CHECK_LINKS = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
@@ -54,13 +55,13 @@ update: build
 signed-jars: $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
              $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar
 	/usr/java/latest/bin/jarsigner \
-            -keystore /export/home/mbt/certs/mbtstore \
+            -keystore $(MBT_DIR)/certs/mbtstore \
             -tsa https://timestamp.geotrust.com/tsa \
             -signedjar topcat-lite.jar \
             $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar \
             mbt-phys-bris
 	/usr/java/latest/bin/jarsigner \
-            -keystore /export/home/mbt/certs/mbtstore \
+            -keystore $(MBT_DIR)/certs/mbtstore \
             -tsa https://timestamp.geotrust.com/tsa \
             -signedjar topcat-full.jar \
             $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
