@@ -673,6 +673,7 @@
       - Ought to have smooth motion for right-click re-center.
       - Non-numeric (ordinal/cardinal) axes
       - Plot titles.
+      - Colour pair links by angle/distance.
     </detail>
   </item>
 
