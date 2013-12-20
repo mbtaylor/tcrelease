@@ -703,6 +703,32 @@
     </detail>
   </item>
 
+  <item summary="Extend xmatch result plots">
+    <detail>
+      When you complete a pairwise crossmatch, you now (Dec 2013) get a
+      button that gives you a plot.  But there are some circumstances when
+      this doesn't work (matched columns do not exist in output table),
+      and it also doesn't work for 1- or N-table matches.
+      It is not straightforward to extend the funtionality for these cases,
+      since the result table does not contain the required information
+      (the pair links) required to display the real result of the match.
+      However, those links can in principle be made available so that a
+      "magic" (not reproducible from the GUI) plot could be generated.
+      This would be a reasonable second best.  There may be a problem though:
+      keeping the links around in case a plot is required might use
+      significant amounts of memory in some cases.
+    </detail>
+  </item>
+
+  <item summary="Plot addLayer from SAMP">
+    <detail>
+      Now there is a plot addLayer method, it should be feasible to
+      provide a SAMP harness for it.  Documentation would be quite hard
+      (should be tied to STILTS), but an unstable/undocumented version
+      might not be too much work.
+    </detail>
+  </item>
+
   <item summary="Conditional distributions">
     <detail>
       "Second, the 2-dimensional density this plots is essentially
