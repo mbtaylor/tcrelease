@@ -566,6 +566,25 @@
     </detail>
   </item>
 
+  <item summary="MType restriction issues">
+    <detail>
+      Running calcstorm with the web profile doesn't work at JSAMP 1.3-4:
+
+         env SAMP_HUB=web-appname:bums jsamp calcstorm -nclient 2
+
+      This is because of web profile mtype restrictions.
+      Running the hub with -web:norestrictmtypes gets it working.
+      So far so good, but the failure is at 100% CPU in the client;
+      it should report an error instead.
+
+      Also: I should fix up the JSAMP client API to make it straightforward
+      to label subscriptions harmless.  I've tried out an overloaded method
+      Subscriptions.addMType(String,boolean)) which works for calcstorm,
+      but I'm not sure this covers all the invocations used by applications
+      to subscribe.
+    </detail>
+  </item>
+
   <item summary="Rationalise mailing lists">
     <detail>
       Relationship of topcat-user and topcat-announce lists is not entirely
