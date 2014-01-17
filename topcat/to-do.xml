@@ -693,6 +693,7 @@
       - Non-numeric (ordinal/cardinal) axes
       - Plot titles.
       - Colour pair links by angle/distance.
+      - Add "copy" action(s?) for layer control.
     </detail>
   </item>
 
