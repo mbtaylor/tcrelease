@@ -852,9 +852,13 @@
   <item summary="double Y axis">
     <detail>
       Add option to annotate the same graph with two Y axes on the left and
-      right hand side, e.g. magnitude and flux.
+      right hand side, e.g. magnitude and flux, parsec and angular,
+      Fahrenheit and Centigrade?
     </detail>
     <request person="Marcus Hauser" date="20 Jan 2014"/>
+    <request person="Pierre Didelon" date="20 Jan 2014"/>
+    <request person="Carlos Roman" date="20 Jan 2014"/>
+    <request person="Cesar Briceno" date="20 Jan 2014"/>
   </item>
 
 </list>
