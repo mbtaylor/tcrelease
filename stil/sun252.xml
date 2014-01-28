@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.142 2013/07/02 10:30:53 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.143 2014/01/28 12:00:40 mbt Exp $</px></version></history>
 <docdate>1 July 2013</docdate>
 
 <contactlist>
@@ -5253,6 +5253,18 @@ Additionally, there are the following minor improvements and bugfixes:
         - CSV files now work again with MSDOS-style line breaks.</li>
     <li>Fixed FITS output bug which could result in badly-formed string-valued
         header cards (no closing quote).</li>
+    </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
+    <li>Move <code>getCellRenderer</code> method out of <code>ValueInfo</code>
+        interface, and <code>getCellEditor</code> out of
+        <code>DefaultValueInfo</code>.  Those methods never belonged there.</li>
+    <li>Add <code>getDomainMappers</code> method to <code>ValueInfo</code>.</li>
+    <li>Fix TST input handler so TST files with fewer than 3 columns
+        can be read.</li>
     </ul>
     </p></dd>
 
