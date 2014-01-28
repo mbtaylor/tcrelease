@@ -861,4 +861,18 @@
     <request person="Cesar Briceno" date="20 Jan 2014"/>
   </item>
 
+  <item summary="type auto-widening for concatenation">
+    <detail>
+      In stilts tcat (etc) and topcat Concatenate Tables, it fails if
+      columns don't have identical data types (I think).  Widening
+      as required (e.g. to concatenate a float and a double column)
+      would be convenient.  I'm not sure it's always desirable though.
+      I seem to remember I've looked into this before, and found that
+      it's harder than you'd think, though I can't recall/find the details.
+    </detail>
+    <request person="Mattia Vaccari" date="18 Jan 2013"/>
+    <request person="Peter Draper" date="12 Nov 2013"/>
+    <request person="Gilles Duvert" date="23 Jan 2014"/>
+  </item>
+
 </list>
