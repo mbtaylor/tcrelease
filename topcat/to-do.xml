@@ -45,8 +45,6 @@
       <request person="Jon Zwart"/>
     </item>
 
-    <item summary="Reload table"/>
-
     <item summary="Tilepix">
       <request person="avon"/>
     </item>
@@ -215,14 +213,6 @@
       </detail>
     </item>
 
-    <item summary="Histogram bin-per-pixel mode">
-      <detail>
-        Would be nice to have a button that draws histograms with one
-        bin per pixel so that the curve is smooth on pixellated output
-        media.
-      </detail>
-    </item>
-
     <item summary="Wide FITS tables">
       <detail>
         FITS BINTABLE can only cope with &lt;=999 columns.
@@ -387,6 +377,7 @@
       <detail>
         Should have VOSpace access from TOPCAT GUI and possibly STILTS
         command line (URL protocol handler?).
+        Markus suggested that Florian might be drafted in to do this.
       </detail>
       <request person="JJ Kavelaars" date="8 Dec 2011"/>
     </item>
@@ -445,6 +436,7 @@
         and only works on strings.  Make it better.
       </detail>
       <request person="Christophe Deil" date="12 Jul 2010"/>
+      <request person="Evanthia" date="23 Jan 2014"/>
     </item>
 
     <item summary="Locate columns in wide tables">
@@ -591,6 +583,9 @@
       clear.  I should announce that topcat-user will receive all messages
       from topcat-announce, and purge topcat-announce membership of
       topcat-user members.
+
+      Jan 2014: archive no longer visible outside of bris.ac.uk, which is
+      rubbish.  Should move to e.g. jiscmail?
     </detail>
   </item>
 
@@ -694,6 +689,7 @@
       - Plot titles.
       - Colour pair links by angle/distance.
       - Add "copy" action(s?) for layer control.
+      - Curve fitting plotters (see Hugo Aguiar, mail 31/10/2013).
     </detail>
   </item>
 
@@ -738,6 +734,16 @@
       This would be a reasonable second best.  There may be a problem though:
       keeping the links around in case a plot is required might use
       significant amounts of memory in some cases.
+    </detail>
+  </item>
+
+  <item summary="xmatch plot2 layer">
+    <detail>
+      It would be nice to have matching capability as a plot2 layer control
+      (a plot2.Plotter, or one for each match type).
+      This would allow the matching to be adjusted interactively to
+      plot different (pair) links etc.  Complement, or even replacement
+      for XMatch window?
     </detail>
   </item>
 
