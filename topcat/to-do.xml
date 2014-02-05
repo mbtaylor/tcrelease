@@ -690,6 +690,8 @@
       - Colour pair links by angle/distance.
       - Add "copy" action(s?) for layer control.
       - Curve fitting plotters (see Hugo Aguiar, mail 31/10/2013).
+      - tooltips - not visible if config is a container (e.g. BinSizer);
+           override configSpecifier getToolTipText(MouseEvent)
     </detail>
   </item>
 
