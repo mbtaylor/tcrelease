@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.143 2014/01/28 12:00:40 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.144 2014/02/06 12:00:09 mbt Exp $</px></version></history>
 <docdate>1 July 2013</docdate>
 
 <contactlist>
@@ -5265,6 +5265,10 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Add <code>getDomainMappers</code> method to <code>ValueInfo</code>.</li>
     <li>Fix TST input handler so TST files with fewer than 3 columns
         can be read.</li>
+    <li>Added some files in the
+        <javadoc class="uk.ac.starlink.table.examples."/> package giving
+        some classes that are useful in their own right and can either be
+        used as they stand or as templates for similar tasks.</li>
     </ul>
     </p></dd>
 
