@@ -697,6 +697,28 @@
     </detail>
   </item>
 
+  <item summary="Add copy layer control button">
+    <detail>
+      It would be nice to have a button to allow you to copy a layer
+      control so you could subsequently customise it (maybe best to
+      start it off deactivated, since initially it will produce
+      exactly the same output as the one it was copied from).
+      However, this is pretty tricky.  A ControlLayer.copy() method
+      really requires the existence of a LayerControlFactory for each
+      layer implementation with methods something like:
+      <![CDATA[
+
+          public interface LayerControlFactory<C extends LayerControl> {
+              C createLayerControl();
+              void configureLike( C template, C control );
+          }
+      ]]>
+
+      The create method would be OK, but the configureLike method would
+      have to be written by hand for each one.  Fiddly.
+    </detail>
+  </item>
+
   <item summary="Contextualise GGO config keys">
     <detail>
       Add a context argument to ConfigKey getDefaultValue and stringToValue
