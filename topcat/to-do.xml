@@ -677,12 +677,10 @@
       - Refactor ShapeMode, possibly into a whole package.
       - Old-style density map with R,G,B components - this is a single
         opaque layer, with a custom layer control.
-        See adass2013/DensityGridPlotter.java, really needs unpicking of
-        ShapeMode if nothing else.
+        See plot2-density branch or adass2013/DensityGridPlotter.java,
+        really needs unpicking of ShapeMode if nothing else.
       - Sharpen option for density mode.  Shrink smoothing kernel if
         density field is monotonic over its range.
-      - Text labels: have configurable density threshold for whether label
-        is plotted.
       - More stretch options for colour map - not just log or linear.
       - "By Subset" shape option - not necessarily exactly like colours.
       - Brushing/live subsets.  It's really lame not to have them.
@@ -690,7 +688,6 @@
       - Non-numeric (ordinal/cardinal) axes
       - Plot titles.
       - Colour pair links by angle/distance.
-      - Add "copy" action(s?) for layer control.
       - Curve fitting plotters (see Hugo Aguiar, mail 31/10/2013).
       - tooltips - not visible if config is a container (e.g. BinSizer);
            override configSpecifier getToolTipText(MouseEvent)
@@ -736,6 +733,10 @@
       Second, in stilts, an animate task could make use of it by adding a time
       parameter to the context, which could then be referenced by
       supplying expressions to stilts parameter values. (not needed post-tloop).
+
+      You could also have default marker size dependent on table row count.
+      Maybe fix the histogram thing where different bar sets have different
+      horizontal offsets.
 
       But most config keys would have no context sensitivity.
       Keys would be required to return a value even with a null context
