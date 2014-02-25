@@ -912,4 +912,20 @@
     <request person="Richard Lane" date="12 Feb 2014"/>
   </item>
 
+  <item summary="Thread management">
+    <detail>
+      Thread interruption is handled all wrong in, at least, topcat
+      crossmatching (MatchWindow) and probably elsewhere.
+      Stopping the thread works OK while it's still scanning a table,
+      but when it gets to the parts where it's preparing the table it
+      does not respond to the stop button.  You can try it out e.g. with a
+      1-degree internal match using gums_smc (anything with large grid boxes).
+ 
+      The stop action ought to be interrupting the thread rather than
+      throwing an InterruptedException.   It should also use the Executor
+      framework.  Probably needs a major overhaul.
+    </detail>
+    <request person="Nigel Metcalfe" date="25 Feb 2014"/>
+  </item>
+
 </list>
