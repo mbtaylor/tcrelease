@@ -928,4 +928,13 @@
     <request person="Nigel Metcalfe" date="25 Feb 2014"/>
   </item>
 
+  <item summary="table.pull.*">
+    <detail>
+      Subscribe to new MType topcat.pull.votable or table.pull.votable?
+      See discussion at
+      https://github.com/astropy/astropy/pull/1920/files#r10067816
+    </detail>
+    <request person="Tom Aldcroft" date="25 Feb 2014"/>
+  </item>
+
 </list>
