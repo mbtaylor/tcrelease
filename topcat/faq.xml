@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.57 2013/12/13 12:55:23 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.58 2014/02/28 13:04:07 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -362,6 +362,7 @@ organisations.  In chronological order:
 <li>2013/07 - 2015/03: (50%) STFC grant ST/J001414/1</li>
 <li>2013/07 - 2013/12: (50%) ESA contract</li>
 <li>2014/01 - 2014/06: (50%) GENIUS 2 FP7-2013-Space grant</li>
+<li>2014/07 - 2017/06?: (50%?) STFC Gaia-CU9 grant ST/L002388/1</li>
 </ul>
 (some of these grants cover projects additional to TOPCAT/STILTS/STIL,
 but included support for that work).
@@ -1383,13 +1384,24 @@ with this question.</em></p>
 the text written sideways up the Y axis of plots sometimes
 comes out written backwards, e.g. it appears to read
 "<code>EDUTINGAM_B</code>" rather than "<code>B_MAGNITUDE</code>".
-I think this must be a Mac Java bug, which I hope will fix itself
-at some point.  If it seems to be persistent/pervasive/painful,
-I may attempt to implement a workaround (i.e. complain if you feel
-strongly about it).
+In fact any text written non-horizontally is placed wrong
+(e.g. sky axis labels).
+I am pretty sure this is a Mac Java bug, which I hope will fix itself
+at some point (does anybody know how to report this kind of thing?).
 </p>
 
-<p>Running on java 1.6 seems to make it work OK.
+<p>The new-style plotting windows in v4.1-0 work around this issue
+(I believe) which seems to go away if you use antialiased text.
+When running on MacOS, the default is for grid labels to be written
+with antialiasing.  As well as getting the text the right way round
+it does look a bit nicer like this, but it is also perceptibly slower.
+You can turn this off by using the <label>Antialias</label>
+checkbox in the <label>Axes</label>-<label>Grid</label> tabs of the
+various plot windows.
+</p>
+
+<p>If you're using the old-style plot windows or an older topcat version,
+running on java 1.6 seems to make it work OK.
 Although apparently Oracle has removed the ability to select
 Apple's Java 1.6 from it's Java preference pane,
 you may be able to launch topcat using Java 1.6 by typing:
