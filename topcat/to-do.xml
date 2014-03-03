@@ -606,6 +606,7 @@
       Options: R format (trivial), TSV, SExtractor format,
       VizieR format (also apparently in use by AAS as MRT -
       Greg Schwarz at ADASS 2013 said that).
+      Maybe even try to guess by filename (csv) (Phil Evans 26 Feb 2014)
     </detail>
   </item>
 
@@ -688,9 +689,15 @@
       - Non-numeric (ordinal/cardinal) axes
       - Plot titles.
       - Colour pair links by angle/distance.
-      - Curve fitting plotters (see Hugo Aguiar, mail 31/10/2013).
+      - Curve fitting plotters (see Hugo Aguiar, mail 31/10/2013);
+           Evanthia (27/02/2014) and Duncan want linear correlation back too.
       - tooltips - not visible if config is a container (e.g. BinSizer);
            override configSpecifier getToolTipText(MouseEvent)
+      - Add a few actions per plot in toolbar - X/Y log?  Histo Y rerange?
+      - Draw/annotate axes at X/Y/Z=0 rather than edges of window in
+           2d (not too hard) and 3d (hard) plots - Evanthia (27/02/2014)
+      - Vector plot should have a triangle variant instead of traditional
+           arrow, especially for 3d (cf wheel zoom visual feedback)
     </detail>
   </item>
 
