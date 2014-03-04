@@ -671,7 +671,6 @@
       - Need floating point coordinate conversion so that scaled ellipses
         etc aren't rubbish.  See also LineTracer and its clients.
       - Can't change axis labels for sphere plot.
-      - Move new plot button down to plot2 control panel?  Change icons?
       - Add "Tips" tab to different plot types for non-obvious stuff.
       - Weighted density shape mode.
       - Each layer should have a transparency control.
@@ -699,6 +698,7 @@
       - Vector plot should have a triangle variant instead of traditional
            arrow, especially for 3d (cf wheel zoom visual feedback)
       - Option for putting config panel to right of plot panel
+      - More options on colour selectors (JColorChooser)
     </detail>
   </item>
 
