@@ -699,6 +699,7 @@
            arrow, especially for 3d (cf wheel zoom visual feedback)
       - Option for putting config panel to right of plot panel
       - More options on colour selectors (JColorChooser)
+      - Fix plot window size in pixels (Evanthia 5 Mar 2014, Zwart 26 Feb 2014)
     </detail>
   </item>
 
