@@ -12,14 +12,26 @@
 <body bgcolor="white">
 <hr/>
 <h1 align="center">
-<img src="images/tc_sok.gif"/>&nbsp;&nbsp;TOPCAT V4.0b
+<img src="images/tc_sok.gif"/>&nbsp;&nbsp;TOPCAT V4.1
 </h1>
+<div align="center">
+<img src="plot2_banner.png"/>
+</div>
 
 <h2 align="center">Experimental Visualisation Enhancements in Version 4</h2>
 
 <p>This page gives a short introduction including some screenshots
 to the <a href="sun253/plot2.html">new visualisation features</a>
-in TOPCAT Version 4 (beta release March 2013).
+in TOPCAT Version 4
+(beta release in v4.0b March 2013,
+first non-experimental release v4.1 March 2014).
+</p>
+
+<p><em>(Note: the screenshots on this page are mostly from v4.0b,
+and the user interface differs a bit from v4.1)
+</em></p>
+
+<p>
 The main things on show here are:
 </p>
 <dl>
@@ -39,18 +51,18 @@ The main things on show here are:
 <ul>
 <li>vectors</li>
 <li>ellipses (with position angle)</li>
-<li>pair, triple, ... data point lines/polygons</li>
+<li>pair links</li>
 <li>contours</li>
 <li>variable size markers</li>
+<li>analytic functions</li>
 </ul>
 </dd>
 
 <dt><strong>Improved interactive response</strong></dt>
 <dd>
 <ul>
-<li>In 2d and sky plots mouse wheel zooms around cursor position</li>
-<li>In 2d and sky plots you can drag the plot around</li>
-<li>In 3d plots right mouse button recentres cube on selected point</li>
+<li>Instantly zoom around cursor position with mouse buttons or wheel</li>
+<li>Instantly drag plots around</li>
 <li>In 3d plots zooming zooms data in the cube rather than enlarging the
     cube wireframe itself</li>
 <li>Many controls are sliders which update the plot as you slide</li>
@@ -60,7 +72,7 @@ The main things on show here are:
 <dt><strong>New plot colouring modes</strong></dt>
 <dd>Density colour coding for all plot types,
     with density colour map based either on dataset colour or
-    chosen from a fixed set.
+    chosen from a fixed set.  This gives a hybrid scatter/density plot.
     Flat, transparent and aux colour coding still available as before.</dd>
 
 <dt><strong>Better support for large datasets</strong></dt>
@@ -87,8 +99,12 @@ However, I hope to improve this limit in future.
 
 <dt><strong>Legend options</strong></dt>
 <dd>External or manually positioned internal placement</dd>
+
 <dt><strong>Analytic function plotting in 2D</strong></dt>
 <dd>Plot functions of X or Y coordinate using TOPCAT expression language</dd>
+
+<dt><strong>Configurability</strong></dt>
+<dd>Many more options to influence plot appearance.</dd>
 
 </dl>
 
@@ -228,19 +244,22 @@ and Messier catalogue point sources plotted and labelled in blue.
 <h3>Cross-match links</h3>
 
 <p>This shows the input catalogues and results for a crossmatch.
-The input catalogues are plotted in red and green respectively.
-For the output rows representing a match only, three additional
-items are plotted: the names of the two input objects in red and
-green, and a black line between the two matched input objects.
+The input catalogues are plotted in magenta and cyan respectively.
+Each output row (matched pair) is shown as a line between the
+matched positions.
 This can be very useful to see which correspondences the crossmatch
-actually made; in this case it's clear that it is not always the
-nearest object (there may have been additional non-positional
-constraints on the match).
-In future versions, there will be an option to make a plot like this
-automatically following a crossmatch.
+actually made.
 </p>
 
-<div align="center"><img src="figures/tc4_xmatch3.png"/></div>
+<p>Following a successful pair match, you are now given the
+option to generate a plot like this automatically:
+just hit the <strong>Plot Result</strong> button
+when you see this dialogue:
+</p>
+<div align="center"><img src="figures/plotmatch_dialog.gif"/></div>
+
+<br/>
+<div align="center"><img src="figures/SkyPlotWindow_plotmatch.gif"/></div>
 
 <hr/>
 <h3>Size coding and Analytic function</h3>
@@ -259,30 +278,40 @@ analytic functions can be displayed.
 <hr/>
 <h3>Plot Controls</h3>
 
-<p>The new plots can currently be found in the <strong>Graphics</strong>
-menu of the main TOPCAT Control Window:
+<p><em>(For full details, see <a href="sun253/plot2.html">the manual</a>)
+</em></p>
+
+<p>The new plots are now visible in the main Control Window toolbar:
 </p>
-<img src="plot2menu.gif" alt="Graphics menu"/>
-<p>This rather hidden location reflects their experimental nature;
-they will be moved to a more prominent place in the GUI at some point.
-</p>
+<ul>
+<li><img src="images/plot2hist.gif"/>
+    <a href="sun253/HistogramPlotWindow.html">Histogram Plot</a></li>
+<li><img src="images/plot2plane.gif"/>
+    <a href="sun253/PlanePlotWindow.html">Plane Plot</a></li>
+<li><img src="images/plot2sky.gif"/>
+    <a href="sun253/SkyPlotWindow.html">Sky Plot</a></li>
+<li><img src="images/plot2cube.gif"/>
+    <a href="sun253/CubePlotWindow.html">Cube Plot</a></li>
+<li><img src="images/plot2sphere.gif"/>
+    <a href="sun253/SpherePlotWindow.html">Sphere Plot</a></li>
+</ul>
 
 <p>As in the classic plots, as soon as you open one of the plot windows,
 as long as you have a table loaded and selected, you will usually see
 a starting plot, and you can play around with the controls to get what
 you want.</p>
 
-<p>The control stack on the bottom left has three fixed entries,
+<p>The control stack on the bottom left initially has fixed entries,
 for configuring plot <strong>Axes</strong>,
-the <strong>Aux Axis</strong> (shading), and the <strong>Legend</strong>.
+and the <strong>Legend</strong>.
 Below that is a list of plot layer controls.  To start with,
 one is automatically present,
-but you can add more using the controls in the plot window tool bar.
-Selecting any of these controls by clicking on the list entry on
+but you can add more using the controls in the lower tool bar.
+Selecting any of these controls by clicking on the stack entry on
 the left shows a panel with multiple tabs on the right.
 Explore these tabs for configuration of the plot.
 Some of these tabs in turn (<strong>Subsets</strong>, <strong>Form</strong>)
-have similar control stacks: click on the entry in the list on the left
+have similar control stacks: click on the entry in the stack on the left
 to see the corresponding configuration panel on the right.
 </p>
 
@@ -324,7 +353,8 @@ items higher up.
 
 <p>The whole control panel at the bottom of the plot window
 can be floated out into
-a separate window by using the first button in the plot window toolbar.
+a separate window by using the <strong>Float Controls</strong>
+(<img src="images/float1.gif"/>) button in either of the toolbars.
 This may be particularly useful if you have a screen with not many
 pixels vertically.  Once floated, the control panel can be returned
 to the plot window by closing it, or by hitting the same button again.
@@ -334,7 +364,7 @@ to the plot window by closing it, or by hitting the same button again.
 any change to the controls updates the plot immediately.
 </p>
 
-<p>The GUI is somewhat more complicated to drive than for the classic plots,
+<p>The GUI is somewhat more complicated to drive than for the old-style plots,
 and may be changed in a future release depending on user feedback.
 However, the hope it should be easy to make straightforward plots,
 and with a bit of playing around it should be possible to work out
@@ -343,76 +373,49 @@ how to make more sophisticated plots.
 
 <h3>Pan/Zoom</h3>
 
-<p>Mouse interaction with the plots have changed.
+<p>Mouse interaction with the plots have changed (also since v4.0),
+and the navigation is much more responsive.
+It's much easier to navigate round 3d plots especially than it
+used to be; a 3d zoom now leaves the axis cube in the same place,
+but zooms the space within it, which works much better than the
+old-style plots.
 </p>
 
-<p>In most cases zooming is best done with the mouse wheel if you have one.
-If you don't have a mouse wheel, some machines can simulate it by
-doing a two-fingered slide up/down the touchpad.
-<em>(Do these options leave many people without wheely functionality?)</em>
-</p>
-
-<p>You can also use the +/- zoom buttons in the toolbar.
-The disadvantage for these in 2-d plots is that they zoom around
-the center of the plot, rather than around the position of the mouse.
-</p>
-
-<p>An alternative way to zoom is in the <strong>Range</strong> tab of
-the <strong>Axis</strong> configuration panel - as well as being able
-to enter min/max values for the axes, there are <strong>Subrange</strong>
-double-slider controls that can effect pan/zoom actions.
-If you want to change the aspect ratio of the plot, this is the way to do it,
-since the wheel and toolbar zooms are isotropic.
-</p>
-
+<p>The short story is:</p>
 <dl>
-<dt><strong>2-d pan/zoom (Plane or Sky):</strong></dt>
-<dd>
-<ul>
-<li>Mouse wheel zoom is around the position of the mouse
-    (the position under the mouse stays under the mouse)
-    so it's easy to zoom in on a region of interest.</li>
-<li>Dragging on the plot will move the plot around;
-    the position under the mouse stays under the mouse.
-    <i>(In the Sin projection sky plot if you drag the mouse from inside
-       the sphere to outside it that can't happen;
-       in that case pan can be jerky.)</i></li>
-<li>The drag zoom from the old-style scatter plot no longer operates.
-    If there's demand I may re-instate this as a middle-button control.</li>
-</ul>
-</dd>
-<dt><strong>3-d pan/zoom (Cartesian or Spherical Polar):</strong></dt>
-<dd>
-<ul>
-<li>Zoom leaves the axis cube in place, but changes the data volume inside
-    the cube, unlike classic plot.</li>
-<li>Mouse wheel or toolbar button zoom is around the center of the cube.</li>
-<li>Right-click re-centers the plot at the mouse position.
-    <i>(The mouse position represents a line not a point,
-       so there is a degeneracy here - the new centre is actually
-       the average of data point positions near the mouse click.
-       The upshot is that if you click on a point or clump of interest,
-       it should do what you want.)</i></li>
-<li>Dragging on the plot rotates the cube, as before.</li>
-</ul>
-</dd>
+<dt><strong>Left drag</strong></dt>
+<dd>Pans in 2d, rotates in 3d</dd>
+
+<dt><strong>Mouse wheel</strong></dt>
+<dd>Zooms around the position of the mouse in 2d,
+    or about the center of the view cube in 3d.</dd>
+
+<dt><strong>Right drag/CTRL-drag</strong></dt>
+<dd>Stretch zoom around the mouse position:
+    zooms in both directions independently in 2d,
+    zooms isotropically in sky/sphere,
+    zooms in two facing directions in 3d.</dd>
+
+<dt><strong>Center drag/SHIFT-drag</strong></dt>
+<dd>Pans in two facing directions in 3d.</dd>
 </dl>
+
+<p>There are however quite a few more options.
+Detailed navigation help is available for each window in the footer panel
+(below) or by clicking the little question mark in it.
+</p>
+<div align="center"><img src="figures/NavigationHelpPanel.gif"/></div>
 
 
 <hr/>
-<h2 align="center">Finally</h2>
+<h2 align="center">And Finally</h2>
 
 <p>Full documentation can be found in
 <a href="sun253/plot2.html">the manual</a>.
 </p>
 
-<p>Note this is currently <strong>experimental</strong> functionality.
-There may be bugs, and some of the capabilities need to be
-developed further.
-</p>
-
 <p>For many things, the code is in better shape
-for future improvements than the classic plots
+for future improvements than the old-style plots
 (which is another way of saying that much of the benefit delivered
 by this plotting overhaul hasn't happened yet).
 I have a lot of things on the to-do list, but the priority of
@@ -424,13 +427,12 @@ or direct to <a href="mailto:m.b.taylor@bristol.ac.uk">me</a>.
 Some of the things on the drawing board for near or far future are:
 </p>
 <ul>
-<li>Automatic visualisation of crossmatch results</li>
 <li>STILTS plot commands for the new plot functionality
     (actually these exist but are not documented)</li>
 <li>STILTS integration with TOPCAT</li>
 <li>External control of TOPCAT plots</li>
 <li>True RGB density map option alongside scatter plot variants</li>
-<li>Other standard plot types (histogram, stacked lines)</li>
+<li>Stacked line plot</li>
 <li>Novel plot types (scatter plot grid, embedded images)</li>
 <li>Further scalability improvements</li>
 <li>Sky coverage/footprint display</li>
@@ -438,8 +440,6 @@ Some of the things on the drawing board for near or far future are:
 <li>(Slightly) improved time series support</li>
 <li>Dynamic subsets</li>
 <li>...</li>
-<!-- font specifier for legend and aux axis -->
-<!-- links for sky plot -->
 </ul>
 
 

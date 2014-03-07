@@ -58,12 +58,28 @@
     <dl>
     <dt><strong><em>New (v4.1):</em>
                 New Plot Windows replace old ones</strong></dt>
-    <dd>Complete overhaul of visualisation windows:
-        see <a href="v4_graphics.html">introduction</a> and
+    <dd>The new-style plot windows introduced in version 4.0 are now
+        recommended over the old-style ones, and
+        have replaced them in the main toolbar.
+        See <a href="v4_graphics.html">introduction</a> and
         <a href="sun253/plot2.html">full documentation</a>.
-        Note this is currently experimental, so existing plot windows
-        are still in place, but you are encouraged to try it out
-        and provide feedback.
+        <br />
+        Improvements in these windows since v4.0:
+        <ul>
+        <li>histogram plot added</li>
+        <li>option to plot crossmatch results</li>
+        <li>major improvements in 2d and 3d navigation</li>
+        <li>progress bar for large/slow plots</li>
+        <li>changes in the GUI (toolbar placement etc)</li>
+        </ul>
+        If you want to use the old-style plots, they're still present
+        in the <label>Graphics</label> menu.
+        </dd>
+    </dl>
+
+    <dl>
+    <dt><strong><em>New (v4.1):</em> Registry access fix</strong></dt>
+    <dd>TOPCAT can finally talk to the NVO/VAO registry to locate VO resources.
         </dd>
     </dl>
   </div>
@@ -103,7 +119,8 @@ It understands a number of different astronomically important formats
 <p>It offers a variety of ways to view and analyse tables,
 including a browser for the cell data themselves,
 viewers for information about table and column metadata,
-and facilities for 1-, 2-, 3- and higher-dimensional visualisation, 
+and facilities for sophisticated interactive
+1-, 2-, 3- and higher-dimensional visualisation, 
 calculating statistics and joining tables
 using flexible matching algorithms.
 Using a powerful and extensible Java-based expression language
@@ -148,7 +165,7 @@ The hyperlinks are to the relevant parts of the user document.
     on the values in a given column</li>
 <li>Define <a href="sun253/subsets.html">row subsets</a> in 
     <a href="sun253/subsetDef.html">various ways</a></li>
-<li>Draw and export configurable plots
+<li>View interactively and export configurable
     <a href="sun253/plot2.html">plots</a>
     of column-based quantities against each other distinguishing different
     data sets:
@@ -340,7 +357,7 @@ in particular TOPCAT is known to run
 on MacOS X.
 </p>
 
-<p><strong>Note</strong> Various open-source java implementations
+<p><strong>Note:</strong> Various open-source java implementations
 (GNU's <code>gij</code>, OpenJDK-based implementations),
 sometimes bundled with Linux distributions, have not always
 worked well, at least historically, though OpenJDK seems to be a lot
