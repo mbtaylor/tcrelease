@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.58 2014/02/28 13:04:07 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.59 2014/03/07 23:51:03 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -105,7 +105,7 @@ are not tables - TOPCAT will not be able to help you with these.
 <li>It is not a programming language (unlike python, IDL, R)</li>
 <li>It does not provide sophisticated statistical functions (unlike R)</li>
 <li>It does not attempt to work with image data (unlike GAIA, Aladin, DS9)</li>
-<li>It cannot cope with <em>extremely</em> large (multi-Gbyte)
+<li>It will not cope well with <em>extremely</em> large (many-Gbyte)
     tables (unlike RDBMS)</li>
 </ul>
 </p>
@@ -218,12 +218,17 @@ release which you can experiment with at your own risk.
 
 <question id="sourceCode">
 <q>How do I get the source code to look at?</q>
-<a><p>If you want the source code just to look at,
-the most convenient thing is to grab the 
+<a><p>If you want all the source code just to look at,
+the most convenient thing may be to grab the 
 <webref url="topcat_src.zip">topcat_src.zip</webref> file from the web page.
 This contains all the java source code for TOPCAT, STILTS and the
 <code>uk.ac.starlink.*</code> classes it uses.
 Third party library code is not included.
+</p>
+<p>Another possibility is to browse or download the source code repository,
+currently
+<webref url="https://github.com/Starlink/starjava">Starlink/starjava</webref>
+on github.
 </p>
 <p>See also <ref id="compileFromSource"/>.
 </p></a>
@@ -423,16 +428,14 @@ Mac OSX and MS Windows.
 
 <question id="jreVersion">
 <q>What version of Java do I need?</q>
-<a><p>The short answer is that any version of the Java 2 Standard Edition
-(J2SE) of 1.5 (a.k.a. 5.0) or greater should
-be OK - run "java -version" or possibly "java --version"
-to find out what you have.
-On Mac OS X the supplied version of Java 1.5 or 1.6
-should work fine.
+<a><p>The short answer is that any non-ancient version
+of the Java 2 Standard Edition should be OK - specifically J2SE1.5 or later.
+On Mac OS X the supplied version of Java should work
+(though there are one or two known issues).
 On other platforms, Sun's JRE is recommended.
 If you do not already have this, you can obtain it from
 <webref url="http://java.sun.com/javase/downloads/index.jsp"
-        >Sun's Java SE page</webref> "Java Runtime Environment"
+        >Oracle's Java SE page</webref> "Java Runtime Environment"
 is what you want.
 If you need to run using Java 1.4, you can use a TOPCAT version older
 than version 3.6.
@@ -440,7 +443,7 @@ than version 3.6.
 
 <p>Recent versions of OpenJDK have been reported to work well,
 though some people have also experienced problems with them.
-For the present I will continue to develop using Sun's Java,
+For the present I will continue to develop using Oracle's Java,
 so it remains the recommended platform on non-Mac platforms.
 </p>
 
@@ -775,11 +778,14 @@ and any others were silently ignored.
 <q>What size tables can TOPCAT cope with?</q>
 <a><p>This depends a bit on one thing and another, but as a rule of thumb
 a few million rows and a few tens of columns should be quite usable while
-maintaining quite good performance.  Larger tables are not out of the question.
+maintaining quite good performance.
 If you're having trouble
 with much smaller tables than this, there is almost certainly 
 something you can do about it.  For more details see 
 <ref id="memory"/>.
+</p>
+<p>Larger tables are not out of the question;
+there are reports of interactive use with 300 million rows.
 </p></a>
 </question>
 
@@ -963,6 +969,13 @@ Note that these options were only introduced in TOPCAT v3.9/STILTS v2.4,
 prior to that only symmetric best and all options were available.
 So, if you have an earlier version and want to do this, you should upgrade.
 </p>
+
+<p>If you've got doubts about the correctness of a crossmatch, it's
+a very good idea to plot the results to see whether it's doing what
+you think or hope it is.  Since v4.1 this is usually fairly easy;
+see <webref url="sun253/matchPlot.html">the manual</webref>.
+</p>
+
 </a>
 
 </question>
@@ -1009,7 +1022,7 @@ You can do this by setting SExtractor's CATALOG_TYPE parameter to "FITS_1.0".
 <li>by giving arguments (including tables to load at startup)
     on the command line</li>
 <li>by pointing and clicking</li>
-<li>using PLASTIC or SAMP messages from other applications</li>
+<li>using SAMP (or PLASTIC) messages from other applications</li>
 </ol>
 </p>
 <p><strong>However</strong> TOPCAT's sister application
@@ -1136,31 +1149,11 @@ Here is a STILTS command which effectively does what is described above:
 <question>
 <q>I can't find a resource in the NVO/VAO registry from the Cone/SIA/SSA/TAP
    window</q>
-<a><p>Searching the NVO (a.k.a. VAO) registry at STSci does not, at time
-of writing (Mar 2012), work.  It claims to support the standard Registry
-Interface 1.0 protocol used by TOPCAT, and it used to do so,
-but since mid-2010 the service has stopped responding to these queries.
-Despite several bug reports and at least one VAO helpdesk ticket
-no fix has been forthcoming.
-</p>
-<p>Update from the VAO November 2012:<!-- Gretchen email 2012 -->
-<blockquote>
-<em>
-We've done some work evaluating the RI server code and figured out there are
-some non-trivial issues.  I had hoped originally it would be an easy fix,
-but it doesn't appear to be the case.
-Anyway,  we are looking at our options,  just wanted to keep you informed.
-We haven't forgotten about the issue.
-</em>
-</blockquote>
-</p></a>
-</question>
-
-<question>
-<q>I can't find a resource in the Euro-VO registry from the TAP window</q>
-<a><p>The Euro-VO registry is not currently capable of supporting searches
-for TAP services.  It might possibly gain this ability in the future,
-but its support is only on a best-efforts basis, so don't hold your breath.
+<a><p>Between mid-2010 and mid-2014 searching the NVO (a.k.a. VAO)
+registry at STScI did not work.
+This turned out to be the result of bugs in both TOPCAT and the STScI
+registry, as finally uncovered by the estimable Menelaus Perdikeas.
+In version 4.1 and later, these searches should work.
 </p></a>
 </question>
 
@@ -1292,13 +1285,8 @@ statistics windows can give you a stack trace like:
            at uk.ac.starlink.topcat.SizingScrollPane.getPreferredSize(SizingScrollPane.java:40)
            ...
 </verbatim>
-I can't tell if this is my fault or OSX's, but it will be fixed in the
-next release after v3.9.  Until then, you can use a pre-release version
-with the 
-<webref url="http://starjava.jach.hawaii.edu/viewvc?view=rev&amp;revision=10308"
-        >fix</webref>, from
-<webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/pre/"
-            >the usual place</webref>.
+I can't tell if this is my fault or OSX's, but it is fixed in version 4.0
+and later.
 </p></a>
 </question>
 
