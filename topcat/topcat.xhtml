@@ -44,34 +44,26 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.0-1 released</strong> 1 July 2013</u>
+      <u><strong>Version 4.1 released</strong> 7 March 2014</u>
       <br/>
     </div>
   </font>
 </center>
 <font size="+0">
   <div>
+    <br/>
+    <center>
+    <img src="plot2_banner.png"/>
+    </center>
     <dl>
-    <dt><strong><em>New (v4.0-1):</em> CDF</strong></dt>
-    <dd>Tables in NASA's
-        <a href="http://cdf.gsfc.nasa.gov/">Common Data Format</a>
-        can now be read.
-        </dd>
-    </dl>
-  </div>
-  <div>
-    <dl>
-    <dt><strong><em>New (v4.0):</em> New Plot Windows</strong></dt>
+    <dt><strong><em>New (v4.1):</em>
+                New Plot Windows replace old ones</strong></dt>
     <dd>Complete overhaul of visualisation windows:
         see <a href="v4_graphics.html">introduction</a> and
         <a href="sun253/plot2.html">full documentation</a>.
         Note this is currently experimental, so existing plot windows
         are still in place, but you are encouraged to try it out
         and provide feedback.
-        </dd>
-    <dt><strong><em>New (v4.0):</em> K-Corrections</strong></dt>
-    <dd>Function <a href="sun253/KCorrections.html">kCorr</a> to
-        calculate K-Corrections using Chilingarian/Zolotukhin method.
         </dd>
     </dl>
   </div>
@@ -93,7 +85,7 @@
     <li><a href="#osx">MacOS X</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.0b released 28 March 2013</i></li>
+    &#8212; <i>Version 4.1 released 7 March 2014</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -157,38 +149,30 @@ The hyperlinks are to the relevant parts of the user document.
 <li>Define <a href="sun253/subsets.html">row subsets</a> in 
     <a href="sun253/subsetDef.html">various ways</a></li>
 <li>Draw and export configurable plots
-    <a href="sun253/GraphicsWindow.html">plots</a>
+    <a href="sun253/plot2.html">plots</a>
     of column-based quantities against each other distinguishing different
     data sets:
     <ul>
-    <li><a href="sun253/GraphicsWindow.html">Classic plot</a> types are
-        <a href="sun253/HistogramWindow.html">histogram</a>, 
-        <a href="sun253/PlotWindow.html">2-d scatter plot</a>,
-        <a href="sun253/LinesWindow.html">Stacked Line Plot</a>,
-        <a href="sun253/Cartesian3DWindow.html">3-d Cartesian</a>,
-        <a href="sun253/SphereWindow.html">3-d spherical polar</a> and
-        <a href="sun253/DensityWindow.html">2-d density map</a></li>
-    <li>Features include
-        variable transparency,
-        <a href="sun253/errorBars.html">error bars</a>,
-        <a href="sun253/labels.html">point labelling</a> and
-        <a href="sun253/auxAxes.html">colour axes</a>
-        for higher-dimensional visualisation.
-        </li>
-    <li><a href="sun253/plot2.html">Experimental layer plot</a> types are
+    <li>Plot types are
+        <a href="sun253/HistogramPlotWindow.html">histogram</a>,
         <a href="sun253/PlanePlotWindow.html">plane</a>,
         <a href="sun253/SkyPlotWindow.html">sky</a>,
         <a href="sun253/CubePlotWindow.html">cube</a>,
-        <a href="sun253/SpherePlotWindow.html">sphere</a></li>
-    <li>Additional features include
+        <a href="sun253/SpherePlotWindow.html">sphere</a>,
+        <a href="sun253/TimePlotWindow.html">time</a></li>
+    <li>Features include
+        <a href="sun253/mode-transparent.html">variable transparency</a>,
+        <a href="sun253/errorBars.html">error bars</a>,
+        <a href="sun253/labels.html">point labelling</a> and
+        <a href="sun253/auxAxes.html">colour axes</a>
         <a href="sun253/SkyAxisControl.html">all-sky plots</a>,
         <a href="sun253/ShapeMode.html">configurable density shading</a>,
         <a href="sun253/form-vector.html">vectors</a>,
         <a href="sun253/form-ellipse.html">ellipses</a>,
         <a href="sun253/form-contour.html">contours</a>,
-        <a href="sun253/FunctionControl.html">analytic functions</a>,
-        <a href="sun253/PlaneAxisControl.html">plain text/LaTeX</a>
-        axis annotation,
+        <a href="sun253/FunctionLayerControl.html">analytic functions</a>,
+        <a href="sun253/PlaneAxisControl.html">plain text/LaTeX
+                                               axis annotation</a>,
         ...
         </li>
     </ul>
@@ -325,7 +309,7 @@ answer mail directly to
     at version 4 (March 2013)</li>
 <li>The <a href="screenshots_v3.html">TOPCAT V3 screenshots</a> page 
     showcases some of the features introduced at version 3 
-    (July, August 2007)</li>
+    (August 2007)</li>
 <li>SUN/253's <a href="sun253/windows.html">windows appendix</a> 
     details all of TOPCAT's windows with illustrations</li>
 <li>There's a montage of some of the windows TOPCAT provides below;
@@ -357,12 +341,13 @@ on MacOS X.
 </p>
 
 <p><strong>Note</strong> Various open-source java implementations
-(GNU's <code>gij</code>, OpenJDK-based implementations) do not always
-work well at time of writing - these are sometimes bundled
-with Linux distributions.  
+(GNU's <code>gij</code>, OpenJDK-based implementations),
+sometimes bundled with Linux distributions, have not always
+worked well, at least historically, though OpenJDK seems to be a lot
+better recently.
 If you have one of these (try <code>java -version</code> to find out)
 and are experiencing trouble with TOPCAT,
-you are advised to get the Sun implementation instead.
+you are advised to get the Oracle implementation instead.
 </p>
 
 <p>Having got Java, There are several ways to download TOPCAT, 
@@ -499,8 +484,8 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.0-1</strong>, 
-released 1 July 2013.
+<p>The most recent public release of TOPCAT is <strong>version 4.1</strong>, 
+released 7 March 2014.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
@@ -572,7 +557,7 @@ section of SUN/253.
 </dl>
 </p>
 
-<p>TOPCAT is currently (2013) under active development, 
+<p>TOPCAT is currently (2014) under active development, 
 and I'm very open to user feedback.  
 Any comments, questions, requests, bugs, job offers etc, 
 please either post to the <a href="#lists">topcat-user</a> list
