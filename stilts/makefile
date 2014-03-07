@@ -7,7 +7,7 @@ TTOOLS_DOC = $(STARJAVA)/docs/ttools
 STARJAVA_SRC = $(STARJAVA)/source
 STARJAVA_LIB = $(STARJAVA)/lib
 XDOC_ETC = $(STARJAVA)/etc/xdoc
-INSTALL_DIR = /home/mbt/public_html/$(PKG_NAME)
+INSTALL_DIR = /homeb/mbt/public_html/$(PKG_NAME)
 IMAGES = stilts4.gif stilts_mini.gif starlinklogo3.gif
 XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
