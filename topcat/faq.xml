@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.59 2014/03/07 23:51:03 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.60 2014/03/10 14:17:02 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1378,14 +1378,16 @@ I am pretty sure this is a Mac Java bug, which I hope will fix itself
 at some point (does anybody know how to report this kind of thing?).
 </p>
 
-<p>The new-style plotting windows in v4.1-0 work around this issue
+<p>The new-style plotting windows in v4.1-0 can work around this issue
 (I believe) which seems to go away if you use antialiased text.
-When running on MacOS, the default is for grid labels to be written
-with antialiasing.  As well as getting the text the right way round
+As well as getting the text the right way round
 it does look a bit nicer like this, but it is also perceptibly slower.
-You can turn this off by using the <label>Antialias</label>
-checkbox in the <label>Axes</label>-<label>Grid</label> tabs of the
-various plot windows.
+TOPCAT attempts to determine if its running in MacOS, and if so it
+sets antialiasing on by default.
+However, it doesn't always guess right (should be improved in future versions).
+You can turn antialiasing on/off by using the <label>Antialias</label>
+checkbox in the <label>Grid</label> tab of the <label>Axes</label> control
+in the various plot windows, so try that if your labels are backwards.
 </p>
 
 <p>If you're using the old-style plot windows or an older topcat version,
