@@ -703,6 +703,7 @@
       - Add asterisk-like plot marker (Evanthia 5 Mar 2014)
       - Tick Crowding control for Aux axis ramp
       - Add more options for pair link (arrow, triangle etc)
+      - Histogram layers side by side (Phil Evans 10 Mar 2014)
     </detail>
   </item>
 
