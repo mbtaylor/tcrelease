@@ -688,8 +688,6 @@
       - Non-numeric (ordinal/cardinal) axes
       - Plot titles.
       - Colour pair links by angle/distance.
-      - Curve fitting plotters (see Hugo Aguiar, mail 31/10/2013);
-           Evanthia (27/02/2014) and Duncan want linear correlation back too.
       - tooltips - not visible if config is a container (e.g. BinSizer);
            override configSpecifier getToolTipText(MouseEvent)
       - Add a few actions per plot in toolbar - X/Y log?  Histo Y rerange?
@@ -705,6 +703,26 @@
       - Add more options for pair link (arrow, triangle etc)
       - Histogram layers side by side (Phil Evans 10 Mar 2014)
     </detail>
+  </item>
+
+  <item summary="Point fitting">
+    <detail>
+      There should be one or more curve fitting plotters.
+      Hugo Aguiar claims to be working on this as contributed code,
+      but I don't know if he'll come up with anything, or if I'll be able
+      to use it.
+      There used to be linear correlation in the old scatter plot.
+      Several people have complained about this missing in the new plots.
+      So I should bring that back as a matter of urgency.
+      The problem is, there is no mechanism to feed back information
+      from the plot to the GUI, so unless the coefficients are actually
+      printed on the plot some restructuring is going to be needed to
+      report the fitting parameters.  Probably can be done.
+    </detail>
+    <request person="Hugo Aguiar" date="31 Oct 2013"/>
+    <request person="Evanthia" date="27 Feb 2014"/>
+    <request person="Duncan Smith" date="Mar 2014"/>
+    <request person="Cesar Briceno" date="13 Mar 2014"/>
   </item>
 
   <item summary="Add copy layer control button">
