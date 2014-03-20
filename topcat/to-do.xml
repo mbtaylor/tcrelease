@@ -171,6 +171,16 @@
       </detail>
     </item>
 
+    <item summary="ADQL library upgrade">
+      <detail>
+        There are known issues (e.g. lack of validation in sub-queries)
+        in Gregory Mantelet's ADQL library v1.1.  There are fixes, but
+        currently no stable release incorporating them.  Try to get
+        a fixed version (stable or not) for next topcat release.
+        See email exchange with Gregory 20 March 2014.
+      </detail>
+    </item>
+
     <item summary="TAP query history">
       <detail>
         Should be possible to go back to a previously made query
