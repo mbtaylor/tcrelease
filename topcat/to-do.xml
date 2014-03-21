@@ -98,6 +98,9 @@
         Rearrange the display of the example TAP queries to accommodate
         more of them.
         Hierarchical menu/sub-menu structure?  Or something more involved?
+        Also: the box selection should maybe have a health warning on it
+        in favour of a Cone one, or get replaced by some non-spatial
+        indexed columns (see Markus mail exchange 20 Mar 2014).
       </detail>
     </item>
 
