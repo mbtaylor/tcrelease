@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.60 2014/03/10 14:17:02 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.61 2014/03/28 10:18:40 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1378,7 +1378,7 @@ I am pretty sure this is a Mac Java bug, which I hope will fix itself
 at some point (does anybody know how to report this kind of thing?).
 </p>
 
-<p>The new-style plotting windows in v4.1-0 can work around this issue
+<p>The new-style plotting windows in v4.1 can work around this issue
 (I believe) which seems to go away if you use antialiased text.
 As well as getting the text the right way round
 it does look a bit nicer like this, but it is also perceptibly slower.
@@ -1388,6 +1388,13 @@ However, it doesn't always guess right (should be improved in future versions).
 You can turn antialiasing on/off by using the <label>Antialias</label>
 checkbox in the <label>Grid</label> tab of the <label>Axes</label> control
 in the various plot windows, so try that if your labels are backwards.
+</p>
+
+<p>Note in versions after v4.1 this will work slightly differently -
+text antialiasing will be set using the <label>Antialias</label>
+text type in the <label>Font</label> selector instead.
+By then, it ought to be better at guessing OS, so you hopefully
+will not need to worry about it.
 </p>
 
 <p>If you're using the old-style plot windows or an older topcat version,
