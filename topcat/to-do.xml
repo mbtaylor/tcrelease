@@ -699,7 +699,7 @@
       - Brushing/live subsets.  It's really lame not to have them.
       - Ought to have smooth motion for right-click re-center.
       - Non-numeric (ordinal/cardinal) axes
-      - Plot titles.
+      - Plot titles. (Duncan, Hardip Sanghera 31 Mar 2014)
       - Colour pair links by angle/distance.
       - tooltips - not visible if config is a container (e.g. BinSizer);
            override configSpecifier getToolTipText(MouseEvent)
