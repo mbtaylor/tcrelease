@@ -353,6 +353,7 @@
       </detail>
       <request person="Aina Palau" date="22 Feb 2012"/>
       <request person="Hristo Stoev" date="8 Aug 2012"/>
+      <request person="Bianca Garilli" date="23 Apr 2014"/>
     </item>
 
     <item summary="Save activation actions">
@@ -747,6 +748,7 @@
       Introduce this for new plots.
     </detail>
     <request person="Frank Primini" date="22 Apr 2014"/>
+    <request person="Bianca Garilli" date="23 Apr 2014"/>
   </item>
 
   <item summary="Plot2 Titles">
@@ -989,6 +991,14 @@
       framework.  Probably needs a major overhaul.
     </detail>
     <request person="Nigel Metcalfe" date="25 Feb 2014"/>
+  </item>
+
+  <item summary="Transpose in topcat">
+    <detail>
+      Provide action of stilts/transpose filter in topcat.
+    </detail>
+    <request person="Zhiyuan Ma" date="22 Apr 2014"/>
+    <request person="Bianca Garilli" date="23 Apr 2014"/>
   </item>
 
   <item summary="table.pull.*">
