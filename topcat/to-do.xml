@@ -699,7 +699,6 @@
       - Brushing/live subsets.  It's really lame not to have them.
       - Ought to have smooth motion for right-click re-center.
       - Non-numeric (ordinal/cardinal) axes
-      - Plot titles. (Duncan, Hardip Sanghera 31 Mar 2014 & 21 Apr 2014)
       - Colour pair links by angle/distance.
       - tooltips - not visible if config is a container (e.g. BinSizer);
            override configSpecifier getToolTipText(MouseEvent)
@@ -739,6 +738,23 @@
     <request person="Duncan Smith" date="Mar 2014"/>
     <request person="Cesar Briceno" date="13 Mar 2014"/>
     <request person="Raquel Oreiro Rey" date="14 Apr 2014"/>
+  </item>
+
+  <item summary="Export plot2 histograms as tables">
+    <detail>
+      In the old plots you could export or save plotted histograms
+      as a table (Export|{Save,Import} as Table menu options).
+      Introduce this for new plots.
+    </detail>
+    <request person="Frank Primini" date="22 Apr 2014"/>
+  </item>
+
+  <item summary="Plot2 Titles">
+    <detail>
+      Add plot title option to new plots, like in old plots.
+    </detail>
+    <request person="Hardip Sanghera" date="31 Mar 2014, 21 Apr 2014"/>
+    <request person="Duncan Smith"/>
   </item>
 
   <item summary="Add copy layer control button">
