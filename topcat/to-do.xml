@@ -908,6 +908,16 @@
     </detail>
   </item>
 
+  <item summary="Coverage functions">
+    <detail>
+      Add functions related to sky coverage.
+      Load/save/display/combine regions.
+      Calculate area.
+      Subsets.
+    </detail>
+    <request person="Jon Zwart" date="2 May 2014"/>
+  </item>
+
   <item summary="Update large tables tips section">
     <detail>
       Update tips for large tables section, and add one to STILTS as well.
@@ -1014,5 +1024,6 @@
     </detail>
     <request person="Tom Aldcroft" date="25 Feb 2014"/>
   </item>
+
 
 </list>
