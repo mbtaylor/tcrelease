@@ -214,18 +214,6 @@
       <request person="Markus Demleitner" date="21 Nov 2013"/>
     </item>
 
-    <item summary="Registry facade">
-      <detail>
-        Registry interface (RI 1.0) is suboptimal for various reasons,
-        but it's not clear what is going to replace it.
-        Possibly GLoTS for TAP, some new VAO or ARI prototype reg standard
-        for other stuff?  I should abstract away the implementation used
-        by the VO package service search GUIs so I can slot in different
-        implementations as required.
-        This should be usable/used by SPLAT as well as TOPCAT.
-      </detail>
-    </item>
-
     <item summary="Wide FITS tables">
       <detail>
         FITS BINTABLE can only cope with &lt;=999 columns.
@@ -1025,5 +1013,19 @@
     <request person="Tom Aldcroft" date="25 Feb 2014"/>
   </item>
 
+  <item summary="Registry UI">
+    <detail>
+      The user interface for registry selection and resource search could
+      use some improvement.
+      In particular: makes sense to have one preferences window for registry
+      selection, rather than a reg selector in each VO window.
+      Other desiderata:
+         - should report the number of resources
+         - should report whether resource list was truncated
+         - should have line numbers
+         - scroll window position should reset for new search
+         - highlighted row should change properly when row order is changed
+    </detail>
+  </item>
 
 </list>
