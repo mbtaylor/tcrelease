@@ -89,6 +89,7 @@
       <detail>
         The TAP window example query list should contain some
         ObsTAP-friendly static TAP queries.
+        Also RegTAP.
       </detail>
       <ref item="tap-ex-gui"/>
     </item>
@@ -171,16 +172,6 @@
         The TAP window displays non-ADQL-like langages (e.g. PQL) and allows
         them to be selected, but does not make sensible queries using them.
         Do something about it?   HEASARC offers PQL.
-      </detail>
-    </item>
-
-    <item summary="ADQL library upgrade">
-      <detail>
-        There are known issues (e.g. lack of validation in sub-queries)
-        in Gregory Mantelet's ADQL library v1.1.  There are fixes, but
-        currently no stable release incorporating them.  Try to get
-        a fixed version (stable or not) for next topcat release.
-        See email exchange with Gregory 20 March 2014.
       </detail>
     </item>
 
@@ -412,14 +403,6 @@
         shows you the corresponding STILTS command(s).
         JyStilts/classic STILTS options?
       </detail>
-    </item>
-
-    <item summary="Missing STILTS plot types">
-      <detail>
-        Some plot types are not available from STILTS: spherical, density map,
-        stacked lines.
-      </detail>
-      <request person="Thomas Boch" date="2 Dec 2011"/>
     </item>
 
     <item summary="Improved metadata for generated tables">
@@ -810,7 +793,7 @@
       When you complete a pairwise crossmatch, you now (Dec 2013) get a
       button that gives you a plot.  But there are some circumstances when
       this doesn't work (matched columns do not exist in output table),
-      and it also doesn't work for 1- or N-table matches.
+      and it also doesn't work for 1- or N-table matches or upload matches.
       It is not straightforward to extend the funtionality for these cases,
       since the result table does not contain the required information
       (the pair links) required to display the real result of the match.
