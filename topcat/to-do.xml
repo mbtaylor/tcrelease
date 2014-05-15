@@ -691,6 +691,7 @@
       - Histogram layers side by side (Phil Evans 10 Mar 2014)
       - Why on earth is CAR projection so slow??
       - Add more screenshots to sun253 - at least for shading modes
+      - Error bars in histograms (Andrii Elyiv 1 May 2014)
     </detail>
   </item>
 
@@ -1008,6 +1009,13 @@
          - should have line numbers
          - scroll window position should reset for new search
          - highlighted row should change properly when row order is changed
+    </detail>
+  </item>
+
+  <item summary="Upload xmatch best-remote bug">
+    <detail>
+      There's a bug associated with best-remote mode in
+      uk.ac.starlink.ttools.cone.BlockUploader.  Fix it.
     </detail>
   </item>
 
