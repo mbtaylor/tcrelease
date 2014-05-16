@@ -1019,4 +1019,18 @@
     </detail>
   </item>
 
+  <item summary="CombinedMatchEngine matchScore misfeature">
+    <detail>
+      The match score used by CombinedMatchEngine is some nonsense number,
+      a linear sum of values in (potentially) different units.
+      This means Best matches are a bit useless.
+      I could fix it by adding a method "double getMaxScore()" to the
+      MatchEngine interface.
+      Probably the scores should also be added in quadrature.
+      Moreover, I ought to document the scores for each Matcher implementation
+      in the Matcher auto-generated documentation.
+    </detail>
+    <request person="Leigh Smith" date="16 May 2014"/>
+  </item>
+
 </list>
