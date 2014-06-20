@@ -1035,4 +1035,20 @@
     <request person="Leigh Smith" date="16 May 2014"/>
   </item>
 
+  <item summary="JComponent height limit">
+    <detail>
+      You can display a 100M-row table in a topcat JTable.
+      But if you try a 250M-row table, you see a JTable with column headings
+      but no rows.
+      I believe this is because the height of the JComponent in the
+      JScrollPane exceeds Integer.MAX_VALUE pixels.  Apparently JTable
+      row height is more or less hard coded at 16 pixels (really?).
+      I can think of various ways round this (use a JScrollBar but
+      not JScrollPane?  Add "--- data skipped ---" rows in the middle
+      or at the end?)
+      Nobody is actually going to eyeball all those rows, but it's nice
+      to know what they look like.
+    </detail>
+  </item>
+
 </list>
