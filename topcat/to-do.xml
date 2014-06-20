@@ -1048,6 +1048,8 @@
       or at the end?)
       Nobody is actually going to eyeball all those rows, but it's nice
       to know what they look like.
+
+      STILTS omode=JTable might be nice for playing with this.
     </detail>
   </item>
 
