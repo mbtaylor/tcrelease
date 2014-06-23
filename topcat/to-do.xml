@@ -132,6 +132,7 @@
       <detail>
         Currently TOPCAT and STILTS monitor a running TAP job every N seconds.
         A smarter scheme would be better.
+        UWS 1.1 blocking may be the way to go if it becomes available.
       </detail>
       <request person="Markus" date="6 Sep 2011"/>
     </item>
@@ -200,7 +201,9 @@
         non-local tables, especially on a slow connection.
         Could have a new tab in the TAP dialogue listing tokens
         (TAP_UPLOAD.j1 ...) for previous job results, and
-        TAP_UPLOAD.u1 ... for URLs entered explictitly.
+        TAP_UPLOAD.u1 ... for URLs entered explicitly.
+        Similar thing in stilts: have urluploadN parameters alongside
+        uploadN parameters?
       </detail>
       <request person="Markus Demleitner" date="21 Nov 2013"/>
     </item>
@@ -1047,7 +1050,8 @@
       not JScrollPane?  Add "--- data skipped ---" rows in the middle
       or at the end?)
       Nobody is actually going to eyeball all those rows, but it's nice
-      to know what they look like.
+      to know what they look like.  And: you might want to look at any
+      given one of them (activation).
 
       STILTS omode=JTable might be nice for playing with this.
     </detail>
