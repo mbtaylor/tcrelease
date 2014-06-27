@@ -510,6 +510,14 @@
       <request person="Christoph Deil" date="10 Feb 2012"/>
     </item>
 
+    <item summary="More tmatch options in topcat">
+      <detail>
+        You can do more in stilts than you can in topcat in terms of
+        local match options.
+      </detail>
+      <request person="Mattia Vaccari" date="27 Jun 2014"/>
+    </item>
+
     <item summary="fix -noserv">
       <detail>
         If -noserv is specified on the TOPCAT command line, some options
