@@ -590,7 +590,8 @@
     <detail>
       Sometimes you want to supply options to the table format.
       E.g. csv(|), ascii-preprocess(grep -v ^COMMENT:),
-      votable(version=1.3,serialization=BINARY2).
+      votable(version=1.3,serialization=BINARY2),
+      ascii-prefer-double-to-float (Zhiyuan Ma, mail 28 Jun 2014).
       Could be done by changing the conventions for
       TableBuilder/StarTableWriter reflective instantiation.
       Another option is an ASCII-like/Unicode switch for CSV/ASCII etc files;
