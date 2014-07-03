@@ -1,8 +1,8 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = "3.0-5+"
-PKG_DATE = "1 July 2013"
+PKG_VERS = "3.0-6"
+PKG_DATE = "4 July 2014"
 
 STARJAVA = /mbt/starjava
 STARJAVA_SRC = $(STARJAVA)/source
@@ -163,7 +163,6 @@ stil.jar stil_jars.zip:
             $(STARJAVA_LIB)/cdf/cdf.jar \
             $(STARJAVA_LIB)/connect/connect.jar \
             $(STARJAVA_LIB)/mirage/mirage.jar \
-	    -file $(STARJAVA)/source/src/etc/LICENCE.txt \
             -xjar junit.jar \
             -xjar hdx.jar \
             -xjar ndx.har \
