@@ -47,16 +47,22 @@
 
 <center>
   <h3>
-  <u><strong>Version 2.5-2 released</strong> 7 March 2014</u>
+  <u><strong>Version 2.5-3 released</strong> 4 July 2014</u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
 
-    <dt><strong><em>New:</em> tloop command</strong></dt>
-    <dd>New command <code><a href="sun&docnum;/tloop.html">tloop</a></code>
-        generates a 1-column test data table</dd>
+    <dt><strong><em>New:</em>
+        <code>coneskymatch</code> is dead.
+        Long live <code>cdsskymatch</code>!</strong></dt>
+    <dd>New command
+        <code><a href="sun&docnum;/cdsskymatch.html">cdsskymatch</a></code>
+        gives access to CDS X-Match service for fast matching against any
+        VizieR table or SIMBAD.  In many cases you can use this instead of
+        <code>coneskymatch</code>;
+        it is <em>much</em> faster.</dd>
 
     </dl>
   </div>
@@ -106,7 +112,7 @@ large datasets.
 <li>statistical calculations</li>
 <li>histogram calculation</li>
 <li>data validation</li>
-<li>VO service access</li>
+<li>access to remote data services including Virtual Observatory</li>
 </ul>
 A powerful and extensible expression language is used for specifying
 data calculations.
@@ -191,8 +197,22 @@ two VOTable-specific commands:
 
 </ul>
 
-five Virtual Observatory service access commands:
+six Virtual Observatory/external data service access commands:
 <ul>
+
+<li><strong><code><a href="sun&docnum;/tapquery.html"
+                     >tapquery</a></code></strong>,
+    <strong><code><a href="sun&docnum;/tapresume.html"
+                     >tapresume</a></code></strong>
+    - TAP service clients</li>
+
+<li><strong><code><a href="sun&docnum;/cdsskymatch.html"
+                     >cdsskymatch</a></code></strong>
+    - match local table against VizieR/SIMBAD using CDS X-Match service</li>
+
+<li><strong><code><a href="sun&docnum;/taplint.html"
+                     >taplint</a></code></strong>
+    - TAP service test suite</li>
 
 <li><strong><code><a href="sun&docnum;/regquery.html"
                      >regquery</a></code></strong>
@@ -200,17 +220,8 @@ five Virtual Observatory service access commands:
 
 <li><strong><code><a href="sun&docnum;/coneskymatch.html"
                      >coneskymatch</a></code></strong>
-    (formerly <code>multicone</code>)
+    (formerly <code>multicone</code>, now somewhat deprecated)
     - Match local table with one behind a Cone Search/SIA/SSA service</li>
-
-<li><strong><code><a href="sun&docnum;/tapquery.html"
-                     >tapquery</a></code></strong>,
-    <strong><code><a href="sun&docnum;/tapresume.html"
-                     >tapresume</a></code></strong>
-    - TAP service clients</li>
-<li><strong><code><a href="sun&docnum;/taplint.html"
-                     >taplint</a></code></strong>
-    - TAP service test suite</li>
 
 </ul>
 
@@ -352,7 +363,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v2.5-2, released 7 March 2014.
+<p>The current release of STILTS is v2.5-3, released 4 July 2014.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
