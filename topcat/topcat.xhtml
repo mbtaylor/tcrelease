@@ -44,44 +44,42 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.1 released</strong> 7 March 2014</u>
+      <u><strong>Version 4.2 released</strong> 4 July 2014</u>
       <br/>
     </div>
   </font>
 </center>
 <font size="+0">
   <div>
-    <br/>
-    <center>
-    <img src="plot2_banner.png"/>
-    </center>
     <dl>
-    <dt><strong><em>New (v4.1):</em>
-                New Plot Windows replace old ones</strong></dt>
-    <dd>The new-style plot windows introduced in version 4.0 are now
-        recommended over the old-style ones, and
-        have replaced them in the main toolbar.
-        See <a href="v4_graphics.html">introduction</a> and
-        <a href="sun253/plot2.html">full documentation</a>.
-        <br />
-        Improvements in these windows since v4.0:
-        <ul>
-        <li>histogram plot added</li>
-        <li>option to plot crossmatch results</li>
-        <li>major improvements in 2d and 3d navigation</li>
-        <li>progress bar for large/slow plots</li>
-        <li>changes in the GUI (toolbar placement etc)</li>
-        </ul>
-        If you want to use the old-style plots, they're still present
-        in the <label>Graphics</label> menu.
+
+    <dt><strong><em>New:</em> CDS X-Match Upload Window</strong></dt>
+    <dd>The new
+        <a href="sun253/CdsUploadMatchWindow.html">CDS X-Match Window</a>
+        lets you match a loaded table against any VizieR table or SIMBAD
+        using the fantastic X-Match service provided by CDS.
+        This is around <em>a thousand times</em> faster than the Multi-Cone
+        window, now mostly deprecated in favour of CDS X-Match or
+        <a href="sun253/TapTableLoadDialog.html">TAP</a> queries.
         </dd>
+
+    <dt><strong><em>New:</em> RegTAP Registry Access</strong></dt>
+    <dd>Windows that query the VO Registry for services now by default use
+        the new RegTAP protocol - much faster and more reliable.
+        </dd>
+
+    <dt><strong><em>New:</em> Old-style "frame" zoom is back</strong></dt>
+    <dd>By popular demand, the frame-type zooming familiar from old-style
+        (version 3) plots is now available in new-style plot windows -
+        drag with middle mouse button or shift key</dd>
+
+    <dt><strong><em>Introduced at v4:</em> Plot windows rewrite</strong></dt>
+    <dd><a href="v4_graphics.html">Introduction</a> and
+        <a href="sun253/plot2.html">full documentation</a>
+        still available.</dd>
+
     </dl>
 
-    <dl>
-    <dt><strong><em>New (v4.1):</em> Registry access fix</strong></dt>
-    <dd>TOPCAT can finally talk to the NVO/VAO registry to locate VO resources.
-        </dd>
-    </dl>
   </div>
 </font>
 
@@ -101,7 +99,7 @@
     <li><a href="#osx">MacOS X</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.1 released 7 March 2014</i></li>
+    &#8212; <i>Version 4.2 released 4 July 2014</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -207,14 +205,15 @@ The hyperlinks are to the relevant parts of the user document.
     using SAMP or PLASTIC</li>
 <li><a href="sun253/LoadWindow.html">Acquire</a> tables from a
     <a href="sun253/FilestoreTableLoadDialog.html"
-       >file</a> (local disk, MySpace, SRB), URL,
-    <a href="sun253/SQLTableLoadDialog.html">SQL query</a>,
+       >file</a> (local disk, MySpace, SRB), URL, or
+    <a href="sun253/SQLTableLoadDialog.html">SQL query</a></li>
+<li>Communicate with external VO and non-VO data services, including
     <a href="sun253/VizierTableLoadDialog.html">VizieR</a>,
+    <a href="sun253/CdsUploadMatchWindow.html">CDS X-Match</a>,
     <a href="sun253/ConeSearchDialog.html">cone search</a>,
     <a href="sun253/TapTableLoadDialog.html">TAP</a>,
     <a href="sun253/SiapTableLoadDialog.html">SIA</a> or
-    <a href="sun253/SsapTableLoadDialog.html">SSA</a> services, 
-    etc</li>
+    <a href="sun253/SsapTableLoadDialog.html">SSA</a></li>
 <li>Perform multiple (per-row)
     <a href="sun253/ConeMultiWindow.html">cone search</a>,
     <a href="sun253/SiaMultiWindow.html">SIA</a> or
@@ -322,15 +321,15 @@ answer mail directly to
 <li>The <a href="screenshots.html">TOPCAT gallery</a> 
     is a page containing lots of window screenshots</li>
 <li>The <a href="v4_graphics.html">TOPCAT V4 graphics</a> page
-    showcases some of the experimental plotting capabilities introduced
-    at version 4 (March 2013)</li>
+    showcases some features of the new-style plotting windows introduced 
+    in version 4 (March 2013)</li>
 <li>The <a href="screenshots_v3.html">TOPCAT V3 screenshots</a> page 
     showcases some of the features introduced at version 3 
     (August 2007)</li>
 <li>SUN/253's <a href="sun253/windows.html">windows appendix</a> 
     details all of TOPCAT's windows with illustrations</li>
-<li>There's a montage of some of the windows TOPCAT provides below;
-    click on it for a full size version</li>
+<li>There's a (somewhat outdated) montage of some of the windows
+    TOPCAT provides below; click on it for a full size version</li>
 </ul>
 </p>
 
@@ -501,8 +500,8 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.1</strong>, 
-released 7 March 2014.
+<p>The most recent public release of TOPCAT is <strong>version 4.2</strong>, 
+released 4 July 2014.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
