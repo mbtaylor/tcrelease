@@ -1002,15 +1002,6 @@
     <request person="Bianca Garilli" date="23 Apr 2014"/>
   </item>
 
-  <item summary="table.pull.*">
-    <detail>
-      Subscribe to new MType topcat.pull.votable or table.pull.votable?
-      See discussion at
-      https://github.com/astropy/astropy/pull/1920/files#r10067816
-    </detail>
-    <request person="Tom Aldcroft" date="25 Feb 2014"/>
-  </item>
-
   <item summary="Registry UI">
     <detail>
       The user interface for registry selection and resource search could
@@ -1018,8 +1009,6 @@
       In particular: makes sense to have one preferences window for registry
       selection, rather than a reg selector in each VO window.
       Other desiderata:
-         - should report the number of resources
-         - should report whether resource list was truncated
          - should have line numbers
          - scroll window position should reset for new search
          - highlighted row should change properly when row order is changed
