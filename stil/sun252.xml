@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.145 2014/07/03 21:41:46 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.146 2014/07/16 22:21:24 mbt Exp $</px></version></history>
 <docdate>4 July 2014</docdate>
 
 <contactlist>
@@ -5267,6 +5267,15 @@ Additionally, there are the following minor improvements and bugfixes:
         can be read.</li>
     <li>Removed the (GPL) LICENCE.txt file from the distribution.
         The software is to be considered as LGPL.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
+    <li>Add support in package <code>uk.ac.starlink.table.gui</code>
+        for displaying table models up to 2^31 rows (larger than 2^27)
+        in a JTable.</li>
     </ul>
     </p></dd>
 
