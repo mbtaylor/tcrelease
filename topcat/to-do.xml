@@ -538,6 +538,15 @@
         It maybe shouldn't do that.
       </detail>
     </item>
+
+    <item summary="Configure send row">
+      <detail>
+        Allow to configure the Send Row checkbox on by default.
+        System property perhaps.  Required for non-expert planetary users
+        to use it out of the box, but maybe a good idea anyway.
+      </detail>
+      <request person="Cyril Chauvin" date="ESAC Interop May 2014"/>
+    </item>
  
   </list>
 
