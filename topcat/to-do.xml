@@ -85,6 +85,17 @@
       <ref item="tap-ex-gui"/>
     </item>
 
+    <item summary="Bulk name-resolution service">
+      <detail>
+        Upload a list of object names, get position information back
+        (extra cols).
+        This can be done using SIMBAD and TAP.
+        Add simbad example?
+        Instance of a more generalisable pattern?
+      </detail>
+      <request person="Amelia Bayo" date="ESAC Interop May 2014"/>
+    </item>
+
     <item summary="ObsTAP examples">
       <detail>
         The TAP window example query list should contain some
