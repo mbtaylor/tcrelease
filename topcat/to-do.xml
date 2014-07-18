@@ -716,6 +716,7 @@
            2d (not too hard) and 3d (hard) plots - Evanthia (27/02/2014)
       - Vector plot should have a triangle variant instead of traditional
            arrow, especially for 3d (cf wheel zoom visual feedback)
+      - Also triangles with variable base and length size
       - Option for putting config panel to right of plot panel
       - More options on colour selectors (JColorChooser)
       - Fix plot window size in pixels (Evanthia 5 Mar 2014, Zwart 26 Feb 2014)
