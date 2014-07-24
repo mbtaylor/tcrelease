@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.146 2014/07/16 22:21:24 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.147 2014/07/24 21:34:58 mbt Exp $</px></version></history>
 <docdate>4 July 2014</docdate>
 
 <contactlist>
@@ -5276,6 +5276,8 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Add support in package <code>uk.ac.starlink.table.gui</code>
         for displaying table models up to 2^31 rows (larger than 2^27)
         in a JTable.</li>
+    <li>Attempting to write FITS tables with &gt;999 columns now fails
+        with a more helpful error message.</li>
     </ul>
     </p></dd>
 
