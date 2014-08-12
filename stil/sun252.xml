@@ -17,7 +17,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.147 2014/07/24 21:34:58 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.148 2014/08/12 13:03:24 mbt Exp $</px></version></history>
 <docdate>4 July 2014</docdate>
 
 <contactlist>
@@ -5278,6 +5278,15 @@ Additionally, there are the following minor improvements and bugfixes:
         in a JTable.</li>
     <li>Attempting to write FITS tables with &gt;999 columns now fails
         with a more helpful error message.</li>
+    <li>Improved Unicode handling in VOTables.
+        Fixed a serious bug in VOTable BINARY or BINARY2 output
+        which generated unreadable output if any non-empty column
+        had datatype="unicodeChar".
+        Round-tripping VOTables will now also preserve datatype unicodeChar,
+        rather than squashing the type to char
+        (the serializer tests for a column aux metadata item of
+        VOStarTable.DATATYPE_INFO with value "unicodeChar").
+        Some lurking Unicode-related issues remain.</li>
     </ul>
     </p></dd>
 
