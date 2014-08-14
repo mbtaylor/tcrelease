@@ -728,6 +728,8 @@
       - Why on earth is CAR projection so slow??
       - Add more screenshots to sun253 - at least for shading modes
       - Error bars in histograms (Andrii Elyiv 1 May 2014)
+      - Reinstate fog (Kristin Riebe 14 Aug 2014)
+      - Improve colourbar positioning esp cube (Kristin Riebe 14 Aug 2014)
     </detail>
   </item>
 
