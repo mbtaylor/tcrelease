@@ -47,7 +47,7 @@
 
 <center>
   <h3>
-  <u><strong>Version 2.5-3 released</strong> 4 July 2014</u>
+  <u><strong>Version 3.0 released</strong> 3 October 2014</u>
   </h3>
 </center>
 <font size="+0">
@@ -55,14 +55,26 @@
     <dl>
 
     <dt><strong><em>New:</em>
-        <code>coneskymatch</code> is dead.
-        Long live <code>cdsskymatch</code>!</strong></dt>
-    <dd>New command
-        <code><a href="sun&docnum;/cdsskymatch.html">cdsskymatch</a></code>
-        gives access to CDS X-Match service for fast matching against any
-        VizieR table or SIMBAD.  In many cases you can use this instead of
-        <code>coneskymatch</code>;
-        it is <em>much</em> faster.</dd>
+        New-style plotting commands</strong></dt>
+    <dd>In this major release, five new plotting commands are added,
+        which let you script all of TOPCAT v4's
+        <a href="http://www.starlink.ac.uk/topcat/v4_graphics.html"
+           >new-style plots</a>.
+        These are considerably more powerful than the (now deprecated)
+        old STILTS plotting commands.
+        See the new <a href="sun&docnum;/plot2.html">Plotting section</a>
+        of the manual.
+        </dd>
+
+    <dt><strong><em>New:</em>
+        Programmatic invocation</strong></dt>
+    <dd>Some changes have been made to the parameter system and a new
+        <a href="sun&docnum;/taskApi.html">Programmatic Invocation section</a>
+        has been added to the manual to facilitate calling STILTS tasks
+        from external java code.
+        This includes including live (resize/pan/zoom) visualisation components
+        in third party application GUIs.
+        </dd>
 
     </dl>
   </div>
@@ -172,18 +184,23 @@ It is released under the <a href="http://www.gnu.org/copyleft/gpl.html">GPL</a>.
     - Test table creation utility</li>
 
 </ul>
-three plotting commands:
+five plotting commands (as well as three deprecated ones):
 <ul>
 
-<li><strong><code><a href="sun&docnum;/plot2d.html">plot2d</a></code></strong>
-    - 2d scatter plot</li>
+<li><strong><code><a href="sun&docnum;/plot2plane.html">plot2plane</a></code></strong>
+    - Plots on 2d Cartesian axes</li>
 
-<li><strong><code><a href="sun&docnum;/plot3d.html">plot3d</a></code></strong>
-    - 3d scatter plot</li>
+<li><strong><code><a href="sun&docnum;/plot2sky.html">plot2sky</a></code></strong>
+    - Plots on celestial axes</li>
 
-<li><strong><code><a href="sun&docnum;/plothist.html"
-                                       >plothist</a></code></strong>
-    - Histogram plot</li>
+<li><strong><code><a href="sun&docnum;/plot2cube.html">plot2cube</a></code></strong>
+    - Plots on 3d Cartesian axes</li>
+
+<li><strong><code><a href="sun&docnum;/plot2sphere.html">plot2sphere</a></code></strong>
+    - Plots in spherical polar space</li>
+
+<li><strong><code><a href="sun&docnum;/plot2time.html">plot2time</a></code></strong>
+    - Plots 2-d axes with Time horizontally</li>
 
 </ul>
 two VOTable-specific commands:
@@ -363,7 +380,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v2.5-3, released 4 July 2014.
+<p>The current release of STILTS is v3.0, released 3 October 2014.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
@@ -388,11 +405,11 @@ available in the user document.
 please either post to the <a href="#lists">topcat-user</a> list
 or contact me direct:
 <ul>
-<li>Author: <a href="http://www.star.bris.ac.uk/~mbt/">Mark Taylor</a>,
-            <a href="http://www.phy.bris.ac.uk/groups/astrophysics/"
-                   >Astrophysics Group</a>,
-            <a href="http://www.phy.bris.ac.uk/">Physics Department</a>,
-            <a href="http://www.bris.ac.uk/">Bristol University</a></li>
+<li>Author: <a href="http://www.star.bristol.ac.uk/~mbt/">Mark Taylor</a>,
+            <a href="http://www.bristol.ac.uk/physics/research/astrophysics/"
+               >Astrophysics Group</a>,
+            <a href="http://www.bristol.ac.uk/physics/">School of Physics</a>,
+            <a href="http://www.bristol.ac.uk/">University of Bristol</a></li>
 
 <li>Email: <a href="mailto:m.b.taylor@bristol.ac.uk"
                           >m.b.taylor@bristol.ac.uk</a></li>
