@@ -17,8 +17,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.148 2014/08/12 13:03:24 mbt Exp $</px></version></history>
-<docdate>4 July 2014</docdate>
+<history><version><px>$Id: sun252.xml,v 1.149 2014/10/30 11:21:10 mbt Exp $</px></version></history>
+<docdate>3 October 2014</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -5270,7 +5270,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 3.0-7 (3 October 2014)</dt>
 <dd><p>
     <ul>
     <li>Add support in package <code>uk.ac.starlink.table.gui</code>
