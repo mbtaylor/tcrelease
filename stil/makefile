@@ -1,7 +1,7 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = "3.0-7"
+PKG_VERS = "3.0-7+"
 PKG_DATE = "3 October 2014"
 
 STARJAVA = /mbt/starjava
@@ -9,6 +9,7 @@ STARJAVA_SRC = $(STARJAVA)/source
 STARJAVA_LIB = $(STARJAVA)/lib
 XDOC_LIB = $(STARJAVA)/lib/xdoc
 XDOC_ETC = $(STARJAVA)/etc/xdoc
+GBIN_DOC = $(STARJAVA)/docs/gbin
 INSTALL_DIR = /homeb/mbt/public_html/$(PKG_NAME)
 COVERIMAGE = stil_arch
 STYLESHEET = sun-style.css
@@ -58,8 +59,13 @@ BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_jars.zip \
 XDOC_ETC_FILES = toHTML1.xslt toHTML.xslt toFo.xslt xhtml.xslt docs.dtd \
                  $(STYLESHEET)
 
+GBIN_DOC_FILES = gbin-stil-intro.xdoc gbin-stil-notes.xdoc
+
 $(XDOC_ETC_FILES): $(XDOC_ETC)/$@
 	cp $(XDOC_ETC)/$@ .
+
+$(GBIN_DOC_FILES): $(GBIN_DOC)/$@
+	cp $(GBIN_DOC)/$@ .
 
 build: $(BUILT_FILES) $(IMAGES)
 
@@ -85,6 +91,7 @@ clean:
 	rm -rf javadocs sun252 stil_src tmp sun252.fo $(COVERIMAGE).png
 	rm -f $(BUILT_FILES)
 	rm -f $(XDOC_ETC_FILES)
+	rm -f $(GBIN_DOC_FILES)
 	rm -f $(TEST_JAR)
 	rm -f $(CODE_TEST).java
 
@@ -98,15 +105,16 @@ index.html: stil.xhtml xhtml.xslt stil.version stil_src.zip stil.jar \
                     -param DATE $(PKG_DATE) \
                     xhtml.xslt stil.xhtml >$@
 
-sun252.html: sun252.xml toHTML1.xslt docs.dtd $(COVERIMAGE).gif $(STYLESHEET)
+sun252.html: sun252.xml docs.dtd $(GBIN_DOC_FILES) \
+             toHTML1.xslt $(COVERIMAGE).gif $(STYLESHEET)
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
                     -param JAVADOCS javadocs/ \
                     -param COVERIMAGE $(COVERIMAGE).gif \
                     -param CSS_HREF $(STYLESHEET) \
                     toHTML1.xslt sun252.xml >$@
 
-sun252: sun252.xml toHTML.xslt toHTML1.xslt docs.dtd $(COVERIMAGE).gif \
-        $(STYLESHEET)
+sun252: sun252.xml docs.dtd $(GBIN_DOC_FILES) \
+        toHTML.xslt toHTML1.xslt $(COVERIMAGE).gif $(STYLESHEET)
 	rm -rf sun252
 	java -classpath $(EXT_CLASSPATH) uk.ac.starlink.xdoc.MultiXML \
              -style toHTML.xslt \
@@ -117,7 +125,7 @@ sun252: sun252.xml toHTML.xslt toHTML1.xslt docs.dtd $(COVERIMAGE).gif \
              sun252.xml sun252
 	cp $(COVERIMAGE).gif $(STYLESHEET) sun252/
 
-sun252.fo: sun252.xml toFo.xslt docs.dtd $(COVERIMAGE).svg
+sun252.fo: sun252.xml docs.dtd $(GBIN_DOC_FILES) toFo.xslt $(COVERIMAGE).svg
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
                     -param JAVADOCS javadocs/ \
                     -param COVERIMAGE $(COVERIMAGE).svg \

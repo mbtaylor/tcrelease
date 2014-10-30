@@ -3,6 +3,11 @@
   <!ENTITY coredocs       "http://java.sun.com/j2se/1.5.0/docs/api/">
   <!ENTITY starjavadocs   "http://andromeda.star.bris.ac.uk/starjavadocs/">
   <!ENTITY j2se           "http://java.sun.com/j2se/1.5.0/docs/guide/">
+
+  <!-- Import entity definitions from other packages including customisation -->
+  <!ENTITY gbin.stil.intro SYSTEM "gbin-stil-intro.xdoc">
+  <!ENTITY gbin.stil.notes SYSTEM "gbin-stil-notes.xdoc">
+  <!ENTITY gbin-package-name "STIL">
 ]>
 
 <sun>
@@ -17,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.149 2014/10/30 11:21:10 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.150 2014/10/30 11:46:38 mbt Exp $</px></version></history>
 <docdate>3 October 2014</docdate>
 
 <contactlist>
@@ -681,7 +686,8 @@ comma-separated values.  You can access and modify the list of
 auto-detecting handlers using the 
 <javadoc class="uk.ac.starlink.table.StarTableFactory"
          member="getDefaultBuilders()"/> method.
-By default it contains only handlers for VOTable, CDF, and FITS-like formats.
+By default it contains only handlers for VOTable, CDF, FITS-like formats
+and GBIN.
 </p>
 
 <p>In named format mode, you have to specify the name of the format as
@@ -929,6 +935,7 @@ format detection mode.
     ASCII          Whitespace-separated ASCII                   no                  no
     CSV            Comma-separated values                       no                  no
     IPAC           IPAC Table Format                            no                  no
+    GBIN           Gaia/DPAC internal data format              yes                  no
     WDC            World Data Centre format                     no                  no
 </verbatim>
 </p>
@@ -1328,6 +1335,14 @@ things.  An example looks like this:
             4          ant            null         6      0.001
 </verbatim>
 </p>
+
+</subsubsect>
+
+<subsubsect id="inGbin">
+<subhead><title>GBIN</title></subhead>
+
+&gbin.stil.intro;
+&gbin.stil.notes;
 
 </subsubsect>
 
@@ -5287,6 +5302,13 @@ Additionally, there are the following minor improvements and bugfixes:
         (the serializer tests for a column aux metadata item of
         VOStarTable.DATATYPE_INFO with value "unicodeChar").
         Some lurking Unicode-related issues remain.</li>
+    </ul>
+    </p></dd>
+
+<dt>next version</dt>
+<dd><p>
+    <ul>
+    <li>Add (experimental) read-only support for Gaia/DPAC GBIN format.</li>
     </ul>
     </p></dd>
 
