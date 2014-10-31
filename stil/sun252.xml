@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.150 2014/10/30 11:46:38 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.151 2014/10/31 16:53:43 mbt Exp $</px></version></history>
 <docdate>3 October 2014</docdate>
 
 <contactlist>
@@ -5309,6 +5309,9 @@ Additionally, there are the following minor improvements and bugfixes:
 <dd><p>
     <ul>
     <li>Add (experimental) read-only support for Gaia/DPAC GBIN format.</li>
+    <li>Add utility code to <code>table.jdbc.TypeMappers</code> for
+        convenience of JDBC export when you need a 'T' separator in
+        Timestamp ISO-8601 serializations.</li>
     </ul>
     </p></dd>
 
