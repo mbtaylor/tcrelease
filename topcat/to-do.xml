@@ -35,16 +35,6 @@
       </detail>
     </item>
 
-    <item summary="Opaque PNG background">
-      <detail>
-        Transparent backgrounds for PNG graphics output is cute, but in
-        most cases not what you want.  Either turn it off or make it
-        configurable.
-      </detail>
-      <request person="Ben Maughan"/>
-      <request person="Jon Zwart"/>
-    </item>
-
     <item summary="Tilepix">
       <request person="avon"/>
     </item>
@@ -56,6 +46,19 @@
          Button to replace bad values in a column; possibly automatically
          identifying magic bad values (9999 etc).
          Similar filter in STILTS.
+      </detail>
+    </item>
+
+    <item summary="Backpropagate streamableness">
+      <detail>
+        Some STILTS output modes/filters can cope with streamable input and
+        some need randomness.  At the moment, for instance, VOTable
+        reads random access (stores data internally) unless otherwise
+        instructed (stream=true), but might not need to.
+        If each filter/mode had a "needsRandom" flag, then this choice
+        could be applied automatically and allow streaming more often
+        without user intervention.
+        (I have a related note "fix sqlclient" - but don't know what for).
       </detail>
     </item>
 
@@ -336,7 +339,7 @@
       <request person="Enno Middelberg" date="4 Jan 2012"/>
     </item> 
 
-    <item summary="save synthetic subets/columns in session">
+    <item summary="Save synthetic subets/columns in session">
       <detail>
         Synthetic subsets and columns when saved are saved as data not
         as the expressions.  This probably has to be the case for normal
@@ -417,6 +420,8 @@
         For some/most/all TOPCAT windows, have a button to push which
         shows you the corresponding STILTS command(s).
         JyStilts/classic STILTS options?
+        This particularly for plot windows; in that case you could possibly
+        get it to write out the data as well?
       </detail>
     </item>
 
@@ -434,6 +439,7 @@
       <detail>
         Right-click search on column contents is rubbish - it uses regexps
         and only works on strings.  Make it better.
+        Maybe right-click should give you column metadata too.
       </detail>
       <request person="Christophe Deil" date="12 Jul 2010"/>
       <request person="Evanthia" date="23 Jan 2014"/>
@@ -513,7 +519,7 @@
       </detail>
     </item>
 
-    <item summary="prefix not suffix option for match tasks">
+    <item summary="Prefix not suffix option for match tasks">
       <detail>
         tmatchn and other STILTS commands (and TOPCAT too) should have options
         for prepending as an alternative to appending table ID
@@ -530,7 +536,18 @@
       <request person="Mattia Vaccari" date="27 Jun 2014"/>
     </item>
 
-    <item summary="fix -noserv">
+    <item summary="Density-sensitive matching">
+      <detail>
+        Likelihood-based matching?  If I was going to do this properly
+        I would try and read those papers by Budavari and Szalay and
+        my head would probably break.  But at least I could take account
+        of the local density of objects to work out the likelihood of a
+        match.
+        See e.g. MatchEx (Patrick Ogle, NED), ADASS 2014.
+      </detail>
+    </item>
+
+    <item summary="Fix -noserv">
       <detail>
         If -noserv is specified on the TOPCAT command line, some options
         fail with stack dumps (they expect PLASTIC/SAMP),
@@ -559,9 +576,15 @@
     </detail>
   </item>
 
-  <item summary="to-do display">
+  <item summary="To-do display">
     <detail>
       Write display stylesheet for this to-do list.
+    </detail>
+  </item>
+
+  <item summary="Usage display">
+    <detail>
+      Produce some analytics from the topcat_status_log.
     </detail>
   </item>
 
@@ -573,6 +596,11 @@
       And, it should be possible to configure it so that the details
       of the most recently sent/received message are optionally shown
       (rather than the one clicked on most recently).
+
+      Also, pending messages are too sticky (e.g. in the panel at the
+      bottom of the topcat control window).  They should disappear
+      when they are not really pending any more, e.g. when the
+      receiving client has unregistered.
     </detail>
   </item>
 
@@ -658,6 +686,17 @@
     </detail>
   </item>
 
+  <item summary="Tips">
+    <detail>
+      Add a "tip of the day"?
+      Or just give a list of tips?
+        - different zoom types
+        - mouse button modifiers
+        - plot xmatch
+           ... lots of stuff
+    </detail>
+  </item>
+
   <item summary="R/TOPCAT integration">
     <detail>
       Some communication between R and TOPCAT.
@@ -724,12 +763,14 @@
       - Add asterisk-like plot marker (Evanthia 5 Mar 2014)
       - Tick Crowding control for Aux axis ramp
       - Add more options for pair link (arrow, triangle etc)
-      - Histogram layers side by side (Phil Evans 10 Mar 2014)
+      - Histogram layers side by side (Phil Evans 10 Mar 2014,
+           Vaccari 29 Oct 2014)
       - Why on earth is CAR projection so slow??
       - Add more screenshots to sun253 - at least for shading modes
       - Error bars in histograms (Andrii Elyiv 1 May 2014)
       - Reinstate fog (Kristin Riebe 14 Aug 2014)
       - Improve colourbar positioning esp cube (Kristin Riebe 14 Aug 2014)
+      - 1-pixel histogram mode
     </detail>
   </item>
 
@@ -746,6 +787,7 @@
       from the plot to the GUI, so unless the coefficients are actually
       printed on the plot some restructuring is going to be needed to
       report the fitting parameters.  Probably can be done.
+      Linear regression with errors?
     </detail>
     <request person="Hugo Aguiar" date="31 Oct 2013"/>
     <request person="Evanthia" date="27 Feb 2014"/>
@@ -910,8 +952,11 @@
       data, with a suitable custom shared DataStoreFactory.
       The main thing that would be required is for ConfigKeys to have
       a createHtmlWidget method.
+      No, the main thing would be javascript to control interactive
+      navigation.
     </detail>
     <request person="Bob Mann" date="often"/>
+    <request person="Stelios Voutsinas" date="20 Oct 2014"/>
   </item>
 
   <item summary="SAMP MOC MType">
@@ -953,16 +998,6 @@
       This currently fails with just a warning, and all subsets are
       left out of saved file.  Just keeping the first 64, or flagging
       the failure better, would be an improvement.
-    </detail>
-  </item>
-
-  <item summary="Improve parameter system">
-    <detail>
-      Add generics type arguements to task.Parameter.  This allows quite
-      a bit of improvement in MapEnvironment, hence JyStilts.
-      Also investigate removing Parameter.clearValue(), I bet it's not used.
-      Environment is *impossible* to extend, because of the strange way that
-      acquireValue works.
     </detail>
   </item>
 
@@ -1021,6 +1056,22 @@
     <request person="Nigel Metcalfe" date="25 Feb 2014"/>
   </item>
 
+  <item summary="Extend/reconsider DomainMapper">
+    <detail>
+      DomainMapper is in use for time coords, but I think it requires more
+      effort to make it work for Sky coords etc.  Or maybe it's just
+      not appropriate for that.
+      Either way, the application, rather than individual windows should
+      probably understand coordinates in the tables,
+      so the table description (ControlWindow display) should probably
+      have an indicator/selector for domain coordinate columns:
+      Sky or Time (or something else?)
+      If Pierre's (or Markus's) crusade on coordinates succeeds this
+      will make more sense.
+      (see SkyEntry, store UCDs/COORDSYS by default, etc).
+    </detail>
+  </item>
+
   <item summary="Transpose in topcat">
     <detail>
       Provide action of stilts/transpose filter in topcat.
@@ -1063,22 +1114,56 @@
     <request person="Leigh Smith" date="16 May 2014"/>
   </item>
 
-  <item summary="JComponent height limit">
+  <item summary="File mapping of huge files">
     <detail>
-      You can display a 100M-row table in a topcat JTable.
-      But if you try a 250M-row table, you see a JTable with column headings
-      but no rows.
-      I believe this is because the height of the JComponent in the
-      JScrollPane exceeds Integer.MAX_VALUE pixels.  Apparently JTable
-      row height is more or less hard coded at 16 pixels (really?).
-      I can think of various ways round this (use a JScrollBar but
-      not JScrollPane?  Add "--- data skipped ---" rows in the middle
-      or at the end?)
-      Nobody is actually going to eyeball all those rows, but it's nice
-      to know what they look like.  And: you might want to look at any
-      given one of them (activation).
+      There is a problem when scanning enormous (&gt; or &gt;&gt;RAM) tables
+      with memory mapping.
+      I thought the OS ought to do the right thing here,
+      dropping mapped pages from the page cache when the memory was needed.
+      At SL5 it seemed to do just that (though I think I needed some
+      configuration), but at SL6 I can't get it to.  Research suggests that
+      you're just not supposed to map super-large files.
+      So, RowSequence implementations probably ought not to use memory
+      mapping, they should be re-implemented using sequential I/O instead.
+    </detail>
+  </item>
 
-      STILTS omode=JTable might be nice for playing with this.
+  <item summary="Accept-Encoding">
+    <detail>
+      Get topcat (?stilts) to supply "Accept-Encoding: gzip" HTTP headers
+      when accepting table input?
+      Possibly this could be used as a platform for a configurable HTTP
+      client, e.g. allowing for configurable timeout etc.
+    </detail>
+  </item>
+
+  <item summary="Persistence">
+    <detail>
+      There is an argument for some persistent items:
+       - recently-used services (e.g. TAP)
+       - activation actions? (Marquette)
+       - preferred name resolver
+       - er, more?
+    </detail>
+  </item>
+
+  <item summary="Multi-match">
+    <detail>
+      For external service match functions (upload match, DAL multi-match)
+      Allow multiple external tables to match at once?
+      Probably not really necessary, especially now that
+      upload xmatch is present (and fast).
+    </detail>
+  </item>
+
+  <item summary="Tidy starjava build">
+    <detail>
+      Can/should probably move to building with java 1.6.
+      It's a pain using some libraries (e.g. ADQL).
+      Could always cross-compile to 1.5 if I really care.
+      At the same time:
+        - work out what "-proc:none" means in build files.
+        - strip out 1.4isms/1.5isms (extclasspath??)
     </detail>
   </item>
 
