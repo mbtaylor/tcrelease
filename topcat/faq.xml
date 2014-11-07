@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.62 2014/07/14 12:53:51 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.63 2014/11/07 13:29:23 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -368,7 +368,9 @@ organisations.  In chronological order:
 <li>2013/07 - 2015/03: (50%) STFC grant ST/J001414/1</li>
 <li>2013/07 - 2013/12: (50%) ESA contract</li>
 <li>2014/01 - 2014/06: (50%) GENIUS 2 FP7-2013-Space grant</li>
-<li>2014/07 - 2017/06?: (50%?) STFC Gaia-CU9 grant ST/L002388/1</li>
+<li>2014/07 - 2017/03: (50%) STFC Gaia-CU9 grant ST/L002388/1</li>
+<li>2015/04 - 2017/03: (50%) STFC grant ST/M000907/1</li>
+<li>2017/04 - 2018/03: STFC grant ST/M000907/1</li>
 </ul>
 (some of these grants cover projects additional to TOPCAT/STILTS/STIL,
 but included support for that work).
