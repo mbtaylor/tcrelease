@@ -25,6 +25,7 @@
       <request person="Sebastien Derriere" date="20 Mar 2008"/>
       <request person="Jon Zwart" date="3 Sep 2010"/>
       <request person="Hauke Worpel" date="12 Sep 2010"/>
+      <request person="Kristin Riebe" date="10 Nov 2014"/>
     </item>
 
     <item summary="Pluggable object name resolution">
@@ -771,6 +772,7 @@
       - Reinstate fog (Kristin Riebe 14 Aug 2014)
       - Improve colourbar positioning esp cube (Kristin Riebe 14 Aug 2014)
       - 1-pixel histogram mode
+      - Quantisation control for colour maps?
     </detail>
   </item>
 
