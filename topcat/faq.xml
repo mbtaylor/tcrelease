@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.63 2014/11/07 13:29:23 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.64 2014/11/13 16:53:51 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -376,10 +376,10 @@ organisations.  In chronological order:
 but included support for that work).
 </p>
 <p>The work has mostly been done in the 
-<webref url="http://www.phy.bris.ac.uk/groups/astrophysics/"
+<webref url="http://www.bristol.ac.uk/physics/research/astrophysics/"
            >Astrophysics Group</webref> of the 
-<webref url="http://www.physics.bristol.ac.uk/">Physics Department</webref> at 
-<webref url="http://www.bris.ac.uk/">Bristol University</webref> in the UK
+<webref url="http://www.bristol.ac.uk/physics/">Physics Department</webref> at 
+<webref url="http://www.bristol.ac.uk/">Bristol University</webref> in the UK
 (though some was done in various senses at the 
 <webref url="http://www.ast.cam.ac.uk/">Institute of Astronomy</webref>
 in Cambridge and
@@ -394,7 +394,7 @@ in Cambridge and
 the last decade or so to hop from one funding source to another
 without falling between the cracks.
 At time of writing things are looking positive for the near future: 
-funding is expected until around the end of 2015 by grants from STFC,
+funding is secured until around the mid 2018 by grants from STFC,
 the UK's main funding body for astronomical research.
 </p>
 
@@ -495,6 +495,13 @@ or "<code>java -jar topcat-full.jar</code>" and you're off.
 </p>
 <p>If you are tight for space, you can use <code>topcat-lite.jar</code>
 instead - it is missing only a few less important facilities.
+</p>
+<p>If you have a Mac instead, you may prefer to get the 
+<webref url="http://www.starlink.ac.uk/topcat/topcat-full.dmg"
+                                             >topcat-full.dmg</webref>
+file instead,
+but note items <ref id="damaged-dmg-yeah-right"/> and <ref id="macFlags"/>
+in this case.
 </p></a>
 </question>
 
@@ -761,10 +768,6 @@ Nearly all of the time, you shouldn't need to worry about the difference.
 <a><p>If you load a FITS file, any table extensions it contains
 (BINTABLE or TABLE extensions) will be loaded as separate tables by default.
 </p>
-<p><strong>Note</strong> that this behaviour has changed since version 3.5.
-In previous versions, by default only the first table extension was loaded,
-and any others were silently ignored.
-</p>
 </a>
 </question>
 
@@ -773,10 +776,7 @@ and any others were silently ignored.
 <a><p>If you load a VOTable document, any tables it contains 
 (&lt;TABLE&gt; elements) will be loaded as separate tables by default.
 </p>
-<p><strong>Note</strong> that this behaviour has changed since version 3.5.
-In previous versions, by default only the first TABLE element was loaded,
-and any others were silently ignored.
-</p></a>
+</a>
 </question>
 
 <question>
