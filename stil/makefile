@@ -141,7 +141,7 @@ stil_src:
 	rm -rf stil_src
 	mkdir stil_src
 	cd stil_src; \
-        for package in cdf connect fits mirage table util votable; do \
+        for package in cdf connect gbin fits mirage table util votable; do \
            tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
 	find stil_src -name .svn -type d -prune \
@@ -169,6 +169,7 @@ stil.jar stil_jars.zip:
             $(STARJAVA_LIB)/fits/fits.jar \
             $(STARJAVA_LIB)/votable/votable.jar \
             $(STARJAVA_LIB)/cdf/cdf.jar \
+            $(STARJAVA_LIB)/gbin/gbin.jar \
             $(STARJAVA_LIB)/connect/connect.jar \
             $(STARJAVA_LIB)/mirage/mirage.jar \
             -xjar junit.jar \
@@ -196,6 +197,7 @@ javadocs: stil.jar stil_src
                 -sourcepath stil_src \
                 uk.ac.starlink.cdf \
                 uk.ac.starlink.connect \
+                uk.ac.starlink.gbin \
                 uk.ac.starlink.mirage \
                 uk.ac.starlink.table \
                 uk.ac.starlink.table.formats \
