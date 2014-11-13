@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.151 2014/10/31 16:53:43 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.152 2014/11/13 14:55:48 mbt Exp $</px></version></history>
 <docdate>3 October 2014</docdate>
 
 <contactlist>
@@ -5305,7 +5305,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>next version</dt>
+<dt>Version 3.0-8 (13 November 2014)</dt>
 <dd><p>
     <ul>
     <li>Add (experimental) read-only support for Gaia/DPAC GBIN format.</li>
