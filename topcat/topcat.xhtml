@@ -44,7 +44,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.2 released</strong> 4 July 2014</u>
+      <u><strong>Version 4.2-1 released 13 November 2014</strong></u>
       <br/>
     </div>
   </font>
@@ -53,30 +53,11 @@
   <div>
     <dl>
 
-    <dt><strong><em>New:</em> CDS X-Match Upload Window</strong></dt>
-    <dd>The new
-        <a href="sun253/CdsUploadMatchWindow.html">CDS X-Match Window</a>
-        lets you match a loaded table against any VizieR table or SIMBAD
-        using the fantastic X-Match service provided by CDS.
-        This is around <em>a thousand times</em> faster than the Multi-Cone
-        window, now mostly deprecated in favour of CDS X-Match or
-        <a href="sun253/TapTableLoadDialog.html">TAP</a> queries.
+    <dt><strong><em>New:</em> GBIN support</strong></dt>
+    <dd>Experimental support is provided for reading the Gaia/DPAC
+        <a href="sun253/inGbin.html">GBIN</a> file format.
+        <i>(If you don't know what that means, you can safely ignore it.)</i>
         </dd>
-
-    <dt><strong><em>New:</em> RegTAP Registry Access</strong></dt>
-    <dd>Windows that query the VO Registry for services now by default use
-        the new RegTAP protocol - much faster and more reliable.
-        </dd>
-
-    <dt><strong><em>New:</em> Old-style "frame" zoom is back</strong></dt>
-    <dd>By popular demand, the frame-type zooming familiar from old-style
-        (version 3) plots is now available in new-style plot windows -
-        drag with middle mouse button or shift key</dd>
-
-    <dt><strong><em>Introduced at v4:</em> Plot windows rewrite</strong></dt>
-    <dd><a href="v4_graphics.html">Introduction</a> and
-        <a href="sun253/plot2.html">full documentation</a>
-        still available.</dd>
 
     </dl>
 
@@ -99,7 +80,7 @@
     <li><a href="#osx">MacOS X</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.2 released 4 July 2014</i></li>
+    &#8212; <i>Version 4.2-1 released 13 November 2014</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -243,6 +224,7 @@ The hyperlinks are to the relevant parts of the user document.
 <li>Comma-Separated Values</li>
 <li>Results of SQL queries on relational databases</li>
 <li>IPAC format</li>
+<li>GBIN files</li>
 </ul>
 and supported <a href="sun253/outFormats.html">output formats</a> include:
 <ul>
@@ -500,8 +482,8 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.2</strong>, 
-released 4 July 2014.
+<p>The most recent public release of TOPCAT is <strong>version 4.2-1</strong>, 
+released 13 November 2014.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
@@ -587,11 +569,11 @@ Any comments, questions, requests, bugs, job offers etc,
 please either post to the <a href="#lists">topcat-user</a> list
 or contact me direct:
 <ul>
-<li>Author: <a href="http://www.star.bris.ac.uk/~mbt/">Mark Taylor</a>,
-            <a href="http://www.phy.bris.ac.uk/groups/astrophysics/"
+<li>Author: <a href="http://www.star.bristol.ac.uk/~mbt/">Mark Taylor</a>,
+            <a href="http://www.bristol.ac.uk/physics/research/astrophysics/"
                    >Astrophysics Group</a>,
-            <a href="http://www.phy.bris.ac.uk/">Physics Department</a>,
-            <a href="http://www.bris.ac.uk/">Bristol University</a></li>
+            <a href="http://www.bristol.ac.uk/physics/">Physics Department</a>,
+            <a href="http://www.bristol.ac.uk/">Bristol University</a></li>
 <li>Email: <a href="mailto:m.b.taylor@bristol.ac.uk"
                           >m.b.taylor@bristol.ac.uk</a></li>
 <li>TOPCAT WWW page: <a href="http://www.starlink.ac.uk/topcat/"
