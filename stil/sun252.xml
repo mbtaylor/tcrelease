@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.153 2014/11/13 16:37:02 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.154 2014/11/21 15:57:45 mbt Exp $</px></version></history>
 <docdate>13 November 2014</docdate>
 
 <contactlist>
@@ -5313,6 +5313,13 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Add utility code to <code>table.jdbc.TypeMappers</code> for
         convenience of JDBC export when you need a 'T' separator in
         Timestamp ISO-8601 serializations.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
+    <li>Add experimental <code>OnceRowPipe2</code> utility class.</li>
     </ul>
     </p></dd>
 
