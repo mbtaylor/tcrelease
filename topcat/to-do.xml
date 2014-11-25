@@ -1169,4 +1169,15 @@
     </detail>
   </item>
 
+  <item summary="HDF5">
+    <detail>
+      Should I look at HDF5 support?
+      There's a library called JHDF5 which comes with in "batteries-included"
+      variant, bundling all the required native files.
+      If I don't have to worry about the builds, I might consider it.
+      I don't think it has explicit table support, but I could probably
+      build it on top of what is there (compound objects).  Maybe.
+    </detail>
+  </item>
+
 </list>
