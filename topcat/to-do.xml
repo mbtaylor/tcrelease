@@ -773,6 +773,8 @@
       - Improve colourbar positioning esp cube (Kristin Riebe 14 Aug 2014)
       - 1-pixel histogram mode
       - Quantisation control for colour maps?
+      - Histogram-like (impulse) plot mode for scatter data
+        (Gutierrez 28 Nov 2014)
     </detail>
   </item>
 
