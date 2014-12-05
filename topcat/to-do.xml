@@ -741,6 +741,9 @@
         opaque layer, with a custom layer control.
         See plot2-density branch or adass2013/DensityGridPlotter.java,
         really needs unpicking of ShapeMode if nothing else.
+      - True density map for sky plots, with colouring by sky density and
+        colour ramp displayed giving per-sq-degree counts
+        (Gaensicke, 4 Dec 2012).
       - Sharpen option for density mode.  Shrink smoothing kernel if
         density field is monotonic over its range.
       - More stretch options for colour map - not just log or linear.
