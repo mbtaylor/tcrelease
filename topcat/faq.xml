@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.64 2014/11/13 16:53:51 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.65 2014/12/10 21:51:11 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1147,61 +1147,7 @@ Here is a STILTS command which effectively does what is described above:
 
 
 <sect id="knownIssues">
-<subhead><title>Known Bugs and Issues</title></subhead>
-
-<question>
-<q>I can't find a resource in the NVO/VAO registry from the Cone/SIA/SSA/TAP
-   window</q>
-<a><p>Between mid-2010 and mid-2014 searching the NVO (a.k.a. VAO)
-registry at STScI did not work.
-This turned out to be the result of bugs in both TOPCAT and the STScI
-registry, as finally uncovered by the estimable Menelaus Perdikeas.
-In version 4.1 and later, these searches should work.
-In version 4.2 and later, the RegTAP protocol is used by default,
-and the problem ought not to arise.
-</p></a>
-</question>
-
-<question>
-<q>It crashes immediately on startup, or when I open the Load window</q>
-<a><p>There is a bug which may be seen by people who are set up to use
-Starlink applications as well as TOPCAT.
-It may provoke messages like:
-<verbatim>
-   no such constant AST__KYCIR
-</verbatim>
-or
-<verbatim>
-   #
-   # An unexpected error has been detected by HotSpot Virtual Machine:
-   #
-   #  SIGSEGV (0xb) at pc=0xf79af28b, pid=5153, tid=3888896928
-</verbatim>
-</p>
-<p>You should be able to fix it by unsetting the LD_LIBRARY_PATH environment
-variable, for instance if you use a C-like shell:
-<verbatim>
-   % unsetenv LD_LIBRARY_PATH
-</verbatim>
-or for bash/sh:
-<verbatim>
-   $ unset LD_LIBRARY_PATH
-   $ export LD_LIBRARY_PATH
-</verbatim>
-If you continue to have problems, please contact me and I'll try to 
-provide more help.
-</p></a>
-
-</question>
-
-<question>
-<q>3D error bars extending outside the box are invisible</q>
-<a><p>
-In the Cartesian/Spherical 3D plots, if an error bar would 
-extend outside of the box/sphere then it is simply not plotted,
-so that even the part which is within the box/sphere is not visible.
-</p></a>
-</question>
+<subhead><title>Known Bugs and Issues (Current version)</title></subhead>
 
 <question>
 <q>Overwriting mapped FITS file causes Java crash</q>
@@ -1223,45 +1169,12 @@ or by loading it into TOPCAT using a <code>file:</code>-type URL, e.g
 </question>
 
 <question>
-<q>Scisoft 7.0 invocation script broken</q>
-<a><p>TOPCAT is included in the ESO 
-<webref url="http://www.eso.org/sci/data-processing/software/scisoft7/"
-        >Scisoft</webref> software bundle.
-The "<code>topcat</code>" invocation script included with that bundle 
-does not have the same functionality as the one documented in
-<docxref doc="sun253" loc="invoke">&sun253;</docxref>, 
-so for instance command-line
-arguments cannot be supplied to it.
-If it's not doing what you want, you can run using 
-<code>java -jar topcat-full.jar</code>.
-</p>
-<p>This problem should be fixed in Scisoft releases after 7.0.
-</p></a>
-</question>
-
-<question>
 <q>Expressions containing self-references cause trouble</q>
 <a><p>If an algebraic expression for a synthetic column or row subset
 contains a reference to itself via a <code>$id</code> identifier,
 the program may hang.  It might recover - if you can edit the expression
 so it doesn't contain such a reference any more, do so.
 In any case, try to avoid doing this.
-</p></a>
-</question>
-
-<question id="SizingScrollPane">
-<q>I get an error about a SizingScrollPane on my Java 1.7 Mac</q>
-<a><p>On some Macs running java 1.7 (Mountain Lion??),
-doing things like trying to open the table or
-statistics windows can give you a stack trace like:
-<verbatim>
-   Exception in thread "AWT-EventQueue-0" java.lang.NullPointerException
-           at uk.ac.starlink.topcat.SizingScrollPane.getConfig(SizingScrollPane.java:81)
-           at uk.ac.starlink.topcat.SizingScrollPane.getPreferredSize(SizingScrollPane.java:40)
-           ...
-</verbatim>
-I can't tell if this is my fault or OSX's, but it is fixed in version 4.0
-and later.
 </p></a>
 </question>
 
@@ -1322,6 +1235,115 @@ know how to use <code>codesign</code>).  Offers of help welcome.
 <p><em>Thanks to Juan de Dios Santander Vela for help
 with this question.</em></p>
 </a>
+</question>
+
+<question>
+<q>Tables are scrambled when scrolling right</q>
+<a><p>In some cases apparently the table viewer window and other JTables
+displayed can get their pixels scrambled whenever you scroll it to
+the right.  This seems to be some kind of bug in Java or maybe some
+display drivers - it's discussed for instance
+<webref url="https://bugs.launchpad.net/ubuntu/+source/openjdk-6/+bug/1032936"
+        >here</webref>.
+To fix it try running with one or other of these 
+<docxref doc="sun253" loc="jvmProperties">system properties</docxref> set:
+<ul>
+<li><code>sun.java2d.xrender=true</code></li>
+<li><code>sun.java2d.opengl=true</code></li>
+</ul>
+</p></a>
+</question>
+
+</sect>
+
+<sect id="knownIssuesOld">
+<subhead><title>Known Bugs and Issues (Older versions)</title></subhead>
+
+<question>
+<q>I can't find a resource in the NVO/VAO registry from the Cone/SIA/SSA/TAP
+   window</q>
+<a><p>Between mid-2010 and mid-2014 searching the NVO (a.k.a. VAO)
+registry at STScI did not work.
+This turned out to be the result of bugs in both TOPCAT and the STScI
+registry, as finally uncovered by the estimable Menelaus Perdikeas.
+In version 4.1 and later, these searches should work.
+In version 4.2 and later, the RegTAP protocol is used by default,
+and the problem ought not to arise.
+</p></a>
+</question>
+
+<question>
+<q>It crashes immediately on startup, or when I open the Load window</q>
+<a><p>There is a bug which may be seen by people who are set up to use
+Starlink applications as well as TOPCAT.
+It may provoke messages like:
+<verbatim>
+   no such constant AST__KYCIR
+</verbatim>
+or
+<verbatim>
+   #
+   # An unexpected error has been detected by HotSpot Virtual Machine:
+   #
+   #  SIGSEGV (0xb) at pc=0xf79af28b, pid=5153, tid=3888896928
+</verbatim>
+</p>
+<p>You should be able to fix it by unsetting the LD_LIBRARY_PATH environment
+variable, for instance if you use a C-like shell:
+<verbatim>
+   % unsetenv LD_LIBRARY_PATH
+</verbatim>
+or for bash/sh:
+<verbatim>
+   $ unset LD_LIBRARY_PATH
+   $ export LD_LIBRARY_PATH
+</verbatim>
+If you continue to have problems, please contact me and I'll try to 
+provide more help.
+</p></a>
+
+</question>
+
+<question>
+<q>3D error bars extending outside the box are invisible</q>
+<a><p>
+In the Cartesian/Spherical 3D plots, if an error bar would 
+extend outside of the box/sphere then it is simply not plotted,
+so that even the part which is within the box/sphere is not visible.
+</p></a>
+</question>
+
+<question>
+<q>Scisoft 7.0 invocation script broken</q>
+<a><p>TOPCAT is included in the ESO 
+<webref url="http://www.eso.org/sci/data-processing/software/scisoft7/"
+        >Scisoft</webref> software bundle.
+The "<code>topcat</code>" invocation script included with that bundle 
+does not have the same functionality as the one documented in
+<docxref doc="sun253" loc="invoke">&sun253;</docxref>, 
+so for instance command-line
+arguments cannot be supplied to it.
+If it's not doing what you want, you can run using 
+<code>java -jar topcat-full.jar</code>.
+</p>
+<p>This problem should be fixed in Scisoft releases after 7.0.
+</p></a>
+</question>
+
+<question id="SizingScrollPane">
+<q>I get an error about a SizingScrollPane on my Java 1.7 Mac</q>
+<a><p>On some Macs running java 1.7 (Mountain Lion??),
+doing things like trying to open the table or
+statistics windows can give you a stack trace like:
+<verbatim>
+   Exception in thread "AWT-EventQueue-0" java.lang.NullPointerException
+           at uk.ac.starlink.topcat.SizingScrollPane.getConfig(SizingScrollPane.java:81)
+           at uk.ac.starlink.topcat.SizingScrollPane.getPreferredSize(SizingScrollPane.java:40)
+           ...
+</verbatim>
+I can't tell if this is my fault or OSX's, but it is fixed in version 4.0
+and later.
+</p></a>
 </question>
 
 <question id="sdrawkcab">
