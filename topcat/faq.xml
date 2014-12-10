@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.65 2014/12/10 21:51:11 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.66 2014/12/10 21:52:47 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1237,7 +1237,7 @@ with this question.</em></p>
 </a>
 </question>
 
-<question>
+<question id="scrambleJTable">
 <q>Tables are scrambled when scrolling right</q>
 <a><p>In some cases apparently the table viewer window and other JTables
 displayed can get their pixels scrambled whenever you scroll it to
