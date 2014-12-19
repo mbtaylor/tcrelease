@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.154 2014/11/21 15:57:45 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.155 2014/12/19 14:47:05 mbt Exp $</px></version></history>
 <docdate>13 November 2014</docdate>
 
 <contactlist>
@@ -1043,8 +1043,9 @@ and
 does not.
 </p>
 
-<p>Colfits format is only available for data which stored as an
-uncompressed file in the file system (not, for instance, from a URL).
+<p>For performance reasons, it is advisable to access colfits files
+uncompressed on disk. Reading them from a remote URL, or in gzipped form,
+may be rather slow (in earlier versions it was not supported at all).
 </p>
 
 </subsubsect>
@@ -3926,6 +3927,48 @@ discussion.
 
 </subsect>
 
+<subsect id="property.unmap">
+<subhead><title>startable.unmap</title></subhead>
+
+<p>The <code>startable.unmap</code> property controls how memory-mapped
+buffers (<javadoc docset="&coredocs;" class="java.nio.MappedByteBuffer"/>s)
+that have been allocated by STIL are unmapped when it can
+be determined that they will no longer be used.
+Specifically, it controls the implementation of the
+<javadoc class="uk.ac.starlink.fits.Unmapper"/> class that will be used.
+See the implementation and comments in that class for further discussion.
+This is currently only used for FITS input, but it may be extended for
+other purposes in future versions.
+</p>
+
+<p>Possible values are:
+<ul>
+<li><code>sun</code>: Buffers are unmapped using non-J2SE classes including
+    <code>sun.misc.Cleaner</code>, discovered by reflection.
+    </li>
+<li><code>none</code>: No attempt is made to unmap buffers explicitly.
+    They will be unmapped only when garbage collected.
+    </li>
+</ul>
+You can also use the classname of an <code>Unmapper</code> implementation
+that has a no-arg constructor.
+If no value is supplied, <code>sun</code>-like behaviour
+is used where possible,
+but it falls back to <code>none</code> if the relevant classes are
+not available.
+</p>
+
+<p>In general you are advised to leave this parameter alone.
+It is provided because the sun-like unmapping is doing fundamentally
+inadvisable things, and although I think it's done in a way which will
+not cause problems, nasty consequences like JVM crashes are possible
+if I've made mistakes, so it's a good idea to have a switch here that
+allows the dangerous behaviour to be switched off
+(<code>startable.unmap=none</code>).
+</p>
+
+</subsect>
+
 <subsect id="property.writers">
 <subhead><title>startable.writers</title></subhead>
 
@@ -5320,6 +5363,21 @@ Additionally, there are the following minor improvements and bugfixes:
 <dd><p>
     <ul>
     <li>Add experimental <code>OnceRowPipe2</code> utility class.</li>
+    <li>Fixed error in fits-var output
+        (PCOUNT header card did not include block alignment gap).</li>
+    <li>Reworked part of the FITS input implementation, 
+        in particular adjusting the way memory mapping is done to reduce
+        resource requirements on some platforms.
+        If you notice any difference, it should be reduced virtual and
+        perhaps resident memory usage, and some (~10%?) performance 
+        improvements, when reading large FITS/colfits files.
+        If you were having problems with large memory allocations leading to
+        disk thrashing and system lockup when scanning files larger than RAM
+        (this didn't happen on all OSes), these will hopefully have gone away.
+        However, please report anything that appears to be working worse
+        than before, or continued memory usage issues.</li>
+    <li>Colfits files can now be accessed from streams, not just uncompressed
+        disk files (though that's not necessarily a good idea).</li>
     </ul>
     </p></dd>
 
