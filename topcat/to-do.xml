@@ -802,18 +802,6 @@
     <request person="Samuel Wyatt" date="23 Jul 2014"/>
   </item>
 
-  <item summary="Export plot2 histograms as tables">
-    <detail>
-      In the old plots you could export or save plotted histograms
-      as a table (Export|{Save,Import} as Table menu options).
-      Introduce this for new plots.
-    </detail>
-    <request person="Frank Primini" date="22 Apr 2014"/>
-    <request person="Bianca Garilli" date="23 Apr 2014"/>
-    <request person="Maciej Bilicki" date="23 Apr 2014"/>
-    <request person="Peter Draper" date="22 Oct 2014"/>
-  </item>
-
   <item summary="Plot2 Titles">
     <detail>
       Add plot title option to new plots, like in old plots.
