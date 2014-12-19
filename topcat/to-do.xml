@@ -1107,20 +1107,6 @@
     <request person="Leigh Smith" date="16 May 2014"/>
   </item>
 
-  <item summary="File mapping of huge files">
-    <detail>
-      There is a problem when scanning enormous (&gt; or &gt;&gt;RAM) tables
-      with memory mapping.
-      I thought the OS ought to do the right thing here,
-      dropping mapped pages from the page cache when the memory was needed.
-      At SL5 it seemed to do just that (though I think I needed some
-      configuration), but at SL6 I can't get it to.  Research suggests that
-      you're just not supposed to map super-large files.
-      So, RowSequence implementations probably ought not to use memory
-      mapping, they should be re-implemented using sequential I/O instead.
-    </detail>
-  </item>
-
   <item summary="Accept-Encoding">
     <detail>
       Get topcat (?stilts) to supply "Accept-Encoding: gzip" HTTP headers
