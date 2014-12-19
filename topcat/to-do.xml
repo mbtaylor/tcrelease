@@ -762,8 +762,6 @@
       - Also triangles with variable base and length size
       - Option for putting config panel to right of plot panel
       - More options on colour selectors (JColorChooser)
-      - Fix plot window size in pixels (Evanthia 5 Mar 2014, Zwart 26 Feb 2014,
-           Mayer 9 Aug 2014)
       - Add asterisk-like plot marker (Evanthia 5 Mar 2014)
       - Tick Crowding control for Aux axis ramp
       - Add more options for pair link (arrow, triangle etc)
