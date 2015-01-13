@@ -730,8 +730,6 @@
       - Work out why drawing lots of vectors/arrows is slow
       - Fix vectors/arrows so they are drawn across bounds corners using
         the region strategy from LineTracer.
-      - Need floating point coordinate conversion so that scaled ellipses
-        etc aren't rubbish.  See also LineTracer and its clients.
       - Can't change axis labels for sphere plot.
       - Add "Tips" tab to different plot types for non-obvious stuff.
       - Weighted density shape mode.
@@ -754,16 +752,13 @@
       - Colour pair links by angle/distance.
       - tooltips - not visible if config is a container (e.g. BinSizer);
            override configSpecifier getToolTipText(MouseEvent)
-      - Add a few actions per plot in toolbar - X/Y log?  Histo Y rerange?
+      - Add a few actions per plot in toolbar - X/Y log?
       - Draw/annotate axes at X/Y/Z=0 rather than edges of window in
            2d (not too hard) and 3d (hard) plots - Evanthia (27/02/2014)
-      - Vector plot should have a triangle variant instead of traditional
-           arrow, especially for 3d (cf wheel zoom visual feedback)
       - Also triangles with variable base and length size
       - Option for putting config panel to right of plot panel
       - More options on colour selectors (JColorChooser)
       - Add asterisk-like plot marker (Evanthia 5 Mar 2014)
-      - Tick Crowding control for Aux axis ramp
       - Add more options for pair link (arrow, triangle etc)
       - Histogram layers side by side (Phil Evans 10 Mar 2014,
            Vaccari 29 Oct 2014)
@@ -814,6 +809,14 @@
 
       The create method would be OK, but the configureLike method would
       have to be written by hand for each one.  Fiddly.
+    </detail>
+  </item>
+
+  <item summary="Rewrite vector/ellipse plotters">
+    <detail>
+      The Vector and Ellipse forms currently use plot.ErrorRenderer
+      for their implementations.  I can probably do this quite a bit
+      more efficiently (like PairLink) by recoding it from scratch.
     </detail>
   </item>
 
