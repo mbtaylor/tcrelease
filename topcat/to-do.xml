@@ -770,6 +770,8 @@
       - Quantisation control for colour maps?
       - Histogram-like (impulse) plot mode for scatter data
         (Gutierrez 28 Nov 2014)
+      - Autogenerate SUN/253 sections from plot type definitions,
+        at least to some extent.
     </detail>
   </item>
 
