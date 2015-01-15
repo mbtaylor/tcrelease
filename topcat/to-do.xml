@@ -816,7 +816,7 @@
 
   <item summary="Rewrite vector/ellipse plotters">
     <detail>
-      The Vector and Ellipse forms currently use plot.ErrorRenderer
+      The Vector, Ellipse and XYSize forms currently use plot.ErrorRenderer
       for their implementations.  I can probably do this quite a bit
       more efficiently (like PairLink) by recoding it from scratch.
     </detail>
