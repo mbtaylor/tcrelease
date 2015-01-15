@@ -819,6 +819,9 @@
       The Vector, Ellipse and XYSize forms currently use plot.ErrorRenderer
       for their implementations.  I can probably do this quite a bit
       more efficiently (like PairLink) by recoding it from scratch.
+      Also MarkForm, which uses Pixellator instead of Pixer (I think?),
+      see also PixellatorPixerFactory, in fact any use of Pixellator or
+      ErrorRenderer.
     </detail>
   </item>
 
