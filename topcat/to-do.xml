@@ -772,6 +772,7 @@
         (Gutierrez 28 Nov 2014)
       - Autogenerate SUN/253 sections from plot type definitions,
         at least to some extent.
+      - Fix LayerTypeDoc plottype groupings per commit 340b658.
     </detail>
   </item>
 
