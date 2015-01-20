@@ -1135,6 +1135,7 @@
       At the same time:
         - work out what "-proc:none" means in build files.
         - strip out 1.4isms/1.5isms (extclasspath??)
+        - get rid of alt.java doc builds in (e.g.?) ttools/build.xml
     </detail>
   </item>
 
