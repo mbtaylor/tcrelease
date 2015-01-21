@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.156 2015/01/21 14:37:35 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.157 2015/01/21 15:03:50 mbt Exp $</px></version></history>
 <docdate>13 November 2014</docdate>
 
 <contactlist>
@@ -5380,6 +5380,10 @@ Additionally, there are the following minor improvements and bugfixes:
         disk files (though that's not necessarily a good idea).</li>
     <li>Add a hack that allows LDAC FITS tables to be treated sensibly
         in auto-format-detection mode.</li>
+    <li>StarTable columns from VOTable FIELDs with unknown (illegal) datatypes
+        are now interpreted as String rather than String[] types.
+        This is much more sensible and avoids some serious problems when
+        serializing to FITS.</li>
     </ul>
     </p></dd>
 
