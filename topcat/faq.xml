@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.66 2014/12/10 21:52:47 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.67 2015/01/21 11:37:14 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1251,6 +1251,33 @@ To fix it try running with one or other of these
 <li><code>sun.java2d.xrender=true</code></li>
 <li><code>sun.java2d.opengl=true</code></li>
 </ul>
+</p></a>
+</question>
+
+<question id="LDAC">
+<q>When I load an LDAC FITS file I can't see my data</q>
+<a><p>Files in the 
+<webref url="http://marvinweb.astro.uni-bonn.de/data_products/THELIWWW/LDAC/LDAC_concepts.html">LDAC</webref>
+FITS format are organised in an unusual way with the first
+(LDAC_IMHEAD) table extension containing a single-cell table where
+the cell's content is an array of FITS headers.
+This confuses TOPCAT into thinking that the file is in colfits format,
+which in turn means it ignores the second (LDAC_OBJECTS) table extension,
+and that's the one you probably want to look at.
+</p>
+<p>I might (or might not) add a hack to avoid this in future versions,
+but there are various ways to work around it anyway.
+One is to select "<code>FITS</code>" (rather than "<code>(auto)</code>")
+as the input file format.
+Another is to use the
+<docxref doc="sun253" loc="TreeTableLoadDialog">Hierarchy Browser</docxref>
+to examine the file and select the table you want.
+You can also select the correct table by name or HDU index as, e.g.,
+"<code>D1_r_sex.cat#LDAC_OBJECTS</code>" or 
+"<code>D1_r_sex.cat#2</code>", either on the command line or
+using the <label>Position in file</label> field at the bottom right of the
+<docxref doc="sun253" loc="FilestoreTableLoadDialog">Filestore Browser</docxref>
+window.
 </p></a>
 </question>
 
