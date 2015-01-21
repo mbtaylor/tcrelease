@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.155 2014/12/19 14:47:05 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.156 2015/01/21 14:37:35 mbt Exp $</px></version></history>
 <docdate>13 November 2014</docdate>
 
 <contactlist>
@@ -5378,6 +5378,8 @@ Additionally, there are the following minor improvements and bugfixes:
         than before, or continued memory usage issues.</li>
     <li>Colfits files can now be accessed from streams, not just uncompressed
         disk files (though that's not necessarily a good idea).</li>
+    <li>Add a hack that allows LDAC FITS tables to be treated sensibly
+        in auto-format-detection mode.</li>
     </ul>
     </p></dd>
 
