@@ -773,6 +773,7 @@
       - Autogenerate SUN/253 sections from plot type definitions,
         at least to some extent.
       - Fix LayerTypeDoc plottype groupings per commit 340b658.
+      - Cycling colour map for large plots takes time - why? (not regression?)
     </detail>
   </item>
 
