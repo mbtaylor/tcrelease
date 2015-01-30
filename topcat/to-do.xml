@@ -772,6 +772,14 @@
     </detail>
   </item>
 
+  <item summary="Plot2 tests">
+    <detail>
+      Improve/add some tests for Plot2 classes.
+      At least some visible plots on different paper types splashed up
+      on the screen would be a good idea.
+    </detail>
+  </item>
+
   <item summary="More point fitting functions">
     <detail>
       I've done linear fitting.  Could add higher-order polynomials,
