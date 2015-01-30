@@ -744,18 +744,14 @@
         (Gaensicke, 4 Dec 2012).
       - Sharpen option for density mode.  Shrink smoothing kernel if
         density field is monotonic over its range.
-      - More stretch options for colour map - not just log or linear.
       - "By Subset" shape option - not necessarily exactly like colours.
       - Brushing/live subsets.  It's really lame not to have them.
       - Ought to have smooth motion for right-click re-center.
       - Non-numeric (ordinal/cardinal) axes
       - Colour pair links by angle/distance.
-      - tooltips - not visible if config is a container (e.g. BinSizer);
-           override configSpecifier getToolTipText(MouseEvent)
       - Add a few actions per plot in toolbar - X/Y log?
       - Draw/annotate axes at X/Y/Z=0 rather than edges of window in
            2d (not too hard) and 3d (hard) plots - Evanthia (27/02/2014)
-      - Also triangles with variable base and length size
       - Option for putting config panel to right of plot panel
       - More options on colour selectors (JColorChooser)
       - Add asterisk-like plot marker (Evanthia 5 Mar 2014)
@@ -767,7 +763,6 @@
       - Error bars in histograms (Andrii Elyiv 1 May 2014)
       - Reinstate fog (Kristin Riebe 14 Aug 2014)
       - 1-pixel histogram mode
-      - Quantisation control for colour maps?
       - Histogram-like (impulse) plot mode for scatter data
         (Gutierrez 28 Nov 2014)
       - Autogenerate SUN/253 sections from plot type definitions,
