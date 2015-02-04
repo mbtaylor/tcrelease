@@ -725,6 +725,14 @@
     <request person="Kai Polsterer" date="2011?? in person I think"/>
   </item>
 
+  <item summary="Plot2 performance">
+    <detail>
+      Multithread plotting.
+      Profile and target bottlenecks.
+      OpenGL??
+    </detail>
+  </item>
+
   <item summary="GGO bugs and miscellanea">
     <detail>
       - Work out why drawing lots of vectors/arrows is slow
