@@ -1180,4 +1180,14 @@
     </detail>
   </item>
 
+  <item summary="SAMP HTTPS">
+    <detail>
+      SAMP doesn't work from modern browsers using HTTP because of
+      mixed content exceptions.  See my apps-samp message from 17 Dec 2014.
+      This may require SAMP v1.4.
+    </detail>
+    <request person="Jesus Salgado/GACS" date="17 Dec 2014"/>
+    <request person="Guillaume Mella" date="14 Jan 2015"/>
+  </item>
+
 </list>
