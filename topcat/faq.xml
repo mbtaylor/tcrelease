@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.67 2015/01/21 11:37:14 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.68 2015/02/05 16:50:59 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -432,21 +432,21 @@ Mac OSX and MS Windows.
 <q>What version of Java do I need?</q>
 <a><p>The short answer is that any non-ancient version
 of the Java 2 Standard Edition should be OK - specifically J2SE1.5 or later.
-On Mac OS X the supplied version of Java should work
-(though there are one or two known issues).
+On Mac OS X any known version (Apple Java 6 or Oracle Java 7 or 8)
+should work (though there are one or two known issues).
 On other platforms, Sun's JRE is recommended.
 If you do not already have this, you can obtain it from
 <webref url="http://java.sun.com/javase/downloads/index.jsp"
         >Oracle's Java SE page</webref> "Java Runtime Environment"
 is what you want.
-If you need to run using Java 1.4, you can use a TOPCAT version older
-than version 3.6.
+If for some reason you need to run using Java 1.4,
+you can use a TOPCAT version older than version 3.6.
 </p>
 
 <p>Recent versions of OpenJDK have been reported to work well,
 though some people have also experienced problems with them.
 For the present I will continue to develop using Oracle's Java,
-so it remains the recommended platform on non-Mac platforms.
+so it remains the recommended platform.
 </p>
 
 <p>At the time of writing GNU's <code>gcj</code>/<code>gij</code>
