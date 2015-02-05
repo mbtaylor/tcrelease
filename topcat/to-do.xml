@@ -742,21 +742,12 @@
       - Add "Tips" tab to different plot types for non-obvious stuff.
       - Weighted density shape mode.
       - Each layer should have a transparency control.
-      - Refactor ShapeMode, possibly into a whole package.
-      - Old-style density map with R,G,B components - this is a single
-        opaque layer, with a custom layer control.
-        See plot2-density branch or adass2013/DensityGridPlotter.java,
-        really needs unpicking of ShapeMode if nothing else.
-      - True density map for sky plots, with colouring by sky density and
-        colour ramp displayed giving per-sq-degree counts
-        (Gaensicke, 4 Dec 2012).
       - Sharpen option for density mode.  Shrink smoothing kernel if
         density field is monotonic over its range.
       - "By Subset" shape option - not necessarily exactly like colours.
       - Brushing/live subsets.  It's really lame not to have them.
       - Ought to have smooth motion for right-click re-center.
       - Non-numeric (ordinal/cardinal) axes
-      - Colour pair links by angle/distance.
       - Add a few actions per plot in toolbar - X/Y log?
       - Draw/annotate axes at X/Y/Z=0 rather than edges of window in
            2d (not too hard) and 3d (hard) plots - Evanthia (27/02/2014)
@@ -776,8 +767,34 @@
       - Autogenerate SUN/253 sections from plot type definitions,
         at least to some extent.
       - Fix LayerTypeDoc plottype groupings per commit 340b658.
-      - Cycling aux (but not density) colour map for large plots takes time
-        - why? (not regression?)
+    </detail>
+  </item>
+
+  <item summary="Unpick plot2 ShapeMode">
+    <detail>
+      The ShapeMode class is at time of writing a 1500 line monster
+      with 27 embedded classes nested up to 3 deep.
+      It is hard to add new related functionality.
+      I need to unpick it into a load of much smaller classes,
+      maybe even a package.
+
+      That would let me do several things, which are currently too painful
+      to look at:
+
+         - Optimise AuxShadingMode to do fast colour map rotation in some cases
+           (use a planned drawing as per comments in ShapeMode class)
+
+         - New shading modes:
+            - Colour pair links by angle/distance.
+
+         - New plotters:
+            - Old-style density map with R,G,B components - this is a single
+              opaque layer, with a custom layer control.
+              See plot2-density branch or adass2013/DensityGridPlotter.java.
+
+            - True density map for sky plots, with colouring by sky density
+              and colour ramp displayed giving per-sq-degree counts
+              (Gaensicke, 4 Dec 2012).
     </detail>
   </item>
 
