@@ -1174,6 +1174,9 @@
         - work out what "-proc:none" means in build files.
         - strip out 1.4isms/1.5isms (extclasspath??)
         - get rid of alt.java doc builds in (e.g.?) ttools/build.xml
+        - do a release dry run and fix up all the various href failures etc
+          that I normally ignore at release time.
+        - work out what's going on with the xslt-fo errors
     </detail>
   </item>
 
