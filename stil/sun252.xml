@@ -22,8 +22,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.157 2015/01/21 15:03:50 mbt Exp $</px></version></history>
-<docdate>13 November 2014</docdate>
+<history><version><px>$Id: sun252.xml,v 1.158 2015/02/05 16:31:25 mbt Exp $</px></version></history>
+<docdate>6 February 2015</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -5359,12 +5359,9 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 3.0-9 (6 Feb 2015)</dt>
 <dd><p>
     <ul>
-    <li>Add experimental <code>OnceRowPipe2</code> utility class.</li>
-    <li>Fixed error in fits-var output
-        (PCOUNT header card did not include block alignment gap).</li>
     <li>Reworked part of the FITS input implementation, 
         in particular adjusting the way memory mapping is done to reduce
         resource requirements on some platforms.
@@ -5378,12 +5375,15 @@ Additionally, there are the following minor improvements and bugfixes:
         than before, or continued memory usage issues.</li>
     <li>Colfits files can now be accessed from streams, not just uncompressed
         disk files (though that's not necessarily a good idea).</li>
+    <li>Fixed error in fits-var output
+        (PCOUNT header card did not include block alignment gap).</li>
     <li>Add a hack that allows LDAC FITS tables to be treated sensibly
         in auto-format-detection mode.</li>
     <li>StarTable columns from VOTable FIELDs with unknown (illegal) datatypes
         are now interpreted as String rather than String[] types.
         This is much more sensible and avoids some serious problems when
         serializing to FITS.</li>
+    <li>Add experimental <code>OnceRowPipe2</code> utility class.</li>
     </ul>
     </p></dd>
 
