@@ -798,6 +798,14 @@
     </detail>
   </item>
 
+  <item summary="Text option for all plot2 config options">
+    <detail>
+      How about a microbutton alongside every config option and coordinate(?)
+      that gives you a JTextField to fill in instead of the Specifier component?
+    </detail>
+    <request person="Kristin Riebe" date="5 Feb 2015"/>
+  </item>
+
   <item summary="Plot2 tests">
     <detail>
       Improve/add some tests for Plot2 classes.
