@@ -47,62 +47,22 @@
 
 <center>
   <h3>
-  <u><strong>Version 3.0-1 released</strong> 13 November 2014</u>
+  <u><strong>Version 3.0-2 released</strong> 6 February 2015</u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
 
-    <dt><strong><em>New:</em> GBIN support</strong></dt>
-    <dd>Experimental support is provided for reading the Gaia/DPAC
-        <a href="../topcat/sun253/inGbin.html">GBIN</a> file format.
-        <i>(If you don't know what that means, you can safely ignore it.)</i>
+    <dt><strong><em>New:</em> Many plotting enhancements</strong></dt>
+    <dd><a href="sun256/layer-linearfit.html">Line fitting</a>,
+        <a href="sun256/layer-sizexy.html">X/Y size markers</a>,
+        plot titles, better colourmap control, more vector/elllipse shapes ...
         </dd>
 
-    <dt><strong><em>New:</em> <code>tapskymatch</code></strong></dt>
-    <dd>New command
-        <a href="sun256/tapskymatch.html"><code>tapskymatch</code></a>
-        helps you do easy upload crossmatches to a remote TAP service.
-        </dd>
-
-    </dl>
-  </div>
-</font>
-
-<center>
-  <h3>
-  <u><strong>Version 3.0 released</strong> 3 October 2014</u>
-  </h3>
-</center>
-<font size="+0">
-  <div>
-    <dl>
-
-    <dt><strong><em>New:</em>
-        New-style plotting commands</strong></dt>
-    <dd>In this major release, five new plotting commands are added,
-        which let you script all of TOPCAT v4's
-        <a href="http://www.starlink.ac.uk/topcat/v4_graphics.html"
-           >new-style plots</a>.
-        These are considerably more powerful than the (now deprecated)
-        old STILTS plotting commands.
-        See the new <a href="sun&docnum;/plot2.html">Plotting section</a>
-        of the manual.
-        There's even a
-        <a href="http://www.star.bristol.ac.uk/~mbt/papers/adassXXIV-P6-5-poster.pdf"
-           >poster</a> about it.
-        </dd>
-
-    <dt><strong><em>New:</em>
-        Programmatic invocation</strong></dt>
-    <dd>Some changes have been made to the parameter system and a new
-        <a href="sun&docnum;/taskApi.html">Programmatic Invocation section</a>
-        has been added to the manual to facilitate calling STILTS tasks
-        from external java code.
-        This includes including live (resize/pan/zoom) visualisation components
-        in third party application GUIs.
-        </dd>
+    <dt><strong><em>New:</em> FITS I/O performance improvements</strong></dt>
+    <dd>Better memory mapping when reading FITS files should avoid
+        memory issues when reading huge FITS files on some OSes</dd>
 
     </dl>
   </div>
@@ -410,7 +370,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v3.0-1, released 13 November 2014.
+<p>The current release of STILTS is v3.0-2, released 6 February 2015.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
