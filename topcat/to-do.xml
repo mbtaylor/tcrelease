@@ -619,6 +619,8 @@
 
       Jan 2014: archive no longer visible outside of bris.ac.uk, which is
       rubbish.  Should move to e.g. jiscmail?
+
+      See JISCMail helpline exchange, 17 Nov 2014.
     </detail>
   </item>
 
@@ -751,6 +753,7 @@
       - Autogenerate SUN/253 sections from plot type definitions,
         at least to some extent.
       - Fix LayerTypeDoc plottype groupings per commit 340b658.
+      - Axis label alignment wrong?  OSX?  (Mayer 9 Aug 2014)
     </detail>
   </item>
 
@@ -1173,6 +1176,15 @@
     </detail>
     <request person="Jesus Salgado/GACS" date="17 Dec 2014"/>
     <request person="Guillaume Mella" date="14 Jan 2015"/>
+  </item>
+
+  <item summary="FITS-plus FITS convention registry entry">
+    <detail>
+      I could write up the FITS-plus convention for submission to the registry
+      of FITS conventions at http://fits.gsfc.nasa.gov/fits_registry.html.
+      Bill Pence and Lucio Chiappetti say it's a good idea.
+    </detail>
+    <request person="Bill Pence" date="23 May 2014"/>
   </item>
 
 </list>
