@@ -14,20 +14,6 @@
       </detail>
     </item>
 
-    <item summary="Cardinality subset button">
-      <detail>
-        Hit a button to generate a new subset for each distinct value of a
-        (hopefully low-cardinality) column.  STILTS too?
-        Maybe ranges for non-integer columns (from histogram window).
-        Is this something like a pivot table??
-        Maybe obsoleted by GGO?
-      </detail>
-      <request person="Sebastien Derriere" date="20 Mar 2008"/>
-      <request person="Jon Zwart" date="3 Sep 2010"/>
-      <request person="Hauke Worpel" date="12 Sep 2010"/>
-      <request person="Kristin Riebe" date="10 Nov 2014"/>
-    </item>
-
     <item summary="Pluggable object name resolution">
       <detail>
         Currently object name resolution is from SIMBAD.
@@ -738,7 +724,6 @@
       - Work out why drawing lots of vectors/arrows is slow
       - Fix vectors/arrows so they are drawn across bounds corners using
         the region strategy from LineTracer.
-      - Can't change axis labels for sphere plot.
       - Add "Tips" tab to different plot types for non-obvious stuff.
       - Weighted density shape mode.
       - Each layer should have a transparency control.
@@ -748,7 +733,6 @@
       - Brushing/live subsets.  It's really lame not to have them.
       - Ought to have smooth motion for right-click re-center.
       - Non-numeric (ordinal/cardinal) axes
-      - Add a few actions per plot in toolbar - X/Y log?
       - Draw/annotate axes at X/Y/Z=0 rather than edges of window in
            2d (not too hard) and 3d (hard) plots - Evanthia (27/02/2014)
       - Option for putting config panel to right of plot panel
@@ -819,16 +803,6 @@
       I've done linear fitting.  Could add higher-order polynomials,
       Gaussians etc?
     </detail>
-  </item>
-
-  <item summary="Plot2 Titles">
-    <detail>
-      Add plot title option to new plots, like in old plots.
-    </detail>
-    <request person="Duncan Smith"/>
-    <request person="Hardip Sanghera" date="31 Mar 2014, 21 Apr 2014"/>
-    <request person="Maciej Bilicki" date="23 Apr 2014"/>
-    <request person="Paul Harrison" date="17 Jun 2014"/>
   </item>
 
   <item summary="Add copy layer control button">
