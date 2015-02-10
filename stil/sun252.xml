@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.158 2015/02/05 16:31:25 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.159 2015/02/10 14:22:06 mbt Exp $</px></version></history>
 <docdate>6 February 2015</docdate>
 
 <contactlist>
@@ -1260,6 +1260,8 @@ was not obtained directly from Microsoft.
     followed for such a row as for data rows.
     </li>
 </ul>
+Note that you can <em>not</em> use a "<code>#</code>" character
+(or anything else) to introduce "comment" lines.
 </p>
 
 </subsubsect>
