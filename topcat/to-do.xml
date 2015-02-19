@@ -1073,6 +1073,23 @@
     </detail>
   </item>
 
+  <item summary="Improve axis labelling">
+    <detail>
+      Parse strings according to VOUnit syntax to generate LaTeX axis labels?
+      Write 10^3 instead of 1E3?
+    </detail>
+  </item>
+
+  <item summary="Time Plot">
+    <detail>
+      Finish/improve Time Plot window.
+      Better selection of time axis (look for things in time domain?)
+      Manual selection of time axis and units/domains.
+      Stacked line plots.
+      Etc.
+    </detail>
+  </item>
+
   <item summary="Transpose in topcat">
     <detail>
       Provide action of stilts/transpose filter in topcat.
