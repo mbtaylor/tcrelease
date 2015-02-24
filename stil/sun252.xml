@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.160 2015/02/24 13:01:58 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.161 2015/02/24 13:03:35 mbt Exp $</px></version></history>
 <docdate>6 February 2015</docdate>
 
 <contactlist>
@@ -5392,6 +5392,11 @@ Additionally, there are the following minor improvements and bugfixes:
 <dt>Next version</dt>
 <dd><p>
     <ul>
+    <li>Work round nom.tam.fits read bug that could cause EOFExceptions
+        when reading VOTables with the inline FITS serialization,
+        and possibly elsewhere.
+        The symptoms appear to be new since v3.0-9, but could have caused
+        problems elsewhere before that.</li>
     </ul>
     </p></dd>
 
