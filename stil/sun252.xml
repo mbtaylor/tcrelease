@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.161 2015/02/24 13:03:35 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.162 2015/02/24 15:34:06 mbt Exp $</px></version></history>
 <docdate>6 February 2015</docdate>
 
 <contactlist>
@@ -1465,6 +1465,33 @@ in the table.  This may necessitate two passes through the data to
 do the write.
 </p>
 
+<p>To fix the value of the <code>TNULLn</code> magic value for
+a given column on output, set the value of the 
+<javadoc class="uk.ac.starlink.table.Tables" member="NULL_VALUE_INFO"
+         codetext="Tables.NULL_VALUE_INFO"/>
+auxiliary metadata value, e.g.:
+<blockcode>
+<hidden>static void setNullValue( ColumnInfo colInfo ) {</hidden>
+    colInfo.setAuxDatum(new DescribedValue(Tables.NULL_VALUE_INFO, new Integer(-99)));
+<hidden>}</hidden>
+</blockcode>
+</p>
+
+<p>Writing columns containing (scalar or array) unsigned byte values
+(<code>TFORMnn = 'B'</code>) cannot be done simply by providing
+<code>byte</code> data to write, since the java byte type is signed.
+To do it, you must provide a column of java <code>short</code>
+(16-bit) integers, and set the value of the
+<javadoc class="uk.ac.starlink.table.Tables" member="UBYTE_FLAG_INFO"
+         codetext="Tables.UBYTE_FLAG_INFO"/>
+auxiliary metadata item to <code>Boolean.TRUE</code>, e.g.:
+<blockcode>
+<hidden>static void setUnsignedByteFlag(ColumnInfo colInfo) {</hidden>
+    colInfo.setAuxDatum(new DescribedValue(Tables.UBYTE_FLAG_INFO, Boolean.TRUE));
+<hidden>}</hidden>
+</blockcode>
+</p>
+
 <p>See the "Binary Table Extension" section of the 
 <webref url="http://fits.gsfc.nasa.gov/fits_standard.html"
         >FITS standard</webref> for more details of the FITS BINTABLE format.
@@ -2879,7 +2906,7 @@ or determined (for writing) in a number of different ways:
 <li><code>datatype</code> and <code>arraysize</code> values depend
     on the class and shape of objects held in the column.
     </li>
-<li><code>name</code>, <code>unit</code> <code>ucd</code> and
+<li><code>name</code>, <code>unit</code>, <code>ucd</code> and
     <code>Utype</code> values
     can be accessed using the corresponding methods on the 
     <code>ColumnInfo</code> object 
@@ -2900,23 +2927,38 @@ or determined (for writing) in a number of different ways:
      <javadoc class="uk.ac.starlink.votable.VOStarTable"
               member="TYPE_INFO"/> respectively).
      </li>
-<li>LINK elements are represented by URL-type <em>auxiliary metadata</em> 
+<li><code>LINK</code> elements are represented by URL-type
+    <em>auxiliary metadata</em> 
     items in the <code>ColumnInfo</code> object, keyed by their 
     <code>title</code> or, if it doesn't have one, <code>ID</code> attribute.
     </li>
+<li>Magic bad values for integer columns are represented by the
+    <javadoc class="uk.ac.starlink.table.Tables" member="NULL_VALUE_INFO"
+             codetext="Tables.NULL_VALUE_INFO"/>
+    auxiliary metadata item.</li>
+<li>Columns representing <code>unsignedByte</code> values are marked with
+    a <code>Boolean.TRUE</code> value of their
+    <javadoc class="uk.ac.starlink.table.Tables" member="UBYTE_FLAG_INFO"
+             codetext="Tables.UBYTE_FLAG_INFO"/>
+    auxiliary metadata item, as well as having a java <code>short</code>
+    integer data type (the java <code>byte</code> type is no good because
+    it's signed).</li>
 </ul>
 </p>
 
 <p>So if you have read a VOTable and want to determine the 
 <code>name</code>, <code>ucd</code> and <code>ID</code> attributes
-of the first column, you can do it like this:
+of the first column and its magic blank value, you can do it like this:
 <blockcode>
 <hidden>private StarTable readVOTable(){return null;};void dummy7() {</hidden>
     StarTable table = readVOTable();
     ColumnInfo col0 = table.getColumnInfo(0);
     String name0 = col0.getName();
     String ucd0 = col0.getUCD();
-    String id0 = (String) col0.getAuxDatumValue(VOStarTable.ID_INFO, String.class);
+    String id0 = (String) col0.getAuxDatumValue(VOStarTable.ID_INFO,
+                                                String.class);
+    Number blank0 = (Number) col0.getAuxDatumValue(Tables.NULL_VALUE_INFO,
+                                                   Number.class);
 <hidden>}</hidden>
 </blockcode>
 </p>
@@ -2924,14 +2966,17 @@ of the first column, you can do it like this:
 <p>And if you are preparing a table to be written 
 as a VOTable and want to set the 
 <code>name</code>, <code>ucd</code> and <code>ID</code> attributes
-of a certain column, and have it contain an element
+of a certain column, fix it to use a particular magic null integer value,
+and have it contain an element
 <code>&lt;LINK title='docs' href='...'&gt;</code>"
  you can set its <code>ColumnInfo</code> up like this:
 <blockcode>
-    ColumnInfo configureColumn(String name, String ucd, String id, URL docURL) {
+    ColumnInfo configureColumn(String name, String ucd, String id, Number blank,
+                               URL docURL) {
         ColumnInfo info = new ColumnInfo(name);
         info.setUCD(ucd);
         info.setAuxDatum(new DescribedValue(VOStarTable.ID_INFO, id));
+        info.setAuxDatum(new DescribedValue(Tables.NULL_VALUE_INFO, blank));
         info.setAuxDatum(new DescribedValue(new URLValueInfo("docs",null), docURL));
         return info;
     }
@@ -2951,7 +2996,7 @@ correspond to the
 <code>datatype</code> and <code>arraysize</code> attributes of the 
 corresponding FIELD element in the VOTable.
 You are not expected to access the 
-<code>datatype</code> and <code>arraysize</code> elements directly.
+<code>datatype</code> and <code>arraysize</code> attributes directly.
 </p>
 
 <p>How Java classes map to VOTable data types for the content of 
@@ -5397,6 +5442,13 @@ Additionally, there are the following minor improvements and bugfixes:
         and possibly elsewhere.
         The symptoms appear to be new since v3.0-9, but could have caused
         problems elsewhere before that.</li>
+    <li>An auxiliary metadata item
+        <javadoc class="uk.ac.starlink.table.Tables" member="UBYTE_FLAG_INFO"
+                 codetext="Tables.UBYTE_FLAG_INFO"/>
+        is now available to mark columns representing unsigned byte values.
+        This is set on input and respected on output by the VOTable and FITS
+        I/O handlers (and on input only for CDF).
+        </li>
     </ul>
     </p></dd>
 
