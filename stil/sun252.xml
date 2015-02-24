@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.159 2015/02/10 14:22:06 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.160 2015/02/24 13:01:58 mbt Exp $</px></version></history>
 <docdate>6 February 2015</docdate>
 
 <contactlist>
@@ -5386,6 +5386,12 @@ Additionally, there are the following minor improvements and bugfixes:
         This is much more sensible and avoids some serious problems when
         serializing to FITS.</li>
     <li>Add experimental <code>OnceRowPipe2</code> utility class.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
     </ul>
     </p></dd>
 
