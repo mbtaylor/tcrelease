@@ -298,6 +298,7 @@
         position angle conversions.
         Not much call for it?
       </detail>
+      <request person="Leigh Smith" date="25 Feb 2015"/>
     </item>
 
     <item summary="Numeric format configuration">
