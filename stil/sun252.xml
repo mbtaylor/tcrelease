@@ -22,8 +22,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.162 2015/02/24 15:34:06 mbt Exp $</px></version></history>
-<docdate>6 February 2015</docdate>
+<history><version><px>$Id: sun252.xml,v 1.163 2015/02/26 09:41:47 mbt Exp $</px></version></history>
+<docdate>26 February 2015</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -5434,7 +5434,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 3.0-10 (26 Feb 2015)</dt>
 <dd><p>
     <ul>
     <li>Work round nom.tam.fits read bug that could cause EOFExceptions
