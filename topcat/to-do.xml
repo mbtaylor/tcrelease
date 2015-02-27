@@ -803,6 +803,17 @@
     </detail>
   </item>
 
+  <item summary="Paper selector">
+    <detail>
+      Add a manual paper selector in the menu bar for plot2 windows.
+      Auto would be the default.  It would be intended for expert/experimental
+      use only.  As well as being useful for me (diagnostics, testing etc)
+      it would let you do things like manually configure for antialiasing
+      (only possible with PaintPaperType? not RgbPaperType anyway),
+      which some people might want (Kristin Riebe 27 Feb 2015)
+    </detail>
+  </item>
+
   <item summary="More point fitting functions">
     <detail>
       I've done linear fitting.  Could add higher-order polynomials,
