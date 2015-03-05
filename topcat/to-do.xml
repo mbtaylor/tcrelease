@@ -1217,4 +1217,20 @@
     <request person="Bill Pence" date="23 May 2014"/>
   </item>
 
+  <item summary="solar">
+    <detail>
+      Pedro wants to get topcat working for Solar Orbiter data.
+      I've had some discussions with him about this.
+      Requirement/desiderata:
+        - stacked plots
+        - write CDFs
+        - present time variable in numeric column selectors
+             (e.g. add isoToMjd(time) as one of the selector options?
+                   or (new) timeToMjd(time) that uses DomainMapper?)
+        - support some kind of data product-specific plot control
+             (drive it externally from SAMP? custom plot windows?)
+    </detail>
+    <request person="Pedro Osuna" date="5 Mar 2015"/>
+  </item>
+
 </list>
