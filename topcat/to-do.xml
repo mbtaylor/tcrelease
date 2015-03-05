@@ -1233,4 +1233,11 @@
     <request person="Pedro Osuna" date="5 Mar 2015"/>
   </item>
 
+  <item summary="Surface plotting?">
+    <detail>
+      net.ericaro.surfaceplotter
+      http://code.google.com/p/surfaceplotter/
+    </detail>
+  </item>
+
 </list>
