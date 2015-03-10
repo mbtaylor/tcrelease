@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.163 2015/02/26 09:41:47 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.164 2015/03/10 16:15:28 mbt Exp $</px></version></history>
 <docdate>26 February 2015</docdate>
 
 <contactlist>
@@ -5449,6 +5449,14 @@ Additionally, there are the following minor improvements and bugfixes:
         This is set on input and respected on output by the VOTable and FITS
         I/O handlers (and on input only for CDF).
         </li>
+    </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
+    <li>Remove (broken and useless) signatures from jar files in
+        <code>stil_jars.zip</code> distribution file.</li>
     </ul>
     </p></dd>
 
