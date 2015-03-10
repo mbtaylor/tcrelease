@@ -780,6 +780,8 @@
             - Old-style density map with R,G,B components - this is a single
               opaque layer, with a custom layer control.
               See plot2-density branch or adass2013/DensityGridPlotter.java.
+              Generalise this to a 2-d KDE, by adding a smoothing kernel
+              (F-X Pineau, 9 Mar 2015)
 
             - True density map for sky plots, with colouring by sky density
               and colour ramp displayed giving per-sq-degree counts
