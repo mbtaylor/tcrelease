@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.164 2015/03/10 16:15:28 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.165 2015/03/13 16:33:46 mbt Exp $</px></version></history>
 <docdate>26 February 2015</docdate>
 
 <contactlist>
@@ -5457,6 +5457,8 @@ Additionally, there are the following minor improvements and bugfixes:
     <ul>
     <li>Remove (broken and useless) signatures from jar files in
         <code>stil_jars.zip</code> distribution file.</li>
+    <li>Be less strict about recognising colfits files
+        (tolerate implicit TDIMn headers).</li>
     </ul>
     </p></dd>
 
