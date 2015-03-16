@@ -1242,4 +1242,22 @@
     </detail>
   </item>
 
+  <item summary="Search registry on rr.role_name">
+    <detail>
+      Would like to search for, e.g., science author of data
+      (identify ivo://nasa.heasarc/ascagps by keyword "Sugizaki",
+      currently only works searching on Description).
+      Advice from Markus 16 Mar 2015.
+      Could just search on ivo_hasword('sugizaki',role_name),
+      but it interacts badly with current base_role restrictions;
+      I'd have to remove those and increase the returned row count
+      by a factor of several.  Maybe it's not that bad, maybe I
+      just need special-casing.
+      Alternatively, rewrite registry query stuff to change UI
+      (more resource info, but acquired on demand), and the problem
+      might go away.
+    </detail>
+    <request person="Hendrik Heinl" date="12 Mar 2015"/>
+  </item>
+
 </list>
