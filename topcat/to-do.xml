@@ -629,6 +629,7 @@
     <detail>
       Sometimes you want to supply options to the table format.
       E.g. csv(|), ascii-preprocess(grep -v ^COMMENT:),
+      coltypes(float,double,string), colnames(index,ra,dec),
       votable(version=1.3,serialization=BINARY2),
       ascii-prefer-double-to-float (Zhiyuan Ma, mail 28 Jun 2014).
       Could be done by changing the conventions for
@@ -637,6 +638,7 @@
       see my email to Maria del Mar Sierra 25 Apr 2014
       (though maybe it should just take note of character encoding).
     </detail>
+    <request person="Jean Coupon" date="23 Mar 2015"/>
   </item>
 
   <item summary="Alternative ASCII file formats">
