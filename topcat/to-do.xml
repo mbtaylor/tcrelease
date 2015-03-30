@@ -828,6 +828,14 @@
     </detail>
   </item>
 
+  <item summary="3d line">
+    <detail>
+      Add line form for 3d plots.
+      Add sequence option (e.g. draw in time order) for 2d/3d line plots.
+    </detail>
+    <request person="Kristin Riebe" date="30 Mar 2015"/>
+  </item>
+
   <item summary="Add copy layer control button">
     <detail>
       It would be nice to have a button to allow you to copy a layer
