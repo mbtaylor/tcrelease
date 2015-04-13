@@ -1,8 +1,8 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = "3.0-10+"
-PKG_DATE = "26 February 2015"
+PKG_VERS = "3.0-11"
+PKG_DATE = "14 April 2015"
 
 STARJAVA = /mbt/starjava
 STARJAVA_SRC = $(STARJAVA)/source
