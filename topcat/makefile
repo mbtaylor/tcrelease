@@ -55,17 +55,17 @@ update: build
 signed-jars: $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
              $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar
 	/usr/bin/jarsigner \
-            -keystore $(MBT_DIR)/certs/mbtstore \
+            -keystore $(MBT_DIR)/certs/mbtstore2 \
             -tsa https://timestamp.geotrust.com/tsa \
             -signedjar topcat-lite.jar \
             $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar \
-            mbt-phys-bris
+            its-bris
 	/usr/bin/jarsigner \
-            -keystore $(MBT_DIR)/certs/mbtstore \
+            -keystore $(MBT_DIR)/certs/mbtstore2 \
             -tsa https://timestamp.geotrust.com/tsa \
             -signedjar topcat-full.jar \
             $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
-            mbt-phys-bris
+            its-bris
 	jarsigner -verify topcat-full.jar
 	jarsigner -verify topcat-lite.jar
 
