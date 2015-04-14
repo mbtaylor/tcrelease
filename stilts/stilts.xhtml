@@ -47,22 +47,27 @@
 
 <center>
   <h3>
-  <u><strong>Version 3.0-2 released</strong> 6 February 2015</u>
+  <u><strong>Version 3.0-3 released</strong> 14 April 2015</u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
 
-    <dt><strong><em>New:</em> Several plotting enhancements</strong></dt>
-    <dd><a href="sun256/layer-linearfit.html">Line fitting</a>,
-        <a href="sun256/layer-sizexy.html">X/Y size markers</a>,
-        plot titles, better colourmap control, more vector/elllipse shapes ...
-        </dd>
+    <dt><strong><em>New:</em> Supply input byte streams from Unix pipes</strong></dt>
+    <dd>You can now use
+        "<span style="color: #630"><code>&lt;syscmd</code></span>"
+        or
+        "<span style="color: #630"><code>syscmd|</code></span>"
+        <a href="sun256/location-syntax.html">pipeline syntax</a>
+        to doctor input table text files from the command line.</dd>
 
-    <dt><strong><em>New:</em> FITS I/O performance improvements</strong></dt>
-    <dd>Better memory mapping when reading FITS files should avoid
-        memory issues when reading huge FITS files on some OSes</dd>
+    <br />
+    <dt><strong><em>New:</em> Histogram plot improvements</strong></dt>
+    <dd><a href="sun256/layer-kde.html">Kernel Density Estimate</a>-like
+        plot types,
+        more flexible normalisation options,
+        new semi-transparent bar styles.</dd>
 
     </dl>
   </div>
@@ -370,7 +375,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v3.0-2, released 6 February 2015.
+<p>The current release of STILTS is v3.0-3, released 14 April 2015.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
