@@ -1200,6 +1200,10 @@
         - do a release dry run and fix up all the various href failures etc
           that I normally ignore at release time.
         - work out what's going on with the xslt-fo errors
+        - implement uk.ac.starlink.vo.LinkedBlockingStack on top of
+          java.util.concurrent.LinkedBlockingDeque
+          (see http://stackoverflow.com/questions/4620061/
+                                        how-to-create-lifo-executor)
     </detail>
   </item>
 
