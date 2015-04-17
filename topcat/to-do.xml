@@ -106,29 +106,6 @@
       </detail>
     </item>
 
-    <item summary="TAP Table presentation">
-      <detail>
-        When there are too many tables for a given TAP service it's hard
-        to find the one you want.  At the moment the only option is
-        a JComboBox with fixed order.
-        Essential for HEASARC.
-        New tab for table display (with selection affecting query tab?)?
-        Sort contents of combo box?
-      </detail>
-      <request person="Mark Holliman" date="11 May 2011"/>
-      <ref item="tap-schemas"/>
-    </item>
-
-    <item summary="TAP metadata scalability">
-      <detail>
-        When there are many tables, slurping the whole of the /tables endpoint
-        is too slow.  HEASARC has &gt;600 tables/3 Mb metadata doc.
-        Need to be able to get table list first, and acquire
-        per-table data (columns etc) on demand when table is selected.
-        Maybe cache metadata per service as well?
-      </detail>
-    </item>
-
     <item summary="TAP status updates">
       <detail>
         Currently TOPCAT and STILTS monitor a running TAP job every N seconds.
@@ -136,16 +113,6 @@
         UWS 1.1 blocking may be the way to go if it becomes available.
       </detail>
       <request person="Markus" date="6 Sep 2011"/>
-    </item>
-
-    <item summary="TAP Schema awareness" id="tap-schemas">
-      <detail>
-        vo.TapSchemaInterrogator currently only reads VODataService tables
-        as a flat list of TableMeta objects,
-        but in VODataService they are actually grouped
-        into schema elements.  This should probably be represented somewhere,
-        at least for taplint, maybe for TAP load GUI.
-      </detail>
     </item>
 
     <item summary="TAP upload efficiency">
@@ -550,8 +517,10 @@
         Allow to configure the Send Row checkbox on by default.
         System property perhaps.  Required for non-expert planetary users
         to use it out of the box, but maybe a good idea anyway.
+        And/or maybe configure Custom activation action externally.
       </detail>
       <request person="Cyril Chauvin" date="ESAC Interop May 2014"/>
+      <request person="Celine Charavay" date="15 Apr 2015"/>
     </item>
  
   </list>
@@ -748,12 +717,11 @@
       - Add asterisk-like plot marker (Evanthia 5 Mar 2014)
       - Add more options for pair link (arrow, triangle etc)
       - Histogram layers side by side (Phil Evans 10 Mar 2014,
-           Vaccari 29 Oct 2014)
+           Vaccari 29 Oct 2014, Frank Primini 13 Apr 2015)
       - Why on earth is CAR projection so slow??
-      - Add more screenshots to sun253 - at least for shading modes
+      - Add more screenshots to sun253 - at least for shading modes, layers
       - Error bars in histograms (Andrii Elyiv 1 May 2014)
       - Reinstate fog (Kristin Riebe 14 Aug 2014)
-      - 1-pixel histogram mode
       - Histogram-like (impulse) plot mode for scatter data
         (Gutierrez 28 Nov 2014)
       - Autogenerate SUN/253 sections from plot type definitions,
@@ -1036,6 +1004,7 @@
       do it for FITS.  Obviously, the implementation is another matter.
     </detail>
     <request person="Seb Oliver" date="31 Oct 2013"/>
+    <request person="Mattia Vaccari" date="13 Apr 2015"/>
   </item>
 
   <item summary="double Y axis">
@@ -1204,6 +1173,7 @@
           java.util.concurrent.LinkedBlockingDeque
           (see http://stackoverflow.com/questions/4620061/
                                         how-to-create-lifo-executor)
+      Eliminate build warnings.
     </detail>
   </item>
 
