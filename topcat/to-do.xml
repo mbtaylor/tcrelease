@@ -580,23 +580,6 @@
     </detail>
   </item>
 
-  <item summary="Rationalise mailing lists">
-    <detail>
-      Relationship of topcat-user and topcat-announce lists is not entirely
-      clear.  I should announce that topcat-user will receive all messages
-      from topcat-announce, and purge topcat-announce membership of
-      topcat-user members.
-
-      Jan 2014: archive no longer visible outside of bris.ac.uk, which is
-      rubbish.  Should move to e.g. jiscmail?
-
-      See JISCMail helpline exchange, 17 Nov 2014.
-
-      Also try to prefix message Subject lines with some text
-      (Hurley-Walker, 27 Mar 2015).
-    </detail>
-  </item>
-
   <item summary="Parameterised table I/O handlers">
     <detail>
       Sometimes you want to supply options to the table format.
