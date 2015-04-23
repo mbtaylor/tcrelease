@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.167 2015/04/23 09:41:57 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.168 2015/04/23 15:19:19 mbt Exp $</px></version></history>
 <docdate>26 February 2015</docdate>
 
 <contactlist>
@@ -5467,6 +5467,11 @@ Additionally, there are the following minor improvements and bugfixes:
 
 <dt>Next version</dt>
 <dd><p>
+    <ul>
+    <li>Fix serious bug in time conversion for CDF TIME_TT2000 data types.</li>
+    <li>Update JCDF library to v1.1
+        (minor changes to do with leap seconds).</li>
+    </ul>
     </p></dd>
 
 </dl>
