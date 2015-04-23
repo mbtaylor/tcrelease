@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.166 2015/04/13 15:47:26 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.167 2015/04/23 09:41:57 mbt Exp $</px></version></history>
 <docdate>26 February 2015</docdate>
 
 <contactlist>
@@ -5463,6 +5463,10 @@ Additionally, there are the following minor improvements and bugfixes:
         you can now use "<code>&lt;syscmd</code>" or "<code>syscmd|</code>"
         to supply input byte streams from Un*x pipelines.</li>
     </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
     </p></dd>
 
 </dl>
