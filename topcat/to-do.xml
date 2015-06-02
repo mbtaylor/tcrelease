@@ -127,20 +127,11 @@
       </detail>
     </item>
 
-    <item summary="TAP query building help">
-      <detail>
-        I definitely don't want to go too far with this, but a button on
-        a column in the browser that would interpolate its name
-        into the currently displayed ADQL would be a nice feature.
-        Thought of it while I was writing some long queries.
-      </detail>
-    </item>
-
     <item summary="TAP language handling">
       <detail>
         The TAP window displays non-ADQL-like langages (e.g. PQL) and allows
         them to be selected, but does not make sensible queries using them.
-        Do something about it?   HEASARC offers PQL.
+        Do something about it?   HEASARC and CADC apparently both offer PQL.
       </detail>
     </item>
 
@@ -152,14 +143,6 @@
       </detail>
       <request person="Florian Rothmaier (feedback from VO tutorial)"
                date="13 Nov 2012"/>
-    </item>
-
-    <item summary="TAP result format negotiation">
-      <detail>
-        Having done the work of getting BINARY2 available, I should
-        query with TAP result format with serialization=BINARY2 where
-        available.
-      </detail>
     </item>
 
     <item summary="TAP allow uploads by URL or job">
@@ -378,6 +361,7 @@
         This particularly for plot windows; in that case you could possibly
         get it to write out the data as well?
       </detail>
+      <request person="Alexey Mints" date="20 May 2015"/>
     </item>
 
     <item summary="Improved metadata for generated tables">
@@ -1156,6 +1140,7 @@
           java.util.concurrent.LinkedBlockingDeque
           (see http://stackoverflow.com/questions/4620061/
                                         how-to-create-lifo-executor)
+        - Use distributed ADQL library (1.6)
       Eliminate build warnings.
     </detail>
   </item>
@@ -1203,7 +1188,8 @@
         - support some kind of data product-specific plot control
              (drive it externally from SAMP? custom plot windows?)
     </detail>
-    <request person="Pedro Osuna" date="5 Mar 2015"/>
+    <request person="Pedro Osuna" date="5 Mar 2015, 2 Jun 2015"/>
+    <request person="Silvia Dalla" date="12 May 2015"/>
   </item>
 
   <item summary="Surface plotting?">
