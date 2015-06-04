@@ -686,16 +686,21 @@
       - Histogram layers side by side (Phil Evans 10 Mar 2014,
            Vaccari 29 Oct 2014, Frank Primini 13 Apr 2015)
       - Why on earth is CAR projection so slow??
-      - Add more screenshots to sun253 - at least for shading modes, layers
       - Error bars in histograms (Andrii Elyiv 1 May 2014)
       - Reinstate fog (Kristin Riebe 14 Aug 2014)
       - Histogram-like (impulse) plot mode for scatter data
         (Gutierrez 28 Nov 2014)
-      - Autogenerate SUN/253 sections from plot type definitions,
-        at least to some extent.
       - Fix LayerTypeDoc plottype groupings per commit 340b658.
       - Axis label alignment wrong?  OSX?  (Mayer 9 Aug 2014)
       - Subset selection from histogram - choose by bars? (Rybizki 11 Feb 2015)
+    </detail>
+  </item>
+
+  <item summary="Improve plot documentation">
+    <detail>
+      - Autogenerate SUN/253 sections from plot type definitions,
+        at least to some extent.
+      - Add more screenshots to sun253 - at least for shading modes, layers
     </detail>
   </item>
 
