@@ -1147,6 +1147,9 @@
                                         how-to-create-lifo-executor)
         - Use distributed ADQL library (1.6)
       Eliminate build warnings.
+
+      If I ever get to java7, retire
+      uk.ac.starlink.topcat.AutoRequestFocusRunner.
     </detail>
   </item>
 
