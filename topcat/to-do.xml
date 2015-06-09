@@ -679,6 +679,7 @@
       - Non-numeric (ordinal/cardinal) axes
       - Draw/annotate axes at X/Y/Z=0 rather than edges of window in
            2d (not too hard) and 3d (hard) plots - Evanthia (27/02/2014)
+      - Label sci. notation axes better $1^{10}$ not 1e10 (Rabitz 9 Jun 2015)
       - Option for putting config panel to right of plot panel
       - More options on colour selectors (JColorChooser)
       - Add asterisk-like plot marker (Evanthia 5 Mar 2014)
