@@ -58,23 +58,6 @@
       </detail>
     </item>
 
-    <item summary="Service-specific TAP examples">
-      <detail>
-        TAP services can provide example ADQL queries specific to their data
-        (GAVO service does this currently in TAP_SCHEMA, possibly elsewhere in
-        the future, see "Server specific examples" thread DAL list Jan 2012).
-        These should be presented to the user alongside the existing static
-        example queries.
-        Service-provided annotation is probably going to be available/required.
-        Maybe something like a web page is the most appropriate thing?
-        How will that fit in?
-        Is TAP just too complicated for TOPCAT to provide a decent
-        (one-window) load dialogue?
-      </detail>
-      <request person="Markus" date="Jan 2012"/>
-      <ref item="tap-ex-gui"/>
-    </item>
-
     <item summary="Bulk name-resolution service">
       <detail>
         Upload a list of object names, get position information back
@@ -86,23 +69,9 @@
       <request person="Amelia Bayo" date="ESAC Interop May 2014"/>
     </item>
 
-    <item summary="ObsTAP examples">
+    <item summary="TAP_SCHEMA examples">
       <detail>
-        The TAP window example query list should contain some
-        ObsTAP-friendly static TAP queries.
-        Also RegTAP.
-      </detail>
-      <ref item="tap-ex-gui"/>
-    </item>
-
-    <item summary="TAP Examples presentation" id="tap-ex-gui">
-      <detail>
-        Rearrange the display of the example TAP queries to accommodate
-        more of them.
-        Hierarchical menu/sub-menu structure?  Or something more involved?
-        Also: the box selection should maybe have a health warning on it
-        in favour of a Cone one, or get replaced by some non-spatial
-        indexed columns (see Markus mail exchange 20 Mar 2014).
+        The TAP window example menu could contain some TAP_SCHEMA examples.
       </detail>
     </item>
 
@@ -133,16 +102,6 @@
         them to be selected, but does not make sensible queries using them.
         Do something about it?   HEASARC and CADC apparently both offer PQL.
       </detail>
-    </item>
-
-    <item summary="TAP query history">
-      <detail>
-        Should be possible to go back to a previously made query
-        from the same session.
-        Also previous servers.
-      </detail>
-      <request person="Florian Rothmaier (feedback from VO tutorial)"
-               date="13 Nov 2012"/>
     </item>
 
     <item summary="TAP allow uploads by URL or job">
@@ -1224,6 +1183,14 @@
       might go away.
     </detail>
     <request person="Hendrik Heinl" date="12 Mar 2015"/>
+  </item>
+
+  <item summary="taplint enhancements">
+    <detail>
+      Examples stage.
+      RegTAP stage.
+      Declared/standard UDFs, geometry functions, joins
+    </detail>
   </item>
 
 </list>
