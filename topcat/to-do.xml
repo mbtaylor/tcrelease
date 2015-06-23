@@ -1009,16 +1009,6 @@
     </detail>
   </item>
 
-  <item summary="Time Plot">
-    <detail>
-      Finish/improve Time Plot window.
-      Better selection of time axis (look for things in time domain?)
-      Manual selection of time axis and units/domains.
-      Stacked line plots.
-      Etc.
-    </detail>
-  </item>
-
   <item summary="Transpose in topcat">
     <detail>
       Provide action of stilts/transpose filter in topcat.
@@ -1126,8 +1116,9 @@
 
   <item summary="SAMP HTTPS">
     <detail>
-      SAMP doesn't work from modern browsers using HTTP because of
+      SAMP doesn't work from modern browsers using HTTPS because of
       mixed content exceptions.  See my apps-samp message from 17 Dec 2014.
+      A change will be necessary for any use with IVOA SSO v2.
       This may require SAMP v1.4.
     </detail>
     <request person="Jesus Salgado/GACS" date="17 Dec 2014"/>
@@ -1141,6 +1132,29 @@
       Bill Pence and Lucio Chiappetti say it's a good idea.
     </detail>
     <request person="Bill Pence" date="23 May 2014"/>
+  </item>
+
+  <item summary="ObsTAP Client">
+    <detail>
+      I should really have an ObsTAP-aware (non-ADQL) client
+      for locating observations from all over.
+    </detail>
+    <request person="Omar Laurino" date="June 2015 (Sesto Interop)"/>
+  </item>
+
+  <item summary="Time Plot">
+    <detail>
+      Finish/improve Time Plot window.
+      Better selection of time axis (look for things in time domain?)
+      Manual selection of time axis and units/domains.
+      Improve domain identification in VOTableDomainMappers.
+      Stacked line plots.
+      Sort rows by time before plot.
+      Annotate spectrogram vertical axis properly in topcat.
+      Audio for spectrograms!
+      Fold time axis for periodogram viewing; slider for period parameter.
+      Etc.
+    </detail>
   </item>
 
   <item summary="solar">
