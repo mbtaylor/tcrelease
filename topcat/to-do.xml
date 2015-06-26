@@ -1134,6 +1134,18 @@
     <request person="Bill Pence" date="23 May 2014"/>
   </item>
 
+  <item summary="datalink">
+    <detail>
+      Maybe do something with datalink.
+      For instance a datalink-related activation action (show link items
+      in a fixed window, ready to activate).
+      Or maybe the table should know what its activation action is:
+      load table, load datalink thingies, ...  Otherwise it's hard to
+      know how the non-expert user is going to discover it.
+      Could be related to ObsTAP client.
+    </detail>
+  </item>
+
   <item summary="ObsTAP Client">
     <detail>
       I should really have an ObsTAP-aware (non-ADQL) client
