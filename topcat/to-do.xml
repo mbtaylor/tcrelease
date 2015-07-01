@@ -483,6 +483,7 @@
       Go through some or all of starjava codebase and use J2SE5 generics.
       API too or not?
       Also use PNGs in topcat.
+      Also introduce parameterised ComboBoxModel/JComboBox utility class.
     </detail>
   </item>
 
