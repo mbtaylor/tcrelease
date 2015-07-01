@@ -75,6 +75,16 @@
       </detail>
     </item>
 
+    <item summary="Gaia examples">
+      <detail>
+        I certainly need to make sure that there are Gaia-specific examples
+        in the topcat TAP client.  Preferably do this using the standard
+        /examples endpoint rather than hard-coding them.
+        Wil O'Mullane says that Bruno Merin is a good person to talk to
+        about providing text for these.
+      </detail>
+    </item>
+
     <item summary="TAP status updates">
       <detail>
         Currently TOPCAT and STILTS monitor a running TAP job every N seconds.
