@@ -22,8 +22,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.168 2015/04/23 15:19:19 mbt Exp $</px></version></history>
-<docdate>26 February 2015</docdate>
+<history><version><px>$Id: sun252.xml,v 1.169 2015/07/10 20:31:27 mbt Exp $</px></version></history>
+<docdate>10 July 2015</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -5465,12 +5465,14 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 3.0-12 (10 Jul 2015)</dt>
 <dd><p>
     <ul>
     <li>Fix serious bug in time conversion for CDF TIME_TT2000 data types.</li>
     <li>Update JCDF library to v1.1
         (minor changes to do with leap seconds).</li>
+    <li>Modify the heuristics that determine whether the first row of
+        a CSV file is a header.</li>
     </ul>
     </p></dd>
 
