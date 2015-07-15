@@ -664,6 +664,8 @@
       - Fix LayerTypeDoc plottype groupings per commit 340b658.
       - Axis label alignment wrong?  OSX?  (Mayer 9 Aug 2014)
       - Subset selection from histogram - choose by bars? (Rybizki 11 Feb 2015)
+      - Viridis (matplotlib 2.0) colormap
+      - Hugo Buddelmeijer's colour options
     </detail>
   </item>
 
