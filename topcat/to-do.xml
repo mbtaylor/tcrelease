@@ -199,6 +199,9 @@
         CDS have some tech to do this already (see mail from Mark Holliman
         24 Nov 2011) but I could probably improve on it.
       </detail>
+      <request person="Alex Bombrun" date="27 Jul 2015">
+        Well, he didn't actually ask for it, but it might help a bit.
+      </request>
     </item>
 
     <item summary="Whole-row hash">
@@ -702,8 +705,10 @@
               (F-X Pineau, 9 Mar 2015)
 
             - True density map for sky plots, with colouring by sky density
-              and colour ramp displayed giving per-sq-degree counts
-              (Gaensicke, 4 Dec 2012).
+              and colour ramp displayed giving per-sq-degree counts.
+              With optional weighting, possibly combination options
+              (mean, median etc).
+              (Gaensicke, 4 Dec 2012, Bombrun, 27 Jul 2015)
     </detail>
   </item>
 
