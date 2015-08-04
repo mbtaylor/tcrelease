@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.170 2015/08/04 09:04:24 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.171 2015/08/04 15:52:25 mbt Exp $</px></version></history>
 <docdate>10 July 2015</docdate>
 
 <contactlist>
@@ -5478,6 +5478,29 @@ Additionally, there are the following minor improvements and bugfixes:
 
 <dt>Version 3.0-13 (7 Aug 2015)</dt>
 <dd><p>
+    <ul>
+    <li>Fix a serious bug in processing of FITS bit vector
+        (<code>TFORMn='rX'</code>) columns.
+        Values read from these columns are presented as a
+        <code>boolean[]</code> array.  In all previous versions of STIL
+        the bits have appeared in that array in the wrong sequence
+        (LSB..MSB per byte rather than the other way round).
+        Apologies to anyone who may have got incorrect science results
+        from this error in the past, and thanks to Paul Price for helping
+        to diagnose it.</li>
+    <li>Fix a less serious bug with <code>TFORMn='rX'</code> processing;
+        attempting to read a single-element bit vector column
+        (<code>TFORMn=1X</code> or <code>X</code>) previously
+        resulted in an error making the file unreadable.
+        Values read from such columns are now presented as
+        Boolean scalars.</li>
+    <li>Fix a VOTable reading bug relating to similar data
+        (<code>datatype="bit"</code>) appearing in BINARY/BINARY2
+        serializations.  This one was more obvious, it would usually
+        generate an error when attempting to read the file.
+        Since this bug has been present for ever, I assume that
+        bit vectors in binary-encoded VOTables are not widely used.</li>
+    </ul>
     </p></dd>
 
 </dl>
