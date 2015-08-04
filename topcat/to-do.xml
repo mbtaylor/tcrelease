@@ -49,6 +49,13 @@
       </detail>
     </item>
 
+    <item summary="VOTable datatype='bit'">
+      <detail>
+        STIL should be able to write bit vectors in the BINARY/BINARY2 
+        serialization.  At present it just converts them to boolean arrays.
+      </detail>
+    </item>
+
     <item summary="Calculator options in TOPCAT">
       <detail>
         Name resolution, Object classification, PixSample and other things 
