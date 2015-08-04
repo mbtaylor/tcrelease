@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.169 2015/07/10 20:31:27 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.170 2015/08/04 09:04:24 mbt Exp $</px></version></history>
 <docdate>10 July 2015</docdate>
 
 <contactlist>
@@ -5474,6 +5474,10 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Modify the heuristics that determine whether the first row of
         a CSV file is a header.</li>
     </ul>
+    </p></dd>
+
+<dt>Version 3.0-13 (7 Aug 2015)</dt>
+<dd><p>
     </p></dd>
 
 </dl>
