@@ -22,8 +22,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.171 2015/08/04 15:52:25 mbt Exp $</px></version></history>
-<docdate>10 July 2015</docdate>
+<history><version><px>$Id: sun252.xml,v 1.172 2015/08/17 11:35:16 mbt Exp $</px></version></history>
+<docdate>17 August 2015</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -5476,7 +5476,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Version 3.0-13 (7 Aug 2015)</dt>
+<dt>Version 3.0-13 (17 Aug 2015)</dt>
 <dd><p>
     <ul>
     <li>Fix a serious bug in processing of FITS bit vector
