@@ -76,12 +76,6 @@
       <request person="Amelia Bayo" date="ESAC Interop May 2014"/>
     </item>
 
-    <item summary="TAP_SCHEMA examples">
-      <detail>
-        The TAP window example menu could contain some TAP_SCHEMA examples.
-      </detail>
-    </item>
-
     <item summary="Gaia examples">
       <detail>
         I certainly need to make sure that there are Gaia-specific examples
@@ -1077,21 +1071,13 @@
     <request person="Leigh Smith" date="16 May 2014"/>
   </item>
 
-  <item summary="Accept-Encoding">
-    <detail>
-      Get topcat (?stilts) to supply "Accept-Encoding: gzip" HTTP headers
-      when accepting table input?
-      Possibly this could be used as a platform for a configurable HTTP
-      client, e.g. allowing for configurable timeout etc.
-    </detail>
-  </item>
-
   <item summary="Persistence">
     <detail>
       There is an argument for some persistent items:
        - recently-used services (e.g. TAP)
        - activation actions? (Marquette)
        - preferred name resolver
+       - preferred registry GLoTS servers
        - er, more?
     </detail>
   </item>
