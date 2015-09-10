@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.173 2015/09/10 11:17:46 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.174 2015/09/10 11:20:47 mbt Exp $</px></version></history>
 <docdate>17 August 2015</docdate>
 
 <contactlist>
@@ -5505,6 +5505,10 @@ Additionally, there are the following minor improvements and bugfixes:
 
 <dt>Next version</dt>
 <dd><p>
+    <ul>
+    <li>Fix broken assertion; when reading multi-buffer (large) FITS files
+        with assertions enabled, there was a spurious AssertionError.</li>
+    </ul>
     </p></dd>
 
 </dl>
