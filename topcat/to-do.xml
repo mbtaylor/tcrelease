@@ -400,6 +400,8 @@
         the options for user extensions of TOPCAT/STILTS.
         Include discussion of how to invoke STILTS tasks programmatically.
         See e.g. my mail to Michael Preciado 6 Feb 2012.
+        Also topcat -Dtopcat.exttools=uk.ac.starlink.topcat.DemoToolAction,
+        topcat -Dstartable.load.dialogs=uk.ac.starlink.topcat.DemoLoadDialog.
       </detail>
     </item>
 
@@ -1019,6 +1021,11 @@
       If Pierre's (or Markus's) crusade on coordinates succeeds this
       will make more sense.
       (see SkyEntry, store UCDs/COORDSYS by default, etc).
+
+      The domain should also, maybe, be used to influence how values are
+      displayed, e.g. in the table browser.
+      See (e.g.) the CDF_EPOCH16 epoch column in
+      rbspa_l1_mscb1_20150127_v02.cdf.
     </detail>
   </item>
 
