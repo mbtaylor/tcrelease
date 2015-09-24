@@ -640,6 +640,10 @@
       Like R splom etc.
       See here for some variations:
       http://www.r-bloggers.com/five-ways-to-visualize-your-pairwise-comparisons
+      See also "Mutual Information" - this is a metric mentioned by Maarten
+      Breddels in his presentation at the WP980 splinter in the Sep 2015
+      DPAC CU9 Plenary WP980 Splinter to identify pairs of coordinates that
+      make interesting plots.   Hmm.
     </detail>
     <request person="Ben Maughan" date="12 Jun 2013"/>
     <request person="Kai Polsterer" date="2011?? in person I think"/>
