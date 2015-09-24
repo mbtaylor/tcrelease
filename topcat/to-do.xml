@@ -274,6 +274,19 @@
       <request person="J-B Marquette" date="9 Dec 2011"/>
     </item>
 
+    <item summary="Load table activation action">
+      <detail>
+        Some people want to be able to load a new table into topcat
+        if its URL is in a table column on activation.
+        It's reasonable, but the Activation Action window is too cluttered
+        to add much more stuff to it.
+        Other Activation action window stuff too - e.g. allow multiple actions
+        on activation not just one.
+      </detail>
+      <request person="Petr Skoda" date="22 Sep 2015"/>
+      <request person="Baptiste Cecconi" date="IVOA Sesto June 2015"/>
+    </item>
+
     <item summary="Reload table">
       <detail>
         Some button in TOPCAT to discard the current table and reload the
