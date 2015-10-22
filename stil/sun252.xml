@@ -22,8 +22,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.177 2015/10/07 12:04:22 mbt Exp $</px></version></history>
-<docdate>17 August 2015</docdate>
+<history><version><px>$Id: sun252.xml,v 1.178 2015/10/22 12:16:40 mbt Exp $</px></version></history>
+<docdate>22 October 2015</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -5503,7 +5503,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 3.0-14 (22 Oct 2015)</dt>
 <dd><p>
     <ul>
     <li>Fix broken assertion; when reading multi-buffer (large) FITS files
