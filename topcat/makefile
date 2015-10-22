@@ -52,6 +52,8 @@ install: build
 update: build
 	cp index.html faq.html $(WWW_DIR)
 
+# Note they need to be unsigned to start with, so do ant build-standalone
+# in /mbt/starjava/source/topcat, but *not* a subsequent ant install.
 signed-jars: $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
              $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar
 	/usr/bin/jarsigner \
