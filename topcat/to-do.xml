@@ -1222,6 +1222,15 @@
     <request person="Silvia Dalla" date="12 May 2015"/>
   </item>
 
+  <item summary="spectrum.load.ssa-generic option in topcat">
+    <detail>
+      Petr wants to send Spectra to topcat using SAMP.
+      I don't want to subscribe to that unconditionally, but I could add
+      an option on the interop menu to subscribe to spectrum.load.ssa-generic.
+    </detail>
+    <request person="Petr Skoda" date="Sydney interop Oct 2015"/>
+  </item>
+
   <item summary="Surface plotting?">
     <detail>
       net.ericaro.surfaceplotter
