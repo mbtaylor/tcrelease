@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.180 2015/11/09 10:25:40 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.181 2015/11/09 10:29:53 mbt Exp $</px></version></history>
 <docdate>22 October 2015</docdate>
 
 <contactlist>
@@ -5533,8 +5533,9 @@ Additionally, there are the following minor improvements and bugfixes:
         ErrorSkyMatchEngine, EllipseCartesianMatchEngine and
         EllipseSkyMatchEngine.
         Thanks to Grant Kennedy (IoA) for reporting this bug.</li>
-    <li>Use VOTable <code>xtype</code> attributes of "MJD" or "JD" to
-        identify columns in the time domain.</li>
+    <li>Try harder to identify epoch columns (suitable for time plot),
+        in particular look for VOTable <code>xtype</code> of JD or MJD,
+        and <code>units</code> of year.</li>
     </ul>
     </p></dd>
 
