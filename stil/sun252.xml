@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.178 2015/10/22 12:16:40 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.179 2015/11/09 10:21:40 mbt Exp $</px></version></history>
 <docdate>22 October 2015</docdate>
 
 <contactlist>
@@ -5519,6 +5519,23 @@ Additionally, there are the following minor improvements and bugfixes:
         this may make the VOTable DOM behave better with XPath.</li>
     </ul>
     </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
+    <li>Fix a long-standing crossmatch range-restriction bug
+        in <code>uk.ac.starlink.table.join</code> classes.
+        This could have caused missed associations (but not false positives)
+        near the edge of coverage regions when using per-row errors,
+        if the scale of the errors differed
+        (especially differed significantly) between the matched tables.
+        It affected MatchEngines ErrorCartesianMatchEngine,
+        ErrorSkyMatchEngine, EllipseCartesianMatchEngine and
+        EllipseSkyMatchEngine.
+        Thanks to Grant Kennedy (IoA) for reporting this bug.</li>
+    </ul>
+    </p></dd>
+
 
 </dl>
 </p>
