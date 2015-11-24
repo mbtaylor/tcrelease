@@ -1265,4 +1265,17 @@
     </detail>
   </item>
 
+  <item summary="JIDE PLAF issues">
+    <detail>
+      -Dswing.defaultlaf=com.sun.java.swing.plaf.nimbus.NimbusLookAndFeel
+      gives you a NullPointerException in PLAF code related to absence
+      of Nimbus-friendly double slider UI delegates(?).
+      This is to do with the JIDE OSS that I use for double slider components.
+      I stripped the JIDE jar file, but I don't think that's the issue,
+      since running it with the unstripped one doesn't seem to fix it.
+      Maybe take a look, but I don't think it's high priority.
+    </detail>
+    <request person="Zhiyuan Ma" date="18 Nov 2015"/>
+  </item>
+
 </list>
