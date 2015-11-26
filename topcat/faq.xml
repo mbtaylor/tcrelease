@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.69 2015/02/06 10:53:41 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.70 2015/11/26 17:31:49 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -934,20 +934,47 @@ correctness seriously, and if you think you've found an anomaly,
 please report it.
 </p>
 
-<p>A bug was reported on 23 May 2011 by Yannick Roehlly concerning
-sky matches near the line RA=0.
-If all the points in one table are on one side of this line, but
-some are within an error radius of it, the matcher may fail to 
-identify the corresponding matches on the other side of the line.
-A related bug means that matches may be missed if tables in a match 
-do not use a single normalised range for RA (e.g. 0&lt;=RA&lt;=360).
-This bug is fixed at TOPCAT v3.9 and STILTS v2.3-1.
-</p>
+<p>The following bugs affecting crossmatching have been reported
+in recent years:
+<ol>
+<li>A bug was reported on 23 May 2011 by Yannick Roehlly concerning
+    sky matches near the line RA=0.
+    If all the points in one table are on one side of this line, but
+    some are within an error radius of it, the matcher may fail to 
+    identify the corresponding matches on the other side of the line.
+    A related bug means that matches may be missed if tables in a match 
+    do not use a single normalised range for RA (e.g. 0&lt;=RA&lt;=360).
+    This bug is fixed at TOPCAT v3.9 and STILTS v2.3-1.
+    </li>
 
-<p>Another minor bug was reported by Martin Hennemann in Feb 2012
-that could result in some unwanted single-table output rows in
-multi-table group-mode matches; this was fairly harmless since it was obvious
-from the output table what was wrong.</p>
+<li>A minor bug was reported by Martin Hennemann in Feb 2012
+    that could result in some unwanted single-table output rows in
+    multi-table group-mode matches; this was fairly harmless since
+    it was obvious from the output table what was wrong.
+    This bug was fixed at TOPCAT v4.0b and STILTS v2.5-1.
+    </li>
+
+<li>A more serious bug was reported by Grant Kennedy in Oct 2015.
+    This related to the way in which the matcher attempts to narrow
+    the overlap region between tables prior to doing the actual
+    crossmatching (so it can avoid doing unnecessary work that can't
+    lead to actual associations).  For match types that involved
+    per-row (rather than fixed) match errors, if the scale of
+    errors differed, especially differed significantly, between the
+    tables being matched, this could result in missed associations
+    near the edge of the coverage region of some tables (those with
+    smaller maximum errors).
+    It affected only these STILTS/TOPCAT matchers:
+    <ul>
+    <li><code>&lt;n&gt;d_err</code> / &lt;n&gt;-d Cartesian with Errors</li>
+    <li><code>skyerr</code> / Sky with Errors</li>
+    <li><code>2d_ellipse</code> / 2-d Cartesian Ellipses</li>
+    <li><code>skyellipse</code> / Sky Ellipse</li>
+    </ul>
+    This bug is fixed in TOPCAT v4.3-2 and STILTS v3.0-6.
+    </li>
+</ol>
+</p>
 
 <p>No other crossmatching bug has been reported in recent years.
 </p>
