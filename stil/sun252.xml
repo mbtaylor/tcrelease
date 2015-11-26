@@ -22,8 +22,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.181 2015/11/09 10:29:53 mbt Exp $</px></version></history>
-<docdate>22 October 2015</docdate>
+<history><version><px>$Id: sun252.xml,v 1.182 2015/11/26 16:47:58 mbt Exp $</px></version></history>
+<docdate>27 November 2015</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -5520,7 +5520,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 3.1 (27 Nov 2015)</dt>
 <dd><p>
     <ul>
     <li>Fix a long-standing crossmatch range-restriction bug
@@ -5533,6 +5533,11 @@ Additionally, there are the following minor improvements and bugfixes:
         ErrorSkyMatchEngine, EllipseCartesianMatchEngine and
         EllipseSkyMatchEngine.
         Thanks to Grant Kennedy (IoA) for reporting this bug.</li>
+    <li>There is a change in the signature of the
+        <code>MatchEngine.getMatchBounds</code> method.
+        This change is backwardly incompatible (hence the minor version
+        number update), but I don't think anybody else is using this API
+        directly, so hopefully the impact on users will be low.</li>
     <li>Try harder to identify epoch columns (suitable for time plot),
         in particular look for VOTable <code>xtype</code> of JD or MJD,
         and <code>units</code> of year.</li>
