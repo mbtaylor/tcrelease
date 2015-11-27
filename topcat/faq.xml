@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.70 2015/11/26 17:31:49 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.71 2015/11/27 11:47:24 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -207,6 +207,9 @@ know where to find them.
 Previous versions can be found in the 
 <webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/"
         >release archive</webref>.
+New releases are notified on both the
+<webref url="http://www.star.bris.ac.uk/~mbt/topcat-lists.html"
+        >mailing lists</webref>.
 </p>
 <p>There will sometimes be a bleeding-edge version in the 
 <webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/pre/"
@@ -790,7 +793,8 @@ something you can do about it.  For more details see
 <ref id="memory"/>.
 </p>
 <p>Larger tables are not out of the question;
-there are reports of interactive use with 300 million rows.
+there are reports of interactive use with 300 million rows,
+and 20 thousand columns (not at the same time).
 </p></a>
 </question>
 

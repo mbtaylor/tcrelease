@@ -44,7 +44,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.3 released 17 August 2015</strong></u>
+      <u><strong>Version 4.3-2 released 27 November 2015</strong></u>
       <br/>
     </div>
   </font>
@@ -52,41 +52,45 @@
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em> TAP window overhaul</strong>
-        <img src="images/TAP_DIALOG.gif"/>
+    <dt><strong><em>New:</em> Weighted Density plots</strong>
+        <img src="weight_banner.png"/>
         </dt>
-    <dd>The <a href="sun253/TapTableLoadDialog.html">TAP Load Window</a>
-        has undergone major improvements.
-        <strong>TAP</strong> (the <strong>Table Access Protocol</strong>)
-        allows you to execute SQL-like
-        queries against many remote astronomical archive databases.
-        The new window makes it much easier than before to locate services,
-        understand data collections and write queries,
-        even for very large collections like VizieR.
+    <dd>Three new ways to do density plots are added;
+        these all give you the new capability of weighting
+        by an additional coordinate,
+        choosing the combination method (mean, median, sum, max, ...),
+        and displaying the quantitative value-colour mapping on the
+        shared colour ramp (previously aux axis) beside the plot.
+        It's a bit like the existing Density shading mode, but you can
+        use a weighting value and see the colour mapping on a ramp.
+        And it's a bit like the existing Aux shading mode, but it works
+        much better for crowded plots.
+        The new features are
+        <a href="sun253/mode-weighted.html">weighted shading mode</a>
+        (all plots),
+        <a href="sun253/form-skydensity.html">SkyDensity form</a> (sky plot)
+        and
+        <a href="sun253/form-density.html">Density form</a> (plane plot).
+        </dd>
+    <dt><strong><em>New:</em> Colour map changes</strong>
+        <img src="colormap_banner.png"/>
+        </dt>
+    <dd>Several new colour maps are added, including the new MatPlotLib 1.5
+        ones and some diverging options.
+        The new default for Aux mode is no longer Rainbow!
+        It's <em>Inferno</em> from MatPlotLib.
+        </dd>
+    <dt><strong>Crossmatch bug fix</strong></dt>
+    <dd>A bug has been fixed that could have missed some associations
+        near the edge of coverage regions when using per-row errors.
+        See this release's entry in the
+        <a href="sun253/versions.html">version history</a>
+        for more details.
         </dd>
     </dl>
   </div>
 </font>
 
-<center>
-  <font size="+1">
-    <div>
-      <u><strong>Version 4.3-1 released 22 October 2015</strong></u>
-      <br/>
-    </div>
-  </font>
-</center>
-<font size="+0">
-  <div>
-    <dl>
-    <dt><strong><em>New:</em> <u>Hints</u> tab in TAP window</strong>
-        </dt>
-    <dd>Basic cheat sheet, alongside table metadata tabs etc,
-        with some tips to jog your memory about ADQL syntax.
-        </dd>
-    </dl>
-  </div>
-</font>
 
 <hr/>
 <ul>
@@ -104,7 +108,7 @@
     <li><a href="#osx">MacOS X</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.3-1 released 22 October 2015</i></li>
+    &#8212; <i>Version 4.3-2 released 27 November 2015</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -142,7 +146,7 @@ in the VO world and beyond.
 <p>The program is written in pure Java and available under the
 GNU <a href="http://www.gnu.org/copyleft/gpl.html">General Public Licence</a>.
 It has been developed mostly in the UK within various UK and Euro-VO
-projects (Starlink, AstroGrid, VOTech, AIDA, GAVO) and under
+projects (Starlink, AstroGrid, VOTech, AIDA, GAVO, GENIUS, DPAC) and under
 PPARC and STFC grants.
 Its underlying table processing facilities are provided by the related library
 <a href="http://www.starlink.ac.uk/stil/">STIL</a>.
@@ -188,7 +192,7 @@ The hyperlinks are to the relevant parts of the user document.
         <a href="sun253/SkyAxisControl.html">all-sky plots</a>,
         <a href="sun253/ShapeMode.html">configurable density shading</a>,
         <a href="sun253/form-vector.html">vectors</a>,
-        <a href="sun253/form-ellipse.html">ellipses</a>,
+        <a href="sun253/form-xyellipse.html">ellipses</a>,
         <a href="sun253/form-contour.html">contours</a>,
         <a href="sun253/FunctionLayerControl.html">analytic functions</a>,
         <a href="sun253/PlaneAxisControl.html">plain text/LaTeX
@@ -502,8 +506,8 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.3-1</strong>, 
-released 22 October 2015.
+<p>The most recent public release of TOPCAT is <strong>version 4.3-2</strong>, 
+released 27 November 2015.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
