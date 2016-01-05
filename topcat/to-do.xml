@@ -86,15 +86,6 @@
       </detail>
     </item>
 
-    <item summary="TAP status updates">
-      <detail>
-        Currently TOPCAT and STILTS monitor a running TAP job every N seconds.
-        A smarter scheme would be better.
-        UWS 1.1 blocking may be the way to go if it becomes available.
-      </detail>
-      <request person="Markus" date="6 Sep 2011"/>
-    </item>
-
     <item summary="TAP upload efficiency">
       <detail>
         There's no point uploading the whole of a wide table to a TAP service.
@@ -104,6 +95,17 @@
         back together for final output when it gets the answer.
         Wait and see if upload/retrieval of wide tables is an actual
         bottleneck before doing the implementation.
+      </detail>
+    </item>
+
+    <item summary="TAP upload sanitisation">
+      <detail>
+        TAP Uploads can fail if the remote service doesn't like the
+        submitted table for ingestion.
+        One way or another, this seems to happen quite often.
+        Likely things: ADQL-unfriendly column names, duplicated column names,
+        non-unique XML ID attributes etc.
+        Maybe I should sanitise tables prior to TAP upload.
       </detail>
     </item>
 
@@ -137,6 +139,10 @@
         (http://listmgr.cv.nrao.edu/pipermail/fitsbits/2012-June/thread.html).
       </detail>
       <request person="Antonio Cava" date="5 Jun 2012"/>
+      <request person="Francois-Xavier Pineau"
+               date="ASTERICS VO School Dec 2015">
+        ARCHES-alike multi-catalogue matching can give you very wide tables.
+      </request>
     </item>
 
     <item summary="GUI memory leaks">
@@ -288,6 +294,18 @@
       <request person="Baptiste Cecconi" date="IVOA Sesto June 2015"/>
     </item>
 
+    <item summary="Multiple activation actions">
+      <detail>
+        Ivan wants to be able to launch multiple actions as an
+        Activation Action.  Suggests I could do it by just replacing
+        existing radio buttons with checkboxes.
+        Well, it's not that straightforward to do.
+
+        Really I need to clean up/rewrite that whole window.
+      </detail>
+      <request person="Ivan Zolotukhin" date="15 Nov 2015, and other times"/>
+    </item>
+
     <item summary="Reload table">
       <detail>
         Some button in TOPCAT to discard the current table and reload the
@@ -350,6 +368,7 @@
         get it to write out the data as well?
       </detail>
       <request person="Alexey Mints" date="20 May 2015"/>
+      <request person="Malcolm Bremer" date="Dec 2015"/>
     </item>
 
     <item summary="Improved metadata for generated tables">
@@ -416,6 +435,20 @@
         See e.g. my mail to Michael Preciado 6 Feb 2012.
         Also topcat -Dtopcat.exttools=uk.ac.starlink.topcat.DemoToolAction,
         topcat -Dstartable.load.dialogs=uk.ac.starlink.topcat.DemoLoadDialog.
+      </detail>
+    </item>
+
+    <item summary="One-stop pluggable system property">
+      <detail>
+        Pluggability is all over stilts, and to some extent topcat.
+        In most cases, it takes the form of allowing options that can
+        be objects implementing a particular (usually quite specific)
+        interface, or a classname of such a class with a no-arg constructor.
+        I could have one single pluggability system property that
+        puts all such extensibility things into a big bag, and
+        then UI selectors look there when offering user options,
+        picking only those items of the type required in the given context.
+        Hmm, nice.
       </detail>
     </item>
 
@@ -645,6 +678,12 @@
       Breddels in his presentation at the WP980 splinter in the Sep 2015
       DPAC CU9 Plenary WP980 Splinter to identify pairs of coordinates that
       make interesting plots.   Hmm.
+
+      Note also you could easily set up a set of coordinate pairs if
+      you have a short-ish list of magnitude or flux columns.  One click
+      would give you all colour-magnitude diagrams, N x N(N-1)/2 cells
+      (e.g. 5*10 grid for ugriz).  Nice to eyeball and find interesting
+      features (especially for dummies like me).
     </detail>
     <request person="Ben Maughan" date="12 Jun 2013"/>
     <request person="Kai Polsterer" date="2011?? in person I think"/>
@@ -664,7 +703,6 @@
       - Fix vectors/arrows so they are drawn across bounds corners using
         the region strategy from LineTracer.
       - Add "Tips" tab to different plot types for non-obvious stuff.
-      - Weighted density shape mode.
       - Each layer should have a transparency control.
       - Sharpen option for density mode.  Shrink smoothing kernel if
         density field is monotonic over its range.
@@ -689,8 +727,8 @@
       - Fix LayerTypeDoc plottype groupings per commit 340b658.
       - Axis label alignment wrong?  OSX?  (Mayer 9 Aug 2014)
       - Subset selection from histogram - choose by bars? (Rybizki 11 Feb 2015)
-      - Viridis (matplotlib 2.0) colormap
       - Hugo Buddelmeijer's colour options
+      - Quantile-based auto-ranging for colour ramps
     </detail>
   </item>
 
@@ -725,12 +763,6 @@
               See plot2-density branch or adass2013/DensityGridPlotter.java.
               Generalise this to a 2-d KDE, by adding a smoothing kernel
               (F-X Pineau, 9 Mar 2015)
-
-            - True density map for sky plots, with colouring by sky density
-              and colour ramp displayed giving per-sq-degree counts.
-              With optional weighting, possibly combination options
-              (mean, median etc).
-              (Gaensicke, 4 Dec 2012, Bombrun, 27 Jul 2015)
     </detail>
   </item>
 
@@ -931,6 +963,8 @@
     <detail>
       Mark H is using, I think table.load.fits to pass MOCs to Aladin.
       This really should be a MOC-specific MType.
+      I've bugged Thomas Boch about this a lot, but (Dec 2015) he still
+      hasn't done it.
     </detail>
   </item>
 
@@ -1102,7 +1136,7 @@
        - recently-used services (e.g. TAP)
        - activation actions? (Marquette)
        - preferred name resolver
-       - preferred registry GLoTS servers
+       - preferred registry/GLoTS servers
        - er, more?
     </detail>
   </item>
@@ -1132,6 +1166,9 @@
           java.util.concurrent.LinkedBlockingDeque
           (see http://stackoverflow.com/questions/4620061/
                                         how-to-create-lifo-executor)
+        - fix broken links in topcat/stilts/stil web page test targets
+        - simplify build system? (dist target in build.xml files?
+          signing jar files at install time?)
         - Use distributed ADQL library (1.6)
       Eliminate build warnings.
 
@@ -1148,6 +1185,9 @@
       If I don't have to worry about the builds, I might consider it.
       I don't think it has explicit table support, but I could probably
       build it on top of what is there (compound objects).  Maybe.
+      I suspect not very efficiently though, because of the nature of
+      the basic HDF5 read call (expensive for small reads, by the look of it,
+      though presumably efficient for big ones).
     </detail>
   </item>
 
@@ -1158,7 +1198,7 @@
       A change will be necessary for any use with IVOA SSO v2.
       This may require SAMP v1.4.
     </detail>
-    <request person="Jesus Salgado/GACS" date="17 Dec 2014"/>
+    <request person="Jesus Salgado/Jose Hernandez/GACS" date="17 Dec 2014"/>
     <request person="Guillaume Mella" date="14 Jan 2015"/>
   </item>
 
