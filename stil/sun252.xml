@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.182 2015/11/26 16:47:58 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.183 2016/02/23 09:56:47 mbt Exp $</px></version></history>
 <docdate>27 November 2015</docdate>
 
 <contactlist>
@@ -5541,6 +5541,8 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Try harder to identify epoch columns (suitable for time plot),
         in particular look for VOTable <code>xtype</code> of JD or MJD,
         and <code>units</code> of year.</li>
+    <li>Fix bugs that led to timezone-dependent results when
+        reading ISO-8601 or decimal year time columns.</li>
     </ul>
     </p></dd>
 
