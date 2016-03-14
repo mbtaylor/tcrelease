@@ -131,6 +131,21 @@
       <request person="Markus Demleitner" date="21 Nov 2013"/>
     </item>
 
+    <item summary="TAP execution time">
+      <detail>
+        UWS lets you post an adjusted value of the EXECUTIONDURATION
+        job parameter before job submission (maybe other job parameters too?).
+        Topcat doesn't provide a way to do this, Markus would like it to;
+        there is at least one real case where this would have been useful
+        (Rybizki).
+        Where does it go in the UI?  It sort of looks like it would go
+        in the capabilities panel, but the rest of that panel applies to
+        all jobs, and this would just be async, so it's not a totally
+        obvious fit.  Could be enabled only when async is selected I suppose.
+      </detail>
+      <request person="Markus Demleitner" date="11 Mar 2016"/>
+    </item>
+
     <item summary="Wide FITS tables">
       <detail>
         FITS BINTABLE can only cope with &lt;=999 columns.
