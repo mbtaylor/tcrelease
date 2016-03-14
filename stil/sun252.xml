@@ -22,7 +22,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.183 2016/02/23 09:56:47 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.184 2016/03/14 10:11:43 mbt Exp $</px></version></history>
 <docdate>27 November 2015</docdate>
 
 <contactlist>
@@ -5543,6 +5543,7 @@ Additionally, there are the following minor improvements and bugfixes:
         and <code>units</code> of year.</li>
     <li>Fix bugs that led to timezone-dependent results when
         reading ISO-8601 or decimal year time columns.</li>
+    <li>Fix numeric field truncation bug in LaTeX table output.</li>
     </ul>
     </p></dd>
 
