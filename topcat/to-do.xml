@@ -748,6 +748,17 @@
     </detail>
   </item>
 
+  <item summary="double ticks">
+    <detail>
+      Plane plots at least, maybe others too, should have tickmarks on
+      all box edges (top and right as well as bottom and left).
+
+      I've hacked this for Plane and Time plots on branch doubletick (1b7830d).
+      Should do it properly.
+    </detail>
+    <request person="Beatriz Mingo Fernandez" date="31 Mar 2016"/>
+  </item>
+
   <item summary="Improve plot documentation">
     <detail>
       - Autogenerate SUN/253 sections from plot type definitions,
