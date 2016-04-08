@@ -220,10 +220,13 @@
         which writes a HEALPix table and/or a MOC file as output.
         CDS have some tech to do this already (see mail from Mark Holliman
         24 Nov 2011) but I could probably improve on it.
+
+        But see pixfoot stilts task.
       </detail>
       <request person="Alex Bombrun" date="27 Jul 2015">
         Well, he didn't actually ask for it, but it might help a bit.
       </request>
+      <request person="Daniel Michalik" date="4 Apr 2016"/>
     </item>
 
     <item summary="Whole-row hash">
