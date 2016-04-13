@@ -1284,6 +1284,12 @@
       Audio for spectrograms!
       Fold time axis for periodogram viewing; slider for period parameter.
       Etc.
+
+      Some of this is done, currently on branch time.  Outstanding items:
+        - Setting range min/max doesn't work on multi-zone stacked time plots
+             (Rydberg 13 Apr 2016)
+        - Axis controller panels etc should be choosable:
+             either per-zone or global
     </detail>
   </item>
 
