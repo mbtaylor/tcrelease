@@ -98,6 +98,17 @@
       </detail>
     </item>
 
+    <item summary="Scalable PLAF">
+      <detail>
+        The GUI Look and Feel looks and feels bad (text very tiny) on
+        high-resolution ("4k") displays.
+        Peter may have a solution to this based on Nimbus.
+        Take a look and maybe offer as an option.
+      </detail>
+      <request person="Peter Draper" date="12 Apr 2016"/>
+      <request person="Thomas Wigg" date="18 Feb 2015"/>
+    </item>
+
     <item summary="TAP upload sanitisation">
       <detail>
         TAP Uploads can fail if the remote service doesn't like the
