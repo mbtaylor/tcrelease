@@ -1,8 +1,7 @@
 <?xml version='1.0'?>
 <!DOCTYPE sun SYSTEM "docs.dtd" [
-  <!ENTITY coredocs       "http://java.sun.com/j2se/1.5.0/docs/api/">
+  <!ENTITY coredocs       "http://docs.oracle.com/javase/6/docs/api/">
   <!ENTITY starjavadocs   "http://andromeda.star.bris.ac.uk/starjavadocs/">
-  <!ENTITY j2se           "http://java.sun.com/j2se/1.5.0/docs/guide/">
 
   <!-- Import entity definitions from other packages including customisation -->
   <!ENTITY gbin.stil.intro SYSTEM "gbin-stil-intro.xdoc">
@@ -22,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.184 2016/03/14 10:11:43 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.185 2016/04/14 16:27:24 mbt Exp $</px></version></history>
 <docdate>27 November 2015</docdate>
 
 <contactlist>
@@ -1728,7 +1727,7 @@ graphical one, can be used by modifying the factory's
 <p>Java/STIL does not come with the facility to use any particular
 SQL database "out of the box"; some additional configuration must
 be done before it can work.  
-This is standard <webref url="&j2se;/jdbc/">JDBC</webref> practice,
+This is standard JDBC practice,
 as explained in the documentation of the
 <javadoc class="java.sql.DriverManager" docset="&coredocs;" 
          codetext="java.sql.DriverManager"/>
@@ -2211,7 +2210,7 @@ and
 as well.
 For some Swing components 
 (see the
-<webref url="&j2se;swing/1.4/dnd.html"
+<webref url="http://docs.oracle.com/javase/1.5.0/docs/guide/swing/1.4/dnd.html"
         >Swing Data Transfer documentation</webref> for a list), 
 this is all that is required.
 For others, you will need to arrange to recognise the drag gesture
@@ -2225,8 +2224,7 @@ you can use a <javadoc class="uk.ac.starlink.util.gui.DragListener"/>
 for this or see its source code for an example of how to do it.
 </p>
 
-<p>Because of the way that Swing's 
-<webref url="&j2se;/dragndrop/">Drag and Drop</webref>
+<p>Because of the way that Swing's Drag and Drop
 facilities work, this is not restricted to transferring tables 
 between windows in the same application;
 if you incorporate one or other of these capabilities into your
@@ -4132,8 +4130,8 @@ packages:
 <p>STIL is released under the terms of the 
 <webref url="http://www.gnu.org/copyleft/lgpl.html" plaintextref="yes"
         >GNU Lesser General Public License</webref>.
-It has been developed and tested under Sun's Java J2SE1.5.0 
-but is believed to run under other 1.5/5.0 or later versions of the J2SE.
+It has been developed and tested under Sun's Java J2SE1.6.0 
+but is believed to run under other 1.6/6.0 or later versions of the J2SE.
 </p>
 
 <p>An attempt is made to keep backwardly-incompatible changes to 
@@ -5544,6 +5542,9 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Fix bugs that led to timezone-dependent results when
         reading ISO-8601 or decimal year time columns.</li>
     <li>Fix numeric field truncation bug in LaTeX table output.</li>
+    <li>This and subsequent releases target Java SE 6, so can no longer
+        be used to build Java 5 compatible applications or run under
+        the (now very ancient) Java 5 runtime.</li>
     </ul>
     </p></dd>
 

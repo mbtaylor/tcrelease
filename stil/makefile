@@ -187,7 +187,7 @@ javadocs: stil.jar stil_src
                 -quiet \
                 -windowtitle STIL \
                 -doctitle "STIL<br>Starlink Tables Infrastructure Library" \
-                -link http://java.sun.com/j2se/1.5.0/docs/api \
+                -link http://docs.oracle.com/javase/6/docs/api \
                 -source 1.5 \
                 -overview stil_overview.html \
                 -footer "Copyright &#169; 2004 CLRC: \
