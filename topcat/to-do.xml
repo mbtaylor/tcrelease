@@ -1193,13 +1193,9 @@
 
   <item summary="Tidy starjava build">
     <detail>
-      Can/should probably move to building with java 1.6.
-      It's a pain using some libraries (e.g. ADQL).
-      Could always cross-compile to 1.5 if I really care.
       At the same time:
         - work out what "-proc:none" means in build files.
         - strip out 1.4isms/1.5isms (extclasspath??)
-        - get rid of alt.java doc builds in (e.g.?) ttools/build.xml
         - do a release dry run and fix up all the various href failures etc
           that I normally ignore at release time.
         - work out what's going on with the xslt-fo errors
@@ -1212,6 +1208,10 @@
           signing jar files at install time?)
         - Use distributed ADQL library (1.6)
       Eliminate build warnings.
+
+      Use PNGs not GIFs for topcat/stilts icons.
+      Then I can remove the Acme.JPM.Encoders.GifEncoder dependency
+      in topcat.
 
       If I ever get to java7, retire
       uk.ac.starlink.topcat.AutoRequestFocusRunner.
