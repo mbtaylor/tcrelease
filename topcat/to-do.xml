@@ -1194,7 +1194,6 @@
   <item summary="Tidy starjava build">
     <detail>
       At the same time:
-        - work out what "-proc:none" means in build files.
         - strip out 1.4isms/1.5isms (extclasspath??)
         - do a release dry run and fix up all the various href failures etc
           that I normally ignore at release time.
