@@ -389,6 +389,19 @@
       </request>
     </item>
 
+    <item summary="Stats functions in expression language">
+      <detail>
+        It would be useful sometimes to be able to write something like
+        "max(RMAG)" in the expression language to get the maximum value
+        over the whole RMAG column.  People see those functions in the
+        Arrays class and wonder why they don't work on columns.
+        This certainly doesn't fit well into the current architecture,
+        but probably I could shoe-horn it in if I really wanted to.
+      </detail>
+      <request person="Ken Mighell" date="21 Apr 2016"/>
+      <request person="??">I'm sure others have asked</request>
+    </item>
+
     <item summary="TOPCAT/STILTS integration">
       <detail>
         For some/most/all TOPCAT windows, have a button to push which
