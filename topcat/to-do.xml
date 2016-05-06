@@ -549,6 +549,7 @@
         of the local density of objects to work out the likelihood of a
         match.
         See e.g. MatchEx (Patrick Ogle, NED), ADASS 2014.
+        Also Naylor email 4 May 2016, arXiv:1206.5021 (Dobos et al).
       </detail>
     </item>
 
@@ -761,7 +762,8 @@
       - Add asterisk-like plot marker (Evanthia 5 Mar 2014)
       - Add more options for pair link (arrow, triangle etc)
       - Histogram layers side by side (Phil Evans 10 Mar 2014,
-           Vaccari 29 Oct 2014, Frank Primini 13 Apr 2015)
+           Vaccari 29 Oct 2014, Frank Primini 13 Apr 2015,
+           Wouter Vanhoutte 20 Apr 2016)
       - Why on earth is CAR projection so slow??
       - Error bars in histograms (Andrii Elyiv 1 May 2014)
       - Reinstate fog (Kristin Riebe 14 Aug 2014)
@@ -1211,10 +1213,6 @@
         - do a release dry run and fix up all the various href failures etc
           that I normally ignore at release time.
         - work out what's going on with the xslt-fo errors
-        - implement uk.ac.starlink.vo.LinkedBlockingStack on top of
-          java.util.concurrent.LinkedBlockingDeque
-          (see http://stackoverflow.com/questions/4620061/
-                                        how-to-create-lifo-executor)
         - fix broken links in topcat/stilts/stil web page test targets
         - simplify build system? (dist target in build.xml files?
           signing jar files at install time?)
@@ -1362,6 +1360,7 @@
       RegTAP stage.
       Declared/standard UDFs, geometry functions, joins
       UWS 1.1.
+      Check units and UCDs.
       Better queries.
     </detail>
   </item>
