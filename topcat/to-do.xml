@@ -128,6 +128,17 @@
       </detail>
     </item>
 
+    <item summary="TAP 1.1/ADQL 2.1 updates">
+      <detail>
+        Several things following from 2016+ TAP protocol stack upgrade:
+          - use column_index/table_index hints
+          - take note of table column restrictions for uploaded tables
+          - overhaul TAP access properly in view of multiple securityMethod-
+               distinguished endpoints (see tapsec branch)
+          - transmit PHASE=RUN at UWS job creation time (make Walter happy)
+      </detail>
+    </item>
+
     <item summary="TAP allow uploads by URL or job">
       <detail>
         Currently TAP uploads can only be from loaded tables.
