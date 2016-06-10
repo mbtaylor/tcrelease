@@ -14,6 +14,7 @@ XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
 CHECK_LINKS = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                               uk.ac.starlink.xdoc.LinkChecker
 USER_DOC_XML = $(STARJAVA_SRC)/ttools/build/docs/$(USER_DOC).xml
+LICENSE = LICENSE.txt
 
 default: build
 
@@ -21,7 +22,8 @@ BUILT_FILES = index.html \
               $(PKG_NAME).jar $(PKG_NAME)_jars.zip jystilts.jar \
               $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip \
               $(PKG_NAME) \
-              $(USER_DOC)/ $(USER_DOC).pdf
+              $(USER_DOC)/ $(USER_DOC).pdf \
+              $(LICENSE)
 
 build: $(BUILT_FILES) $(IMAGES)
 
@@ -71,6 +73,9 @@ $(PKG_NAME)_doc.zip: $(TTOOLS_DOC)/$(USER_DOC)/ \
 $(USER_DOC)/ $(USER_DOC).pdf: $(PKG_NAME)_doc.zip
 	jar xf $(PKG_NAME)_doc.zip $@
 
+$(LICENSE): $(TTOOLS_DOC)/$(LICENSE)
+	cp $(TTOOLS_DOC)/$(LICENSE) ./
+
 jystilts.jar: $(PKG_NAME).jar
 	rm -rf tmp
 	mkdir tmp
@@ -107,6 +112,6 @@ clean:
 index.html: stilts.xhtml xhtml.xslt $(USER_DOC).pdf \
             $(PKG_NAME).jar $(PKG_NAME)_jars.zip \
             $(PKG_NAME)_src.zip $(PKG_NAME)_doc.zip \
-            jystilts.jar $(USER_DOC)/
+            jystilts.jar $(LICENSE) $(USER_DOC)/
 	$(XSLTPROC) xhtml.xslt stilts.xhtml >$@
 

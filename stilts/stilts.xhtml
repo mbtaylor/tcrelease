@@ -47,19 +47,26 @@
 
 <center>
   <h3>
-  <u><strong>Version 3.0-6 released</strong> 27 November 2015</u>
+  <u><strong>Version 3.0-7 released</strong> 10 June 2016</u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
 
-    <dt><strong>Crossmatch bug fix</strong></dt>
-    <dd>A bug has been fixed that could have missed some associations
-        near the edge of coverage regions when using per-row errors.
-        See this release's entry in the
-        <a href="sun256/versions.html">version history</a>
-        for more details.
+    <dt><strong>Expression language improvements</strong></dt>
+    <dd>An upgrade of the underlying JEL
+        <a href="sun256/jel.html">expression language</a> parser
+        allows variable-argument-count functions, some more statistical
+        functions, and better reporting of some errors.
+        </dd>
+
+    <dt><strong>Stacked Time plot</strong></dt>
+    <dd>The <a href="sun256/plot2time.html"><code>plot2time</code></a>
+        command now supports <em>multi-zone</em> plots, which means you
+        can stack multiple plots vertically sharing the same time axis
+        but with independent Y axes.
+        This is mostly working, but still somewhat experimental.
         </dd>
 
     </dl>
@@ -122,10 +129,13 @@ can process is effectively unlimited.  For other tasks, tables of a
 few million rows usually do not present a problem.
 </p>
 
-<p>STILTS is written in pure Java (J2SE1.6 or later),
+<p>STILTS is written in pure Java (Java SE 6 or later),
 and can be run from the command line or from Jython,
 or embedded into java applications.
-It is released under the <a href="http://www.gnu.org/copyleft/gpl.html">GPL</a>.
+The STILTS application is released under the GNU
+<a href="http://www.gnu.org/licenses/gpl.html">GPL</a>,
+though much of the library code is licensed under the LGPL or other
+less restrictive licenses - see <a href="LICENSE.txt">LICENSE.txt</a>.
 </p>
 
 
@@ -321,14 +331,17 @@ to answer mail directly to
 <hr/>
 <h2><a name="install"/>&bullet;Downloads</h2>
 
-<p>The easiest way to download STILTS is from the following links:
+<p>The easiest way to download STILTS is from one or more
+of the following links:
 <ul>
-<li>Software jar file <a href="stilts.jar"
-                         reportfilesize="true">stilts.jar</a></li>
+<li><strong>Main jar file</strong>
+    <a href="stilts.jar" reportfilesize="true">stilts.jar</a>
+    </li>
 <li>Invocation script <a href="stilts">stilts</a></li>
 <li>Standalone JyStilts jar file <a href="jystilts.jar"
                                     reportfilesize="true">jystilts.jar</a>
-    to run JyStilts without independent Jython installation</li>
+    to run <a href="sun256/jystilts.html">JyStilts</a>
+    without an independent Jython installation</li>
 <li><a href="stilts_doc.zip"
        reportfilesize="true">Documentation zip file</a></li>
 <li><a href="stilts_src.zip"
@@ -339,15 +352,17 @@ to answer mail directly to
 <li><a href="http://github.com/Starlink/starjava/"
        >github page</a> for git source code resository
        (see <code>ttools</code> subdirectory)</li>
+<li><a href="LICENSE.txt">LICENSE.txt</a> file discussing licensing</li>
 <li><a href="ftp://andromeda.star.bris.ac.uk/pub/star/stilts/"
        >Archive</a> of previous, and perhaps
     <a href="ftp://andromeda.star.bris.ac.uk/pub/star/stilts/pre/"
        >pre-release</a> versions</li>
 </ul>
-The <code>stilts.jar</code> file contains
+The <a href="stilts.jar"><code>stilts.jar</code></a> file contains
 all the classes required to run STILTS.
 If you run "<code>java -jar stilts.jar</code>" you will see a help message;
-on Unix you also have the choice of downloading the <code>stilts</code>
+on Unix you also have the choice of downloading the 
+<a href="stilts"><code>stilts</code></a>
 script into the same directory and using that for convenience.
 For more details on invoking the tools, read 
 <a href="sun&docnum;/invoke.html">SUN/&docnum;</a>.
@@ -360,7 +375,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v3.0-6, released 27 November 2015.
+<p>The current release of STILTS is v3.0-7, released 10 June 2016.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
