@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.71 2015/11/27 11:47:24 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.72 2016/06/10 15:50:07 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -252,7 +252,7 @@ on what to do next.
 Your mileage may vary somewhat, but the sequence will be along these lines:
 <verbatim>
    % cd starjava/source
-   % setenv STAR_JAVA /usr/java/jdk1.5.0/bin/java <em>.. or wherever</em>
+   % setenv STAR_JAVA /usr/java/jdk1.6.0/bin/java <em>.. or wherever</em>
    % cd ant
    % bin/ant build install
    % cd ..
@@ -265,7 +265,7 @@ To build the standalone TOPCAT jar files <code>topcat-full.jar</code> and
    % cd topcat
    % ../../bin/ant build-standalone install
 </verbatim>
-Your JDK may be any version &gt;=1.5, and must have 
+Your JDK may be any version &gt;=1.6, and must have 
 <webref url="http://java.sun.com/products/java-media/jai/downloads/download-1_1_1_01.html"
         >JAI</webref> (Java Advanced Imaging) installed.
 Note that this process builds the whole starjava suite of software,
@@ -314,11 +314,12 @@ tables, and things which would require non-Java code to be introduced.
 </question>
 
 <question>
-<q>What licence is TOPCAT released under?</q>
-<a><p>The GNU General Public Licence 
-(<webref url="http://www.gnu.org/copyleft/gpl.html">GPL</webref>).
-If this presents a problem for you, it may be possible to arrange
-use under some other licence.
+<q>What license is TOPCAT released under?</q>
+<a><p>The application is releaed under the GNU General Public Licence 
+(<webref url="http://www.gnu.org/licenses/gpl.html">GPL</webref>).
+However, many of the underlying libraries are available under more
+permissive licenses such as the LGPL.  There is some more information
+in the STILTS <webref url="../stilts/LICENSE.txt">LICENSE.txt</webref> file.
 </p></a>
 </question>
 
@@ -345,7 +346,8 @@ use under some other licence.
 
 <question>
 <q>Who has developed TOPCAT?</q>
-<a><p>Most of the code has been written by Mark Taylor.
+<a><p>Most of the code has been written by 
+<webref url="http://www.star.bristol.ac.uk/~mbt/">Mark Taylor</webref>.
 Much help has been supplied by other members of various user and developer
 communities, and some external libraries are used.
 More details are available in the 
@@ -381,8 +383,10 @@ but included support for that work).
 <p>The work has mostly been done in the 
 <webref url="http://www.bristol.ac.uk/physics/research/astrophysics/"
            >Astrophysics Group</webref> of the 
-<webref url="http://www.bristol.ac.uk/physics/">Physics Department</webref> at 
-<webref url="http://www.bristol.ac.uk/">Bristol University</webref> in the UK
+<webref url="http://www.bristol.ac.uk/physics/">School of Physics</webref>
+at the
+<webref url="http://www.bristol.ac.uk/">University of Bristol</webref>
+in the UK
 (though some was done in various senses at the 
 <webref url="http://www.ast.cam.ac.uk/">Institute of Astronomy</webref>
 in Cambridge and
@@ -418,11 +422,12 @@ Feel free to <ref id="sourceCode">take a look</ref> to see whether you agree.
 
 <question>
 <q>What do I need to run TOPCAT?</q>
-<a><p>You need a J2SE (Java 2 Standard Edition) runtime environment 
-version 1.5 or above
-(see <ref id="jreVersion"/>) and one of the TOPCAT jar files
+<a><p>You need a Java SE (Java 2 Standard Edition) runtime environment 
+version 1.6 or above
+(see <ref id="jreVersion"/>) and, usually, one of the TOPCAT jar files
 (<webref url="topcat-lite.jar">topcat-lite.jar</webref> or
- <webref url="topcat-full.jar">topcat-full.jar</webref>).
+ <webref url="topcat-full.jar">topcat-full.jar</webref>,
+though it's available in other forms too).
 Since Java is available for almost all modern machines, TOPCAT will
 run on almost any computer with a screen, for instance Linux, Solaris,
 Mac OSX and MS Windows.
@@ -434,19 +439,20 @@ Mac OSX and MS Windows.
 <question id="jreVersion">
 <q>What version of Java do I need?</q>
 <a><p>The short answer is that any non-ancient version
-of the Java 2 Standard Edition should be OK - specifically J2SE1.5 or later.
+of the Java 2 Standard Edition should be OK - specifically Java SE 6 or later.
 On Mac OS X any known version (Apple Java 6 or Oracle Java 7 or 8)
 should work (though there are one or two known issues).
-On other platforms, Sun's JRE is recommended.
+On other platforms, Oracle's JRE is recommended.
 If you do not already have this, you can obtain it from
 <webref url="http://java.sun.com/javase/downloads/index.jsp"
         >Oracle's Java SE page</webref> "Java Runtime Environment"
 is what you want.
-If for some reason you need to run using Java 1.4,
-you can use a TOPCAT version older than version 3.6.
+If for some strange reason you need to run using Java 1.4,
+you can use a TOPCAT version older than version 3.6,
+or a version older than 4.3-3 for Java 1.5.
 </p>
 
-<p>Recent versions of OpenJDK have been reported to work well,
+<p>Recent versions of OpenJDK have been reported to work tolerably well,
 though some people have also experienced problems with them.
 For the present I will continue to develop using Oracle's Java,
 so it remains the recommended platform.

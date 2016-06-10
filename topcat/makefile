@@ -27,8 +27,11 @@ BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
 #    export-full (top level) - builds starjava.tar.gz
 #    build-standalone (topcat) - builds topcat-full.jar topcat-lite.jar
 #    docs-pdf (topcat) - builds sun253.pdf
-# The docs-pdf target may need to be done with J2SE6, since there is a
-# Xerces bug in J2SE5 that can cause it to fail.
+#    build-osxapp (topcat) - builds dmg file
+# The build-osxapp target doesn't actually build the DMG file,
+# since some of the work needs to be done on a Mac,
+# but it instructs how to go about it.
+
 
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.gif
 COPIED_LIBS = topcat-full.jar topcat-lite.jar

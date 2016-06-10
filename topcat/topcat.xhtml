@@ -44,7 +44,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.3-2 released 27 November 2015</strong></u>
+      <u><strong>Version 4.3-3 released 10 June 2016</strong></u>
       <br/>
     </div>
   </font>
@@ -52,40 +52,30 @@
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em> Weighted Density plots</strong>
-        <img src="weight_banner.png"/>
+    <dt><strong><em>New:</em> Stacked Time Plot</strong>
+        <img src="images/plot2time.gif"/>
         </dt>
-    <dd>Three new ways to do density plots are added;
-        these all give you the new capability of weighting
-        by an additional coordinate,
-        choosing the combination method (mean, median, sum, max, ...),
-        and displaying the quantitative value-colour mapping on the
-        shared colour ramp (previously aux axis) beside the plot.
-        It's a bit like the existing Density shading mode, but you can
-        use a weighting value and see the colour mapping on a ramp.
-        And it's a bit like the existing Aux shading mode, but it works
-        much better for crowded plots.
-        The new features are
-        <a href="sun253/mode-weighted.html">weighted shading mode</a>
-        (all plots),
-        <a href="sun253/form-skydensity.html">SkyDensity form</a> (sky plot)
-        and
-        <a href="sun253/form-density.html">Density form</a> (plane plot).
+    <dd>The <a href="sun253/TimePlotWindow.html">Time Plot Window</a>
+        now supports <em>multi-zone</em> plots,
+        which means you can stack multiple time plots vertically
+        sharing the same time axis but with independent Y axes.
+        This is mostly working, but the Time plot is
+        still somewhat experimental,
+        hence currently only in the <label>Graphics</label> menu
+        not the main toolbar.
         </dd>
-    <dt><strong><em>New:</em> Colour map changes</strong>
-        <img src="colormap_banner.png"/>
+    <dt><strong><em>New:</em> Fill plot form</strong>
+        <img src="images/FORM_FILL.gif"/>
         </dt>
-    <dd>Several new colour maps are added, including the new MatPlotLib 1.5
-        ones and some diverging options.
-        The new default for Aux mode is no longer Rainbow!
-        It's <em>Inferno</em> from MatPlotLib.
+    <dd>The new <a href="sun253/form-fill.html">Fill</a> plot lets you
+        fill in the area under a set of points,
+        e.g. to give a histogram-like appearance.
         </dd>
-    <dt><strong>Crossmatch bug fix</strong></dt>
-    <dd>A bug has been fixed that could have missed some associations
-        near the edge of coverage regions when using per-row errors.
-        See this release's entry in the
-        <a href="sun253/versions.html">version history</a>
-        for more details.
+    <dt><strong><em>New:</em> Expression language improvements</strong></dt>
+    <dd>An upgrade of the underlying JEL
+        <a href="sun253/jel.html">expression language</a> parser
+        allows variable-argument-count functions, some more statistical
+        functions, and better reporting of some errors.
         </dd>
     </dl>
   </div>
@@ -108,7 +98,7 @@
     <li><a href="#osx">MacOS X</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.3-2 released 27 November 2015</i></li>
+    &#8212; <i>Version 4.3-3 released 10 June 2016</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -144,12 +134,15 @@ in the VO world and beyond.
 </p>
 
 <p>The program is written in pure Java and available under the
-GNU <a href="http://www.gnu.org/copyleft/gpl.html">General Public Licence</a>.
+GNU <a href="http://www.gnu.org/copyleft/gpl.html">General Public Licence</a>,
+though some of the library code is LGPL.
 It has been developed mostly in the UK within various UK and Euro-VO
 projects (Starlink, AstroGrid, VOTech, AIDA, GAVO, GENIUS, DPAC) and under
 PPARC and STFC grants.
-Its underlying table processing facilities are provided by the related library
-<a href="http://www.starlink.ac.uk/stil/">STIL</a>.
+Its underlying table processing facilities are provided by the related
+packages
+<a href="http://www.starlink.ac.uk/stil/">STIL</a> and
+<a href="http://www.starlink.ac.uk/stilts/">STILTS</a>.
 </p>
 
 
@@ -346,21 +339,19 @@ answer mail directly to
 <hr/>
 <h2><a name="install"/>&bullet;Downloads</h2>
 
-<p>TOPCAT is written in the Java language using the Java 2 Standard Edition
-version 1.6 and should run on any J2SE 1.6 (a.k.a. Java 6)
-or more recent system.
+<p>TOPCAT is written in the Java language using the
+Java 2 Standard Edition version 6,
+and should run on any Java SE 6 or more recent system.
 This means it can be run on a wide range of platforms, without requiring
 any recompilation - you just need to ensure that you have a
 suitable Java Runtime Environment (JRE).
 If you don't have Java installed, or have an unsuitable version, 
-you can obtain it for Linux, Solaris and MS Windows from
-<a href="http://java.sun.com/javase/downloads/">Oracle's web site</a>
-(you only need the "JRE" rather than the "SDK" download,
+you can obtain the Java SE for Linux, Mac OS X, MS Windows and Solaris from
+<a href="http://java.oracle.com/">Oracle's web site</a>
+(you only need the "JRE" rather than the "JDK" download,
 unless you will be doing development work).
-J2SE Runtime Enviroments (sometimes called JVM or Java Virtual Machines)
-for other platforms may be available from operating system vendors;
-in particular TOPCAT is known to run
-on MacOS X.
+Java SE Runtime Enviroments (sometimes called JVMs or Java Virtual Machines)
+for other platforms may be available from operating system vendors.
 </p>
 
 <p><strong>Note:</strong> Various open-source java implementations
@@ -507,8 +498,8 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.3-2</strong>, 
-released 27 November 2015.
+<p>The most recent public release of TOPCAT is <strong>version 4.3-3</strong>, 
+released 10 June 2016.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
@@ -588,7 +579,7 @@ section of SUN/253.
 </dl>
 </p>
 
-<p>TOPCAT is currently (2015) under active development, 
+<p>TOPCAT is currently (2016) under active development, 
 and I'm very open to user feedback.  
 Any comments, questions, requests, bugs etc, 
 please either post to the <a href="#lists">topcat-user</a> list
@@ -598,7 +589,7 @@ or contact me direct:
             <a href="http://www.bristol.ac.uk/physics/research/astrophysics/"
                    >Astrophysics Group</a>,
             <a href="http://www.bristol.ac.uk/physics/">Physics Department</a>,
-            <a href="http://www.bristol.ac.uk/">Bristol University</a></li>
+            <a href="http://www.bristol.ac.uk/">University of Bristol</a></li>
 <li>Email: <a href="mailto:m.b.taylor@bristol.ac.uk"
                           >m.b.taylor@bristol.ac.uk</a></li>
 <li>TOPCAT WWW page: <a href="http://www.starlink.ac.uk/topcat/"
