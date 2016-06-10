@@ -97,7 +97,7 @@ install: build
 	rm -rf $(INSTALL_DIR)/*
 	cp index.html $(IMAGES) $(INSTALL_DIR)/
 	cp $(PKG_NAME).jar $(PKG_NAME)_jars.zip jystilts.jar \
-           $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip \
+           $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip $(LICENSE) \
            $(PKG_NAME) $(INSTALL_DIR)/
 	cd $(INSTALL_DIR); jar xf $(PKG_NAME)_doc.zip
 
