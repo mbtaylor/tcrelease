@@ -21,8 +21,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.185 2016/04/14 16:27:24 mbt Exp $</px></version></history>
-<docdate>27 November 2015</docdate>
+<history><version><px>$Id: sun252.xml,v 1.186 2016/06/10 11:22:59 mbt Exp $</px></version></history>
+<docdate>10 June 2015</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -5539,12 +5539,20 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Try harder to identify epoch columns (suitable for time plot),
         in particular look for VOTable <code>xtype</code> of JD or MJD,
         and <code>units</code> of year.</li>
-    <li>Fix bugs that led to timezone-dependent results when
-        reading ISO-8601 or decimal year time columns.</li>
-    <li>Fix numeric field truncation bug in LaTeX table output.</li>
+    </ul>
+    </p></dd>
+
+<dt>Version 3.1-1 (10 Jun 2016)</dt>
+<dd><p>
+    <ul>
     <li>This and subsequent releases target Java SE 6, so can no longer
         be used to build Java 5 compatible applications or run under
         the (now very ancient) Java 5 runtime.</li>
+    <li>Fix bugs that led to timezone-dependent results when
+        reading ISO-8601 or decimal year time columns.</li>
+    <li>Fix numeric field truncation bug in LaTeX table output.</li>
+    <li>Fix read failure for FITS files with non-blank TDIM for
+        zero-length columns.</li>
     </ul>
     </p></dd>
 
