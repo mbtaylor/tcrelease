@@ -320,6 +320,8 @@
       <request person="Hristo Stoev" date="8 Aug 2012"/>
       <request person="Bianca Garilli" date="23 Apr 2014"/>
       <request person="Alex Bombrun" date="DPAC Plenary Nov 2015"/>
+      <request person="Ben Maughan" date="June 2016"/>
+      <request person="Malcolm Bremer" date="June 2016"/>
     </item>
 
     <item summary="Save activation actions">
@@ -409,6 +411,7 @@
         Markus suggested this at the VO-ICE tech forum in Strasbourg.
         Mike Watson also asked for aggregate functions years and years ago.
       </request>
+      <request person="Ben Maughan" date="27 May 2016"/>
     </item>
 
     <item summary="Stats functions in expression language">
@@ -778,7 +781,6 @@
       - Non-numeric (ordinal/cardinal) axes
       - Draw/annotate axes at X/Y/Z=0 rather than edges of window in
            2d (not too hard) and 3d (hard) plots - Evanthia (27/02/2014)
-      - Label sci. notation axes better $1^{10}$ not 1e10 (Rabitz 9 Jun 2015)
       - Option for putting config panel to right of plot panel
       - More options on colour selectors (JColorChooser)
       - Add asterisk-like plot marker (Evanthia 5 Mar 2014)
@@ -795,7 +797,7 @@
       - Axis label alignment wrong?  OSX?  (Mayer 9 Aug 2014)
       - Subset selection from histogram - choose by bars? (Rybizki 11 Feb 2015)
       - Hugo Buddelmeijer's colour options
-      - Quantile-based auto-ranging for colour ramps
+      - Quantile-based auto-ranging for colour ramps (extend/re-implement Range)
     </detail>
   </item>
 
@@ -805,7 +807,7 @@
       all box edges (top and right as well as bottom and left).
 
       I've hacked this for Plane and Time plots on branch doubletick (1b7830d).
-      Should do it properly.
+      Should do it properly.  Maybe add axes at zero at the same time.
     </detail>
     <request person="Beatriz Mingo Fernandez" date="31 Mar 2016"/>
   </item>
@@ -814,7 +816,8 @@
     <detail>
       - Autogenerate SUN/253 sections from plot type definitions,
         at least to some extent.
-      - Add more screenshots to sun253 - at least for shading modes, layers
+      - Add more screenshots to sun253 and sun256,
+        at least for shading modes, layers.
     </detail>
   </item>
 
@@ -1164,6 +1167,7 @@
       Parse strings according to VOUnit syntax to generate LaTeX axis labels?
       Write 10^3 instead of 1E3?
     </detail>
+    <request person="Rabitz" date="9 Jun 2015"/>
   </item>
 
   <item summary="Transpose in topcat">
@@ -1215,6 +1219,7 @@
        - activation actions? (Marquette)
        - preferred name resolver
        - preferred registry/GLoTS servers
+       - recent TAP async jobs
        - er, more?
     </detail>
   </item>
@@ -1271,7 +1276,9 @@
       A change will be necessary for any use with IVOA SSO v2.
       This may require SAMP v1.4.
     </detail>
-    <request person="Jesus Salgado/Jose Hernandez/GACS" date="17 Dec 2014"/>
+    <request person="Jesus Salgado/Jose Hernandez/GACS" date="17 Dec 2014">
+      https://issues.cosmos.esa.int/gaia/browse/C9VALBT-2
+    </request>
     <request person="Guillaume Mella" date="14 Jan 2015"/>
   </item>
 
@@ -1312,7 +1319,6 @@
       Better selection of time axis (look for things in time domain?)
       Manual selection of time axis and units/domains.
       Improve domain identification in VOTableDomainMappers.
-      Stacked line plots.
       Sort rows by time before plot.
       Annotate spectrogram vertical axis properly in topcat.
       Audio for spectrograms!
@@ -1344,15 +1350,6 @@
     <request person="Silvia Dalla" date="12 May 2015"/>
   </item>
 
-  <item summary="spectrum.load.ssa-generic option in topcat">
-    <detail>
-      Petr wants to send Spectra to topcat using SAMP.
-      I don't want to subscribe to that unconditionally, but I could add
-      an option on the interop menu to subscribe to spectrum.load.ssa-generic.
-    </detail>
-    <request person="Petr Skoda" date="Sydney interop Oct 2015"/>
-  </item>
-
   <item summary="Surface plotting?">
     <detail>
       net.ericaro.surfaceplotter
@@ -1380,10 +1377,8 @@
 
   <item summary="taplint enhancements">
     <detail>
-      Examples stage.
       RegTAP stage.
       Declared/standard UDFs, geometry functions, joins
-      UWS 1.1.
       Check units and UCDs.
       Better queries.
     </detail>
