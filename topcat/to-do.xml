@@ -182,6 +182,17 @@
       </request>
     </item>
 
+    <item summary="FITS compression">
+      <detail>
+        Since 10 Jun 2016, tile-compressed tables are agreed to be part
+        of the FITS standard, see
+     http://sax.iasf-milano.inaf.it/~lucio/FITS/Conventions/compression-fin2.pdf
+        I ought to implement them, though fitsbits goes to some lengths
+        to persuade me that I don't have to.
+        However, hopefully I can steal the hard parts from nom.tam.fits.
+      </detail>
+    </item>
+
     <item summary="GUI memory leaks">
       <detail>
         Most/all TOPCAT windows cannot be garbage collected.
