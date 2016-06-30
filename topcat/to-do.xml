@@ -717,6 +717,7 @@
         - different zoom types
         - mouse button modifiers
         - plot xmatch
+        - conditional functions
            ... lots of stuff
     </detail>
   </item>
@@ -815,7 +816,11 @@
   <item summary="Improve plot documentation">
     <detail>
       - Autogenerate SUN/253 sections from plot type definitions,
-        at least to some extent.
+        at least to some extent.  I should be able to auto-generate
+        most or all ConfigSpecifier screenshots.
+        This will require a generalisation of the documentation,
+        since some of the ConfigMeta xmlDescriptions refer specifically
+        to the CLI rather than the GUI.
       - Add more screenshots to sun253 and sun256,
         at least for shading modes, layers.
     </detail>
