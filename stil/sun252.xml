@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.186 2016/06/10 11:22:59 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.187 2016/07/08 09:31:10 mbt Exp $</px></version></history>
 <docdate>10 June 2015</docdate>
 
 <contactlist>
@@ -5554,6 +5554,10 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Fix read failure for FITS files with non-blank TDIM for
         zero-length columns.</li>
     </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
     </p></dd>
 
 
