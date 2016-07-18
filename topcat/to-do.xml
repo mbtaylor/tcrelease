@@ -718,6 +718,7 @@
         - mouse button modifiers
         - plot xmatch
         - conditional functions
+        - sketch and progress bar options in plot windows
            ... lots of stuff
     </detail>
   </item>
@@ -1200,6 +1201,15 @@
     <detail>
       There's a bug associated with best-remote mode in
       uk.ac.starlink.ttools.cone.BlockUploader.  Fix it.
+    </detail>
+  </item>
+
+  <item summary="CDS X-Match retry">
+    <detail>
+      Sometimes a CDS X-Match upload query block will fail
+      (network errors?  see discussions with Ricky Smart and F-X Pineau
+      in July 2016, especially 15 July with FX).
+      Maybe I should introduce re-try opions as for the multi-cone search.
     </detail>
   </item>
 
