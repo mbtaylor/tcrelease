@@ -803,6 +803,16 @@
     </detail>
   </item>
 
+  <item summary="healpix discussion">
+    <detail>
+      Add a section in SUN/25[36] with a general discussion of healpix and
+      tiling schemes?  Include references to the various healpix
+      functionality, where you get healpix maps, pixel count cribsheet etc.
+      Would reduce the various discussion that's currently scattered
+      around on the topic.
+    </detail>
+  </item>
+
   <item summary="double ticks">
     <detail>
       Plane plots at least, maybe others too, should have tickmarks on
