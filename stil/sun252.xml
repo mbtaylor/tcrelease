@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.188 2016/07/29 10:54:37 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.189 2016/07/29 11:41:32 mbt Exp $</px></version></history>
 <docdate>10 June 2015</docdate>
 
 <contactlist>
@@ -5568,6 +5568,9 @@ Additionally, there are the following minor improvements and bugfixes:
         (no column order, utypes and units missing, 
         large file "temp.xml" written to current directory)
         dependent on issues in the upstream Gaia libraries and ICD.</li>
+    <li>Fix bug that caused read failures for large (&gt;0.5Gb) FITS files
+        outside of current directory on 32-bit JVMs.
+        This was a regression bug since v3.0-9.</li>
     </ul>
     </p></dd>
 
