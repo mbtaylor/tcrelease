@@ -800,6 +800,7 @@
       - Subset selection from histogram - choose by bars? (Rybizki 11 Feb 2015)
       - Hugo Buddelmeijer's colour options
       - Quantile-based auto-ranging for colour ramps (extend/re-implement Range)
+      - Animation output (rotations) (Murrell 5 Aug 2016, probably earlier too)
     </detail>
   </item>
 
@@ -1404,6 +1405,7 @@
     <detail>
       RegTAP stage.
       Declared/standard UDFs, geometry functions, joins
+      ADQL standard functions.
       Check units and UCDs.
       Better queries.
     </detail>
