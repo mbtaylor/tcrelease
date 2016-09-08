@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.190 2016/09/07 12:05:03 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.191 2016/09/08 21:17:42 mbt Exp $</px></version></history>
 <docdate>10 June 2015</docdate>
 
 <contactlist>
@@ -5573,7 +5573,9 @@ Additionally, there are the following minor improvements and bugfixes:
         This was a regression bug since v3.0-9.</li>
     <li>Fix long-standing bug in <code>FitsTableBuilder</code>
         that failed to close streams (hence release file descriptors)
-        when opening FITS tables.</li>
+        when opening FITS tables.  Also implement java.io.Closeable
+        in BintableStarTable and ColFitsStarTable to allow explicit
+        release of file descriptors.</li>
     </ul>
     </p></dd>
 
