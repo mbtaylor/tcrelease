@@ -47,26 +47,22 @@
 
 <center>
   <h3>
-  <u><strong>Version 3.0-7 released</strong> 10 June 2016</u>
+  <u><strong>Version 3.0-8 released</strong> 13 September 2016</u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
 
-    <dt><strong>Expression language improvements</strong></dt>
-    <dd>An upgrade of the underlying JEL
-        <a href="sun256/jel.html">expression language</a> parser
-        allows variable-argument-count functions, some more statistical
-        functions, and better reporting of some errors.
-        </dd>
-
-    <dt><strong>Stacked Time plot</strong></dt>
-    <dd>The <a href="sun256/plot2time.html"><code>plot2time</code></a>
-        command now supports <em>multi-zone</em> plots, which means you
-        can stack multiple plots vertically sharing the same time axis
-        but with independent Y axes.
-        This is mostly working, but still somewhat experimental.
+    <dt><strong><em>New:</em> HEALPix functionality</strong></dt>
+    <dd>Generate all-sky HEALPix maps using new task
+        <a href="sun256/tskymap.html"><code>tskymap</code></a>,
+        plot them using new layer type
+        <a href="sun256/layer-healpix.html"><code>healpix</code></a>,
+        and manipulate them using new
+        <a href="sun256/uk.ac.starlink.ttools.func.Tilings.html"
+                                            ><code>Tilings</code></a>
+        functions.
         </dd>
 
     </dl>
@@ -240,16 +236,20 @@ six Virtual Observatory/external data service access commands:
 
 </ul>
 
-two sky pixel-related commands:
+three sky pixel-related commands:
 <ul>
 
-<li><strong><code><a href="sun&docnum;/pixsample.html"
-                     >pixsample</a></code></strong>
-    - Sample from a HEALPix pixel data file</li>
+<li><strong><code><a href="sun&docnum;/tskymap.html"
+                     >tskymap</a></code></strong>
+    - Generate HEALPix sky density maps</li>
 
 <li><strong><code><a href="sun&docnum;/pixfoot.html"
                      >pixfoot</a></code></strong>
     - Generate Multi-Order Coverage (MOC) maps</li>
+
+<li><strong><code><a href="sun&docnum;/pixsample.html"
+                     >pixsample</a></code></strong>
+    - Sample from a HEALPix pixel data file</li>
 
 </ul>
 
