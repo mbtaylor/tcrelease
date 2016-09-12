@@ -44,7 +44,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.3-3 released 10 June 2016</strong></u>
+      <u><strong>Version 4.3-4 released 13 September 2016</strong></u>
       <br/>
     </div>
   </font>
@@ -52,30 +52,17 @@
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em> Stacked Time Plot</strong>
-        <img src="images/plot2time.gif"/>
+    <dt><strong><em>New:</em> HEALPix Density Map</strong>
+        <img src="images/PLOT_HEALPIX.gif"/>
+        <img src="images/IMPORT_FORM_SKYDENSITY.gif"/>
+        <img src="images/SAVE_FORM_SKYDENSITY.gif"/>
         </dt>
-    <dd>The <a href="sun253/TimePlotWindow.html">Time Plot Window</a>
-        now supports <em>multi-zone</em> plots,
-        which means you can stack multiple time plots vertically
-        sharing the same time axis but with independent Y axes.
-        This is mostly working, but the Time plot is
-        still somewhat experimental,
-        hence currently only in the <label>Graphics</label> menu
-        not the main toolbar.
-        </dd>
-    <dt><strong><em>New:</em> Fill plot form</strong>
-        <img src="images/FORM_FILL.gif"/>
-        </dt>
-    <dd>The new <a href="sun253/form-fill.html">Fill</a> plot lets you
-        fill in the area under a set of points,
-        e.g. to give a histogram-like appearance.
-        </dd>
-    <dt><strong><em>New:</em> Expression language improvements</strong></dt>
-    <dd>An upgrade of the underlying JEL
-        <a href="sun253/jel.html">expression language</a> parser
-        allows variable-argument-count functions, some more statistical
-        functions, and better reporting of some errors.
+    <dd>Calculate and import/save HEALPix sky density maps from point data
+        with the <a href="sun253/form-skydensity.html">SkyDensity</a> form,
+        plot pre-calculated HEALPix maps using the
+        <a href="sun253/HealpixLayerControl.html">Healpix</a> control,
+        perform manipulations using new fuctions in the
+        <a href="sun253/Tilings.html">Tilings</a> class.
         </dd>
     </dl>
   </div>
@@ -98,7 +85,7 @@
     <li><a href="#osx">MacOS X</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.3-3 released 10 June 2016</i></li>
+    &#8212; <i>Version 4.3-4 released 13 September 2016</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -499,7 +486,7 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 <h2><a name="versions"/>&bullet;Version History</h2>
 
 <p>The most recent public release of TOPCAT is <strong>version 4.3-3</strong>, 
-released 10 June 2016.
+released 13 September 2016.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
