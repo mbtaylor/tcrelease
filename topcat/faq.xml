@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.72 2016/06/10 15:50:07 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.73 2016/09/12 13:59:18 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -177,14 +177,12 @@ e.g. to funding agencies.
 <q>How should I acknowledge TOPCAT?</q>
 <a><p>It is much appreciated if you can acknowledge TOPCAT in your 
 publications and presentations.
-The preferred method is to cite one or more of these papers:
+The preferred method is to cite one or both of these papers:
 <ul>
 <li><webref url="http://adsabs.harvard.edu/abs/2005ASPC..347...29T"
             ><code>2005ASPC..347...29T</code></webref> (TOPCAT)</li>
 <li><webref url="http://adsabs.harvard.edu/abs/2006ASPC..351..666T"
             ><code>2006ASPC..351..666T</code></webref> (STILTS)</li>
-<li><webref url="http://adsabs.harvard.edu/abs/2009ASPC..411..510T"
-            ><code>2009ASPC..411..510T</code></webref> (STILTS plotting)</li>
 </ul>
 though note that because the software continues to evolve,
 the papers do not document up to date versions.
