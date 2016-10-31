@@ -174,6 +174,9 @@
         Perhaps I should implement a FITS-alike format that can cope with this.
         Had some moderately robust discussion on the fitsbits list
         (http://listmgr.cv.nrao.edu/pipermail/fitsbits/2012-June/thread.html).
+
+        F-X points out you can do this with a 999th column containing
+        packed values of the remaining columns.  Genius!  I should do it.
       </detail>
       <request person="Antonio Cava" date="5 Jun 2012"/>
       <request person="Francois-Xavier Pineau"
@@ -190,6 +193,8 @@
         I ought to implement them, though fitsbits goes to some lengths
         to persuade me that I don't have to.
         However, hopefully I can steal the hard parts from nom.tam.fits.
+
+        I should also look at long-keyword (long string value?) convention(s).
       </detail>
     </item>
 
@@ -388,8 +393,17 @@
         Should have VOSpace access from TOPCAT GUI and possibly STILTS
         command line (URL protocol handler?).
         Markus suggested that Florian might be drafted in to do this.
+        
+        Christophe Arviset is keen on this for ESAC (ADASS Trieste 2016).
+        I said I'd look at it,
+        but have not promised (I wasn't very enthusiastic).
+        He suggests that ESAC may come up with a lib for ESAC (CAS)
+        authentication.
+        Brian Major says there is an OpenCADC library for VOSpace access.
+        But probably it comes entangled with a lot of the other OpenCADC libs.
       </detail>
       <request person="JJ Kavelaars" date="8 Dec 2011"/>
+      <request person="Christophe Arviset" date="Oct 2016"/>
     </item>
 
     <item summary="Aggregate function capability">
@@ -1316,6 +1330,7 @@
       Bill Pence and Lucio Chiappetti say it's a good idea.
     </detail>
     <request person="Bill Pence" date="23 May 2014"/>
+    <request person="Lucio Chiapetti" date="ADASS FITS BoF 2016"/>
   </item>
 
   <item summary="datalink">
@@ -1408,6 +1423,7 @@
       Declared/standard UDFs, geometry functions, joins
       ADQL standard functions.
       Check units and UCDs.
+      VOSI1.1 detail=min/max.
       Better queries.
     </detail>
   </item>
@@ -1424,5 +1440,27 @@
     </detail>
     <request person="Zhiyuan Ma" date="18 Nov 2015"/>
   </item>
+
+  <item summary="Crossmatch algorithm analysis">
+    <detail>
+      Would be nice to analyse how the HashMap approach I use compares
+      to a k-d tree approach as used by e.g. F-X Pineau.
+      Talked to FX about it at ADASS 2016.  It would be publishable I think.
+      In principle agreed that we could get together to compare
+      performance etc, but we didn't really understand each other
+      about how that would work.  And he's busy.  Maybe one day.
+    </detail>
+  </item>
+
+  <item summary="Jupyter JyStilts notebooks">
+    <detail>
+      I'd like to be able to write Jupyter notebooks with JyStilts
+      content, including graphic output.
+      Tried at ADASS 2016 to find some experts in non-python Jupyter
+      backends, but no luck.  Thomas Boch (and others)
+      uses Jupyter+Binder though, may be useful.
+    </detail>
+  </item>
+ 
 
 </list>
