@@ -1321,6 +1321,7 @@
       https://issues.cosmos.esa.int/gaia/browse/C9VALBT-2
     </request>
     <request person="Guillaume Mella" date="14 Jan 2015"/>
+    <request person="Sonia Zorba" date="ADASS 2016"/>
   </item>
 
   <item summary="FITS-plus FITS convention registry entry">
@@ -1425,6 +1426,7 @@
       Check units and UCDs.
       VOSI1.1 detail=min/max.
       Better queries.
+      Remove COOSYS warnings!
     </detail>
   </item>
 
@@ -1461,6 +1463,29 @@
       uses Jupyter+Binder though, may be useful.
     </detail>
   </item>
+
+  <item summary="Gaia-specific functions">
+    <detail>
+      Should add some gaia-specific functions to the expression language.
+      Discussion with Xavier Luri and his summer student about
+      parallax-&gt;distance conversion - looks like it's stalled though,
+      and maybe superceded by Coryn Bailer-Jones's paper/data.
+
+      Should probably add a function for integrating proper motion.
+      However, it's trivial.  Talked a bit with Andreas and Markus about
+      this in a pub in Trieste.  You can do it more rigorously, but
+      it is only going to make a difference for pretty specialised
+      applications (e.g. comparison with very old catalogues).
+    </detail>
+  </item>
  
+  <item summary="COOSYS">
+    <detail>
+      At Trieste Fall 2016 interop, COOSYS was reinstated into VOTable.
+      So I should:
+         - remove warnings from taplint
+         - try to understand COOSYS if present in VOTables in TOPCAT?
+    </detail>
+  </item>
 
 </list>
