@@ -194,6 +194,10 @@
         to persuade me that I don't have to.
         However, hopefully I can steal the hard parts from nom.tam.fits.
 
+        I should maybe look at the implications of this for Gaia DR2
+        (and subsequent) catalogue downloads.  It could compress
+        the data by a lot.
+
         I should also look at long-keyword (long string value?) convention(s).
       </detail>
     </item>
