@@ -95,7 +95,14 @@
         back together for final output when it gets the answer.
         Wait and see if upload/retrieval of wide tables is an actual
         bottleneck before doing the implementation.
+
+        It's hard to do in general.  I have tapskymatch in STILTS which does
+        this (alongside blocking).  But I could add a tapskymatch GUI option
+        to the TAP window (probably alongside a cone option).
+        tapskymatch should also have a MAXREC option, to prevent truncation
+        within blocks.
       </detail>
+      <request person="Stefan Jordan" date="29 Nov 2016"/>
     </item>
 
     <item summary="Scalable PLAF">
@@ -820,6 +827,15 @@
       - Hugo Buddelmeijer's colour options
       - Quantile-based auto-ranging for colour ramps (extend/re-implement Range)
       - Animation output (rotations) (Murrell 5 Aug 2016, probably earlier too)
+      - Auto-populate columns in new layer control if a new table with
+           compatible columns is filled in
+      - Auto-populate some items by UCD, e.g. pmra, pmdec for vectors,
+           errors for error bars
+      - New plot form for plotting 2d grids (e.g. Hess diagrams calculated
+           in the database using ADQL) - Alcione Mora's use at Heidelberg
+           Gaia DR1 workshop
+      - Will need to rework the Form panel GUI to accomodate more forms;
+           use a menu not a toolbar
     </detail>
   </item>
 
@@ -921,6 +937,12 @@
   <item summary="3d line">
     <detail>
       Add line form for 3d plots.
+      This would require a new line primitive for ttools.plot.Drawing,
+      or something.  But it would be important for drawing 3d vectors
+      (once we have RVs in Gaia), error bars, and pair links in 3d.
+
+      Also adding wider lines.
+
       Add sequence option (e.g. draw in time order) for 2d/3d line plots.
     </detail>
     <request person="Kristin Riebe" date="30 Mar 2015"/>
@@ -1241,6 +1263,10 @@
       (network errors?  see discussions with Ricky Smart and F-X Pineau
       in July 2016, especially 15 July with FX).
       Maybe I should introduce re-try opions as for the multi-cone search.
+
+      Alexey Mints would also like to see a streaming mode, so that
+      if the thing fails half way through a long match, you don't
+      lose the blocks that have been done.
     </detail>
   </item>
 
@@ -1456,6 +1482,7 @@
       In principle agreed that we could get together to compare
       performance etc, but we didn't really understand each other
       about how that would work.  And he's busy.  Maybe one day.
+      Some progress on this Nov 2016.
     </detail>
   </item>
 
@@ -1481,6 +1508,8 @@
       this in a pub in Trieste.  You can do it more rigorously, but
       it is only going to make a difference for pretty specialised
       applications (e.g. comparison with very old catalogues).
+      Uli Bastian says, it's probably worthwhile.  Apparently the
+      formulae are somewhere in the Hipparcos printed catalogue.
     </detail>
   </item>
  
@@ -1491,6 +1520,22 @@
          - remove warnings from taplint
          - try to understand COOSYS if present in VOTables in TOPCAT?
     </detail>
+  </item>
+
+  <item summary="Multithread xmatch">
+    <detail>
+      FX thinks it could be worthwhile.  Probably not hard.
+    </detail>
+    <request person="Istvan Dekany"
+             date="Heidelberg Gaia DR1 workshop Nov 2016">
+      Is apparently matching 30x 1 million row catalogues.
+      Said he'd send me a sample.
+    </request>
+    <request person="Maciej Bilicki" date="24 Nov 2016">
+      Has apparently matched billion-row catalogues!
+      http://adsabs.harvard.edu/abs/2016ApJS..225....5B
+      Still needed a lot of memory though.
+    </request>
   </item>
 
 </list>
