@@ -1008,14 +1008,18 @@
       (http://mintaka.ari.uni-heidelberg.de/gaia-workshop-2016/files/bastian_XL-Astrometry-usage-caveats-2016-modified2.pptx),
       see appendix).
       I should allow plotting of these things.
+
       Currently, the gaia UCDs don't give you enough information to work out
       what correlation columns correspond to what value columns,
       but they should (Nigel Hambly should add this).
+      When they do, I can pre-populate the correlation fields.
       I should also improve the existing error bar plotting so that they
       pick up error quantities from UCDs as default values,
       same as for correlations when that's in place.
-      Also: make sure that these still work when there is a rotation in
-      place, i.e. when coordinates are reprojected into a different
+
+      Also: make sure that SkyVector layer and error ellipses still
+      work when there is a rotation in place,
+      i.e. when coordinates are reprojected into a different
       sky projection - see Simon Murphy's email 17 May 2015.
     </detail>
   </item>
