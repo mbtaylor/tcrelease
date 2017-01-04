@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.192 2016/09/12 12:57:43 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.193 2017/01/04 15:57:54 mbt Exp $</px></version></history>
 <docdate>13 September 2016</docdate>
 
 <contactlist>
@@ -5577,6 +5577,7 @@ Additionally, there are the following minor improvements and bugfixes:
         Also implement <code>java.io.Closeable</code>
         in <code>BintableStarTable</code> and <code>ColFitsStarTable</code>
         to allow explicit release of file descriptors.</li>
+    <li>Update JCDF library to v1.2-2 (2017-01-01 leap second).</li>
     </ul>
     </p></dd>
 
