@@ -8,7 +8,7 @@ STARJAVA_SRC = $(STARJAVA)/source
 STARJAVA_LIB = $(STARJAVA)/lib
 XDOC_ETC = $(STARJAVA)/etc/xdoc
 INSTALL_DIR = /homeb/mbt/public_html/$(PKG_NAME)
-IMAGES = stilts4.gif stilts_mini.gif starlinklogo3.gif
+IMAGES = stilts4.png stilts_mini.png starlinklogo3.png
 XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
 CHECK_LINKS = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
@@ -27,7 +27,7 @@ BUILT_FILES = index.html \
 
 build: $(BUILT_FILES) $(IMAGES)
 
-STIL_COPIED = starlinklogo3.gif
+STIL_COPIED = starlinklogo3.png
 XDOC_ETC_FILES = docs.dtd toHTML1.xslt xhtml.xslt
 
 $(STIL_COPIED): ../stil/$@
