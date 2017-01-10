@@ -8,7 +8,7 @@ STARJAVA_SRC = $(STARJAVA)/source
 STARJAVA_LIB = $(STARJAVA)/lib
 XDOC_ETC = $(STARJAVA)/etc/xdoc
 INSTALL_DIR = /homeb/mbt/public_html/$(PKG_NAME)
-IMAGES = stilts4.png stilts_mini.png starlinklogo3.png
+IMAGES = stilts4.png stilts_mini.png starlinklogo3.png lionStilts.jpeg
 XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
 CHECK_LINKS = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
