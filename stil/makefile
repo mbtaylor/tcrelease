@@ -13,13 +13,12 @@ GBIN_DOC = $(STARJAVA)/docs/gbin
 INSTALL_DIR = /homeb/mbt/public_html/$(PKG_NAME)
 COVERIMAGE = stil_arch
 STYLESHEET = sun-style.css
-IMAGES = stil_large.gif stil_small.gif starlinklogo3.gif $(COVERIMAGE).gif
+IMAGES = stil_large.png stil_small.png starlinklogo3.png $(COVERIMAGE).png
 XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
 CHECK_LINKS = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                               uk.ac.starlink.xdoc.LinkChecker
 SVG2PNG = java -jar /mbt/local/src/batik-1.6/batik-rasterizer.jar
-PNG2GIF = convert -compress lzw
 FOP = java -classpath \
       $(XDOC_LIB)/fop.jar:$(XDOC_LIB)/avalon-framework-cvs-20020806.jar \
       org.apache.fop.apps.Fop -q
@@ -48,13 +47,9 @@ $(COVERIMAGE).png: $(COVERIMAGE).svg
                    -w 575 -h 375 -a 0,0,460,300 -bg 1.255.255.255 \
                    $(COVERIMAGE).svg
 
-$(COVERIMAGE).gif: $(COVERIMAGE).png
-	$(PNG2GIF) -transparent '#ffffff' $(COVERIMAGE).png $(COVERIMAGE).gif
-
-
 BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_jars.zip \
               stil_src.zip sun252.html index.html sun252.pdf stil.version \
-              $(COVERIMAGE).gif
+              $(COVERIMAGE).png
 
 XDOC_ETC_FILES = toHTML1.xslt toHTML.xslt toFo.xslt xhtml.xslt docs.dtd \
                  $(STYLESHEET)
@@ -106,24 +101,24 @@ index.html: stil.xhtml xhtml.xslt stil.version stil_src.zip stil.jar \
                     xhtml.xslt stil.xhtml >$@
 
 sun252.html: sun252.xml docs.dtd $(GBIN_DOC_FILES) \
-             toHTML1.xslt $(COVERIMAGE).gif $(STYLESHEET)
+             toHTML1.xslt $(COVERIMAGE).png $(STYLESHEET)
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
                     -param JAVADOCS javadocs/ \
-                    -param COVERIMAGE $(COVERIMAGE).gif \
+                    -param COVERIMAGE $(COVERIMAGE).png \
                     -param CSS_HREF $(STYLESHEET) \
                     toHTML1.xslt sun252.xml >$@
 
 sun252: sun252.xml docs.dtd $(GBIN_DOC_FILES) \
-        toHTML.xslt toHTML1.xslt $(COVERIMAGE).gif $(STYLESHEET)
+        toHTML.xslt toHTML1.xslt $(COVERIMAGE).png $(STYLESHEET)
 	rm -rf sun252
 	java -classpath $(EXT_CLASSPATH) uk.ac.starlink.xdoc.MultiXML \
              -style toHTML.xslt \
              -param JAVADOCS=../javadocs/ \
              -param VERSION=$(PKG_VERS) \
-             -param COVERIMAGE=$(COVERIMAGE).gif \
+             -param COVERIMAGE=$(COVERIMAGE).png \
              -param CSS_HREF=$(STYLESHEET) \
              sun252.xml sun252
-	cp $(COVERIMAGE).gif $(STYLESHEET) sun252/
+	cp $(COVERIMAGE).png $(STYLESHEET) sun252/
 
 sun252.fo: sun252.xml docs.dtd $(GBIN_DOC_FILES) toFo.xslt $(COVERIMAGE).svg
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
