@@ -10,11 +10,11 @@ CHECK_LINKS = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
                               uk.ac.starlink.xdoc.LinkChecker
 
 LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
-            starlinklogo3.gif TopCat2.gif tc3.gif activshot.gif plotshot.gif \
-            errs_sphere1.gif aux_sphere2.gif errs_2d3.gif dens4.gif \
-            aux_cube5.gif v3_banner.gif v3.1_banner.gif v35_banner.gif \
-            derriere_err.gif gavo_cube2.gif dr5plot.gif errs_voids.gif \
-            plot2_banner.png plot2menu.gif topcat-full.dmg tc_sok_16.ico \
+            starlinklogo3.png TopCat2.png tc3.png activshot.png plotshot.png \
+            errs_sphere1.png aux_sphere2.png errs_2d3.png dens4.png \
+            aux_cube5.png v3_banner.png v3.1_banner.png v35_banner.png \
+            derriere_err.png gavo_cube2.png dr5plot.png errs_voids.png \
+            plot2_banner.png plot2menu.png topcat-full.dmg tc_sok_16.ico \
             colormap_banner.png weight_banner.png
             
 BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
@@ -33,7 +33,7 @@ BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
 # but it instructs how to go about it.
 
 
-COPIED_DOCS = figures images sun253 sun253.pdf multishot.gif
+COPIED_DOCS = figures images sun253 sun253.pdf multishot.png
 COPIED_LIBS = topcat-full.jar topcat-lite.jar
 COPIED_ARCHIVES = starjava.tar.gz
 BUILT_ARCHIVES = starjava.zip
@@ -60,13 +60,13 @@ update: build
 # in /mbt/starjava/source/topcat, but *not* a subsequent ant install.
 signed-jars: $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
              $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar
-	/usr/bin/jarsigner \
+	jarsigner \
             -keystore $(MBT_DIR)/certs/mbtstore2b \
             -tsa https://timestamp.geotrust.com/tsa \
             -signedjar topcat-lite.jar \
             $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar \
             its-bris
-	/usr/bin/jarsigner \
+	jarsigner \
             -keystore $(MBT_DIR)/certs/mbtstore2b \
             -tsa https://timestamp.geotrust.com/tsa \
             -signedjar topcat-full.jar \
