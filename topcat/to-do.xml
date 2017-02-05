@@ -711,7 +711,8 @@
       Options: R format (trivial), TSV, SExtractor format,
       VizieR format (also apparently in use by AAS as MRT -
       Greg Schwarz at ADASS 2013 said that).
-      Maybe even try to guess by filename (csv) (Phil Evans 26 Feb 2014)
+      Maybe even try to guess by filename (csv) (Phil Evans 26 Feb 2014,
+      Mike Hudson 1 Feb 2017)
     </detail>
   </item>
 
