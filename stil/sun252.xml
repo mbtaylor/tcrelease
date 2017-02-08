@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.194 2017/02/08 13:49:16 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.195 2017/02/08 14:05:26 mbt Exp $</px></version></history>
 <docdate>13 September 2016</docdate>
 
 <contactlist>
@@ -5582,19 +5582,20 @@ Additionally, there are the following minor improvements and bugfixes:
     </p></dd>
 
 <dt>Next version</dt>
-<ul>
-<li>Add a new method
-    <javadoc class="uk.ac.starlink.table.join.MatchEngine"
-             member="getScoreScale()">getScoreScale</javadoc>
-    to the <code>MatchEngine</code> interface.
-    This is required to support reasonable behaviour for <em>Best</em>
-    matching of <code>CombinationMatchEngine</code>s.
-    It is a backwardly-incompatible change, but I'm not aware of
-    <code>MatchEngine</code> implementations outside of the starjava codebase,
-    so I doubt if it will cause trouble.
-    </li>
-</ul>
-
+<dd><p>
+    <ul>
+    <li>Add a new method
+        <javadoc class="uk.ac.starlink.table.join.MatchEngine"
+                 member="getScoreScale()">getScoreScale</javadoc>
+        to the <code>MatchEngine</code> interface.
+        This is required to support reasonable behaviour for <em>Best</em>
+        matching of <code>CombinationMatchEngine</code>s.
+        It is a backwardly-incompatible change, but I'm not aware of
+        <code>MatchEngine</code> implementations outside of the starjava
+        codebase, so I doubt if it will cause trouble.
+        </li>
+    </ul>
+    </p></dd>
 
 </dl>
 </p>
