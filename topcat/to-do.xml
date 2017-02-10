@@ -76,16 +76,6 @@
       <request person="Amelia Bayo" date="ESAC Interop May 2014"/>
     </item>
 
-    <item summary="Gaia examples">
-      <detail>
-        I certainly need to make sure that there are Gaia-specific examples
-        in the topcat TAP client.  Preferably do this using the standard
-        /examples endpoint rather than hard-coding them.
-        Wil O'Mullane says that Bruno Merin is a good person to talk to
-        about providing text for these.
-      </detail>
-    </item>
-
     <item summary="TAP upload efficiency">
       <detail>
         There's no point uploading the whole of a wide table to a TAP service.
@@ -261,23 +251,6 @@
       <request person="Gilles Landais" date="14 Sep 2010, 30 Sep 2010"/>
     </item>
 
-    <item summary="Density map all-sky output">
-      <detail>
-        tcube can write a (FITS) density map using N-dimensional Cartesian
-        coordinates.
-        It would be nice to have similar tools for all-sky (lon/lat) data
-        which writes a HEALPix table and/or a MOC file as output.
-        CDS have some tech to do this already (see mail from Mark Holliman
-        24 Nov 2011) but I could probably improve on it.
-
-        But see pixfoot stilts task.
-      </detail>
-      <request person="Alex Bombrun" date="27 Jul 2015">
-        Well, he didn't actually ask for it, but it might help a bit.
-      </request>
-      <request person="Daniel Michalik" date="4 Apr 2016"/>
-    </item>
-
     <item summary="Whole-row hash">
       <detail>
         Introduce a function that hashes a whole row.
@@ -388,15 +361,6 @@
       <request person="Jon Zwart" date="10 Sep 2010"/>
       <request person="Jon Zwart" date="11 Jul 2014"/>
       <request person="Alex Mayer" date="21 Jan 2016"/>
-    </item>
-
-    <item summary="Ugly buttons on MacOS">
-      <detail>
-        From a forwarded screenshot (Zwart 17 Nov 2011) it looks like
-        the TOPCAT toolbar buttons on MacOS are rendered badly - some have
-        borders and some don't.  What's that about?  Need to investigate
-        to see if I can reproduce.
-      </detail>
     </item>
 
     <item summary="VOSpace">
@@ -606,6 +570,16 @@
         match.
         See e.g. MatchEx (Patrick Ogle, NED), ADASS 2014.
         Also Naylor email 4 May 2016, arXiv:1206.5021 (Dobos et al).
+        Better start with F-X's paper 2017A&amp;A...597A..89P
+        (which claims Tamas is wrong anyway)
+
+        In fact, maybe the whole xmatch system needs an overhaul/rewrite.
+        If I was going to do that, I would:
+           - pluggablise HEALPix implementation dependency
+           - move it out of table into ttools or a new package tjoin
+           - make everything immutable; I wouldn't write it at all like that now
+           - think about multi-threading; java8 streams? or not
+           - talk to F-X about what I could do that might be better
       </detail>
     </item>
 
@@ -636,7 +610,6 @@
     <detail>
       Go through some or all of starjava codebase and use J2SE5 generics.
       API too or not?
-      Also use PNGs in topcat.
       Also introduce parameterised ComboBoxModel/JComboBox utility class.
     </detail>
   </item>
@@ -647,9 +620,11 @@
     </detail>
   </item>
 
-  <item summary="Usage display">
+  <item summary="Usage geolocation">
     <detail>
-      Produce some analytics from the topcat_status_log.
+      Fix up the logging so that there is geographical tagging of the
+      tcstats hits.  It looks like the GeoIP/maxmind products are good
+      open source starting points for this.
     </detail>
   </item>
 
@@ -752,6 +727,7 @@
         - conditional functions
         - sketch and progress bar options in plot windows
            ... lots of stuff
+      (go through version history to find some)
     </detail>
   </item>
 
@@ -816,8 +792,6 @@
       - Draw/annotate axes at X/Y/Z=0 rather than edges of window in
            2d (not too hard) and 3d (hard) plots - Evanthia (27/02/2014)
       - Option for putting config panel to right of plot panel
-      - More options on colour selectors (JColorChooser)
-      - Hugo Buddelmeijer's colour options (combine with above?)
       - Add asterisk-like plot marker (Evanthia 5 Mar 2014)
       - Add more options for pair link (arrow, triangle etc)
       - Histogram layers side by side (Phil Evans 10 Mar 2014,
@@ -835,17 +809,21 @@
            compatible columns is filled in (Glass 24 Nov 2016)
       - Auto-populate some items by UCD, e.g. pmra, pmdec for vectors,
            errors for error bars
-      - New plot form for plotting 2d grids (e.g. Hess diagrams calculated
-           in the database using ADQL) - Alcione Mora's use at Heidelberg
-           Gaia DR1 workshop
-      - Will need to rework the Form panel GUI to accomodate more forms;
-           use a menu not a toolbar
       - Select All/Unselect All button in layer control Subsets tab
            (Pognonec 18 May 2016)
       - Extra-grid layer (sky plot), to overlay (e.g.) galactic grid on
            ecliptic plot (Altmann/Bilicki, 9 Apr 2016)
       - Separate controls for horiz/vertical grid lines in histograms
            (Murrell, 20 Feb 2016)
+    </detail>
+  </item>
+
+  <item summary="RGB plots">
+    <detail>
+      I probably need a whole new layer control with 3 sets of position
+      coordinates per layer, and then different forms (at least) Mark, Grid.
+      Conceptually not too hard, but probably quite a lot of work in the
+      detail.
     </detail>
   </item>
 
@@ -939,8 +917,8 @@
 
   <item summary="More point fitting functions">
     <detail>
-      I've done linear fitting.  Could add higher-order polynomials,
-      Gaussians etc?
+      I've done linear fitting and Gaussians.
+      Could add higher-order polynomials etc.
     </detail>
   </item>
 
@@ -1376,10 +1354,6 @@
         - Use distributed ADQL library (1.6)
       Eliminate build warnings.
 
-      Use PNGs not GIFs for topcat/stilts icons.
-      Then I can remove the Acme.JPM.Encoders.GifEncoder dependency
-      in topcat.
-
       If I ever get to java7, retire
       uk.ac.starlink.topcat.AutoRequestFocusRunner.
     </detail>
@@ -1518,6 +1492,14 @@
       VOSI1.1 detail=min/max.
       Better queries.
       Remove COOSYS warnings!
+    </detail>
+  </item>
+
+  <item summary="tcone">
+    <detail>
+      Add stilts command for doing a single cone search.
+      I know it's trivial, but why not?
+      Some users might not know it's trivial.
     </detail>
   </item>
 
