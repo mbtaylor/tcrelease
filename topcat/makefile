@@ -8,6 +8,7 @@ XSLTPROC = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
 CHECK_LINKS = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
                               uk.ac.starlink.xdoc.LinkChecker
+JARSIGNER = /mbt/local/java/jdk1.8.0_25/bin/jarsigner
 
 LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
             starlinklogo3.png TopCat2.png tc3.png activshot.png plotshot.png \
@@ -60,20 +61,20 @@ update: build
 # in /mbt/starjava/source/topcat, but *not* a subsequent ant install.
 signed-jars: $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
              $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar
-	jarsigner \
+	$(JARSIGNER) \
             -keystore $(MBT_DIR)/certs/mbtstore2b \
             -tsa https://timestamp.geotrust.com/tsa \
             -signedjar topcat-lite.jar \
             $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar \
             its-bris
-	jarsigner \
+	$(JARSIGNER) \
             -keystore $(MBT_DIR)/certs/mbtstore2b \
             -tsa https://timestamp.geotrust.com/tsa \
             -signedjar topcat-full.jar \
             $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
             its-bris
-	jarsigner -verify topcat-full.jar
-	jarsigner -verify topcat-lite.jar
+	$(JARSIGNER) -verify topcat-full.jar
+	$(JARSIGNER) -verify topcat-lite.jar
 
 test: build
 	xmllint -noout topcat.xhtml
