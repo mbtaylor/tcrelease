@@ -14,6 +14,8 @@ XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
 CHECK_LINKS = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                               uk.ac.starlink.xdoc.LinkChecker
 USER_DOC_XML = $(STARJAVA_SRC)/ttools/build/docs/$(USER_DOC).xml
+PLOT2DATA_SRC = /mbt/data/plot2data
+PLOT2DATA_DEST = /homeb/mbt/public_html/stilts/plot2data
 LICENSE = LICENSE.txt
 
 default: build
@@ -93,6 +95,16 @@ test_links: toHTML1.xslt xhtml.xslt stilts.xhtml $(USER_DOC_XML)
 	$(CHECK_LINKS) xhtml.xslt stilts.xhtml
 	cd $(USER_DOC)/; $(CHECK_LINKS) ../toHTML1.xslt $(USER_DOC_XML)
 
+test_examples:
+	rm -rf tmp
+	mkdir tmp
+	java -classpath stilts.jar uk.ac.starlink.ttools.build.Plot2Example \
+             -dataDir $(PLOT2DATA_DEST) -outDir tmp -mode write
+	for f in `cat tmp/plot2-figs.lis`; do \
+           diff -q tmp/$$f $(USER_DOC)/$$f || exit 1; \
+        done && \
+	rm -rf tmp
+
 install: build
 	rm -rf $(INSTALL_DIR)/*
 	cp index.html $(IMAGES) $(INSTALL_DIR)/
@@ -100,6 +112,12 @@ install: build
            $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip $(LICENSE) \
            $(PKG_NAME) $(INSTALL_DIR)/
 	cd $(INSTALL_DIR); jar xf $(PKG_NAME)_doc.zip
+
+plot2data: build
+	java -classpath stilts.jar uk.ac.starlink.ttools.build.Plot2Example \
+             -mode copydata \
+             -dataUrl file://localhost$(PLOT2DATA_SRC)/ \
+             -dataDir $(PLOT2DATA_DEST)
 
 clean:
 	rm -rf tmp
