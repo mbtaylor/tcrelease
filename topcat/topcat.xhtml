@@ -44,27 +44,39 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.3-4 released 13 September 2016</strong></u>
-      <br/>
-      <u><strong>Version 4.3-5 released 23 September 2016</strong></u>
+      <u><strong>Version 4.4 released 8 March 2017</strong></u>
     </div>
   </font>
 </center>
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em> HEALPix Density Map</strong>
-        <img src="images/PLOT_HEALPIX.png"/>
-        <img src="images/IMPORT_FORM_SKYDENSITY.png"/>
-        <img src="images/SAVE_FORM_SKYDENSITY.png"/>
-        </dt>
-    <dd>Calculate and import/save HEALPix sky density maps from point data
-        with the <a href="sun253/form-skydensity.html">SkyDensity</a> form,
-        plot pre-calculated HEALPix maps using the
-        <a href="sun253/HealpixLayerControl.html">Healpix</a> control,
-        perform manipulations using new fuctions in the
-        <a href="sun253/Tilings.html">Tilings</a> class.
+
+    <dt><strong><em>New:</em> More visualisation options</strong>
+        <img src="images/FORM_GRID.png"/>
+        <img src="images/FORM_QUANTILE.png"/>
+        <img src="images/FORM_GAUSSIAN.png"/></dt>
+    <dd>New plot forms introduced:
+        <a href="sun253/form-grid.html">Grid</a>
+        can plot weighted 2-d histograms/density maps,
+        <a href="sun253/form-quantile.html">Quantile</a>
+        can draw median lines through noisy data (and more),
+        <a href="sun253/form-gaussian.html">Gaussian</a>
+        can fit a Gaussian to histogram-like data.
         </dd>
+
+    <dt><strong><em>New:</em> Free colour chooser</strong>
+        <img src="images/COLOR_WHEEL.png"/></dt>
+    <dd>You can now choose any RGB colour using a flexible chooser widget.
+        </dd>
+
+    <dt><strong><em>New:</em> Better visualisation documentation</strong></dt>
+    <dd>All plot
+        <a href="sun253/ShapeForm.html">forms</a> and
+        <a href="sun253/ShapeMode.html">shading modes</a>
+        are now documented with example screenshots.
+        </dd>
+
     </dl>
   </div>
 </font>
@@ -86,7 +98,7 @@
     <li><a href="#osx">MacOS X</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.3-5 released 23 September 2016</i></li>
+    &#8212; <i>Version 4.4 released 8 March 2017</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -175,6 +187,8 @@ The hyperlinks are to the relevant parts of the user document.
         <a href="sun253/form-vector.html">vectors</a>,
         <a href="sun253/form-xyellipse.html">ellipses</a>,
         <a href="sun253/form-contour.html">contours</a>,
+        <a href="sun253/form-grid.html">density maps</a>,
+        <a href="sun253/form-kde.html">KDEs</a>,
         <a href="sun253/FunctionLayerControl.html">analytic functions</a>,
         <a href="sun253/PlaneAxisControl.html">plain text/LaTeX
                                                axis annotation</a>,
@@ -486,8 +500,8 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.3-5</strong>, 
-released 23 September 2016.
+<p>The most recent public release of TOPCAT is <strong>version 4.4</strong>, 
+released 8 March 2017.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
