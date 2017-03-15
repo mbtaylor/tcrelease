@@ -897,14 +897,6 @@
     <request person="Kristin Riebe" date="5 Feb 2015"/>
   </item>
 
-  <item summary="Plot2 tests">
-    <detail>
-      Improve/add some tests for Plot2 classes.
-      At least some visible plots on different paper types splashed up
-      on the screen would be a good idea.
-    </detail>
-  </item>
-
   <item summary="Paper selector">
     <detail>
       Add a manual paper selector in the menu bar for plot2 windows.
@@ -921,6 +913,7 @@
       I've done linear fitting and Gaussians.
       Could add higher-order polynomials etc.
     </detail>
+    <request person="Alexey Mints" date="9 Mar 2017"/>
   </item>
 
   <item summary="3d line">
@@ -1082,7 +1075,6 @@
       See Blanton et al., 2003ApJ...594..186B
  
       Couple of other related things:
-       - quantile lines (see fig 3)
        - non-tophat markers
        - contours at fixed Gaussian-friendly levels
     </detail>
@@ -1293,20 +1285,6 @@
     </detail>
   </item>
 
-  <item summary="CombinedMatchEngine matchScore misfeature">
-    <detail>
-      The match score used by CombinedMatchEngine is some nonsense number,
-      a linear sum of values in (potentially) different units.
-      This means Best matches are a bit useless.
-      I could fix it by adding a method "double getMaxScore()" to the
-      MatchEngine interface.
-      Probably the scores should also be added in quadrature.
-      Moreover, I ought to document the scores for each Matcher implementation
-      in the Matcher auto-generated documentation.
-    </detail>
-    <request person="Leigh Smith" date="16 May 2014"/>
-  </item>
-
   <item summary="Preferences">
     <detail>
       There are a few things that would benefit from a preferences window.
@@ -1318,6 +1296,7 @@
              see also branch focus
         - registry/GloTS endpoints
           .. probably more
+        - default style for (e.g.) histogram shape (Alexey Mints 9 Mar 2017)
     </detail>
   </item>
 
@@ -1548,6 +1527,7 @@
       Discussion with Xavier Luri and his summer student Ariadna about
       parallax-&gt;distance conversion - looks like it's stalled though,
       and maybe superceded by Coryn Bailer-Jones's paper/data.
+      03/2017: wait for DPACE decision.
 
       Should probably add a function for integrating proper motion.
       However, it's trivial.  Talked a bit with Andreas and Markus about
