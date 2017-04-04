@@ -19,6 +19,8 @@
         Currently object name resolution is from SIMBAD.
         Should be optionally NED
         (or possibly NED->SIMBAD fallback or something).
+        See http://cdsweb.u-strasbg.fr/doc/sesame.htx - there is a
+        mirror at CfA.
       </detail>
     </item>
 
