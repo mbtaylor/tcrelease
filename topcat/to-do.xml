@@ -1566,4 +1566,15 @@
     </request>
   </item>
 
+  <item summary="StarTable.close">
+    <detail>
+      Probably StarTable ought to have a close method to dispose of
+      any resources it's hanging on to - this can be necessary if
+      you're mucking about with thousands of the critters.
+      See github issue #7 (vforchi, 09/2016) or Jochen Liske's
+      tcat problem (04/2017).  But it should only be done at a
+      major STIL update.
+    </detail>
+  </item>
+
 </list>
