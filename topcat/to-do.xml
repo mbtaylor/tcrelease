@@ -202,6 +202,24 @@
       </detail>
     </item>
 
+    <item summary="FITS header parsing overhaul">
+      <detail>
+        FITS v4.0 also includes the CONTINUE convention for long-valued
+        header cards.  That's not supported by nom.tam.fits, at least not
+        the (ancient) version I have.
+        Markus also wants to see HIERARCH because ESO uses it in spectra.
+        I will have to support CONTINUE.  And it would be nice to be
+        free of problems with differnt nom.tam.fits libraries between
+        the official and Debian STIL versions.
+        So it would be nice to rewrite FITS header parsing from scratch,
+        and either remove nom.tam.fits dependency or restrict it to
+        ASCII tables.  May not be a huge amount of work?
+        But there's all those dependencies on nom.tam.util.ArrayDataInput etc,
+        not sure how embedded that all is.  Hmm.
+      </detail>
+      <request person="Markus Demleitner" date="28 Apr 2017"/>
+    </item>
+
     <item summary="GUI memory leaks">
       <detail>
         Most/all TOPCAT windows cannot be garbage collected.
