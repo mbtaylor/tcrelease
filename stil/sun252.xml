@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.196 2017/03/08 14:11:49 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.197 2017/06/07 12:32:35 mbt Exp $</px></version></history>
 <docdate>8 March 2017</docdate>
 
 <contactlist>
@@ -5596,6 +5596,21 @@ Additionally, there are the following minor improvements and bugfixes:
         </li>
     </ul>
     </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
+    <li>Add new method for creating a GBIN-like table from a collection
+        of existing GaiaRoot-like objects, without having to read them
+        directly from a GBIN file.  See
+        <javadoc class="uk.ac.starlink.gbin.GbinStarTable"
+           member="createCollectionTable(uk.ac.starlink.gbin.GbinTableProfile,
+                                         java.lang.Class,
+                                         java.util.Collection)"
+                 >GbinStarTable.createCollectionTable</javadoc>.</li>
+    </ul>
+    </p>
+    </dd>
 
 </dl>
 </p>
