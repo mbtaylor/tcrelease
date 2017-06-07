@@ -721,8 +721,11 @@
       I did say I'd do this, but I have already put in place a lot of
       improvements to stop multi-cone running amok, so it's probably
       not all that essential.
+      
+      See also 308 redirects (RFC 7538); changes required in UwsJob.
     </detail>
     <request person="Francois Ochsenbein" date="16 May 2013 (at Interop)"/>
+    <request person="Rick Ebert" date="19 May 2017 (at Shanghai Interop)"/>
   </item>
 
   <item summary="Infrequently-asked questions">
@@ -808,6 +811,7 @@
         density field is monotonic over its range.
       - "By Subset" shape option - not necessarily exactly like colours.
       - Brushing/live subsets.  It's really lame not to have them.
+        See Henrik 27 May 2017 (Mondrian).
       - Ought to have smooth motion for right-click re-center.
       - Non-numeric (ordinal/cardinal) axes
       - Draw/annotate axes at X/Y/Z=0 rather than edges of window in
@@ -1409,6 +1413,12 @@
       SIA 2.0 is related.
       So is SODA.
       This is a priority for Gaia DR2
+      Carlos Rodrigo also wanted it (talk at Shanghai - in DAL 1 I think?)
+      There should be a validator.
+      I said to Petr Skoda I would at the same time tackle the
+      issue of having an activation action for loading a table from
+      a URL - overhaul of Activation Actions required to allow DataLink
+      ought to cover/allow this too.
   (https://wiki.cosmos.esa.int/gaia-dpac/index.php/Arrays_in_the_DR2_Data_model)
     </detail>
   </item>
