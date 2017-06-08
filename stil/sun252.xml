@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.197 2017/06/07 12:32:35 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.198 2017/06/08 13:58:31 mbt Exp $</px></version></history>
 <docdate>8 March 2017</docdate>
 
 <contactlist>
@@ -5608,6 +5608,12 @@ Additionally, there are the following minor improvements and bugfixes:
                                          java.lang.Class,
                                          java.util.Collection)"
                  >GbinStarTable.createCollectionTable</javadoc>.</li>
+    <li>The VOTable input handler now looks for <code>COOSYS</code> elements
+        referenced from <code>FIELD</code> elements and makes the relevant
+        information available as column auxiliary metadata.
+        The relevant aux metadata keys are defined in the
+        <javadoc class="uk.ac.starlink.votable.VOStarTable"/> class as
+        <code>COOSYS_*_INFO</code>.</li>
     </ul>
     </p>
     </dd>
