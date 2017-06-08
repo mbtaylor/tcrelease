@@ -1573,7 +1573,6 @@
     <detail>
       At Trieste Fall 2016 interop, COOSYS was reinstated into VOTable.
       So I should:
-         - remove warnings from taplint
          - try to understand COOSYS if present in VOTables in TOPCAT?
     </detail>
   </item>
