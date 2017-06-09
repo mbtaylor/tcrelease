@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.198 2017/06/08 13:58:31 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.199 2017/06/09 15:17:10 mbt Exp $</px></version></history>
 <docdate>8 March 2017</docdate>
 
 <contactlist>
@@ -5614,6 +5614,21 @@ Additionally, there are the following minor improvements and bugfixes:
         The relevant aux metadata keys are defined in the
         <javadoc class="uk.ac.starlink.votable.VOStarTable"/> class as
         <code>COOSYS_*_INFO</code>.</li>
+    <li>The FITS-plus output handler now writes VOTables using the
+        default output VOTable version, as described in
+        <ref id="voOutVersion"/>.  Previously VOTable 1.1 was used.</li>
+    <li>The VOTable and FITS-plus output handlers now write and reference
+        <code>COOSYS</code> elements in output VOTables corresponding to
+        the requirements of any
+        <javadoc class="uk.ac.starlink.votable.VOStarTable"
+                 />.<code>COOSYS_*_INFO</code>
+        aux metadata items attached to table columns
+        (<code>FIELD</code> elements).
+        This means that COOSYS information associated with table columns
+        can be round-tripped during read-write cycles that use
+        VOTable-based serialization formats for both input and output.
+        Note though that it doesn't currently work for
+        references from <code>PARAM</code>s.</li>
     </ul>
     </p>
     </dd>
