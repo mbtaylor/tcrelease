@@ -684,6 +684,15 @@
     </detail>
   </item>
 
+  <item summary="JSAMP system tray and Gnome">
+    <detail>
+      Seems like the java system tray doesn't work properly in Gnome,
+      which means you can't configure the JSAMP hub properly.
+      Add some command-line flag to run it out of the systray??
+    </detail>
+    <request person="Ole Streicher" date="22 May 2017"/>
+  </item>
+
   <item summary="Parameterised table I/O handlers">
     <detail>
       Sometimes you want to supply options to the table format.
