@@ -1625,4 +1625,20 @@
     <request person="Gregory Mantelet" date="26 Jun 2017"/>
   </item>
 
+  <item summary="Random reader">
+    <detail>
+      To support multi-threading reliably, I really ought to add a
+      getRowReader method on StarTable alongside getRowSequence
+      that can read rows in a single thread.
+      Currently, some StarTable implementations, in particular
+      the all-important mapped FITS file reader, synchronizes
+      read access using the StarTable random data access methods,
+      which means that attempted concurrent use of them is contested
+      and very slow.  There are other ways round it I suppose -
+      make sure getRowSequence is not based on the random-access reads
+      (give them their own cloned ByteBuffer).
+      This is a major STIL update item too.
+    </detail>
+  </item>
+
 </list>
