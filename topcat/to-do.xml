@@ -871,6 +871,17 @@
     </detail>
   </item>
 
+  <item summary="HEALPix format support">
+    <detail>
+      TOPCAT/STILTS/STIL do not support the "standard" HEALPix map
+      exchange format.  While it would be a bit problematic to support it
+      as a table format as such (though not impossible),
+      it wouldn't be too hard to add it as an output format from the
+      SkyDensity plotter.
+    </detail>
+    <request person="Stephane Erard" date="27 Jun 2017"/>
+  </item>
+
   <item summary="double ticks">
     <detail>
       Plane plots at least, maybe others too, should have tickmarks on
