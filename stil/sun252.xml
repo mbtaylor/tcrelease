@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.199 2017/06/09 15:17:10 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.200 2017/07/04 14:09:58 mbt Exp $</px></version></history>
 <docdate>8 March 2017</docdate>
 
 <contactlist>
@@ -927,7 +927,7 @@ format detection mode.
     -------------  -----------                          ----------------------  ----------------
     FITS           FITS BINTABLE or ASCII extension            yes                 yes
     FITS-plus      FITS with VOTable metadata in HDU#0         yes                 yes
-    VOTable        VOTable 1.0/1.1/1.2                         yes                 yes
+    VOTable        VOTable 1.0/1.1/1.2/1.3                     yes                 yes
     colfits-plus   Column-oriented FITS with VOTable metadata  yes                  no
     colfits-basic  Column-oriented FITS                         no                  no
     CDF            NASA Common Data Format                      yes                 no
@@ -1566,11 +1566,10 @@ respectively.  The reference from the one to the other is a relative
 URL, so if one is moved, they both should be.
 </p>
 
-<p>If the default VOTable output version is set to version 1.3 or greater,
-then the default options
-"<code>votable-binary-inline</code>" and "<code>votable-binary-href</code>"
-will be replaced by
-"<code>votable-binary2-inline</code>" and "<code>votable-binary2-href</code>".
+<p>The options
+"<code>votable-binary2-inline</code>" and "<code>votable-binary2-href</code>"
+will only be available
+if the default VOTable output version is set to version 1.3 or greater.
 See <ref id="voOutVersion"/> for more explanation.
 </p>
 
@@ -3546,7 +3545,7 @@ in a VOTable stream.
 <subhead><title>Standards Conformance</title></subhead>
 
 <p>The VOTable parser provided is believed to be able to parse correctly
-any VOTable document which conforms to the 1.0, 1.1 or 1.2 
+any VOTable document which conforms to the 1.0, 1.1, 1.2 or 1.3
 VOTable recommendations.
 In addition, it will happily cope with documents which violate the
 standard in that they contain extra elements or attributes; such 
@@ -3812,9 +3811,9 @@ is given by the value of the
 <javadoc class="uk.ac.starlink.votable.VOTableVersion"
          member="DEFAULT_VERSION_STRING"
          codetext="VOTableVersion.DEFAULT_VERSION_STRING"/> constant,
-currently "<code>1.2</code>", but this can be overridden at runtime
+currently "<code>1.3</code>", but this can be overridden at runtime
 by setting the "<code>votable.version</code>" system property,
-e.g. to "1.3".
+e.g. to "1.2".
 </p>
 
 <p>To set the output version programmatically, you can supply one of the
@@ -3823,7 +3822,7 @@ provided static instances of the
 in an appropriate context, e.g.:
 <blockcode>
 <hidden>void dummy9() {</hidden>
-    new VOTableWriter( DataFormat.BINARY2, true, VOTableVersion.V13 )
+    new VOTableWriter( DataFormat.BINARY, true, VOTableVersion.V12 )
 <hidden>;}</hidden>
 </blockcode>
 or
@@ -4098,7 +4097,7 @@ May take the values
 "<code>1.1</code>",
 "<code>1.2</code>" or
 "<code>1.3</code>".
-By default, version 1.2 VOTables are written.
+By default, version 1.3 VOTables are written.
 </p>
 
 </subsect>
@@ -5629,6 +5628,10 @@ Additionally, there are the following minor improvements and bugfixes:
         VOTable-based serialization formats for both input and output.
         Note though that it doesn't currently work for
         references from <code>PARAM</code>s.</li>
+    <li>The default version for output VOTables is now VOTable 1.3.
+        New output formats <code>votable-binary2-inline</code> and
+        <code>votable-binary2-href</code> are now offered alongside
+        the five previously available VOTable variants.</li>
     </ul>
     </p>
     </dd>
