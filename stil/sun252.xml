@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.200 2017/07/04 14:09:58 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.201 2017/07/05 10:10:44 mbt Exp $</px></version></history>
 <docdate>8 March 2017</docdate>
 
 <contactlist>
@@ -5632,6 +5632,16 @@ Additionally, there are the following minor improvements and bugfixes:
         New output formats <code>votable-binary2-inline</code> and
         <code>votable-binary2-href</code> are now offered alongside
         the five previously available VOTable variants.</li>
+    <li>Modified the thread-safe implementation of methods performing
+        random data access (<code>getRow</code>, <code>getCell</code>) 
+        to mapped byte buffers
+        on <code>ColFitsStarTable</code> and <code>BintableStarTable</code>.
+        These now use <code>ThreadLocal</code> accessors for reads from the
+        underlying ByteBuffers rather than <code>synchronized</code> blocks.
+        This performs much much better in the case of heavy contention
+        (random access to table data from multiple concurrent threads)
+        than before.  There may be a small degradation in single-threaded
+        performance - tests indicate around 1-2%.</li>
     </ul>
     </p>
     </dd>
