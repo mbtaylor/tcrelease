@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.202 2017/07/31 11:11:16 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.203 2017/07/31 11:23:14 mbt Exp $</px></version></history>
 <docdate>8 March 2017</docdate>
 
 <contactlist>
@@ -5854,6 +5854,11 @@ Additionally, there are the following minor improvements and bugfixes:
         tables with more than 999 columns.  See <ref id="wideFits"/>.
         In earlier versions, attempting to write such wide tables
         to a FITS file failed with an error.</li>
+    <li>FITS headers using the ESO
+        <webref url="https://fits.gsfc.nasa.gov/registry/hierarch_keyword.html"
+                >HIERARCH</webref>
+        convention are now recognised on input.
+        Previously they were ignored.</li>
     </ul>
     </p>
     </dd>
