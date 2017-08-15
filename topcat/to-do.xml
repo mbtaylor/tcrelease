@@ -334,6 +334,8 @@
       <request person="Ben Maughan" date="June 2016"/>
       <request person="Malcolm Bremer" date="June 2016"/>
       <request person="Maciej Bilicki" date="2 Sep 2016"/>
+      <request person="Jean-Baptiste Marquette, Caroline Soubiran"
+               date="7 Aug 2017"/>
     </item>
 
     <item summary="Save activation actions">
@@ -425,6 +427,7 @@
         Mike Watson also asked for aggregate functions years and years ago.
       </request>
       <request person="Ben Maughan" date="27 May 2016"/>
+      <request person="Cameron Bell" date="13 Jul 2017"/>
     </item>
 
     <item summary="Stats functions in expression language">
@@ -485,6 +488,7 @@
       </detail>
       <!-- Came up at ESAC CoSADIE VO School. -->
       <request person="Pablo Ramirez" date="5 Feb 2013"/>
+      <request person="Markus Demleitner" date="10 Jul 2017"/>
     </item>
 
     <item summary="Sort by header click">
@@ -847,8 +851,6 @@
            errors for error bars
       - Select All/Unselect All button in layer control Subsets tab
            (Pognonec 18 May 2016)
-      - Extra-grid layer (sky plot), to overlay (e.g.) galactic grid on
-           ecliptic plot (Altmann/Bilicki, 9 Apr 2016)
       - Separate controls for horiz/vertical grid lines in histograms
            (Murrell, 20 Feb 2016)
     </detail>
@@ -904,8 +906,6 @@
         This will require a generalisation of the documentation,
         since some of the ConfigMeta xmlDescriptions refer specifically
         to the CLI rather than the GUI.
-      - Add more screenshots to sun253 and sun256,
-        at least for shading modes, layers.
     </detail>
   </item>
 
@@ -1020,26 +1020,12 @@
 
   <item summary="Correlated error ellipses">
     <detail>
-      Errors are correlated in general.
-      Gaia_source contains (e.g.) ra_error, dec_error and ra_dec_corr.
-      Uli Bastian's talk at the ARI Gaia-DR1 workshop explained how you
-      can turn these into an error ellipse
-      (http://mintaka.ari.uni-heidelberg.de/gaia-workshop-2016/files/bastian_XL-Astrometry-usage-caveats-2016-modified2.pptx),
-      see appendix).
-      I should allow plotting of these things.
-
-      Currently, the gaia UCDs don't give you enough information to work out
-      what correlation columns correspond to what value columns,
-      but they should (Nigel Hambly should add this).
-      When they do, I can pre-populate the correlation fields.
-      I should also improve the existing error bar plotting so that they
-      pick up error quantities from UCDs as default values,
-      same as for correlations when that's in place.
-
-      Also: make sure that SkyVector layer and error ellipses still
-      work when there is a rotation in place,
-      i.e. when coordinates are reprojected into a different
-      sky projection - see Simon Murphy's email 17 May 2015.
+      SkyCorr and XYCorr allow you to plot error ellipses.
+      But populating the relevant coordinate fields is boring,
+      even though gaia_source contains the relevant UCDs.
+      Pre-populating Extra coords is problematic though,
+      from both an implementation and (more importantly) a UI point of view.
+      Try to do something about this.
     </detail>
   </item>
 
@@ -1526,7 +1512,6 @@
       Check units and UCDs.
       VOSI1.1 detail=min/max.
       Better queries.
-      Remove COOSYS warnings!
     </detail>
   </item>
 
@@ -1640,7 +1625,8 @@
       and very slow.  There are other ways round it I suppose -
       make sure getRowSequence is not based on the random-access reads
       (give them their own cloned ByteBuffer).
-      This is a major STIL update item too.
+      Aug 2017: I've worked round this by using ThreadLocals.
+      There is a performance cost, but it seems to be small.
     </detail>
   </item>
 
