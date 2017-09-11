@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.73 2016/09/12 13:59:18 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.74 2017/09/11 10:14:19 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -981,6 +981,21 @@ in recent years:
     </ul>
     This bug is fixed in TOPCAT v4.3-2 and STILTS v3.0-6.
     </li>
+
+<li>In September 2017 Alexey Mints reported a bug in the
+    <code>healpixRingIndex</code> function, which resulted from a bug
+    in the <code>vect2pix_ring</code> function of the underlying
+    PixTools HEALPix library.
+    This function is used during sky crossmatching, so seems possible
+    that it could have resulted in some missed associations.
+    If so, the problems would have been for associations with a point on
+    each side of the longitude=0 line in the equatorial half of the
+    celestial sphere.  Tests have failed to show up any actual match
+    failures, so it looks like this did not affect match results,
+    but it's hard to say for sure that it could not have happened.
+    This bug is fixed in any case after TOPCAT v4.4 and STILTS v3.1.
+    </li>
+
 </ol>
 </p>
 
