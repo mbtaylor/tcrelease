@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.203 2017/07/31 11:23:14 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.204 2017/09/11 10:17:36 mbt Exp $</px></version></history>
 <docdate>8 March 2017</docdate>
 
 <contactlist>
@@ -5859,6 +5859,16 @@ Additionally, there are the following minor improvements and bugfixes:
                 >HIERARCH</webref>
         convention are now recognised on input.
         Previously they were ignored.</li>
+    <li>Update PixTools to 2017-09-06 version
+        (https://github.com/kuropat/eag-HEALPix,
+         <code>447a7be073876dba32</code>).
+        This fixes a bug in <code>vect2pix_ring</code> that gave
+        the wrong value for HEALPix tile index in one half of each tile
+        straddling the longitude=0 line in the equatorial region.
+        It seems possible that this might have led to very infrequent
+        missed associations when crossmatching in these regions,
+        but tests appear to indicate that no such errors would
+        actually have resulted.</li>
     </ul>
     </p>
     </dd>
