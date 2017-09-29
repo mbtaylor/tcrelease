@@ -44,7 +44,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.4 released 8 March 2017</strong></u>
+      <u><strong>Version 4.5 released 29 September 2017</strong></u>
     </div>
   </font>
 </center>
@@ -52,29 +52,36 @@
   <div>
     <dl>
 
+    <dt><strong><em>New:</em> STILTS Plot command export</strong>
+        <img src="images/stilts.png"/></dt>
+    <dd>New <a href="sun253/StiltsControl.html">STILTS Control</a>
+        in all plot windows shows you a STILTS command that
+        can regenerate the visible plot from the command line.
+        </dd>
+
     <dt><strong><em>New:</em> More visualisation options</strong>
-        <img src="images/FORM_GRID.png"/>
-        <img src="images/FORM_QUANTILE.png"/>
-        <img src="images/FORM_GAUSSIAN.png"/></dt>
-    <dd>New plot forms introduced:
-        <a href="sun253/form-grid.html">Grid</a>
-        can plot weighted 2-d histograms/density maps,
-        <a href="sun253/form-quantile.html">Quantile</a>
-        can draw median lines through noisy data (and more),
-        <a href="sun253/form-gaussian.html">Gaussian</a>
-        can fit a Gaussian to histogram-like data.
+        <img src="images/FORM_ELLIPSE_CORR.png"/>
+        <img src="images/PLOT_SKYGRID.png"/></dt>
+    <dd>New <a href="sun253/form-xycorr.html">XYCorr</a
+      >/<a href="sun253/form-skycorr.html">SkyCorr</a>
+        plot forms can plot error ellipses specified by
+        Gaia-like correlations, <br />
+        new <a href="sun253/LayerControl_skygrid.html">SkyGrid</a>
+        layer control can overplot additional sky system grids on a sky plot.
         </dd>
 
-    <dt><strong><em>New:</em> Free colour chooser</strong>
-        <img src="images/COLOR_WHEEL.png"/></dt>
-    <dd>You can now choose any RGB colour using a flexible chooser widget.
+    <dt><strong><em>New:</em> Improved session save</strong></dt>
+    <dd>Saving tables as a <a href="sun253/sessionSave.html">Session</a>
+        now stores algebraic expressions defining synthetic columns and
+        subsets, not just their values.
         </dd>
 
-    <dt><strong><em>New:</em> Better visualisation documentation</strong></dt>
-    <dd>All plot
-        <a href="sun253/ShapeForm.html">forms</a> and
-        <a href="sun253/ShapeMode.html">shading modes</a>
-        are now documented with example screenshots.
+    <dt><strong><em>New:</em> Wide FITS files</strong></dt>
+    <dd>TOPCAT can now write and re-read FITS-like files with &gt;999 columns.
+        Columns listed in the
+        <a href="sun253/ColumnInfoWindow.html">Columns Window</a>
+        and elsewhere are now click-to-sort to make it easier to deal with
+        very wide tables too.
         </dd>
 
     </dl>
@@ -98,7 +105,7 @@
     <li><a href="#osx">MacOS X</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.4 released 8 March 2017</i></li>
+    &#8212; <i>Version 4.5 released 29 September 2017</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -165,7 +172,7 @@ The hyperlinks are to the relevant parts of the user document.
     on the values in a given column</li>
 <li>Define <a href="sun253/subsets.html">row subsets</a> in 
     <a href="sun253/subsetDef.html">various ways</a></li>
-<li>View interactively and export configurable
+<li>View interactive and configurable
     <a href="sun253/plot2.html">plots</a>
     of column-based quantities against each other distinguishing different
     data sets:
@@ -194,6 +201,11 @@ The hyperlinks are to the relevant parts of the user document.
                                                axis annotation</a>,
         ...
         </li>
+    <li>Plots can be <a href="sun253/plot2-export.html">exported</a>
+        in bitmapped or vector formats,
+        and a command to <a href="sun253/StiltsControl.html">script</a>
+        the same plot is displayed
+        </li>
     </ul>
     </li>
 <li>Calculate <a href="sun253/StatsWindow.html">statistics</a> 
@@ -208,8 +220,8 @@ The hyperlinks are to the relevant parts of the user document.
 <li><a href="sun253/interop.html">Communicate</a> with other applications
     using SAMP or PLASTIC</li>
 <li><a href="sun253/LoadWindow.html">Acquire</a> tables from a
-    <a href="sun253/FilestoreTableLoadDialog.html"
-       >file</a> (local disk, MySpace, SRB), URL, or
+    <a href="sun253/FilestoreTableLoadDialog.html">file</a>,
+    URL, or
     <a href="sun253/SQLTableLoadDialog.html">SQL query</a></li>
 <li>Communicate with external VO and non-VO data services, including
     <a href="sun253/TapTableLoadDialog.html">TAP</a>,
@@ -227,7 +239,6 @@ The hyperlinks are to the relevant parts of the user document.
     modified tables out in original or different 
     <a href="sun253/outFormats.html">format</a> to
     <a href="sun253/FilestoreTableSaveDialog.html">file</a> 
-    (local disk, MySpace, SRB)
     or an 
     <a href="sun253/SQLWriteDialog.html">SQL database</a>
     </li>
@@ -329,7 +340,7 @@ answer mail directly to
     (August 2007)</li>
 <li>SUN/253's <a href="sun253/windows.html">windows appendix</a> 
     details all of TOPCAT's windows with illustrations</li>
-<li>There's a (somewhat outdated) montage of some of the windows
+<li>There's a (rather outdated) montage of some of the windows
     TOPCAT provides below; click on it for a full size version</li>
 </ul>
 </p>
@@ -500,8 +511,8 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.4</strong>, 
-released 8 March 2017.
+<p>The most recent public release of TOPCAT is <strong>version 4.5</strong>, 
+released 29 September 2017.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
@@ -542,27 +553,37 @@ section of SUN/253.
     </ul></dd>
 
 <dt><strong>Examples and Tutorials</strong></dt>
-<dd><ul>
-    <li>Here is a
-        <a href="http://www.youtube.com/v/XMFxVpP_F1o">demo video</a>
+<dd>The most up-to-date tutorial (2016) shows TOPCAT with examples using
+    Gaia-DR1 data:
+    <ul>
+    <li><a href="http://www.star.bristol.ac.uk/~mbt/gaia/tcgaia_nam.pdf"
+           >Slides</a> from NAM, Hull</li>
+    <li><a href="http://www.star.bristol.ac.uk/~mbt/gaia/tcgaia_script.pdf"
+           >Script</a> from ASTERICS VO School, CDS</li>
+    </ul>
+    Some older tutorials are available too:
+    <ul>
+    <li><a href="https://www.youtube.com/watch?v=XMFxVpP_F1o">Demo video</a>
         by Niall Deacon (Hawaii), originally posted on
         <a href="http://www.astrobetter.com/topcat-leader-of-the-catalogue-manipulation-gang"
-           >AstroBetter</a>.</li>
-    <li>Here is a nice
-       <a href="http://www.mso.anu.edu.au/%7Emurphysj/topcat/TOPCATtutorial.pdf"
-          >example/tutorial</a> by Simon Murphy (RSAA/ANU)</li>
-    <li>Here is a <a href="http://andromeda.star.bris.ac.uk/topcat/tutorial/"
-                     >tutorial script</a>
-        used for a seminar at ARI Heidelberg</li>
-    <li>Here are
-        <a href="http://andromeda.star.bris.ac.uk/topcat_gaiabds/tcex/"
-           >tutorials on v4.1 plotting and matching</a>
-        from a Gaia Brown Dwarfs meeting in 2014</li>
-    <li>And an <a href="http://is.gd/ADQLTutorial">ADQL tutorial</a>
-        by Simon Murphy (again, now ARI)</li>
-    <li>Some <a href="http://www.euro-vo.org/?q=science/scientific-tutorials"
-                >general VO tutorials</a> from Euro-VO are also relevant</li>
-    </ul></dd>
+           >AstroBetter</a> (2010).</li>
+    <li><a href="http://www.mso.anu.edu.au/%7Emurphysj/topcat/TOPCATtutorial.pdf"
+           >Example/tutorial</a> by Simon Murphy (RSAA/ANU) (2011)</li>
+    <li><a href="http://andromeda.star.bris.ac.uk/topcat/tutorial/"
+           >Tutorial script</a>
+        used for a seminar at ARI Heidelberg (2011)</li>
+    <li><a href="http://andromeda.star.bris.ac.uk/topcat_gaiabds/tcex/"
+           >Tutorials on v4.1 plotting and matching</a>
+        from a Gaia Brown Dwarfs meeting (2014)</li>
+    </ul>
+    And some more general items may also be helpful:
+    <ul>
+    <li><a href="http://is.gd/ADQLTutorial">ADQL tutorial</a>
+        by Simon Murphy (again, now ARI) (2014)</li>
+    <li><a href="http://www.euro-vo.org/?q=science/scientific-tutorials"
+                >General VO tutorials</a> from Euro-VO</li>
+    </ul>
+    </dd>
 
 <dt><strong>Acknowledgements</strong></dt>
 <dd><ul>
@@ -581,7 +602,7 @@ section of SUN/253.
 </dl>
 </p>
 
-<p>TOPCAT is currently (2016) under active development, 
+<p>TOPCAT is currently (2017) under active development, 
 and I'm very open to user feedback.  
 Any comments, questions, requests, bugs etc, 
 please either post to the <a href="#lists">topcat-user</a> list
