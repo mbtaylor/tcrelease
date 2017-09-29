@@ -21,8 +21,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.204 2017/09/11 10:17:36 mbt Exp $</px></version></history>
-<docdate>8 March 2017</docdate>
+<history><version><px>$Id: sun252.xml,v 1.205 2017/09/29 12:07:19 mbt Exp $</px></version></history>
+<docdate>29 September 2017</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -5803,26 +5803,25 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 3.2-1 (29 Sep 2017)</dt>
 <dd><p>
     <ul>
-    <li>Add new method for creating a GBIN-like table from a collection
-        of existing GaiaRoot-like objects, without having to read them
-        directly from a GBIN file.  See
-        <javadoc class="uk.ac.starlink.gbin.GbinStarTable"
-           member="createCollectionTable(uk.ac.starlink.gbin.GbinTableProfile,
-                                         java.lang.Class,
-                                         java.util.Collection)"
-                 >GbinStarTable.createCollectionTable</javadoc>.</li>
+    <li>A non-standard convention has been introduced which allows all
+        the FITS-based I/O handlers to use FITS BINTABLE extensions for
+        tables with more than 999 columns.  See <ref id="wideFits"/>.
+        In earlier versions, attempting to write such wide tables
+        to a FITS file failed with an error.</li>
+    <li>FITS headers using the ESO
+        <webref url="https://fits.gsfc.nasa.gov/registry/hierarch_keyword.html"
+                >HIERARCH</webref>
+        convention are now recognised on input.
+        Previously they were ignored.</li>
     <li>The VOTable input handler now looks for <code>COOSYS</code> elements
         referenced from <code>FIELD</code> elements and makes the relevant
         information available as column auxiliary metadata.
         The relevant aux metadata keys are defined in the
         <javadoc class="uk.ac.starlink.votable.VOStarTable"/> class as
         <code>COOSYS_*_INFO</code>.</li>
-    <li>The FITS-plus output handler now writes VOTables using the
-        default output VOTable version, as described in
-        <ref id="voOutVersion"/>.  Previously VOTable 1.1 was used.</li>
     <li>The VOTable and FITS-plus output handlers now write and reference
         <code>COOSYS</code> elements in output VOTables corresponding to
         the requirements of any
@@ -5839,6 +5838,9 @@ Additionally, there are the following minor improvements and bugfixes:
         New output formats <code>votable-binary2-inline</code> and
         <code>votable-binary2-href</code> are now offered alongside
         the five previously available VOTable variants.</li>
+    <li>The FITS-plus output handler now writes VOTables using the
+        default output VOTable version, as described in
+        <ref id="voOutVersion"/>.  Previously VOTable 1.1 was used.</li>
     <li>Modified the thread-safe implementation of methods performing
         random data access (<code>getRow</code>, <code>getCell</code>) 
         to mapped byte buffers
@@ -5849,16 +5851,14 @@ Additionally, there are the following minor improvements and bugfixes:
         (random access to table data from multiple concurrent threads)
         than before.  There may be a small degradation in single-threaded
         performance - tests indicate around 1-2%.</li>
-    <li>A non-standard convention has been introduced which allows all
-        the FITS-based I/O handlers to use FITS BINTABLE extensions for
-        tables with more than 999 columns.  See <ref id="wideFits"/>.
-        In earlier versions, attempting to write such wide tables
-        to a FITS file failed with an error.</li>
-    <li>FITS headers using the ESO
-        <webref url="https://fits.gsfc.nasa.gov/registry/hierarch_keyword.html"
-                >HIERARCH</webref>
-        convention are now recognised on input.
-        Previously they were ignored.</li>
+    <li>Add new method for creating a GBIN-like table from a collection
+        of existing GaiaRoot-like objects, without having to read them
+        directly from a GBIN file.  See
+        <javadoc class="uk.ac.starlink.gbin.GbinStarTable"
+           member="createCollectionTable(uk.ac.starlink.gbin.GbinTableProfile,
+                                         java.lang.Class,
+                                         java.util.Collection)"
+                 >GbinStarTable.createCollectionTable</javadoc>.</li>
     <li>Update PixTools to 2017-09-06 version
         (https://github.com/kuropat/eag-HEALPix,
          <code>447a7be073876dba32</code>).
@@ -5869,6 +5869,8 @@ Additionally, there are the following minor improvements and bugfixes:
         missed associations when crossmatching in these regions,
         but tests appear to indicate that no such errors would
         actually have resulted.</li>
+    <li>Long fields (&gt;10240 characters) in output CSV files
+        are no longer truncated.</li>
     </ul>
     </p>
     </dd>
