@@ -13,7 +13,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.74 2017/09/11 10:14:19 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.75 2017/09/29 12:17:14 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -993,7 +993,7 @@ in recent years:
     celestial sphere.  Tests have failed to show up any actual match
     failures, so it looks like this did not affect match results,
     but it's hard to say for sure that it could not have happened.
-    This bug is fixed in any case after TOPCAT v4.4 and STILTS v3.1.
+    This bug is fixed in any case at TOPCAT v4.5 and STILTS v3.1-1.
     </li>
 
 </ol>
