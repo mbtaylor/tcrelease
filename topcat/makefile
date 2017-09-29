@@ -9,6 +9,7 @@ XSLTPROC = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
 CHECK_LINKS = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
                               uk.ac.starlink.xdoc.LinkChecker
 JARSIGNER = /mbt/local/java/jdk1.8.0_25/bin/jarsigner
+TSA = http://sha256timestamp.ws.symantec.com/sha256/timestamp
 
 LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
             starlinklogo3.png TopCat2.png tc3.png activshot.png plotshot.png \
@@ -63,13 +64,13 @@ signed-jars: $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
              $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar
 	$(JARSIGNER) \
             -keystore $(MBT_DIR)/certs/mbtstore2b \
-            -tsa https://timestamp.geotrust.com/tsa \
+            -tsa $(TSA) \
             -signedjar topcat-lite.jar \
             $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar \
             its-bris
 	$(JARSIGNER) \
             -keystore $(MBT_DIR)/certs/mbtstore2b \
-            -tsa https://timestamp.geotrust.com/tsa \
+            -tsa $(TSA) \
             -signedjar topcat-full.jar \
             $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
             its-bris
