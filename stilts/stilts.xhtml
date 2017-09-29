@@ -47,35 +47,26 @@
 
 <center>
   <h3>
-  <u><strong>Version 3.1 released 8 March 2017</strong></u>
+  <u><strong>Version 3.1-1 released 29 September 2017</strong></u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
 
-    <dt><strong><em>New:</em> Improved plotting documentation</strong></dt>
-    <dd>All plot <a href="sun256/LayerType.html">layer types</a>
-        and <a href="sun256/ShapeMode.html">shading modes</a>
-        now have example plot graphics and corresponding STILTS
-        command lines in the user document.
-        </dd>
-
     <dt><strong><em>New:</em> More plot layer types</strong></dt>
-    <dd>Plot layer types
-        <a href="sun256/layer-grid.html">grid</a>,
-        <a href="sun256/layer-quantile.html">quantile</a> and
-        <a href="sun256/layer-gaussian.html">gaussian</a>
-        introduced.
+    <dd>New plot layer types:<br />
+        <a href="sun256/layer-xycorr.html">xycorr</a> and
+        <a href="sun256/layer-skycorr.html">skycorr</a>
+        for error ellipses specified by Gaia-style correlations;<br />
+        <a href="sun256/layer-skygrid.html">skygrid</a>
+        for overplotting multiple sky system coordinate grids.
         </dd>
 
-    <dt><strong><em>New:</em> Match score improvements</strong></dt>
-    <dd>Match score (calculated separations) are now better defined for
-        <a href="sun256/CombinedMatchEngine.html">combined</a>,
-        <a href="sun256/SkyMatchEngine-err.html">skyerr</a> and
-        <a href="sun256/ErrorCartesianMatchEngine.html">nd_err</a>
-        matchers; <code>find=best</code> matches now provides sensible
-        results in these cases.
+    <dt><strong><em>New:</em> Wide FITS files</strong></dt>
+    <dd>STILTS can now write and re-read FITS-like files with &gt;999 columns.
+        Note however this uses a non-standard convention that
+        other software is unlikely to recognise.
         </dd>
 
     </dl>
@@ -388,7 +379,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v3.1, released 8 March 2017.
+<p>The current release of STILTS is v3.1-1, released 29 September 2017.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
