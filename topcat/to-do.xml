@@ -168,23 +168,6 @@
       <request person="Markus Demleitner" date="11 Mar 2016"/>
     </item>
 
-    <item summary="Wide FITS tables">
-      <detail>
-        FITS BINTABLE can only cope with &lt;=999 columns.
-        Perhaps I should implement a FITS-alike format that can cope with this.
-        Had some moderately robust discussion on the fitsbits list
-        (http://listmgr.cv.nrao.edu/pipermail/fitsbits/2012-June/thread.html).
-
-        F-X points out you can do this with a 999th column containing
-        packed values of the remaining columns.  Genius!  I should do it.
-      </detail>
-      <request person="Antonio Cava" date="5 Jun 2012"/>
-      <request person="Francois-Xavier Pineau"
-               date="ASTERICS VO School Dec 2015">
-        ARCHES-alike multi-catalogue matching can give you very wide tables.
-      </request>
-    </item>
-
     <item summary="FITS compression">
       <detail>
         Since 10 Jun 2016, tile-compressed tables are agreed to be part
@@ -319,25 +302,6 @@
       <request person="Enno Middelberg" date="4 Jan 2012"/>
     </item> 
 
-    <item summary="Save synthetic subets/columns in session">
-      <detail>
-        Synthetic subsets and columns when saved are saved as data not
-        as the expressions.  This probably has to be the case for normal
-        table saves, but for session saves it might be possible to save
-        the expressions instead.  This would be cheaper on disk space
-        and would save more state.
-      </detail>
-      <request person="Aina Palau" date="22 Feb 2012"/>
-      <request person="Hristo Stoev" date="8 Aug 2012"/>
-      <request person="Bianca Garilli" date="23 Apr 2014"/>
-      <request person="Alex Bombrun" date="DPAC Plenary Nov 2015"/>
-      <request person="Ben Maughan" date="June 2016"/>
-      <request person="Malcolm Bremer" date="June 2016"/>
-      <request person="Maciej Bilicki" date="2 Sep 2016"/>
-      <request person="Jean-Baptiste Marquette, Caroline Soubiran"
-               date="7 Aug 2017"/>
-    </item>
-
     <item summary="Save activation actions">
       <detail>
         Can activation actions be stored somehow so that users don't need
@@ -449,18 +413,6 @@
       <request person="Zhiyuan Ma" date="27 Jul 2016"/>
     </item>
 
-    <item summary="TOPCAT/STILTS integration">
-      <detail>
-        For some/most/all TOPCAT windows, have a button to push which
-        shows you the corresponding STILTS command(s).
-        JyStilts/classic STILTS options?
-        This particularly for plot windows; in that case you could possibly
-        get it to write out the data as well?
-      </detail>
-      <request person="Alexey Mints" date="20 May 2015"/>
-      <request person="Malcolm Bremer" date="Dec 2015"/>
-    </item>
-
     <item summary="Improved metadata for generated tables">
       <detail>
         Add match metadata (radius etc) to matched table result, maybe some
@@ -479,31 +431,6 @@
       </detail>
       <request person="Christophe Deil" date="12 Jul 2010"/>
       <request person="Evanthia" date="23 Jan 2014"/>
-    </item>
-
-    <item summary="Locate columns in wide tables">
-      <detail>
-        For very wide tables it's hard to find a column by name.
-        Search for column by name in columns window?
-        Order columns alphabetically?  Do something.
-      </detail>
-      <!-- Came up at ESAC CoSADIE VO School. -->
-      <request person="Pablo Ramirez" date="5 Feb 2013"/>
-      <request person="Markus Demleitner" date="10 Jul 2017"/>
-    </item>
-
-    <item summary="Sort by header click">
-      <detail>
-        It's common to sort a JTable by clicking (or possibly double-clicking)
-        on the column header.  This exists in some places in TOPCAT
-        (e.g. registry resource list) but not in others
-        (e.g. table data display).  There are problems with providing it
-        everywhere: first scalability (sort is expensive for very large tables)
-        and second UI confusion (dragging a table might look like a sort-click).
-        Not sure if it's a good idea.
-      </detail>
-      <request person="Thomas Boch" date="3 Jun 2010"/>
-      <request person="Caroline Bot" date="8 Jun 2010"/>
     </item>
 
     <item summary="Check xmatch column compatibility">
@@ -834,6 +761,7 @@
            2d (not too hard) and 3d (hard) plots - Evanthia (27/02/2014)
       - Option for putting config panel to right of plot panel
       - Add asterisk-like plot marker (Evanthia 5 Mar 2014)
+      - Thicker lines for open square etc (Ben Sep 2017)
       - Add more options for pair link (arrow, triangle etc)
       - Histogram layers side by side (Phil Evans 10 Mar 2014,
            Vaccari 29 Oct 2014, Frank Primini 13 Apr 2015,
@@ -978,7 +906,7 @@
     <detail>
       In some cases plotted lines are too thin to show up well:
          - arrow shafts (Mercedes Ramos, 15 Nov 2016, Gaia)
-         - circles (Kristin Riebe, 27 Feb 2015)
+         - circles (Kristin Riebe, 27 Feb 2015, Ben Maughan Sep 2017)
       The same probably applies (though implementation is different)
       for plot annotations like grid lines, plot boundaries, aux axis
       outline etc.
@@ -1027,6 +955,11 @@
       Pre-populating Extra coords is problematic though,
       from both an implementation and (more importantly) a UI point of view.
       Try to do something about this.
+
+      I think the answer has to do with setting up a preconfigured bundle
+      of SkyPosition characteristics and being able to select that for
+      ellipses etc.  Even more so for proper motions + errors propagated
+      in time (Gaia DR2).
     </detail>
   </item>
 
@@ -1182,15 +1115,6 @@
     </detail>
   </item>
 
-  <item summary="64 limit on subsets in saved session">
-    <detail>
-      See "More than 64 subsets??" in TopcatCodec.
-      This currently fails with just a warning, and all subsets are
-      left out of saved file.  Just keeping the first 64, or flagging
-      the failure better, would be an improvement.
-    </detail>
-  </item>
-
   <item summary="Image pixel extraction">
     <detail>
       STILTS pixsample extracts nearest-point pixel values for HEALPix images.
@@ -1328,6 +1252,8 @@
              just call setAutoRequestFocus on AuxWindows at construction,
              see also branch focus
         - registry/GloTS endpoints
+        - STILTS export options
+        - name resolver (currently just SIMBAD, but should allow NED)
           .. probably more
         - default style for (e.g.) histogram shape (Alexey Mints 9 Mar 2017)
     </detail>
@@ -1335,11 +1261,10 @@
 
   <item summary="Persistence">
     <detail>
-      There is an argument for some persistent items:
+      There is an argument for some persistent items.
+      All the Preferences items above, plus:
        - recently-used services (e.g. TAP)
        - activation actions? (Marquette)
-       - preferred name resolver
-       - preferred registry/GLoTS servers
        - recent TAP async jobs
        - er, more?
     </detail>
@@ -1403,9 +1328,10 @@
 
   <item summary="FITS-plus FITS convention registry entry">
     <detail>
-      I could write up the FITS-plus convention for submission to the registry
+      I should write up the FITS-plus convention for submission to the registry
       of FITS conventions at http://fits.gsfc.nasa.gov/fits_registry.html.
       Bill Pence and Lucio Chiappetti say it's a good idea.
+      (I agreed in public to do it at ADASS 2016)
     </detail>
     <request person="Bill Pence" date="23 May 2014"/>
     <request person="Lucio Chiapetti" date="ADASS FITS BoF 2016"/>
@@ -1575,17 +1501,10 @@
       applications (e.g. comparison with very old catalogues).
       Uli Bastian says, it's probably worthwhile.  Apparently the
       formulae are somewhere in the Hipparcos printed catalogue.
+      Vol 1: sec 1.5.5.
     </detail>
   </item>
  
-  <item summary="COOSYS">
-    <detail>
-      At Trieste Fall 2016 interop, COOSYS was reinstated into VOTable.
-      So I should:
-         - try to understand COOSYS if present in VOTables in TOPCAT?
-    </detail>
-  </item>
-
   <item summary="Multithread xmatch">
     <detail>
       FX thinks it could be worthwhile.  Probably not hard.
