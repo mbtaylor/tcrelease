@@ -1551,4 +1551,18 @@
     </detail>
   </item>
 
+  <item summary="topcat table flags">
+    <detail>
+      When you download a VOTable and it's truncated
+      (DALI &lt;INFO name="QUERY_STATUS" value="OVERFLOW"/&gt;)
+      the only way you can find this out is by going to the
+      Parameters window (and understanding DALI).
+      There should be some visual indication of this:
+      maybe a popup when the table is loaded, or
+      maybe some flag display in the main control window.
+      For both of these options, the mechanism could be generalised
+      to cover other conditions that you ought to know about.
+    </detail>
+  </item>
+
 </list>
