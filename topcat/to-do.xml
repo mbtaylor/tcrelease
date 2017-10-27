@@ -1565,4 +1565,13 @@
     </detail>
   </item>
 
+  <item summary="tcube output format">
+    <detail>
+      At present the only output format for tcube is a FITS image.
+      It sort of makes sense but isn't very easy to reuse.
+      Provide a table output mode or something?
+    </detail>
+    <request date="26 Oct 2017" person="Hans-Bernd Eggenstein"/>
+  </item>
+
 </list>
