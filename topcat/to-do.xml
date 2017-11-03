@@ -1390,6 +1390,17 @@
     </detail>
   </item>
 
+  <item summary="Multi-Zone plots">
+    <detail>
+      Provide some kind of multi-zone/ganged plots in windows other than
+      the Time plot.  Most of the basic infrastructure is there,
+      but some things in the GUI need to be completed, and other things
+      need to be designed.
+    </detail>
+    <request person="Mara Salvato" date="27 Oct 2017"/>
+    <request person="Jon Zwart" date="27 Oct 2017"/>
+  </item>
+
   <item summary="solar">
     <detail>
       Pedro wants to get topcat working for Solar Orbiter data.
