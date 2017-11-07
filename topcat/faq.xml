@@ -1,6 +1,7 @@
 <?xml version='1.0'?>
 <!DOCTYPE faqdoc SYSTEM "faqdoc.dtd" [
   <!ENTITY sun253 "the manual">
+  <!ENTITY ADSURL "http://adsabs.harvard.edu/abs/">
 ]>
 
 <faqdoc>
@@ -13,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.75 2017/09/29 12:17:14 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.76 2017/11/07 15:57:24 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -179,10 +180,10 @@ e.g. to funding agencies.
 publications and presentations.
 The preferred method is to cite one or both of these papers:
 <ul>
-<li><webref url="http://adsabs.harvard.edu/abs/2005ASPC..347...29T"
-            ><code>2005ASPC..347...29T</code></webref> (TOPCAT)</li>
-<li><webref url="http://adsabs.harvard.edu/abs/2006ASPC..351..666T"
-            ><code>2006ASPC..351..666T</code></webref> (STILTS)</li>
+<li><webref url="&ADSURL;2005ASPC..347...29T"
+                  ><code>2005ASPC..347...29T</code></webref> (TOPCAT)</li>
+<li><webref url="&ADSURL;2006ASPC..351..666T"
+                  ><code>2006ASPC..351..666T</code></webref> (STILTS)</li>
 </ul>
 though note that because the software continues to evolve,
 the papers do not document up to date versions.
@@ -196,6 +197,84 @@ the papers do not document up to date versions.
 <p>If you publish papers or preprints acknowledging this software,
 it would be both interesting and helpful for me if you could let me
 know where to find them.
+</p></a>
+</question>
+
+<question id="papers">
+<q>What other papers are there relating to TOPCAT?</q>
+<a><p>The following papers relate to TOPCAT and STILTS development
+and functionality:
+<dl>
+<dt><webref url="&ADSURL;2005ASPC..347...29T"
+                  ><code>2005ASPC..347...29T</code></webref>
+    TOPCAT &amp; STIL: Starlink Table/VOTable Processing Software</dt>
+<dd><p>Initial publication on TOPCAT; <em>preferred citation for TOPCAT</em>,
+    but content is quite outdated.
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2006ASPC..351..666T"
+                  ><code>2006ASPC..351..666T</code></webref>
+    STILTS - A Package for Command-Line Processing of Tabular Data</dt>
+<dd><p>Initial publication on STILTS; <em>preferred citation for STILTS</em>,
+    but content is quite outdated.
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2008ASPC..394..422T"
+                  ><code>2008ASPC..394..422T</code></webref>
+    Column-Oriented Table Access Using STIL:
+    Fast Analysis of Very Large Tables</dt>
+<dd><p>Discusses row vs. column-oriented table arrangements and memory mapping.
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2009ASPC..411..510T"
+                  ><code>2009ASPC..411..510T</code></webref>
+    STILTS Plotting Tools: Scriptable graphics generation
+    from small and large tables</dt>
+<dd><p>Discusses old-style STILTS plotting commands; mostly outdated.
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2014ASPC..485..257T"
+                  ><code>2014ASPC..485..257T</code></webref>
+    Visualising Large Datasets in TOPCAT v4</dt>
+<dd><p>New-style plots, including hybrid scatter plot/density map.
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2015ASPC..495..177T"
+                  ><code>2015ASPC..495..177T</code></webref>
+    External Use of TOPCAT's Plotting Library</dt>
+<dd><p>New-style STILTS plotting commands and use of STILTS plots from
+    external applications.
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2015arXiv151206567T"
+                  ><code>2015arXiv151206567T</code></webref>
+    TOPCAT's TAP Client</dt>
+<dd><p>TAP client, including service discovery and GUI.
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="http://www.mdpi.com/2227-9709/4/3/18"
+                  ><code>10.3390/informatics4030018</code></webref>
+    TOPCAT: Desktop Exploration of Tabular Data for Astronomy and Beyond</dt>
+<dd><p>Detailed discussion of TOPCAT as a tool for exploratory visualisation;
+    written for non-astronomy readers.
+    <em>(Refereed paper for Informatics journal, 18pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2017arXiv171101885T"
+                  ><code>2017arXiv171101885T</code></webref>
+    TOPCAT: Working with Data and Working with Users</dt>
+<dd><p>Overview of approach to the technical and human issues 
+    that have been tackled during TOPCAT development history.
+    <em>(Invited conference paper, 10pp)</em>
+    </p></dd>
+</dl>
 </p></a>
 </question>
 
@@ -374,6 +453,7 @@ organisations.  In chronological order:
 <li>2014/07 - 2017/03: (50%) STFC Gaia-CU9 grant ST/L002388/1</li>
 <li>2015/04 - 2017/03: (50%) STFC grant ST/M000907/1</li>
 <li>2017/04 - 2018/03: STFC grant ST/M000907/1</li>
+<li>2018/04 - 2021/03: STFC grant</li>
 </ul>
 (some of these grants cover projects additional to TOPCAT/STILTS/STIL,
 but included support for that work).
@@ -399,7 +479,7 @@ in Cambridge and
 the last decade or so to hop from one funding source to another
 without falling between the cracks.
 At time of writing things are looking positive for the near future: 
-funding is secured until around the mid 2018 by grants from STFC,
+funding is secured until mid 2021 by grants from STFC,
 the UK's main funding body for astronomical research.
 </p>
 
