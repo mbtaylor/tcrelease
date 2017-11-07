@@ -21,8 +21,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.205 2017/09/29 12:07:19 mbt Exp $</px></version></history>
-<docdate>29 September 2017</docdate>
+<history><version><px>$Id: sun252.xml,v 1.206 2017/11/07 15:30:35 mbt Exp $</px></version></history>
+<docdate>7 November 2017</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -5871,6 +5871,18 @@ Additionally, there are the following minor improvements and bugfixes:
         actually have resulted.</li>
     <li>Long fields (&gt;10240 characters) in output CSV files
         are no longer truncated.</li>
+    </ul>
+    </p>
+    </dd>
+
+<dt>Version 3.2-2 (7 Nov 2017)</dt>
+<dd><p>
+    <ul>
+    <li>Add tweak to VOTable reader that discards any INFO elements with
+        names starting "<code>uk.ac.starlink.topcat.plot2.TopcatLayer</code>".
+        This is a nasty workaround for a nasty bug in TOPCAT v4.5,
+        which added such metadata items in large numbers to tables that
+        were plotted and then saved.</li>
     </ul>
     </p>
     </dd>
