@@ -136,6 +136,7 @@
           - overhaul TAP access properly in view of multiple securityMethod-
                distinguished endpoints (see tapsec branch)
           - transmit PHASE=RUN at UWS job creation time (make Walter happy)
+          - use preferred xmatch syntax if we get it
       </detail>
     </item>
 
@@ -199,6 +200,9 @@
         ASCII tables.  May not be a huge amount of work?
         But there's all those dependencies on nom.tam.util.ArrayDataInput etc,
         not sure how embedded that all is.  Hmm.
+
+        LSST (firefly, Trey Roby, Xiuquen, Tim Jenness, + Ole) want the
+        nom.tam.fits build anomaly sorted out too.
       </detail>
       <request person="Markus Demleitner" date="28 Apr 2017"/>
     </item>
@@ -752,7 +756,7 @@
       - Add "Tips" tab to different plot types for non-obvious stuff.
       - Each layer should have a transparency control.
       - Sharpen option for density mode.  Shrink smoothing kernel if
-        density field is monotonic over its range.
+        density field is monotonic over its range.  KNN?
       - "By Subset" shape option - not necessarily exactly like colours.
       - Brushing/live subsets.  It's really lame not to have them.
         See Henrik 27 May 2017 (Mondrian).
@@ -1495,6 +1499,7 @@
       Tried at ADASS 2016 to find some experts in non-python Jupyter
       backends, but no luck.  Thomas Boch (and others)
       uses Jupyter+Binder though, may be useful.
+      ADASS 2017: sounds like this will become a big deal.
     </detail>
   </item>
 
@@ -1505,6 +1510,8 @@
       parallax-&gt;distance conversion - looks like it's stalled though,
       and maybe superceded by Coryn Bailer-Jones's paper/data.
       03/2017: wait for DPACE decision.
+      See also Xavier email 16 Jun 2017, Enrique Utrilla (ESAC) has
+      implemented a library.
 
       Should probably add a function for integrating proper motion.
       However, it's trivial.  Talked a bit with Andreas and Markus about
