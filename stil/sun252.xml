@@ -21,8 +21,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.206 2017/11/07 15:30:35 mbt Exp $</px></version></history>
-<docdate>7 November 2017</docdate>
+<history><version><px>$Id: sun252.xml,v 1.207 2017/11/13 15:46:29 mbt Exp $</px></version></history>
+<docdate>13 November 2017</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -4396,7 +4396,9 @@ and contains code from the following non-Starlink libraries:
 <p>STIL is currently available in several forms; you may have the
 <code>stil.jar</code> file which contains most of the important classes,
 or a full starjava installation, or a standalone TOPCAT
-jar file, or in some other form.  None of these is definitive;
+jar file, or the <code>stil_jars.zip</code> file containing
+various packages in separate jar files, or in some other form.
+None of these is definitive;
 different packages are required for different usages.
 If you are keen to prepare a small class library you can identify
 functionality you are not going to need and prepare a class library
@@ -4413,12 +4415,16 @@ functions:
 <dt><code>uk.ac.starlink.table.jdbc</code></dt>
 <dt><code>uk.ac.starlink.table.storage</code></dt>
 <dt><code>uk.ac.starlink.table.text</code></dt>
-<dt><code>uk.ac.starlink.table.util</code></dt>
+<dt><code>uk.ac.starlink.util</code></dt>
 <dd><p>Core table processing.</p></dd>
 
 <dt><code>uk.ac.starlink.fits</code></dt>
 <dt><code>nom.tam.*</code></dt>
-<dd><p>FITS table processing.</p></dd>
+<dd><p>FITS table processing.
+    The bundled version is based on an ancient nom.tam.fits distribution
+    (approx 0.96).  Replacing this with a more recent one (e.g. v1.15.2)
+    ought to work; behaviour is expected, but not guaranteed, to be
+    similar to the bundled version.</p></dd>
 
 <dt><code>uk.ac.starlink.votable</code></dt>
 <dt><code>uk.ac.starlink.votable.dom</code></dt>
@@ -4426,7 +4432,7 @@ functions:
 
 <dt><code>uk.ac.starlink.votable.soap</code></dt>
 <dd><p><code>StarTable</code> &lt;-&gt; VOTable serialization/deserialization
-    for use with SOAP RPC methods.</p></dd>
+    for use with SOAP RPC methods.  Moribund?</p></dd>
 
 <dt><code>uk.ac.starlink.cdf</code></dt>
 <dt><code>uk.ac.bristol.cdf</code></dt>
@@ -5886,6 +5892,18 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p>
     </dd>
+
+<dt>Version 3.2-3 (13 Nov 2017)</dt>
+<dd><p>
+    <ul>
+    <li>STIL classes should now build and run with recent versions
+        (1.15.2, and probably later) of the nom.tam.fits library.
+        It is still bundled with a custom nom.tam.fits (based on v0.96),
+        but replacing that with a recent version ought to work.
+        Behaviour in that case is expected, but not guaranteed,
+        to be similar to using the bundled version.</li>
+    </ul>
+    </p></dd>
 
 </dl>
 </p>
