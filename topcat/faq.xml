@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.76 2017/11/07 15:57:24 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.77 2017/11/16 16:15:31 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -592,6 +592,35 @@ in this case.
 </p></a>
 </question>
 
+<question id="debianAstro">
+<q>What about Debian Astro?</q>
+<a><p>Since early 2017, the TOPCAT and STILTS packages have been
+included in the
+<webref url="https://wiki.debian.org/DebianAstro">Debian Astro</webref>
+suite
+(thanks to the hard work of
+<webref url="http://www.aip.de/Members/ostreicher">Ole Streicher</webref>).
+That means that in due course those packages will be made available
+in Debian-derived Linux distributions such as Ubuntu.
+In such distributions, you should be able to just do
+<verbatim>
+  # apt install topcat stilts
+</verbatim>
+to get both packages.
+These should appear in Ubuntu 17.10 and Debian 10.
+</p>
+<p><strong>Note</strong> however that these versions
+are not identical to the "official" releases available from
+<webref url="http://www.starlink.ac.uk/topcat/"
+            >http://www.starlink.ac.uk/topcat/</webref>.
+They should work OK, but the version may lag behind the official release,
+some of the external library versions are a bit different,
+a few of the more obscure features may be missing, etc.
+Differences in behaviour between the two are possible,
+but not expected to be significant.
+</p></a>
+</question>
+
 <question id="macFlags">
 <q>How do I set command-line flags from Mac OS X?</q>
 <a><p>If you have downloaded the <code>topcat.dmg</code> file from the
@@ -787,17 +816,13 @@ straightforward, and there's not too much that can go wrong - at least
 compared to applications written in compiled languages such as C.
 If it's not starting, or failing to complete even very simple actions,
 the most likely explanation is that the version of Java you are using
-is broken or incomplete.  The most likely cause of this is that you are
-using GNU Java, which at time of writing is not nearly complete enough
-to run TOPCAT.  Unfortunately it is distributed as the default java
-in some Linux distributions.  
-Running "<code>java -version</code>" should enable you
-to work out if this is the case.  If you are using GNU java, then 
-download a JRE from <webref url="http://java.sun.com">java.sun.com</webref>
-and make sure the <code>java</code> from that is first on your path.
-Apparently on Debian and Ubuntu, you can install Sun's JRE directly 
-simply by doing "<code>sudo apt-get install sun-java6-jre</code>".
-Other distributions may have their own shortcuts.
+is broken or incomplete.
+You should try to install or reinstall java (pretty much any version
+of the JRE or JDK should be OK) for your system.
+Oracle java is preferred, and can be downloaded from
+<webref url="http://java.sun.com">java.sun.com</webref>,
+but other versions may be OK.  GNU Java/OpenJDK used to cause
+problems, but mostly seem to work these days.
 </p>
 <p>If you have a <strong>Mac</strong>,
 see also <ref id="damaged-dmg-yeah-right"/>.
