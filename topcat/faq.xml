@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.77 2017/11/16 16:15:31 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.78 2017/11/16 16:20:02 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -534,39 +534,9 @@ or a version older than 4.3-3 for Java 1.5.
 though some people have also experienced problems with them.
 For the present I will continue to develop using Oracle's Java,
 so it remains the recommended platform.
-</p>
-
-<p>At the time of writing GNU's <code>gcj</code>/<code>gij</code>
-does not appear to work well.
-Unfortunately <code>gij</code> is distributed as 
-<code>/usr/bin/java</code> in some Linux distributions.
 </p></a>
 </question>
 
-<question id="ubuntuJava">
-<q>I'm running Ubuntu and my TOPCAT windows look ugly</q>
-<a><p>The implementation of Java that runs by default on current versions of
-Ubuntu at time of writing is based on OpenJDK.
-This works to some extent, but various things, including the size and
-shape of some graphical elements, is substandard
-(see the <ref id="jreVersion">previous question</ref> -
-but this may only apply to older Ubuntu versions?).
-You are advised to use Sun's java instead.
-This can be done on Ubuntu as follows:
-<blockcode>
-   % sudo update-java-alternatives -s java-6-sun
-</blockcode>
-If that doesn't work, try "<code>update-java-alternatives -l</code>"
-to see what options are available, and try to find one with "<code>sun</code>"
-in the name.
-</p>
-<p>If no such java version is offered, you might need to install it,
-using the Adept package installer.  From the Universe repository.
-Or something. (Note: I'm not really up to speed on Ubuntu workings - 
-I'm happy to accept more authoritative text from somebody who is 
-better informed).
-</p></a>
-</question>
 
 <question>
 <q>What's the best way to download and run TOPCAT?</q>
@@ -589,6 +559,9 @@ instead - it is missing only a few less important facilities.
 file instead,
 but note items <ref id="damaged-dmg-yeah-right"/> and <ref id="macFlags"/>
 in this case.
+</p>
+<p>If you are running an Ubuntu-derived Linux distribution,
+see the <ref id="debianAstro">question about Debian Astro</ref>.
 </p></a>
 </question>
 
