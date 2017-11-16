@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.207 2017/11/13 15:46:29 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.208 2017/11/16 16:59:56 mbt Exp $</px></version></history>
 <docdate>13 November 2017</docdate>
 
 <contactlist>
@@ -5903,6 +5903,10 @@ Additionally, there are the following minor improvements and bugfixes:
         Behaviour in that case is expected, but not guaranteed,
         to be similar to using the bundled version.</li>
     </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
     </p></dd>
 
 </dl>
