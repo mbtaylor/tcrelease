@@ -790,6 +790,14 @@
     </detail>
   </item>
 
+  <item summary="Plot annotation">
+    <detail>
+      Possibility to add text labels, and maybe other things, to the plot
+      separately from table data.
+    </detail>
+    <request person="Benoit Carry" date="24 Nov 2017"/>
+  </item>
+
   <item summary="RGB plots">
     <detail>
       I probably need a whole new layer control with 3 sets of position
