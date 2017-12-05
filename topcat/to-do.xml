@@ -1269,6 +1269,7 @@
         - name resolver (currently just SIMBAD, but should allow NED)
           .. probably more
         - default style for (e.g.) histogram shape (Alexey Mints 9 Mar 2017)
+        - JDBC connection credentials (Olivier Marchal 5 Dec 2017)
     </detail>
   </item>
 
