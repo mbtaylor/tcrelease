@@ -828,6 +828,20 @@
     <request person="Stephane Erard" date="27 Jun 2017"/>
   </item>
 
+  <item summary="Increase resolution for HEALPix plots">
+    <detail>
+      Currently the HealpixPlotter only works up to level=13,
+      which is the largest for which the index fits in 32 bits.
+      But in fact it's probably very inefficient (high memory usage)
+      even for 13.
+      Should try to fix it to work for arbitrary HEALPix level,
+      on the assumption that the plotted maps will not be all-sky.
+      Will need to modify the algorithms, but I expect it's doable.
+      There is a real use case for this (Chandra).
+    </detail>
+    <request person="Frank Primini" date="28 Nov 2017"/>
+  </item>
+
   <item summary="double ticks">
     <detail>
       Plane plots at least, maybe others too, should have tickmarks on
