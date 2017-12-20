@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.78 2017/11/16 16:20:02 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.79 2017/12/20 12:22:52 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -518,9 +518,18 @@ Mac OSX and MS Windows.
 <q>What version of Java do I need?</q>
 <a><p>The short answer is that any non-ancient version
 of the Java 2 Standard Edition should be OK - specifically Java SE 6 or later.
-On Mac OS X any known version (Apple Java 6 or Oracle Java 7 or 8)
-should work (though there are one or two known issues).
-On other platforms, Oracle's JRE is recommended.
+</p>
+
+<p>On Mac OS X any known version (Apple Java 6 or Oracle Java 7, 8 or 9)
+should work.  Some issues with old versions of Java on OS X have been
+reported however, so if you are experiencing problems then updating
+to a more recent version may help.  In that case, apparently updating
+the JDK rather than the JRE is a good idea, since otherwise the version
+that runs when invoked using <code>/usr/bin/java</code> is not updated.
+Thanks to Jon Loveday for this information.
+</p>
+
+<p>On other platforms, Oracle's JRE is recommended.
 If you do not already have this, you can obtain it from
 <webref url="http://java.sun.com/javase/downloads/index.jsp"
         >Oracle's Java SE page</webref> "Java Runtime Environment"
