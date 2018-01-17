@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.79 2017/12/20 12:22:52 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.80 2018/01/17 15:56:09 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -620,9 +620,20 @@ the <code>topcat</code> script should be present at a location like:
 <verbatim>
    /Applications/TOPCAT.app/bin/topcat
 </verbatim>
-so invoking <code>/Applications/TOPCAT.app/bin/topcat &lt;flags&gt;</code> or
-putting <code>/Applications/TOPCAT.app/bin</code> on your path and 
-invoking <code>topcat &lt;flags&gt;</code> should do the trick.
+or maybe
+<verbatim>
+   /Volumes/topcat/bin/topcat
+</verbatim>
+so invoking the script at that location or putting that directory
+on your path and invoking <code>topcat</code> with the relevant
+flags should do the trick.
+</p>
+<p><em><strong>Note:</strong> as at 2018
+the <code>Applications/TOPCAT.app</code>
+location doesn't seem to contain the <code>bin</code> directory,
+though I think it used to.  This must be to do with MacOS application
+installation, which I don't understand and can't easily experiment with.
+If you do and you think you can help me fix it up, please get in touch...</em>
 </p>
 <p>Another possibility if there are command-line flags that you want
 to use on a regular basis is to edit the <code>Info.plist</code>
