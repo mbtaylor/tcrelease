@@ -482,6 +482,17 @@
       </detail>
     </item>
 
+    <item summary="STILTS quoting">
+      <detail>
+        Is horrible for strings.  I honestly haven't looked in the last
+        few years, it's possible I could improve matters with just a
+        few changes to the parsing code, either with or without
+        backwardly-incompatible changes to the current behaviour.
+        If not, at the very least, add an item to the FAQ.
+        It is pretty much the most F.A. of the Q.s I get.
+      </detail>
+    </item>
+
     <item summary="Fix unprivileged demo JNLP file">
       <detail>
         The topcat-lite-demo.jnlp file on the web page simply doesn't work,
