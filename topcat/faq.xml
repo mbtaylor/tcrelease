@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.80 2018/01/17 15:56:09 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.81 2018/02/22 12:44:08 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -453,7 +453,7 @@ organisations.  In chronological order:
 <li>2014/07 - 2017/03: (50%) STFC Gaia-CU9 grant ST/L002388/1</li>
 <li>2015/04 - 2017/03: (50%) STFC grant ST/M000907/1</li>
 <li>2017/04 - 2018/03: STFC grant ST/M000907/1</li>
-<li>2018/04 - 2021/03: STFC grant</li>
+<li>2018/04 - 2021/03: STFC grant ST/R000700/1</li>
 </ul>
 (some of these grants cover projects additional to TOPCAT/STILTS/STIL,
 but included support for that work).
@@ -1386,20 +1386,38 @@ with this question.</em></p>
 </question>
 
 <question id="scrambleJTable">
-<q>Tables are scrambled when scrolling right</q>
+<q>Tables are scrambled when scrolling</q>
 <a><p>In some cases apparently the table viewer window and other JTables
-displayed can get their pixels scrambled whenever you scroll it to
-the right.  This seems to be some kind of bug in Java or maybe some
-display drivers - it's discussed for instance
+displayed can get their pixels scrambled when they are scrolled.
+This must be some kind of bug in Java or maybe some display drivers.
+It seems to have more than one possible cause.
+</p>
+
+<p>If you're on a Mac and the scrambling happens when you scroll up
+and down, you may be able to fix it by using a newer version of Java.
+To find out which version you are actually using, 
+use the <strong>Help|About TOPCAT</strong> top-level menu item,
+and look for the "JVM" entry.
+Depending on how you start it up, TOPCAT can sometimes find an old
+version that causes problems.  If the JVM entry says something about
+Java 6 or 1.6, and you think you have a later version (Java 8 or 1.8?)
+installed, that may be the problem.  Try to persuade it to use the
+newer version.  I'm not sure exactly how - uninstall the old Java version?
+If any Mac user can supply advice on that I'll put it here.
+</p>
+
+<p>If the scrambling happens when you scroll to the right,
+the issue may be the one described
 <webref url="https://bugs.launchpad.net/ubuntu/+source/openjdk-6/+bug/1032936"
-        >here</webref>.
-To fix it try running with one or other of these 
+        >here</webref>;
+to fix it try running with one or other of these 
 <docxref doc="sun253" loc="jvmProperties">system properties</docxref> set:
 <ul>
 <li><code>sun.java2d.xrender=true</code></li>
 <li><code>sun.java2d.opengl=true</code></li>
 </ul>
-</p></a>
+</p>
+</a>
 </question>
 
 
