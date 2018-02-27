@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.81 2018/02/22 12:44:08 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.82 2018/02/27 09:47:54 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -194,9 +194,10 @@ the papers do not document up to date versions.
 <li><webref url="http://www.starlink.ac.uk/stilts/"/> (STILTS)</li>
 </ul>
 </p>
-<p>If you publish papers or preprints acknowledging this software,
-it would be both interesting and helpful for me if you could let me
-know where to find them.
+<p>I keep an eye on the ADS links above for citations of these papers.
+If you publish anything that cites or otherwise uses this software
+outside of the normal astronomy literature, I'd be most interested
+to hear about it.
 </p></a>
 </question>
 
