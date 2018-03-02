@@ -1572,6 +1572,7 @@
       http://adsabs.harvard.edu/abs/2016ApJS..225....5B
       Still needed a lot of memory though.
     </request>
+    <request person="Alexey Mints" date="2 Mar 2018"/>
   </item>
 
   <item summary="StarTable.close">
