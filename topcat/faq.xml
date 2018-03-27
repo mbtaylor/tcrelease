@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.82 2018/02/27 09:47:54 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.83 2018/03/27 13:23:01 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -610,7 +610,7 @@ but not expected to be significant.
 web page and installed it on your Mac, you will be able to run it in a
 Mac-like way by pointing and clicking.  However, this does not permit
 you to specify important command-line flags such as
-<code>-Xmx256M</code>, not to mention specifying tables on the
+<code>-Xmx512M</code>, not to mention specifying tables on the
 command line to load at startup etc
 (see <docxref doc="sun253" loc="topcatArgs">&sun253;</docxref> for
 more information on command-line arguments).
@@ -636,6 +636,13 @@ though I think it used to.  This must be to do with MacOS application
 installation, which I don't understand and can't easily experiment with.
 If you do and you think you can help me fix it up, please get in touch...</em>
 </p>
+<p>Failing that, you should be able to find the <code>topcat-full.jar</code>
+file somewhere.  In that case, something like this ought to work:
+<verbatim>
+   java -Xmx512M -jar /Applications/TOPCAT.app/Contents/Resources/Java/topcat-full.jar
+</verbatim>
+</p>
+
 <p>Another possibility if there are command-line flags that you want
 to use on a regular basis is to edit the <code>Info.plist</code>
 file associated with the application bundle.  You should find this
@@ -649,8 +656,8 @@ you can fill in the
 <code>&lt;string&gt;</code> value of the <code>VMOptions</code> key
 in the <code>Java</code> section with a value like "<code>-Xmx512M</code>".
 </p>
-<p><em>Thanks to Frank Primini, Juan de Dios Santander Vela and
-Klaus R&#xFC;bke for help with this question.</em>
+<p><em>Thanks to Frank Primini, Juan de Dios Santander Vela,
+Klaus R&#xFC;bke and Nicholas Seymour for help with this question.</em>
 </p></a>
 </question>
 
@@ -1328,9 +1335,10 @@ In any case, try to avoid doing this.
 </question>
 
 <question id="damaged-dmg-yeah-right">
-<q>On MacOS Mountain Lion the .dmg file is reported "damaged" or
+<q>On MacOS the .dmg file is reported "damaged" or
    "can't be opened"</q>
-<a><p>On the Mountain Lion release of Mac OS X, attempting to install
+<a><p>On the Mountain Lion release (and later?) of Mac OS X,
+attempting to install
 the topcat-full.dmg file apparently can result in the message:
 <blockquote>
    "TOPCAT is damaged and can't be opened, you should eject the disk image"
