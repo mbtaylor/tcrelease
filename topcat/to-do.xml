@@ -1629,4 +1629,13 @@
     <request date="12 Feb 2018" person="Miriam Cortes"/>
   </item>
 
+  <item summary="Java9 build">
+    <detail>
+      Make sure that it builds correctly with Java 9.
+      And Java 7 and 8 come to that.
+      I think there are a few issues, including one that's been festering
+      at https://github.com/Starlink/starjava/issues/18.
+    </detail>
+  </item>
+
 </list>
