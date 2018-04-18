@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.209 2018/03/19 23:43:35 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.210 2018/04/18 15:15:15 mbt Exp $</px></version></history>
 <docdate>13 November 2017</docdate>
 
 <contactlist>
@@ -5911,6 +5911,28 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Update JCDF to v1.2-3; fixes some CDF reading bugs.</li>
     <li>The IPAC table reader now matches data type specifications
         case-insensitively.</li>
+    <li>Modify VOTable (<code>Multi</code>)<code>TableBuilder</code>
+        implementation; it now picks up more of the DOM
+        (everything up to the start of the next <code>TABLE</code> element,
+        rather than just everything up to the end of the
+        current <code>TABLE</code>) when a table is read.
+        This is important for picking up DataLink-style
+        Service Descriptors.</li>
+    <li>The VOTable I/O handlers can now de/serialise DataLink-style Service
+        Descriptors.  These show up as
+        <javadoc class="uk.ac.starlink.votable.datalink.ServiceDescriptor"
+                 />-typed table parameters.</li>
+    <li>If you use a ColumnInfo as one of the parameters of a StarTable
+        and serialise it to VOTable, its AuxData will now be honoured,
+        for instance to write VOTable-specific PARAM attributes like
+        <code>ref</code> and <code>ID</code>.</li>
+    <li>Multiple-table VOTable documents are now written with each table
+        in its own RESOURCE element, rather than all TABLEs as siblings
+        within the same RESOURCE element.  This is to enable grouping of
+        Service Descriptor RESOURCE elements with their associated TABLE.
+        The output is unchanged for single-table VOTable output documents.
+        Hopefully this slight change of output format will not cause
+        compatibility problems with other software.</li>
     </ul>
     </p></dd>
 
