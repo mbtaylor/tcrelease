@@ -44,27 +44,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.5-1 released 7 November 2017</strong></u>
-    </div>
-  </font>
-</center>
-<font size="+0">
-  <div>
-    <dl>
-    <dt><strong><em>Bugfix:</em>
-        Avoid metadata bloat bug introduced at v4.5</strong></dt>
-    <dd>At v4.5, a bug was introduced that adds lots of useless metadata
-        to VOTable or FITS-plus files if you write them out after
-        plotting them.  That bug is fixed at this release.
-        <em>If you have v4.5 you are advised to update to v4.5-1.</em>
-        </dd>
-    </dl>
-  </div>
-</font>
-<center>
-  <font size="+1">
-    <div>
-      <u><strong>Version 4.5 released 29 September 2017</strong></u>
+      <u><strong>Version 4.6 released 24 April 2018</strong></u>
     </div>
   </font>
 </center>
@@ -72,39 +52,54 @@
   <div>
     <dl>
 
-    <dt><strong><em>New:</em> STILTS Plot command export</strong>
-        <img src="images/stilts.png"/></dt>
-    <dd>New <a href="sun253/StiltsControl.html">STILTS Control</a>
-        in all plot windows shows you a STILTS command that
-        can regenerate the visible plot from the command line.
-        This means you can set up plots interactively in TOPCAT,
-        and then reproduce them, with or without adjustments, later.
+    <dt><strong><em>New:</em> Activation Action overhaul</strong>
+        <img src="images/activate3.png"/></dt>
+    <dd>The <a href="sun253/ActivationWindow.html">Activation Window</a>
+        has been completely rewritten; it's now more flexible,
+        configurable, informative, and extensible.
+        New activation actions include
+        <a href="sun253/LoadTableActivationType.html">Load Table</a>,
+        <a href="sun253/SendTableActivationType.html">Send VOTable</a>,
+        <a href="sun253/ShellActivationType.html">Run System Command</a> and
+        DataLink-specific ones; more to come in future.
         </dd>
 
-    <dt><strong><em>New:</em> More visualisation options</strong>
-        <img src="images/FORM_ELLIPSE_CORR.png"/>
-        <img src="images/PLOT_SKYGRID.png"/></dt>
-    <dd>New <a href="sun253/form-xycorr.html">XYCorr</a
-      >/<a href="sun253/form-skycorr.html">SkyCorr</a>
-        plot forms can plot error ellipses specified by
-        Gaia-like correlations, <br />
-        new <a href="sun253/LayerControl_skygrid.html">SkyGrid</a>
-        layer control can overplot additional sky system grids on a sky plot.
+    <dt><strong><em>New:</em> DataLink functionality</strong>
+        <img src="images/datalink2.png"/></dt>
+    <dd>Several items to support the DataLink standard:
+        new <a href="sun253/DatalinkWindow.html">DataLink Window</a>,
+        activation actions
+        <a href="sun253/ServiceActivationType.html">Invoke Service</a>,
+        <a href="sun253/InvokeDatalinkActivationType.html"
+                >Invoke Datalink Row</a> and
+        <a href="sun253/ViewDatalinkActivationType.html"
+                >View Datalink Table</a>,
+        and Service Descriptors visible as table parameters.
         </dd>
 
-    <dt><strong><em>New:</em> Improved session save</strong></dt>
-    <dd>Saving tables as a <a href="sun253/sessionSave.html">Session</a>
-        now stores algebraic expressions defining synthetic columns and
-        subsets, not just their values.
+    <dt><strong><em>New:</em> Gaia DR2-friendly astrometry
+                              functions</strong></dt>
+    <dd>New expression language function class
+        <a href="sun253/Gaia.html">Gaia</a>
+        contains functions for propagating proper motions and
+        estimating distance from parallax.
         </dd>
 
-    <dt><strong><em>New:</em> Wide FITS files</strong></dt>
-    <dd>TOPCAT can now write and re-read FITS-like files with &gt;999 columns.
-        Columns listed in the
-        <a href="sun253/ColumnInfoWindow.html">Columns Window</a>
-        and elsewhere are now click-to-sort to make it easier to deal with
-        very wide tables too.
-        </dd>
+    <dt><strong><em>New:</em>
+        Aggregation and weighting plot improvements</strong>
+        <img src="images/PLOT_CONTOUR.png"/> 
+        <img src="images/FORM_HISTOGRAM.png"/>
+        <img src="images/FORM_SKYDENSITY.png"/>
+        </dt>
+     <dd><a href="sun253/form-contour.html">Contour</a>,
+         <a href="sun253/form-histogram.html">Histogram</a> and
+         <a href="sun253/form-kde.html">KDE</a> plots
+         can now display combined quantities per bin (sum, median, mean etc).
+         <a href="sun253/form-skydensity.html">SkyDensity</a> and
+         <a href="sun253/HealpixLayerControl.html">HEALPix</a> plot
+         combined quantities can now be labelled per solid angle unit
+         (deg<sup>-2</sup>, arcmin<sup>-2</sup> etc).
+         </dd>
 
     </dl>
   </div>
@@ -127,7 +122,7 @@
     <li><a href="#starjava">Starjava</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.5-1 released 7 November 2017</i></li>
+    &#8212; <i>Version 4.6 released 24 April 2018</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -543,8 +538,8 @@ the <a href="https://wiki.debian.org/DebianAstro">Debian Astro</a> bundle
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.5-1</strong>, 
-released 7 November 2017.
+<p>The most recent public release of TOPCAT is <strong>version 4.6</strong>, 
+released 24 April 2018.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
