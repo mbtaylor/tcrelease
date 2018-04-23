@@ -8,7 +8,8 @@ XSLTPROC = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
 CHECK_LINKS = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
                               uk.ac.starlink.xdoc.LinkChecker
-JARSIGNER = /mbt/local/java/jdk1.8.0_25/bin/jarsigner
+# Note 1.8.0_25 apparently failed to sign my jars, don't know why
+JARSIGNER = /mbt/local/java/jdk1.8.0_151/bin/jarsigner
 # TSA = http://sha256timestamp.ws.symantec.com/sha256/timestamp
 TSA = http://timestamp.comodoca.com
 
@@ -69,14 +70,14 @@ signed-jars: $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
             -tsa $(TSA) \
             -signedjar topcat-lite.jar \
             $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar \
-            its-bris
+            uob
 	$(JARSIGNER) \
             -keystore $(MBT_DIR)/certs/comodo-uob.p12 \
             -storetype pkcs12 \
             -tsa $(TSA) \
             -signedjar topcat-full.jar \
             $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
-            its-bris
+            uob
 	$(JARSIGNER) -verify topcat-full.jar
 	$(JARSIGNER) -verify topcat-lite.jar
 
