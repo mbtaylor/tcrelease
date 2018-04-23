@@ -21,8 +21,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.210 2018/04/18 15:15:15 mbt Exp $</px></version></history>
-<docdate>13 November 2017</docdate>
+<history><version><px>$Id: sun252.xml,v 1.211 2018/04/23 14:59:36 mbt Exp $</px></version></history>
+<docdate>24 April 2018</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -5905,7 +5905,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 3.3 (24 Apr 2018)</dt>
 <dd><p>
     <ul>
     <li>Update JCDF to v1.2-3; fixes some CDF reading bugs.</li>

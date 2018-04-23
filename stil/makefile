@@ -1,8 +1,8 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = "3.2-3+"
-PKG_DATE = "13 November 2017"
+PKG_VERS = "3.3"
+PKG_DATE = "24 April 2018"
 
 STARJAVA = /mbt/starjava
 STARJAVA_SRC = $(STARJAVA)/source
@@ -202,6 +202,7 @@ javadocs: stil.jar stil_src
                 uk.ac.starlink.table.storage \
                 uk.ac.starlink.util \
                 uk.ac.starlink.votable \
+                uk.ac.starlink.votable.datalink \
                 uk.ac.starlink.votable.dom \
                 `ls $(STARJAVA_SRC)/fits/src/main/uk/ac/starlink/fits/*.java | egrep -v 'FitsArray|FitsNdx'` \
                 $(STARJAVA_SRC)/util/src/main/uk/ac/starlink/util/gui/DragListener.java
