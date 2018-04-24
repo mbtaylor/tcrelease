@@ -316,32 +316,6 @@
       <request person="J-B Marquette" date="9 Dec 2011"/>
     </item>
 
-    <item summary="Load table activation action">
-      <detail>
-        Some people want to be able to load a new table into topcat
-        if its URL is in a table column on activation.
-        It's reasonable, but the Activation Action window is too cluttered
-        to add much more stuff to it.
-        Other Activation action window stuff too - e.g. allow multiple actions
-        on activation not just one.
-      </detail>
-      <request person="Petr Skoda" date="22 Sep 2015"/>
-      <request person="Baptiste Cecconi" date="IVOA Sesto June 2015"/>
-    </item>
-
-    <item summary="Multiple activation actions">
-      <detail>
-        Ivan wants to be able to launch multiple actions as an
-        Activation Action.  Suggests I could do it by just replacing
-        existing radio buttons with checkboxes.
-        Well, it's not that straightforward to do.
-
-        Really I need to clean up/rewrite that whole window.
-        How about a skyview option in there too for the cutout image.
-      </detail>
-      <request person="Ivan Zolotukhin" date="15 Nov 2015, and other times"/>
-    </item>
-
     <item summary="Reload table">
       <detail>
         Some button in TOPCAT to discard the current table and reload the
@@ -563,17 +537,6 @@
       </detail>
     </item>
 
-    <item summary="Configure send row">
-      <detail>
-        Allow to configure the Send Row checkbox on by default.
-        System property perhaps.  Required for non-expert planetary users
-        to use it out of the box, but maybe a good idea anyway.
-        And/or maybe configure Custom activation action externally.
-      </detail>
-      <request person="Cyril Chauvin" date="ESAC Interop May 2014"/>
-      <request person="Celine Charavay" date="15 Apr 2015"/>
-    </item>
- 
   </list>
 
   <item summary="Generics in starjava">
@@ -1398,6 +1361,25 @@
     </detail>
   </item>
 
+  <item summary="activation">
+    <detail>
+      Various loose ends that I didn't include in the topcat v4.6
+      initial activation action overhaul.
+        - persistence
+        - improve ShellActivationType GUI (quoted words)
+        - SkyView action
+        - Plot table directly
+        - ObsCore link invocation
+        - Error reporting for RA/Dec expressions is overzealous
+        - Download action required: ActivationType, UrlInvoker?
+        - Display spectrum internally using embedded splat?
+        - SODA invocation option
+        - UrlPanel should have its own top-level border in LinkRowPanel
+             (LinkRowPanel.placeUrlPanel)
+        - Generic SAMP sender activation function would be useful
+    </detail>
+  </item>
+
   <item summary="ObsTAP Client">
     <detail>
       I should really have an ObsTAP-aware (non-ADQL) client
@@ -1437,6 +1419,7 @@
     </detail>
     <request person="Mara Salvato" date="27 Oct 2017"/>
     <request person="Jon Zwart" date="27 Oct 2017"/>
+    <request person="Carlos Vasquez" date="20 Apr 2018"/>
   </item>
 
   <item summary="solar">
@@ -1537,27 +1520,6 @@
     </detail>
   </item>
 
-  <item summary="Gaia-specific functions">
-    <detail>
-      Should add some gaia-specific functions to the expression language.
-      Discussion with Xavier Luri and his summer student Ariadna about
-      parallax-&gt;distance conversion - looks like it's stalled though,
-      and maybe superceded by Coryn Bailer-Jones's paper/data.
-      03/2017: wait for DPACE decision.
-      See also Xavier email 16 Jun 2017, Enrique Utrilla (ESAC) has
-      implemented a library.
-
-      Should probably add a function for integrating proper motion.
-      However, it's trivial.  Talked a bit with Andreas and Markus about
-      this in a pub in Trieste.  You can do it more rigorously, but
-      it is only going to make a difference for pretty specialised
-      applications (e.g. comparison with very old catalogues).
-      Uli Bastian says, it's probably worthwhile.  Apparently the
-      formulae are somewhere in the Hipparcos printed catalogue.
-      Vol 1: sec 1.5.5.
-    </detail>
-  </item>
- 
   <item summary="Multithread xmatch">
     <detail>
       FX thinks it could be worthwhile.  Probably not hard.
