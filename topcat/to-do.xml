@@ -1340,28 +1340,6 @@
     <request person="Lucio Chiapetti" date="ADASS FITS BoF 2016"/>
   </item>
 
-  <item summary="datalink">
-    <detail>
-      Maybe do something with datalink.
-      For instance a datalink-related activation action (show link items
-      in a fixed window, ready to activate).
-      Or maybe the table should know what its activation action is:
-      load table, load datalink thingies, ...  Otherwise it's hard to
-      know how the non-expert user is going to discover it.
-      Could be related to ObsTAP client.
-      SIA 2.0 is related.
-      So is SODA.
-      This is a priority for Gaia DR2
-      Carlos Rodrigo also wanted it (talk at Shanghai - in DAL 1 I think?)
-      There should be a validator.
-      I said to Petr Skoda I would at the same time tackle the
-      issue of having an activation action for loading a table from
-      a URL - overhaul of Activation Actions required to allow DataLink
-      ought to cover/allow this too.
-  (https://wiki.cosmos.esa.int/gaia-dpac/index.php/Arrays_in_the_DR2_Data_model)
-    </detail>
-  </item>
-
   <item summary="activation">
     <detail>
       Various loose ends that I didn't include in the topcat v4.6
