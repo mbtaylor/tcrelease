@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.211 2018/04/23 14:59:36 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.212 2018/05/01 15:07:47 mbt Exp $</px></version></history>
 <docdate>24 April 2018</docdate>
 
 <contactlist>
@@ -5933,6 +5933,12 @@ Additionally, there are the following minor improvements and bugfixes:
         The output is unchanged for single-table VOTable output documents.
         Hopefully this slight change of output format will not cause
         compatibility problems with other software.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
     </ul>
     </p></dd>
 
