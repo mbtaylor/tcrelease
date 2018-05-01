@@ -1356,6 +1356,7 @@
         - UrlPanel should have its own top-level border in LinkRowPanel
              (LinkRowPanel.placeUrlPanel)
         - Generic SAMP sender activation function would be useful
+        - Array-column plotting? (GAVO gaia.dr2epochflux)
     </detail>
   </item>
 
