@@ -748,6 +748,7 @@
       - Why on earth is CAR projection so slow??
       - Error bars in histograms (Andrii Elyiv 1 May 2014)
       - Reinstate fog (Kristin Riebe 14 Aug 2014)
+      - Reinstate spherical wireframe for sphere plot (Murrell 2 May 2018)
       - Fix LayerTypeDoc plottype groupings per commit 340b658.
       - Axis label alignment wrong?  OSX?  (Mayer 9 Aug 2014)
       - Subset selection from histogram - choose by bars?
