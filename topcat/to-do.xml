@@ -306,16 +306,6 @@
       <request person="Enno Middelberg" date="4 Jan 2012"/>
     </item> 
 
-    <item summary="Save activation actions">
-      <detail>
-        Can activation actions be stored somehow so that users don't need
-        to type them in every time?
-        Could be a well-known table parameter, or maybe just in session save
-        format.
-      </detail>
-      <request person="J-B Marquette" date="9 Dec 2011"/>
-    </item>
-
     <item summary="Reload table">
       <detail>
         Some button in TOPCAT to discard the current table and reload the
@@ -1268,7 +1258,6 @@
       There is an argument for some persistent items.
       All the Preferences items above, plus:
        - recently-used services (e.g. TAP)
-       - activation actions? (Marquette)
        - recent TAP async jobs
        - er, more?
     </detail>
@@ -1345,19 +1334,19 @@
     <detail>
       Various loose ends that I didn't include in the topcat v4.6
       initial activation action overhaul.
-        - persistence
         - improve ShellActivationType GUI (quoted words)
         - SkyView action
         - Plot table directly
         - ObsCore link invocation
         - Error reporting for RA/Dec expressions is overzealous
-        - Download action required: ActivationType, UrlInvoker?
+        - Download action required: UrlInvoker?
         - Display spectrum internally using embedded splat?
         - SODA invocation option
         - UrlPanel should have its own top-level border in LinkRowPanel
              (LinkRowPanel.placeUrlPanel)
         - Generic SAMP sender activation function would be useful
         - Array-column plotting? (GAVO gaia.dr2epochflux)
+        - Action in Activation Window to apply action synchronously to all rows
     </detail>
   </item>
 
