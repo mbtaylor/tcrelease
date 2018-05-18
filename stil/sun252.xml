@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.212 2018/05/01 15:07:47 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.213 2018/05/18 08:29:18 mbt Exp $</px></version></history>
 <docdate>24 April 2018</docdate>
 
 <contactlist>
@@ -5939,6 +5939,8 @@ Additionally, there are the following minor improvements and bugfixes:
 <dt>Next version</dt>
 <dd><p>
     <ul>
+    <li>VOTable serializer will now write attribute values in single quotes
+        if they contain a lot of double quote characters.</li>
     </ul>
     </p></dd>
 
