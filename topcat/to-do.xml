@@ -738,7 +738,8 @@
       - Why on earth is CAR projection so slow??
       - Error bars in histograms (Andrii Elyiv 1 May 2014)
       - Reinstate fog (Kristin Riebe 14 Aug 2014)
-      - Reinstate spherical wireframe for sphere plot (Murrell 2 May 2018)
+      - Reinstate spherical wireframe for sphere plot (Murrell 2 May 2018,
+           Cecconi Victoria interop 2018 - for Mars people)
       - Fix LayerTypeDoc plottype groupings per commit 340b658.
       - Axis label alignment wrong?  OSX?  (Mayer 9 Aug 2014)
       - Subset selection from histogram - choose by bars?
@@ -792,6 +793,8 @@
       SkyDensity plotter.
     </detail>
     <request person="Stephane Erard" date="27 Jun 2017"/>
+    <request person="Baptiste Cecconi" date="Jun 2018 (Victoria Interop)"/>
+    <request person="Thomas Boch" date="Jun 2018 (Victoria Interop)"/>
   </item>
 
   <item summary="Increase resolution for HEALPix plots">
@@ -1439,6 +1442,10 @@
       RegTAP stage.
       Declared/standard UDFs, geometry functions, joins
       ADQL standard functions.
+        (include polygon winding test,
+         see http://wiki.ivoa.net/internal/IVOA/InterOpMayy2018DAL/
+                   ivoa_201805_micol_polygons.pdf, e.g.
+            CONTAINS(POINT('', 5, 5), POLYGON('', 0,0, 0,10, 10,0))
       Check units and UCDs.
       VOSI1.1 detail=min/max.
       Better queries.
