@@ -103,6 +103,8 @@
         high-resolution ("4k") displays.
         Peter may have a solution to this based on Nimbus.
         Take a look and maybe offer as an option.
+        It may be that this fixes itself at java 9 - at least some reports
+        confirm this.  At least write an FAQ entry.
       </detail>
       <request person="Peter Draper" date="12 Apr 2016, 16 May 2016"/>
       <request person="Thomas Wigg" date="18 Feb 2015"/>
@@ -160,7 +162,7 @@
         job parameter before job submission (maybe other job parameters too?).
         Topcat doesn't provide a way to do this, Markus would like it to;
         there is at least one real case where this would have been useful
-        (Rybizki).
+        (Rybizki).  Also at Gaia DR2 workshop Heidelberg (Gregory's service).
         Where does it go in the UI?  It sort of looks like it would go
         in the capabilities panel, but the rest of that panel applies to
         all jobs, and this would just be async, so it's not a totally
@@ -312,6 +314,8 @@
         table from the same place that the first one came from.
         Would be nice to keep all the subsets, added columns and parameters,
         maybe plots, but that would be harder.
+        This would also make a good "Reload Table from URL" activation action
+        (could replace Plot Table).
       </detail>
       <request person="Jesus Varela" date="13 Sep 2010"/>
       <request person="Hauke Worpel" date="12 Sep 2010?"/>
@@ -389,16 +393,6 @@
       </detail>
       <request person="Jon Zwart" date="1 Nov 2011"/>
       <request person="Hristo Stoev" date="8 Aug 2012"/>
-    </item>
-
-    <item summary="Improve column search">
-      <detail>
-        Right-click search on column contents is rubbish - it uses regexps
-        and only works on strings.  Make it better.
-        Maybe right-click should give you column metadata too.
-      </detail>
-      <request person="Christophe Deil" date="12 Jul 2010"/>
-      <request person="Evanthia" date="23 Jan 2014"/>
     </item>
 
     <item summary="Check xmatch column compatibility">
@@ -619,7 +613,7 @@
       VizieR format (also apparently in use by AAS as MRT -
       Greg Schwarz at ADASS 2013 said that).
       Maybe even try to guess by filename (csv) (Phil Evans 26 Feb 2014,
-      Mike Hudson 1 Feb 2017)
+      Mike Hudson 1 Feb 2017, Christopher Clark (20 Feb 2018))
     </detail>
   </item>
 
@@ -752,8 +746,6 @@
            errors for error bars
       - Select All/Unselect All button in layer control Subsets tab
            (Pognonec 18 May 2016)
-      - Separate controls for horiz/vertical grid lines in histograms
-           (Murrell, 20 Feb 2016)
     </detail>
   </item>
 
@@ -791,10 +783,14 @@
       as a table format as such (though not impossible),
       it wouldn't be too hard to add it as an output format from the
       SkyDensity plotter.
+      
+      I have a promise (12 Jun 2018) from Eric Hivon via Pierre Fernique
+      to specify the HEALPix file format.  But it never shows up though.
     </detail>
     <request person="Stephane Erard" date="27 Jun 2017"/>
     <request person="Baptiste Cecconi" date="Jun 2018 (Victoria Interop)"/>
     <request person="Thomas Boch" date="Jun 2018 (Victoria Interop)"/>
+    <request person="Sebastien Derriere" date="Jun 2018 (ARI DR2 workshop)"/>
   </item>
 
   <item summary="Increase resolution for HEALPix plots">
@@ -885,6 +881,7 @@
       Could add higher-order polynomials etc.
     </detail>
     <request person="Alexey Mints" date="9 Mar 2017"/>
+    <request person="Carme Jordi" date="Jun 2018 (Gaia DR2 ARI workshop)"/>
   </item>
 
   <item summary="3d line">
@@ -955,7 +952,8 @@
       I think the answer has to do with setting up a preconfigured bundle
       of SkyPosition characteristics and being able to select that for
       ellipses etc.  Even more so for proper motions + errors propagated
-      in time (Gaia DR2).
+      in time (Gaia DR2).  This may relate to VO-DML too - had a discussion
+      with Gregory Dubois-Felsmann in Victoria 2018.
     </detail>
   </item>
 
@@ -1339,7 +1337,6 @@
       initial activation action overhaul.
         - improve ShellActivationType GUI (quoted words)
         - SkyView action
-        - Plot table directly
         - ObsCore link invocation
         - Error reporting for RA/Dec expressions is overzealous
         - Download action required: UrlInvoker?
@@ -1349,7 +1346,6 @@
              (LinkRowPanel.placeUrlPanel)
         - Generic SAMP sender activation function would be useful
         - Array-column plotting? (GAVO gaia.dr2epochflux)
-        - Action in Activation Window to apply action synchronously to all rows
     </detail>
   </item>
 
@@ -1442,7 +1438,7 @@
       RegTAP stage.
       Declared/standard UDFs, geometry functions, joins
       ADQL standard functions.
-        (include polygon winding test,
+        (include polygon winding test (maybe)
          see http://wiki.ivoa.net/internal/IVOA/InterOpMayy2018DAL/
                    ivoa_201805_micol_polygons.pdf, e.g.
             CONTAINS(POINT('', 5, 5), POLYGON('', 0,0, 0,10, 10,0))
@@ -1566,6 +1562,7 @@
     </detail>
     <request date="26 Oct 2017" person="Hans-Bernd Eggenstein"/>
     <request date="12 Feb 2018" person="Miriam Cortes"/>
+    <request date="4 Jun 2018" person="Sergey Klioner"/>
   </item>
 
   <item summary="Java9 build">
