@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.83 2018/03/27 13:23:01 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.84 2018/07/11 09:58:33 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1425,6 +1425,22 @@ to fix it try running with one or other of these
 <li><code>sun.java2d.xrender=true</code></li>
 <li><code>sun.java2d.opengl=true</code></li>
 </ul>
+</p>
+</a>
+</question>
+
+<question id="scaledLAF">
+<q>The text on my high-resolution screen is too small</q>
+<a>
+<p>Some users report that running TOPCAT on high-resolution
+(4k, HiDPI, ??) screens results in a GUI that comes out too small,
+e.g. including fonts that are hard to read.
+The details of this problem seem to depend on exactly what hardware
+and software you have.  In at least some (most?) cases, the problem
+has been reported to fix itself at Java version 9.
+If you have this problem, please try installing Java 9 or a later version.
+If the problem persists, please get in touch and I will try to
+investigate further.
 </p>
 </a>
 </question>
