@@ -882,6 +882,8 @@
     </detail>
     <request person="Alexey Mints" date="9 Mar 2017"/>
     <request person="Carme Jordi" date="Jun 2018 (Gaia DR2 ARI workshop)"/>
+    <request person="Markus Possel" date="15 Aug 2018"
+             >wants non-polynomial functions</request>
   </item>
 
   <item summary="3d line">
