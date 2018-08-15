@@ -1131,6 +1131,7 @@
     <request person="Pierre Didelon" date="20 Jan 2014"/>
     <request person="Carlos Roman" date="20 Jan 2014"/>
     <request person="Cesar Briceno" date="20 Jan 2014"/>
+    <request person="Paul Harrison" date="15 Aug 2018"/>
   </item>
 
   <item summary="type auto-widening for concatenation">
