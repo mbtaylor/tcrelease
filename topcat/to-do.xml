@@ -379,10 +379,15 @@
         Maybe related: add an option for excluding outliers beyond
         a given range of sigma from mean for a given column.
         This could help to calculate sigma-clipped statistics.
+
+        Somewhat related: Lennart Lindegren asked for a rank(X) function
+        that gives you the row index number when the table is sorted
+        using column/expression X.
       </detail>
       <request person="Ken Mighell" date="21 Apr 2016"/>
       <request person="??">I'm sure others have asked</request>
       <request person="Zhiyuan Ma" date="27 Jul 2016"/>
+      <request person="Lennart Lindegren" date="4 Sep 2018"/>
     </item>
 
     <item summary="Improved metadata for generated tables">
