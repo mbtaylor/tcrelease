@@ -1334,6 +1334,16 @@
       of FITS conventions at http://fits.gsfc.nasa.gov/fits_registry.html.
       Bill Pence and Lucio Chiappetti say it's a good idea.
       (I agreed in public to do it at ADASS 2016)
+
+      At the same time: there are some issues with the fits-plus reader,
+      in that the magic number is constrained more rigidly than you
+      would normally expect.
+      See https://github.com/astropy/astropy/issues/5883
+      (sequence of EXTEND keyword) and email exchange with Eva Verdugo
+      Sep 26 2018 (FitsPlusTableBuilder restriction:
+            byte[] headBuf = new byte[ 2880 ];
+      so adding COMMENT lines to PHDU making it longer than one block
+      causes the read to fail.
     </detail>
     <request person="Bill Pence" date="23 May 2014"/>
     <request person="Lucio Chiapetti" date="ADASS FITS BoF 2016"/>
