@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.214 2018/05/18 09:04:57 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.215 2018/10/10 13:02:16 mbt Exp $</px></version></history>
 <docdate>18 May 2018</docdate>
 
 <contactlist>
@@ -1777,7 +1777,11 @@ If generic I/O is being used, you can use the
 </p>
 
 <p>To the author's knowledge, STIL has so far been used
-with the following RDBMSs and drivers:
+with the RDBMSs and drivers listed below.
+Note however that
+<strong>this information is incomplete and out of date</strong>.
+If you have updates, feel free to pass them on and they may be
+incorporated here.
 <dl>
 <dt><webref url="http://www.mysql.com/">MySQL</webref></dt>
 <dd><p>MySQL has been tested on Linux with the
@@ -1792,15 +1796,14 @@ with the following RDBMSs and drivers:
     </p></dd>
 
 <dt><webref url="http://www.postgresql.org/">PostgreSQL</webref></dt>
-<dd><p>PostgreSQL 7.4.1 apparently works with 
-    <webref url="http://jdbc.postgresql.org/">its own JDBC driver</webref>.
+<dd><p>PostgreSQL 7.4.1 apparently works with its own JDBC driver.
     Note the performance of this driver appears to be rather poor,
     at least for writing tables.
     </p></dd>
 
 <dt><webref url="http://www.oracle.com/">Oracle</webref></dt>
 <dd><p>You can use Oracle with the JDBC driver that comes as part of its
-    <webref url="http://www.oracle.com/technology/tech/oci/instantclient/instantclient.html"
+    <webref url="http://www.oracle.com/technetwork/database/database-technologies/instant-client/"
             >Basic Instant Client Package</webref>.
     URLs look something like "<code>jdbc:oracle:thin:@//hostname:1521/database#SELECT ...</code>".
     </p></dd>
@@ -1809,14 +1812,12 @@ with the following RDBMSs and drivers:
 <dd><p>There is more than one JDBC driver known to work with
     SQL Server, including
     <webref url="http://jtds.sourceforge.net/">jTDS</webref>
-    and the
-    <webref url="http://www.microsoft.com/sql/technologies/jdbc/default.mspx"
-            >Microsoft JDBC driver</webref>.
+    and its own driver.
     Some evidence suggests that jTDS may be the better choice,
     but your mileage may vary.
     </p></dd>
 
-<dt><webref url="http://www.sybase.com/products/databasemanagement/adaptiveserverenterprise"
+<dt><webref url="https://www.sap.com/uk/products/sybase-ase.html"
             >Sybase ASE</webref></dt>
 <dd><p>There has been a successful use of Sybase 12.5.2 and jConnect
     (jconn3.jar) using a JDBC URL like
@@ -1825,10 +1826,8 @@ with the following RDBMSs and drivers:
     </p></dd>
 
 </dl>
-Other RDBMSs and drivers ought to work in principle - please let us know
-the results of any experiments you carry out.
-Sun maintain a list of JDBC drivers for various databases; it can be found at
-<webref url="http://servlet.java.sun.com/products/jdbc/drivers"/>.
+It is probably possible to use other RDBMSs and drivers,
+but you may have to do some homework.
 </p>
 
 </subsubsect>
@@ -5941,6 +5940,15 @@ Additionally, there are the following minor improvements and bugfixes:
     <ul>
     <li>VOTable serializer will now write attribute values in single quotes
         if they contain a lot of double quote characters.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
+    <li>Slight improvements to the
+        <ref id="jdbcConfig">JDBC Configuration</ref>
+        section of this manual.</li>
     </ul>
     </p></dd>
 
