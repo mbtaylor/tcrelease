@@ -21,8 +21,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.216 2018/10/10 13:06:36 mbt Exp $</px></version></history>
-<docdate>18 May 2018</docdate>
+<history><version><px>$Id: sun252.xml,v 1.217 2018/11/02 09:35:47 mbt Exp $</px></version></history>
+<docdate>2 Nov 2018</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -5943,7 +5943,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 3.3-2 (2 Nov 2018)</dt>
 <dd><p>
     <ul>
     <li>Slight improvements to the
