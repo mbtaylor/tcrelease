@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.84 2018/07/11 09:58:33 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.85 2018/11/02 15:07:32 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1251,17 +1251,19 @@ but is now more or less obsolete.
 
 <question>
 <q>Can I select the image viewer for TOPCAT to send images to?</q>
-<a><p>Currently it is possible to choose the image viewer only for
-the <label>View URL as Image</label> option in the 
-<docxref doc="sun253" loc="ActivationQueryWindow">Activation Window</docxref>
-by using the <label>Image Viewer</label> selector in that panel -
-SAMP/PLASTIC and non-SAMP/PLASTIC options are available.
-You cannot currently select the image viewer for the
-<label>Display Cutout Image</label> option or else where in TOPCAT,
-a non-SAMP/PLASTIC viewer is chosen automatically.
+<a><p>Currently it is possible to choose the image viewer for the
+<docxref doc="sun253" loc="ViewImageActivationType"
+         >Display Image</docxref>,
+<docxref doc="sun253" loc="RegionViewImageActivationType"
+         >Display Image Region</docxref> and
+<docxref doc="sun253" loc="SendImageActivationType"
+         >Send FITS Image</docxref>
+activation actions, but not the
+<docxref doc="sun253" loc="CutoutActivationType"
+         >Display Cutout Image</docxref>
+action.
 </p>
-<p>It is hoped that this situation will be rationalised and improved in
-a future version.
+<p>Hopefully this will be rationalised and improved in a future version.
 </p></a>
 </question>
 
