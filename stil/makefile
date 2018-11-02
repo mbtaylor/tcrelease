@@ -16,8 +16,8 @@ STYLESHEET = sun-style.css
 IMAGES = stil_large.png stil_small.png starlinklogo3.png $(COVERIMAGE).png
 XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
-CHECK_LINKS = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
-                              uk.ac.starlink.xdoc.LinkChecker
+CHECK_LINKS = java9 -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
+                               uk.ac.starlink.xdoc.LinkChecker
 SVG2PNG = java -jar /mbt/local/src/batik-1.6/batik-rasterizer.jar
 FOP = java -classpath \
       $(XDOC_LIB)/fop.jar:$(XDOC_LIB)/avalon-framework-cvs-20020806.jar \
