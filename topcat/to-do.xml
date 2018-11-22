@@ -1569,6 +1569,7 @@
       For both of these options, the mechanism could be generalised
       to cover other conditions that you ought to know about.
     </detail>
+    <request date="22 Nov 2018" person="Markus"/>
   </item>
 
   <item summary="tcube output format">
