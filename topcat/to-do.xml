@@ -778,6 +778,10 @@
       functionality, where you get healpix maps, pixel count cribsheet etc.
       Would reduce the various discussion that's currently scattered
       around on the topic.
+
+      It looks like I haven't properly documented RING/NEST choice
+      everywhere either
+      (Jan Rybizki, 19 Nov 2018).
     </detail>
   </item>
 
