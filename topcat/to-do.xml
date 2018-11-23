@@ -324,6 +324,15 @@
       <request person="Alex Mayer" date="21 Jan 2016"/>
     </item>
 
+    <item summary="Authentication">
+      <detail>
+        Not clear yet what has to be done,
+        but LSST are going to be using OAuth,
+        ESO want it, maybe ESAC too (CAS), plus supporting CADC.
+        Maybe others.  Keep an eye on this.
+      </detail>
+    </item>
+
     <item summary="VOSpace">
       <detail>
         Should have VOSpace access from TOPCAT GUI and possibly STILTS
