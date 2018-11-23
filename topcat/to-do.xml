@@ -1593,4 +1593,14 @@
     </detail>
   </item>
 
+  <item summary="Radian plots">
+    <detail>
+      Better option for plotting angular values specified in radians.
+      Used to be there, but in v4 plotting it's not.
+      Apparently radians are used as sky positions by gravitational wave
+      people.
+    </detail>
+    <request person="Reinhard Prix, Heinz-Bernd Eggenstein" date="23 Nov 2018"/>
+  </item>
+
 </list>
