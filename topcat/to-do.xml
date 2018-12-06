@@ -801,9 +801,6 @@
       as a table format as such (though not impossible),
       it wouldn't be too hard to add it as an output format from the
       SkyDensity plotter.
-      
-      I have a promise (12 Jun 2018) from Eric Hivon via Pierre Fernique
-      to specify the HEALPix file format.  But it never shows up though.
     </detail>
     <request person="Stephane Erard" date="27 Jun 2017"/>
     <request person="Baptiste Cecconi" date="Jun 2018 (Victoria Interop)"/>
@@ -1132,7 +1129,7 @@
   <item summary="Image pixel extraction">
     <detail>
       STILTS pixsample extracts nearest-point pixel values for HEALPix images.
-      From a funcationality point of view, there's no reason it shouldn't
+      From a functionality point of view, there's no reason it shouldn't
       do it for FITS.  Obviously, the implementation is another matter.
     </detail>
     <request person="Seb Oliver" date="31 Oct 2013"/>
