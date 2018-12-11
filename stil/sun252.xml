@@ -21,7 +21,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.218 2018/11/28 13:13:29 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.219 2018/12/11 16:47:55 mbt Exp $</px></version></history>
 <docdate>2 Nov 2018</docdate>
 
 <contactlist>
@@ -5958,6 +5958,33 @@ Additionally, there are the following minor improvements and bugfixes:
 <dt>Next version</dt>
 <dd><p>
     <ul>
+    <li>Fix bug/misfeature in CDF table parameter construction:
+        CDF global attributes were ignored
+        (with a "WARNING: Omitting complicated global attribute" message)
+        if they contained any null entries.
+        Now such entries are just ignored and the table parameter is
+        constructed from the global attribute using the
+        non-null entries.</li>
+    <li>The signatures of some metadata access methods in the
+        core classes have been redefined to use generics.
+        The altered methods, which previously used raw types, are
+        in <javadoc class="uk.ac.starlink.table.StarTable"/>:
+        <verbatim><![CDATA[
+        List<DescribedValue> getParameters();
+        List<ValueInfo> getColumnAuxDataInfos();
+        ]]></verbatim>
+        and in <javadoc class="uk.ac.starlink.table.ColumnInfo"/>:
+        <verbatim><![CDATA[
+        List<DescribedValue> getAuxData();
+        void setAuxData( List<DescribedValue> auxData );
+        ]]></verbatim>
+        These changes enforce behaviour that was previously required by
+        contracts stated in the javadocs.
+        Because of the backward compatibility features of generics
+        this should not cause new errors at compilation or run time
+        as long as the methods were being used in accordance with the
+        existing documentation, but compilation warnings may change.
+        </li>
     </ul>
     </p></dd>
 
