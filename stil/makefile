@@ -169,7 +169,7 @@ stil.jar stil_jars.zip:
             $(STARJAVA_LIB)/mirage/mirage.jar \
             -xjar junit.jar \
             -xjar hdx.jar \
-            -xjar ndx.har \
+            -xjar ndx.jar \
             -xjar jniast.jar \
             -xjar array.jar \
             -oj stil.jar \
