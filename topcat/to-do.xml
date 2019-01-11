@@ -794,34 +794,6 @@
     </detail>
   </item>
 
-  <item summary="HEALPix format support">
-    <detail>
-      TOPCAT/STILTS/STIL do not support the "standard" HEALPix map
-      exchange format.  While it would be a bit problematic to support it
-      as a table format as such (though not impossible),
-      it wouldn't be too hard to add it as an output format from the
-      SkyDensity plotter.
-    </detail>
-    <request person="Stephane Erard" date="27 Jun 2017"/>
-    <request person="Baptiste Cecconi" date="Jun 2018 (Victoria Interop)"/>
-    <request person="Thomas Boch" date="Jun 2018 (Victoria Interop)"/>
-    <request person="Sebastien Derriere" date="Jun 2018 (ARI DR2 workshop)"/>
-  </item>
-
-  <item summary="Increase resolution for HEALPix plots">
-    <detail>
-      Currently the HealpixPlotter only works up to level=13,
-      which is the largest for which the index fits in 32 bits.
-      But in fact it's probably very inefficient (high memory usage)
-      even for 13.
-      Should try to fix it to work for arbitrary HEALPix level,
-      on the assumption that the plotted maps will not be all-sky.
-      Will need to modify the algorithms, but I expect it's doable.
-      There is a real use case for this (Chandra).
-    </detail>
-    <request person="Frank Primini" date="28 Nov 2017"/>
-  </item>
-
   <item summary="double ticks">
     <detail>
       Plane plots at least, maybe others too, should have tickmarks on
