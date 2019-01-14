@@ -746,8 +746,6 @@
       - Why on earth is CAR projection so slow??
       - Error bars in histograms (Andrii Elyiv 1 May 2014)
       - Reinstate fog (Kristin Riebe 14 Aug 2014)
-      - Reinstate spherical wireframe for sphere plot (Murrell 2 May 2018,
-           Cecconi Victoria interop 2018 - for Mars people)
       - Fix LayerTypeDoc plottype groupings per commit 340b658.
       - Axis label alignment wrong?  OSX?  (Mayer 9 Aug 2014)
       - Subset selection from histogram - choose by bars?
@@ -871,17 +869,6 @@
     <request person="Carme Jordi" date="Jun 2018 (Gaia DR2 ARI workshop)"/>
     <request person="Markus Possel" date="15 Aug 2018"
              >wants non-polynomial functions</request>
-  </item>
-
-  <item summary="3d line">
-    <detail>
-      Add line form for 3d plots.
-      This would require a new line primitive for ttools.plot.Drawing,
-      or something.  But it would be important for drawing 3d vectors
-      (once we have RVs in Gaia), error bars, and pair links in 3d.
-      Add sequence option (e.g. draw in time order) for 2d/3d line plots.
-    </detail>
-    <request person="Kristin Riebe" date="30 Mar 2015"/>
   </item>
 
   <item summary="Line thickness">
