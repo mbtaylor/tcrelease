@@ -109,6 +109,7 @@
       <request person="Peter Draper" date="12 Apr 2016, 16 May 2016"/>
       <request person="Thomas Wigg" date="18 Feb 2015"/>
       <request person="Lovro Palaversa" date="6 Mar 2017"/>
+      <request person="Efrain Gatuzz" date="22 Jan 2019"/>
     </item>
 
     <item summary="TAP upload sanitisation">
@@ -169,6 +170,14 @@
         obvious fit.  Could be enabled only when async is selected I suppose.
       </detail>
       <request person="Markus Demleitner" date="11 Mar 2016"/>
+    </item>
+
+    <item summary="TOPCAT session from STILTS">
+      <detail>
+        Some people would like to write/modify/fake a topcat session file
+        using stilts commands.
+      </detail>
+      <request person="Zhiyuan Ma" date="22 Jan 2019"/>
     </item>
 
     <item summary="FITS compression">
