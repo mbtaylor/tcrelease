@@ -159,7 +159,10 @@ plus javadocs) in the <a href="stil_doc.zip">documentation zip file</a>.
 <p>The current version of STIL is <version/>, released <date/>.
 </p>
 
-<p>STIL is released under the <a href="http://www.gnu.org/copyleft/lgpl.html">LGPL</a>.
+<p>STIL is released under the
+<a href="http://www.gnu.org/copyleft/lgpl.html">LGPL</a>,
+and the source code is available at
+<a href="http://github.com/Starlink/starjava">Github</a>.
 The main components are available here:
 <ul>
 <li><a href="stil.jar" reportfilesize="true">Standalone jar file</a>
@@ -169,15 +172,21 @@ The main components are available here:
 <li><a href="stil_doc.zip">Documentation zip file</a> 
     - HTML/PDF user document and javadocs</li>
 <li><a href="stil_src.zip" reportfilesize="true">Source code zip file</a></li>
-
-<li>Source code
-    <a href="http://github.com/Starlink/starjava">github repository</a></li>
 </ul>
 Alternatively you can download
 <a href="http://www.starlink.ac.uk/stilts/">STILTS</a> or
 <a href="http://www.starlink.ac.uk/topcat/">TOPCAT</a>
 in one of their forms - both of these applications contain the whole
 of STIL.
+</p>
+
+<p>If you like Maven, the
+<a href="https://bintray.com/opencadc/software/stil-io"
+   >STIL-IO maven package</a>
+is available; this covers the classes required for table I/O
+and their dependencies, but not those required for crossmatching
+(<code>uk.ac.starlink.table.join</code> package).
+Thanks to Brian Major at CADC for organising this.
 </p>
 
 <p>Previous versions can be found at 
