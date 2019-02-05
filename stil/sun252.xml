@@ -7,6 +7,8 @@
   <!ENTITY gbin.stil.intro SYSTEM "gbin-stil-intro.xdoc">
   <!ENTITY gbin.stil.notes SYSTEM "gbin-stil-notes.xdoc">
   <!ENTITY gbin-package-name "STIL">
+  <!ENTITY URL.HEALPIX_FITS
+         "https://healpix.sourceforge.io/data/examples/healpix_fits_specs.pdf">
 ]>
 
 <sun>
@@ -21,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.219 2018/12/11 16:47:55 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.220 2019/02/05 12:38:35 mbt Exp $</px></version></history>
 <docdate>2 Nov 2018</docdate>
 
 <contactlist>
@@ -1010,6 +1012,19 @@ handler also reads a variant of the FITS format - see <ref id="outFitsplus"/>.
 999 columns, as discussed in <ref id="wideFits"/>.
 </p>
 
+<p>There is some support for the semi-standard
+<webref url="&URL.HEALPIX_FITS;">HEALPix-FITS</webref> convention.
+The information in the FITS headers defined by that convention,
+if present, is stored as values of the <code>HPX_*_INFO</code>
+parameters defined by class
+<javadoc class="uk.ac.starlink.table.HealpixTableInfo"/>.
+These headers can thus be round-tripped if the file is output in 
+FITS format - see <ref id="outFits"/>.
+Support for this convention is not perfect; the <code>BAD_DATA</code>
+keyword is ignored, and the 1024-element array-valued column variant
+is not understood.
+</p>
+
 </subsubsect>
 
 <subsubsect id="inColfits">
@@ -1414,6 +1429,7 @@ otherwise specified, result in writing FITS format).
     fits, fits-plus       FITS-plus binary table         .fits, .fit, .fts            yes
     fits-basic            FITS binary table                                           yes
     fits-var              FITS with var-length arrays                                 yes
+    fits-healpix          FITS for HEALPix maps                                       yes
     colfits               Column-oriented FITS           .colfits                      no
     votable-tabledata     TABLEDATA-format VOTable       .xml, .vot                   yes
     votable-binary-inline Inline BINARY-format VOTable                                yes
@@ -1504,8 +1520,28 @@ This handler can write tables with more than the BINTABLE limit of
 999 columns, as discussed in <ref id="wideFits"/>.
 </p>
 
+<p>There is some support for the semi-standard
+<webref url="&URL.HEALPIX_FITS;">HEALPix-FITS</webref>
+serialization convention.
+If some of the <code>HPX_*_INFO</code> metadata items defined by the class
+<javadoc class="uk.ac.starlink.table.HealpixTableInfo"/> are present
+in the output table's parameter list,
+the corresponding HEALPix-specific FITS headers will be written
+on a best-efforts basis into the output BINTABLE HDU.
+This may or may not be good enough to make that FITS file readable by
+external HEALPix-FITS-aware applications; one of the requirements
+of the convention is that the HEALPix pixel index, if present,
+appears in the first column of the table under the name "<code>PIXEL</code>".
+An alternative is to use the handler
+<javadoc class="uk.ac.starlink.fits.HealpixFitsTableWriter"/>,
+which tries harder to write tables using the HEALPix convention.
+This will fail unless the required <code>HPX_*_INFO</code> metadata
+items mentioned above are present, and will reorder and rename
+columns as required for maximum compatibility.
+</p>
+
 <p><code>StarTableOutput</code> will write in FITS format 
-(without variable length array-valued columns) if a
+(using the default handler)
 format string "fits" is used, or the format string is null and
 the destination string ends in ".fits".
 </p>
@@ -5985,6 +6021,19 @@ Additionally, there are the following minor improvements and bugfixes:
         as long as the methods were being used in accordance with the
         existing documentation, but compilation warnings may change.
         </li>
+    <li>Various changes to support the semi-standard
+        <webref url="&URL.HEALPIX_FITS;">HEALPix-FITS</webref>
+        serialization convention.
+        A new class
+        <javadoc class="uk.ac.starlink.table.HealpixTableInfo"/>
+        is added to define metadata relating to a table containing
+        HEALPix pixel data.
+        The FITS <ref id="inFits">input</ref>
+        and <ref id="outFits">output</ref> handlers attempt to honour
+        this information on a best-efforts basis, and a new
+        <code>fits-healpix</code> output handler is provided that
+        tries harder to write HEALPix data tables
+        conforming to the convention.</li>
     </ul>
     </p></dd>
 
