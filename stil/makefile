@@ -2,7 +2,13 @@
 
 PKG_NAME = stil
 PKG_VERS = "3.3-2+"
+PKG_VERS_ = 3.3.2
 PKG_DATE = "2 Nov 2018"
+
+ARTIFACT_PKG = stil-io-$(PKG_VERS_)
+ARTIFACTS = $(ARTIFACT_PKG).jar \
+            $(ARTIFACT_PKG)-sources.jar \
+            $(ARTIFACT_PKG)-javadoc.jar
 
 STARJAVA = /mbt/starjava
 STARJAVA_SRC = $(STARJAVA)/source
@@ -49,7 +55,8 @@ $(COVERIMAGE).png: $(COVERIMAGE).svg
 
 BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_jars.zip \
               stil_src.zip sun252.html index.html sun252.pdf stil.version \
-              $(COVERIMAGE).png
+              $(COVERIMAGE).png \
+              artifacts.zip $(ARTIFACTS)
 
 XDOC_ETC_FILES = toHTML1.xslt toHTML.xslt toFo.xslt xhtml.xslt docs.dtd \
                  $(STYLESHEET)
@@ -81,6 +88,8 @@ test: build toHTML.xslt toHTML1.xslt xhtml.xslt docs.dtd $(TEST_JAR)
 test_links: toHTML1.xslt xhtml.xslt $(TEST_JAR)
 	$(CHECK_LINKS) xhtml.xslt stil.xhtml 
 	$(CHECK_LINKS) -param JAVADOCS javadocs/ toHTML1.xslt sun252.xml
+
+artifacts: artifacts.zip
 
 clean:
 	rm -rf javadocs sun252 stil_src tmp sun252.fo $(COVERIMAGE).png
@@ -185,9 +194,6 @@ javadocs: stil.jar stil_src
                 -link http://docs.oracle.com/javase/6/docs/api \
                 -source 1.5 \
                 -overview stil_overview.html \
-                -footer "Copyright &#169; 2004 CLRC: \
-                         Central Laboratory of the Research Councils. \
-                         All rights reserved." \
                 -classpath stil.jar \
                 -sourcepath stil_src \
                 uk.ac.starlink.cdf \
@@ -219,4 +225,55 @@ stil_doc.zip: index.html javadocs $(IMAGES) \
 $(CODE_TEST).java: toJava.xslt docs.dtd sun252.xml
 	$(XSLTPROC) -param CLASSNAME $(CODE_TEST) \
                     toJava.xslt sun252.xml >$@
+
+artifacts.zip: $(ARTIFACTS)
+	jar cfM $@ $(ARTIFACTS)
+
+$(ARTIFACT_PKG).jar: stil.jar
+	rm -rf tmp
+	mkdir tmp
+	cd tmp && \
+	jar xf ../stil.jar uk/ac/starlink/ && \
+	jar cf ../$@ uk
+	rm -rf tmp
+
+
+$(ARTIFACT_PKG)-sources.jar: stil_src.zip
+	rm -rf tmp
+	mkdir tmp
+	cd tmp && \
+	jar xf ../stil_src.zip && \
+        rm -rf uk/ac/starlink/table/join uk/ac/starlink/votable/soap && \
+	jar cf ../$@ uk
+	rm -rf tmp
+
+$(ARTIFACT_PKG)-javadoc.jar: $(ARTIFACT_PKG)-sources.jar stil.jar
+	rm -rf tmp
+	mkdir tmp
+	mkdir tmp/src tmp/jdoc
+	cd tmp/src && jar xf ../../$(ARTIFACT_PKG)-sources.jar
+	cp stil_overview.html tmp/jdoc/
+	javadoc -d tmp/jdoc \
+                -quiet \
+                -windowtitle STIL-IO \
+                -source 1.5 \
+                -overview stil_overview.html \
+                -classpath stil.jar:$(STARJAVA)lib/junit/junit.jar \
+                -sourcepath tmp/src \
+                uk.ac.starlink.cdf \
+                uk.ac.starlink.connect \
+                uk.ac.starlink.gbin \
+                uk.ac.starlink.mirage \
+                uk.ac.starlink.table \
+                uk.ac.starlink.table.formats \
+                uk.ac.starlink.table.gui \
+                uk.ac.starlink.table.jdbc \
+                uk.ac.starlink.table.storage \
+                uk.ac.starlink.util \
+                uk.ac.starlink.votable \
+                uk.ac.starlink.votable.datalink \
+                uk.ac.starlink.votable.dom \
+                && \
+	jar cf $@ -C tmp/jdoc .
+	rm -rf tmp
 

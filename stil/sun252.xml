@@ -23,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.220 2019/02/05 12:38:35 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.221 2019/02/05 12:42:06 mbt Exp $</px></version></history>
 <docdate>2 Nov 2018</docdate>
 
 <contactlist>
@@ -6034,6 +6034,9 @@ Additionally, there are the following minor improvements and bugfixes:
         <code>fits-healpix</code> output handler is provided that
         tries harder to write HEALPix data tables
         conforming to the convention.</li>
+    <li>Artifacts comprising a Maven package for STIL-IO
+        (the classes excluding the matching capabilities)
+        are now assembled as part of the build process.</li>
     </ul>
     </p></dd>
 
