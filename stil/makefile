@@ -234,6 +234,7 @@ $(ARTIFACT_PKG).jar: stil.jar
 	mkdir tmp
 	cd tmp && \
 	jar xf ../stil.jar uk/ac/starlink/ && \
+        rm -r uk/ac/starlink/table/join && \
 	jar cf ../$@ uk
 	rm -rf tmp
 
