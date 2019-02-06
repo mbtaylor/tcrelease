@@ -73,7 +73,8 @@ build: $(BUILT_FILES) $(IMAGES)
 
 install: build
 	rm -rf $(INSTALL_DIR)/*
-	cp stil_doc.zip stil.jar stil_jars.zip stil_src.zip $(INSTALL_DIR)
+	cp stil_doc.zip stil.jar stil_jars.zip stil_src.zip artifacts.zip \
+           $(INSTALL_DIR)
 	cd $(INSTALL_DIR); jar xf stil_doc.zip
 
 test: build toHTML.xslt toHTML1.xslt xhtml.xslt docs.dtd $(TEST_JAR)
