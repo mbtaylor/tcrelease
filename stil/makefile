@@ -226,8 +226,8 @@ $(CODE_TEST).java: toJava.xslt docs.dtd sun252.xml
 	$(XSLTPROC) -param CLASSNAME $(CODE_TEST) \
                     toJava.xslt sun252.xml >$@
 
-artifacts.zip: $(ARTIFACTS)
-	jar cfM $@ $(ARTIFACTS)
+artifacts.zip: $(ARTIFACTS) stil-io.txt
+	jar cfM $@ $(ARTIFACTS) stil-io.txt
 
 $(ARTIFACT_PKG).jar: stil.jar
 	rm -rf tmp
