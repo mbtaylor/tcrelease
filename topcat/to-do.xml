@@ -1289,6 +1289,14 @@
       I suspect not very efficiently though, because of the nature of
       the basic HDF5 read call (expensive for small reads, by the look of it,
       though presumably efficient for big ones).
+
+      Feb 2019: while looking at NetCDF support, I came across NetCDF-Java,
+      which seems to include, amongst a lot of other stuff, a pure Java HDF5
+      reader.  There's a monolithic jar file (with main-class) netcdfAll-4.6
+      which can apparently read the HDF5 files I have lying around.
+      It's 32Mb, but it's carrying a lot of other stuff too.
+      Not sure where this is done: maybe visad.data.hdf5 or
+      ucar.nc2.iosp.hdf5.  I think that ncsa.hdf.hdf5lib is the JNI code.
     </detail>
   </item>
 
