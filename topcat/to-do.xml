@@ -170,6 +170,7 @@
         obvious fit.  Could be enabled only when async is selected I suppose.
       </detail>
       <request person="Markus Demleitner" date="11 Mar 2016"/>
+      <request person="Jon Campillo" date="15 Feb 2019"/>
     </item>
 
     <item summary="TOPCAT session from STILTS">
