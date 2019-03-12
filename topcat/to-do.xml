@@ -1299,6 +1299,9 @@
       Not sure where this is done: maybe visad.data.hdf5 or
       ucar.nc2.iosp.hdf5.  I think that ncsa.hdf.hdf5lib is the JNI code.
     </detail>
+    <request person="Batiste Rousseau" date="7 Feb 2019"
+             >for netCDF .. though I don't think the I/O he wants
+              would be feasible</request>
   </item>
 
   <item summary="SAMP HTTPS">
@@ -1574,6 +1577,26 @@
       people.
     </detail>
     <request person="Reinhard Prix, Heinz-Bernd Eggenstein" date="23 Nov 2018"/>
+  </item>
+
+  <item summary="Planetary Science">
+    <detail>
+      Placeholder item for planetary science items.
+      Some interesting background from Batiste Rousseau on 6 Feb 2019
+      about (GIS etc) software that people actually use.
+      He also wants Car projection with 180deg in the middle
+      rather than 0deg.
+    </detail>
+  </item>
+
+  <item summary="Choose all-sky plot center">
+    <detail>
+      For all-sky projections Car and Aitoff, should I provide the option
+      to change the central longitude?  And latitude?
+    </detail>
+    <request person="Bertrand Goldman" date="5 Feb 2019"/>
+    <request person="Batiste Rousseau" date="5 Feb 2019"
+             >(just 180deg lon)</request>
   </item>
 
 </list>
