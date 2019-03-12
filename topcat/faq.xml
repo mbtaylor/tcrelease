@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.85 2018/11/02 15:07:32 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.86 2019/03/12 10:07:55 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -274,6 +274,14 @@ and functionality:
 <dd><p>Overview of approach to the technical and human issues 
     that have been tackled during TOPCAT development history.
     <em>(Invited conference paper, 10pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2018arXiv181109480T"
+                  ><code>2018arXiv181109480T</code></webref>
+    TOPCAT and Gaia</dt>
+<dd><p>Discusses some of the features of TOPCAT introduced, or relevant,
+    for data from Gaia, especially DR2.
+    <em>(Conference paper, 4pp)</em>
     </p></dd>
 </dl>
 </p></a>
@@ -1438,11 +1446,38 @@ to fix it try running with one or other of these
 (4k, HiDPI, ??) screens results in a GUI that comes out too small,
 e.g. including fonts that are hard to read.
 The details of this problem seem to depend on exactly what hardware
-and software you have.  In at least some (most?) cases, the problem
-has been reported to fix itself at Java version 9.
-If you have this problem, please try installing Java 9 or a later version.
-If the problem persists, please get in touch and I will try to
-investigate further.
+and software you have.
+Here are some measures that might fix it:
+<ul>
+<li>On Linux, upgrade to Java 9 or greater
+    (you can find what version you're using by looking at the JVM item
+    in the Help|About TOPCAT menu item).
+    Apparently, from this version java respects the value of the
+    <code>GDK_SCALE</code> environment variable, which is set to
+    an integer scaling factor.
+    (Does this only work in Gnome?
+    If so, does setting <code>GDK_SCALE</code> by hand
+    in non-Gnome environments help?)
+    </li>
+<li>Use the system variable <code>sun.java2d.uiScale</code>,
+    e.g. <code>java -Dsun.java2d.uiScale=2.5 -jar topcat-full.jar</code>.
+    <!-- Apparently works on Ubuntu 18, openjdk 10
+         on Mac (Keith Sloan 22 Feb 2019)
+         and, probably, not (Christian Knigge 26 Feb 2019) -->
+    </li>
+</ul>
+(references:
+ <webref url="https://wiki.archlinux.org/index.php/HiDPI#Java_applications"
+         >https://wiki.archlinux.org/index.php/HiDPI#Java_applications</webref>,
+ <webref url="https://developer.gnome.org/gtk3/stable/gtk-x11.html"
+             >https://developer.gnome.org/gtk3/stable/gtk-x11.html</webref>;
+ should the <code>GDK_DPI_SCALE</code> be set in some circumstances as well??
+)
+</p>
+<p>If you have any experience on what does and doesn't work in different
+environments, please 
+<webref url="mailto:m.b.taylor@bristol.ac.uk">get in touch</webref>
+so I can improve the advice here.
 </p>
 </a>
 </question>
