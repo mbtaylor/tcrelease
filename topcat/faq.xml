@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.87 2019/03/14 09:50:39 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.88 2019/03/14 13:11:58 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1467,6 +1467,11 @@ Here are some measures that might fix it:
          and, probably, not (Christian Knigge 26 Feb 2019) -->
     </li>
 </ul>
+<!--
+ ! other desperate possibilities:
+ !   -Dsun.java2d.dpiaware=true (or even false?)
+ !   -Dswing.defaultlaf=com.sun.java.swing.plaf.windows.WindowsLookAndFeel
+ !-->
 (references:
  <webref url="https://wiki.archlinux.org/index.php/HiDPI#Java_applications"
          >https://wiki.archlinux.org/index.php/HiDPI#Java_applications</webref>,
