@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.86 2019/03/12 10:07:55 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.87 2019/03/14 09:50:39 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1459,8 +1459,9 @@ Here are some measures that might fix it:
     If so, does setting <code>GDK_SCALE</code> by hand
     in non-Gnome environments help?)
     </li>
-<li>Use the system variable <code>sun.java2d.uiScale</code>,
-    e.g. <code>java -Dsun.java2d.uiScale=2.5 -jar topcat-full.jar</code>.
+<li>Use the system property <code>sun.java2d.uiScale</code>,
+    e.g. <code>java -Dsun.java2d.uiScale=2.5 -jar topcat-full.jar</code>
+    (see <docxref doc="sun253" loc="jvmProperties">system properties</docxref>).
     <!-- Apparently works on Ubuntu 18, openjdk 10
          on Mac (Keith Sloan 22 Feb 2019)
          and, probably, not (Christian Knigge 26 Feb 2019) -->
