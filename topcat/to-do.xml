@@ -1229,7 +1229,7 @@
       There are a few things that would benefit from a preferences window.
       The contents should be (probably) persisted - see next item.
       Items are:
-        - colour selections (e.g. Buddelmeijer)
+        - colour selections (e.g. Buddelmeijer, Kounkel 21 Mar 2019)
         - whether windows grab focus (also Buddelmeijer 8 Jun,
              just call setAutoRequestFocus on AuxWindows at construction,
              see also branch focus
@@ -1597,6 +1597,15 @@
     <request person="Bertrand Goldman" date="5 Feb 2019"/>
     <request person="Batiste Rousseau" date="5 Feb 2019"
              >(just 180deg lon)</request>
+  </item>
+
+  <item summary="Subset colour">
+    <detail>
+      How about allowing a preferred colour to be assigned to each RowSubset?
+      Then any time there is per-subset colour selection, it can default
+      to that.  Think it would be fairly easy and intuitive.
+    </detail>
+    <request person="Markina Kounkel" date="21 Mar 2019"/>
   </item>
 
 </list>
