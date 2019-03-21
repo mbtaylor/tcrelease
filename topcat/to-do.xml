@@ -1375,7 +1375,8 @@
       Sort rows by time before plot.
       Annotate spectrogram vertical axis properly in topcat.
       Audio for spectrograms!
-      Fold time axis for periodogram viewing; slider for period parameter.
+      Fold time axis for periodogram viewing; slider for period parameter
+      (Murrell 21 Mar 2019).
       Vertical cursor that you can move left and right with the mouse
       (across multiple zones).
       Etc.
@@ -1606,6 +1607,16 @@
       to that.  Think it would be fairly easy and intuitive.
     </detail>
     <request person="Markina Kounkel" date="21 Mar 2019"/>
+  </item>
+
+  <item summary="Slider variable">
+    <detail>
+      Provide the option of a JEL variable (table parameter) that can be
+      set explicitly in the GUI; either type in a value or move a slider.
+      If the plots knew about it, they could update instantly for better
+      data exploration, e.g. phase folding.
+    </detail>
+    <request person="John Murrell" date="21 Mar 2019"/>
   </item>
 
 </list>
