@@ -23,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.221 2019/02/05 12:42:06 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.222 2019/03/22 15:53:18 mbt Exp $</px></version></history>
 <docdate>2 Nov 2018</docdate>
 
 <contactlist>
@@ -6037,6 +6037,11 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Artifacts comprising a Maven package for STIL-IO
         (the classes excluding the matching capabilities)
         are now assembled as part of the build process.</li>
+    <li>Be a bit more careful when writing FITS headers
+        <code>TCOMMn</code>, <code>TUCDn</code> and <code>TUTYPn</code>
+        if their value may overflow the 80-character mark,
+        including refusing to write them even if nom-tam-fits
+        long header support is switched on.</li>
     </ul>
     </p></dd>
 
