@@ -23,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.222 2019/03/22 15:53:18 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.223 2019/04/29 20:57:50 mbt Exp $</px></version></history>
 <docdate>2 Nov 2018</docdate>
 
 <contactlist>
@@ -6042,6 +6042,9 @@ Additionally, there are the following minor improvements and bugfixes:
         if their value may overflow the 80-character mark,
         including refusing to write them even if nom-tam-fits
         long header support is switched on.</li>
+    <li>Adjust <javadoc class="uk.ac.starlink.util.PipeReaderThread"/>
+        implementation to work round occasional Debian-Astro
+        build failures.</li>
     </ul>
     </p></dd>
 
