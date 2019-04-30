@@ -23,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.224 2019/04/30 09:12:00 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.225 2019/04/30 15:52:51 mbt Exp $</px></version></history>
 <docdate>2 Nov 2018</docdate>
 
 <contactlist>
@@ -6081,7 +6081,7 @@ Additionally, there are the following minor improvements and bugfixes:
             <javadoc class="uk.ac.starlink.table.TimeMapper"/>
             from their
             <javadoc class="uk.ac.starlink.table.ValueInfo"
-                     member="getDomainMappers"/> method.</li>
+                     member="getDomainMappers()"/> method.</li>
         </ul>
         </li>
     <li><code>FIELD/@ref</code> attributes are no longer imported as
