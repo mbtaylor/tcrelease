@@ -23,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.223 2019/04/29 20:57:50 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.224 2019/04/30 09:12:00 mbt Exp $</px></version></history>
 <docdate>2 Nov 2018</docdate>
 
 <contactlist>
@@ -929,7 +929,7 @@ format detection mode.
     -------------  -----------                          ----------------------  ----------------
     FITS           FITS BINTABLE or ASCII extension            yes                 yes
     FITS-plus      FITS with VOTable metadata in HDU#0         yes                 yes
-    VOTable        VOTable 1.0/1.1/1.2/1.3                     yes                 yes
+    VOTable        VOTable 1.0/1.1/1.2/1.3/1.4                 yes                 yes
     colfits-plus   Column-oriented FITS with VOTable metadata  yes                  no
     colfits-basic  Column-oriented FITS                         no                  no
     CDF            NASA Common Data Format                      yes                 no
@@ -1075,7 +1075,7 @@ may be rather slow (in earlier versions it was not supported at all).
 
 <p>The <javadoc class="uk.ac.starlink.votable.VOTableBuilder"/> class
 reads VOTables; it should handle any table
-which conforms to the VOTable 1.0, 1.1, 1.2 or 1.3 specifications
+which conforms to the VOTable 1.0, 1.1, 1.2, 1.3 or (draft) 1.4 specifications
 (as well as quite a few which violate them).
 In particular, it can deal with 
 a DATA element whose content is encoded using any of the serialization formats
@@ -3047,7 +3047,7 @@ who make available the schema
 and documentation
 (<webref url="http://www.ivoa.net/Documents/latest/VOT.html"/>).
 The current version of STIL provides full support for versions 1.0, 1.1,
-1.2 and 1.3 of the format.
+1.2, 1.3 and (draft) 1.4 of the format.
 </p>
 
 <p>As with the other handlers tabular data can be read from and
@@ -3101,10 +3101,12 @@ it creates one or more <ref id="starTable">StarTable</ref>s from
 one or all of the TABLE elements and then discards the document.
 This means that information in the document's structure which does not
 map naturally onto the StarTable model may be lost.
-Such information currently includes COOSYS elements, 
+Such information currently includes
 GROUPing of PARAMETERs and FIELDs, and the hierarchical relationship
 between tables arranged in RESOURCE elements.
-It is possible that some of these will be stored in some way in 
+The meaning of references from FIELDs to COOSYS and TIMESYS elements
+is preserved, though the textual details may change.
+It is possible that some of this lost metadata will be stored in some way in 
 VOTable-type StarTables
 in the future, but some loss of information is an inevitable consequence
 of the fact that STIL's model of a table is designed to provide a
@@ -3787,7 +3789,7 @@ in a VOTable stream.
 <subhead><title>Standards Conformance</title></subhead>
 
 <p>The VOTable parser provided is believed to be able to parse correctly
-any VOTable document which conforms to the 1.0, 1.1, 1.2 or 1.3
+any VOTable document which conforms to the 1.0, 1.1, 1.2, 1.3 or (draft) 1.4
 VOTable recommendations.
 In addition, it will happily cope with documents which violate the
 standard in that they contain extra elements or attributes; such 
@@ -4337,8 +4339,9 @@ VOTable standard which output VOTables will conform to by default.
 May take the values
 "<code>1.0</code>",
 "<code>1.1</code>",
-"<code>1.2</code>" or
-"<code>1.3</code>".
+"<code>1.2</code>"
+"<code>1.3</code>" or.
+"<code>1.4</code>".
 By default, version 1.3 VOTables are written.
 </p>
 
@@ -6045,6 +6048,50 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Adjust <javadoc class="uk.ac.starlink.util.PipeReaderThread"/>
         implementation to work round occasional Debian-Astro
         build failures.</li>
+    <li>Experimental support for VOTable 1.4 and its new
+        <code>TIMESYS</code> element.
+        This support corresponds to WD-VOTable-1.4-20190403.
+        The functionality may be modified in future releases depending
+        on how the VOTable 1.4 specification evolves.
+        <ul>
+        <li>For VOTable columns that reference TIMESYS elements,
+            the relevant information is now accessible as
+            column auxiliary metadata keyed by the
+            <code>
+            <javadoc class="uk.ac.starlink.votable.VOStarTable"
+                     />.TIMESYS_*_INFO</code> static members.</li>
+        <li>Any columns referencing TIMESYS elements
+            read from VOTable-based formats (VOTable or FITS-plus)
+            can now be written out to VOTable-based formats with
+            equivalent TIMESYS references included,
+            so TIMESYS round-tripping for columns works;
+            however this will only be done if the VOTable output version
+            is set to 1.4
+            (<javadoc class="uk.ac.starlink.votable.VOTableVersion"
+                      /><code>=V14</code>).
+            By default (at least as long as 1.4 is not finalised)
+            the output version is 1.3; it can be set either explicitly
+            on output methods or globally as documented in that class.
+            Currently this TIMESYS output works only for table columns
+            (FIELDs) not parameters (PARAMs).</li>
+        <li>New <javadoc class="uk.ac.starlink.votable.TimesysElement"/>
+            <code>VOElement</code> subclass and some associated
+            methods.</li>
+        <li>Columns referencing TIMESYS elements now provide a suitable
+            <javadoc class="uk.ac.starlink.table.TimeMapper"/>
+            from their
+            <javadoc class="uk.ac.starlink.table.ValueInfo"
+                     member="getDomainMappers"/> method.</li>
+        </ul>
+        </li>
+    <li><code>FIELD/@ref</code> attributes are no longer imported as
+        <javadoc class="uk.ac.starlink.votable.VOStarTable" member="REF_INFO"/>
+        column aux metadata items,
+        since they often interfere with TIMESYS references.
+        Doing this was probably always a bad idea since the referencing
+        is not kept track of within the application, so withdrawing
+        this functionality makes sense, but beware that it might
+        change or break some existing behaviour.</li>
     </ul>
     </p></dd>
 
