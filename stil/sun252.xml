@@ -23,8 +23,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.225 2019/04/30 15:52:51 mbt Exp $</px></version></history>
-<docdate>2 Nov 2018</docdate>
+<history><version><px>$Id: sun252.xml,v 1.226 2019/05/08 15:02:05 mbt Exp $</px></version></history>
+<docdate>9 May 2019</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -5994,60 +5994,9 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 3.3-3 (9 May 2019)</dt>
 <dd><p>
     <ul>
-    <li>Fix bug/misfeature in CDF table parameter construction:
-        CDF global attributes were ignored
-        (with a "WARNING: Omitting complicated global attribute" message)
-        if they contained any null entries.
-        Now such entries are just ignored and the table parameter is
-        constructed from the global attribute using the
-        non-null entries.</li>
-    <li>The signatures of some metadata access methods in the
-        core classes have been redefined to use generics.
-        The altered methods, which previously used raw types, are
-        in <javadoc class="uk.ac.starlink.table.StarTable"/>:
-        <verbatim><![CDATA[
-        List<DescribedValue> getParameters();
-        List<ValueInfo> getColumnAuxDataInfos();
-        ]]></verbatim>
-        and in <javadoc class="uk.ac.starlink.table.ColumnInfo"/>:
-        <verbatim><![CDATA[
-        List<DescribedValue> getAuxData();
-        void setAuxData( List<DescribedValue> auxData );
-        ]]></verbatim>
-        These changes enforce behaviour that was previously required by
-        contracts stated in the javadocs.
-        Because of the backward compatibility features of generics
-        this should not cause new errors at compilation or run time
-        as long as the methods were being used in accordance with the
-        existing documentation, but compilation warnings may change.
-        </li>
-    <li>Various changes to support the semi-standard
-        <webref url="&URL.HEALPIX_FITS;">HEALPix-FITS</webref>
-        serialization convention.
-        A new class
-        <javadoc class="uk.ac.starlink.table.HealpixTableInfo"/>
-        is added to define metadata relating to a table containing
-        HEALPix pixel data.
-        The FITS <ref id="inFits">input</ref>
-        and <ref id="outFits">output</ref> handlers attempt to honour
-        this information on a best-efforts basis, and a new
-        <code>fits-healpix</code> output handler is provided that
-        tries harder to write HEALPix data tables
-        conforming to the convention.</li>
-    <li>Artifacts comprising a Maven package for STIL-IO
-        (the classes excluding the matching capabilities)
-        are now assembled as part of the build process.</li>
-    <li>Be a bit more careful when writing FITS headers
-        <code>TCOMMn</code>, <code>TUCDn</code> and <code>TUTYPn</code>
-        if their value may overflow the 80-character mark,
-        including refusing to write them even if nom-tam-fits
-        long header support is switched on.</li>
-    <li>Adjust <javadoc class="uk.ac.starlink.util.PipeReaderThread"/>
-        implementation to work round occasional Debian-Astro
-        build failures.</li>
     <li>Experimental support for VOTable 1.4 and its new
         <code>TIMESYS</code> element.
         This support corresponds to WD-VOTable-1.4-20190403.
@@ -6092,6 +6041,54 @@ Additionally, there are the following minor improvements and bugfixes:
         is not kept track of within the application, so withdrawing
         this functionality makes sense, but beware that it might
         change or break some existing behaviour.</li>
+    <li>Various changes to support the semi-standard
+        <webref url="&URL.HEALPIX_FITS;">HEALPix-FITS</webref>
+        serialization convention.
+        A new class
+        <javadoc class="uk.ac.starlink.table.HealpixTableInfo"/>
+        is added to define metadata relating to a table containing
+        HEALPix pixel data.
+        The FITS <ref id="inFits">input</ref>
+        and <ref id="outFits">output</ref> handlers attempt to honour
+        this information on a best-efforts basis, and a new
+        <code>fits-healpix</code> output handler is provided that
+        tries harder to write HEALPix data tables
+        conforming to the convention.</li>
+    <li>The signatures of some metadata access methods in the
+        core classes have been redefined to use generics.
+        The altered methods, which previously used raw types, are
+        <code>getParameters()</code>,
+        <code>getColumnAuxDataInfos()</code>
+        in <javadoc class="uk.ac.starlink.table.StarTable"/>,
+        and
+        <code>getAuxData()</code>,
+        <code>setAuxData(List&lt;DescribedValue&gt;)</code>
+        in <javadoc class="uk.ac.starlink.table.ColumnInfo"/>.
+        These changes enforce behaviour that was previously required by
+        contracts stated in the javadocs.
+        Because of the backward compatibility features of generics
+        this should not cause new errors at compilation or run time
+        as long as the methods were being used in accordance with the
+        existing documentation, but compilation warnings may change.
+        </li>
+    <li>Artifacts comprising a Maven package for STIL-IO
+        (the classes excluding the matching capabilities)
+        are now assembled as part of the build process.</li>
+    <li>Fix bug/misfeature in CDF table parameter construction:
+        CDF global attributes were ignored
+        (with a "WARNING: Omitting complicated global attribute" message)
+        if they contained any null entries.
+        Now such entries are just ignored and the table parameter is
+        constructed from the global attribute using the
+        non-null entries.</li>
+    <li>Be a bit more careful when writing FITS headers
+        <code>TCOMMn</code>, <code>TUCDn</code> and <code>TUTYPn</code>
+        if their value may overflow the 80-character mark,
+        including refusing to write them even if nom-tam-fits
+        long header support is switched on.</li>
+    <li>Adjust <javadoc class="uk.ac.starlink.util.PipeReaderThread"/>
+        implementation to work round occasional Debian-Astro
+        build failures.</li>
     </ul>
     </p></dd>
 
