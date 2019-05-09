@@ -47,35 +47,34 @@
 
 <center>
   <h3>
-  <u><strong>Version 3.1-5 released 2 November 2018</strong></u>
+  <u><strong>Version 3.1-6 released 9 May 2019</strong></u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
 
-    <dt><strong><em>New:</em>
-        More Gaia-friendly astrometry functions</strong></dt>
-    <dd>Class <a href="sun256/uk.ac.starlink.ttools.func.Gaia.html">Gaia</a>
-        contains expression language functions for calculating
-        Cartesian components of position and velocity
-        given Gaia-style astrometric parameters.
+    <dt><strong><em>New:</em> Plot command enhancements</strong></dt>
+    <dd>New Aux scaling options
+        <code>histogram</code>/<code>histolog</code>;
+        New polygon-plotting layer types
+        <a href="sun256/layer-poly4.html">poly4</a>,
+        <a href="sun256/layer-mark4.html">mark4</a>,
+        <a href="sun256/layer-polygon.html">polygon</a>;
+        New Sky projection <code>Car0</code>;
+        Aux shading added to <a href="sun256/layer-line.html">line</a> layer;
+        Scale bar added to sky plots;
+        <a href="sun256/layer-healpix.html">HEALPix</a> plots up to level 20.
         </dd>
 
-    <dt><strong><em>New:</em>
-        Functions for working with 2-d polygons</strong></dt>
-    <dd>New class
-        <a href="sun256/uk.ac.starlink.ttools.func.Shapes.html">Shapes</a>
-        has functions for testing inclusion of a point in
-        a closed or open plane polygon.
+    <dt><strong><em>New:</em> HEALPix-FITS support</strong></dt>
+    <dd>The <a href="sun256/outFormats.html">FITS output handlers</a>
+        can now write HEALPix maps in the semi-standard HEALPix-FITS format.
         </dd>
 
-    <dt><strong><em>New:</em> 3-d line plotting functions</strong></dt>
-    <dd>The sphere and cube plots now have options to plot
-        <a href="sun256/layer-line3d.html">point-to-point lines</a>
-        and a
-        <a href="sun256/layer-spheregrid.html"
-           >spherical net around the origin</a>.
+    <dt><strong><em>New:</em> VOTable 1.4 support</strong></dt>
+    <dd>TIMESYS elements can be read and written,
+        and the validators can test version 1.4 VOTables.
         </dd>
 
     </dl>
@@ -393,7 +392,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v3.1-5, released 2 November 2018.
+<p>The current release of STILTS is v3.1-6, released 9 May 2019.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
