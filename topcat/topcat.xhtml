@@ -45,7 +45,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.6-2 released 2 November 2018</strong></u>
+      <u><strong>Version 4.6-3 released 9 May 2019</strong></u>
     </div>
   </font>
 </center>
@@ -53,41 +53,43 @@
   <div>
     <dl>
 
-    <dt><strong><em>New:</em> Define subsets with polygons</strong>
-        <img src="images/poly2.png"/></dt>
-    <dd>The Plane Plot has a new
-        <a href="sun253/PolygonPanel.html">Subset from Polygon</a> button
-        that lets you mark out a region of X-Y space by clicking on points.
-        It's like the old blob drawing, but it gives you a subset
-        defined by algebraic expression, using functions from the new
-        <a href="sun253/Shapes.html">Shapes</a> class.
+    <dt><strong><em>New:</em> Adaptive colour map scaling</strong></dt>
+    <dd>Adaptive scaling options <strong>histogram</strong> and
+        <strong>histolog</strong> are now available alongside
+        linear, log etc for scaling colour maps;
+        this can make it much easier to see structure in aux-coloured plots.
         </dd>
 
-    <dt><strong><em>New:</em> 3d line plotting</strong>
-        <img src="images/PLOT_LINE.png"/>
-        <img src="images/PLOT_SKYGRID.png"/></dt>
-    <dd>You can now draw
-        <a href="sun253/form-line3d.html">lines between data points</a>
-        in 3 dimensions as well as 2,
-        and display a 
-        <a href="sun253/LayerControl_spheregrid.html">spherical net</a>
-        round the origin in 3d plots.
+    <dt><strong><em>Improved:</em> Interactive shape selections</strong></dt>
+    <dd>The <a href="sun253/FigurePanel.html">Draw Algebraic Subset</a>
+        option now works in Sky as well as Plane plots, and has new
+        shape types Box, Ellipse and Circle alongside Polygon, Below etc.
+        On completion the expression is
+        <a href="sun253/MultiSubsetQueryWindow.html">displayed in ADQL</a>.
         </dd>
 
-    <dt><strong><em>New:</em> Column Search function overhauled</strong>
-        <img src="images/search2.png"/></dt>
-    <dd>You can now
-        <a href="sun253/ColumnSearchWindow.html"
-           >search for values in table columns</a>
-        using various wildcard options etc.
+    <dt><strong><em>New:</em> Polygon plotting</strong>
+        <img src="images/quadplot.png"/>
+        <img src="images/FORM_POLYLINE.png"/>
+        <img src="images/FORM_MARKS4.png"/></dt>
+    <dd>There is a new
+        <a href="sun253/GangLayerControl_quad.html"
+           >Quad Position Layer Control</a>
+        for plotting quadrilaterals, and
+        <a href="sun253/form-polygon.html">Polygon Form</a>
+        for polygons with arbitrary numbers of points.
         </dd>
-        
-    <dt><strong><em>New:</em> More Gaia DR2-friendly astrometry
-                              functions</strong></dt>
-    <dd>Class <a href="sun253/Gaia.html">Gaia</a>
-        contains expression language functions for calculating
-        Cartesian components of position and velocity from
-        Gaia-style astrometric parameters.
+
+    <dt><strong><em>New:</em> Distance measurement</strong>
+        <img src="images/measure.png"/></dt>
+    <dd>A new <a href="sun253/MeasurePanel.html">measurement tool</a>
+        lets you interactively measure distances on Sky or Plane plots,
+        and the Sky plot now displays a scale bar near the bottom.
+        </dd>
+
+    <dt><strong><em>New:</em> HEALPix-FITS support</strong></dt>
+    <dd>HEALPix maps using the semi-standard FITS serialization can now
+        be read and written.
         </dd>
 
     </dl>
@@ -105,7 +107,7 @@
   <div>
     <dl>
     <dt><strong>
-        <em>Tutorial: Exploring Gaia DR2 data with TOPCAT and STILTS</em>
+        <em>Tutorial:</em> Exploring Gaia DR2 data with TOPCAT and STILTS
         </strong></dt>
     <dd>Available as <a href="https://github.com/mbtaylor/tctuto/releases/download/asterics-vo-school-4/tctuto.pdf">PDF script</a>
         or <a href="https://github.com/mbtaylor/tctuto/"
@@ -132,7 +134,7 @@
     <li><a href="#starjava">Starjava</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.6-2 released 2 November 2018</i></li>
+    &#8212; <i>Version 4.6-3 released 9 May 2019</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -220,6 +222,7 @@ The hyperlinks are to the relevant parts of the user document.
         <a href="sun253/ShapeMode.html">configurable density shading</a>,
         <a href="sun253/form-vector.html">vectors</a>,
         <a href="sun253/form-xyellipse.html">ellipses</a>,
+        <a href="sun253/GangLayerControl_quad.html">polygons</a>,
         <a href="sun253/form-contour.html">contours</a>,
         <a href="sun253/form-grid.html">density maps</a>,
         <a href="sun253/form-kde.html">KDEs</a>,
@@ -539,8 +542,8 @@ the <a href="https://wiki.debian.org/DebianAstro">Debian Astro</a> bundle
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.6-2</strong>, 
-released 2 November 2018.
+<p>The most recent public release of TOPCAT is <strong>version 4.6-3</strong>, 
+released 9 May 2019.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
@@ -647,7 +650,7 @@ section of SUN/253.
 </dl>
 </p>
 
-<p>TOPCAT is currently (2018) under active development, 
+<p>TOPCAT is currently (2019) under active development, 
 and I'm very open to user feedback.  
 Any comments, questions, requests, bugs etc, 
 please either post to the <a href="#lists">topcat-user</a> list
