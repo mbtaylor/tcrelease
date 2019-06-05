@@ -23,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.226 2019/05/08 15:02:05 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.227 2019/06/05 12:00:46 mbt Exp $</px></version></history>
 <docdate>9 May 2019</docdate>
 
 <contactlist>
@@ -6089,6 +6089,12 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Adjust <javadoc class="uk.ac.starlink.util.PipeReaderThread"/>
         implementation to work round occasional Debian-Astro
         build failures.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next Version</dt>
+<dd><p>
+    <ul>
     </ul>
     </p></dd>
 
