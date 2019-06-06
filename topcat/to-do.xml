@@ -1621,4 +1621,14 @@
     <request person="John Murrell" date="21 Mar 2019"/>
   </item>
 
+  <item summary="More space for columns">
+    <detail>
+      Editing expressions etc in columns window can be fiddly if they are long.
+      Maybe I should have a details panel in it like for the Parameters window.
+      GUI layout (how much space for multi-line fields) would probably be
+      a pain.
+    </detail>
+    <request person="Petr Skoda" date="3 Jun 2019"/>
+  </item>
+
 </list>
