@@ -417,6 +417,7 @@
       </detail>
       <request person="Jon Zwart" date="1 Nov 2011"/>
       <request person="Hristo Stoev" date="8 Aug 2012"/>
+      <request person="Bertrand Goldman" date="6 Jun 2019"/>
     </item>
 
     <item summary="Check xmatch column compatibility">
@@ -760,7 +761,6 @@
       - Axis label alignment wrong?  OSX?  (Mayer 9 Aug 2014)
       - Subset selection from histogram - choose by bars?
            (Rybizki 11 Feb 2015, T.Cantat-Gaudet CU9 plenary Leiden 02/2018)
-      - Quantile-based auto-ranging for colour ramps (extend/re-implement Range)
       - Animation output (rotations) (Murrell 5 Aug 2016, probably earlier too)
       - Auto-populate columns in new layer control if a new table with
            compatible columns is filled in (Glass 24 Nov 2016)
@@ -1223,6 +1223,8 @@
       Alexey Mints would also like to see a streaming mode, so that
       if the thing fails half way through a long match, you don't
       lose the blocks that have been done.
+
+      Petr Skoda wants it for multi-SSA (21 Nov 2018).
     </detail>
   </item>
 
@@ -1273,7 +1275,6 @@
         - fix broken links in topcat/stilts/stil web page test targets
         - simplify build system? (dist target in build.xml files?
           signing jar files at install time?)
-        - Use distributed ADQL library (1.6)
       Eliminate build warnings.
 
       If I ever get to java7, retire
@@ -1567,8 +1568,6 @@
     <detail>
       Make sure that it builds correctly with Java 9.
       And Java 7 and 8 come to that.
-      I think there are a few issues, including one that's been festering
-      at https://github.com/Starlink/starjava/issues/18.
     </detail>
   </item>
 
@@ -1587,8 +1586,6 @@
       Placeholder item for planetary science items.
       Some interesting background from Batiste Rousseau on 6 Feb 2019
       about (GIS etc) software that people actually use.
-      He also wants Car projection with 180deg in the middle
-      rather than 0deg.
     </detail>
   </item>
 
