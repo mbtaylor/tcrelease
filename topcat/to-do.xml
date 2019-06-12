@@ -1628,4 +1628,12 @@
     <request person="Petr Skoda" date="3 Jun 2019"/>
   </item>
 
+  <item summary="java8">
+    <detail>
+      It's probably time to move to java 8.
+      Lambdas, concurrency, streams.
+      java.util.Base64.
+    </detail>
+  </item>
+
 </list>
