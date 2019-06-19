@@ -1633,6 +1633,9 @@
       It's probably time to move to java 8.
       Lambdas, concurrency, streams.
       java.util.Base64.
+      AutoClosable.
+      https://docs.oracle.com/javafx/2/swing/swing-fx-interoperability.htm
+                                             SimpleSwingBrowser.java.htm
     </detail>
   </item>
 
