@@ -1628,6 +1628,16 @@
     <request person="Petr Skoda" date="3 Jun 2019"/>
   </item>
 
+  <item summary="Duplicate column names">
+    <detail>
+      In case of columns with duplicate names, selecting one from a
+      combo box doesn't necessarily pick the one you think you're picking.
+      Detect duplicates and present as $IDs instead?  Though that might
+      confuse users too.
+    </detail>
+    <request person="Mischa Schirma" date="16 Jul 2019"/>
+  </item>
+
   <item summary="java8">
     <detail>
       It's probably time to move to java 8.
@@ -1636,6 +1646,8 @@
       AutoClosable.
       https://docs.oracle.com/javafx/2/swing/swing-fx-interoperability.htm
                                              SimpleSwingBrowser.java.htm
+      See classic-stylesheet.css in this dir
+      (https://stackoverflow.com/questions/11839580/how-do-i-use-the-old-javadoc-style-theme-with-jdk-7)
     </detail>
   </item>
 
