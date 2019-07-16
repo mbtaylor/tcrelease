@@ -1638,6 +1638,16 @@
     <request person="Mischa Schirma" date="16 Jul 2019"/>
   </item>
 
+  <item summary="Dashed lines">
+    <detail>
+      Dotted/dashed lines don't always work well - e.g. for the function
+      plot type.  The phase is wrong, I think I have to sort it out.
+      Also means it's hard to do for e.g. KDE line style plotting.
+      Carlos Roman asked for this.
+    </detail>
+    <request person="Carlos Roman" date="16 Jul 2019"/>
+  </item>
+
   <item summary="java8">
     <detail>
       It's probably time to move to java 8.
