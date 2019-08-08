@@ -880,6 +880,8 @@
     <request person="Carme Jordi" date="Jun 2018 (Gaia DR2 ARI workshop)"/>
     <request person="Markus Possel" date="15 Aug 2018"
              >wants non-polynomial functions</request>
+    <request person="Annie Robin" date="7 Aug 2019"
+             >exp, log, low-order polynomials</request>
   </item>
 
   <item summary="Line thickness">
