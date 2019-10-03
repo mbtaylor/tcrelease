@@ -1464,14 +1464,6 @@
     </detail>
   </item>
 
-  <item summary="tcone">
-    <detail>
-      Add stilts command for doing a single cone search.
-      I know it's trivial, but why not?
-      Some users might not know it's trivial.
-    </detail>
-  </item>
-
   <item summary="JIDE PLAF issues">
     <detail>
       -Dswing.defaultlaf=com.sun.java.swing.plaf.nimbus.NimbusLookAndFeel
