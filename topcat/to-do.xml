@@ -1667,4 +1667,15 @@
     <request person="Christophe Deil" date="20 Sep 2019"/>
   </item>
 
+  <item summary="SIAv2">
+    <detail>
+      TOPCAT supports SIAv1 but not SIAv2.
+      I don't think the SIA client is hugely useful in any case,
+      but e.g. ESO have asked for it.
+      I don't have a good feel for what you'd need to do here
+      (though it's probably tedious).
+    </detail>
+    <request person="Alberto Micol" date="12 Jul 2019"/>
+  </item>
+
 </list>
