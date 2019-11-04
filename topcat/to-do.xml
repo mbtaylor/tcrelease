@@ -724,14 +724,6 @@
     <request person="Kai Polsterer" date="2011?? in person I think"/>
   </item>
 
-  <item summary="Plot2 performance">
-    <detail>
-      Multithread plotting.
-      Profile and target bottlenecks.
-      OpenGL??
-    </detail>
-  </item>
-
   <item summary="GGO bugs and miscellanea">
     <detail>
       - Work out why drawing lots of vectors/arrows is slow
@@ -767,8 +759,6 @@
            compatible columns is filled in (Glass 24 Nov 2016)
       - Auto-populate some items by UCD, e.g. pmra, pmdec for vectors,
            errors for error bars
-      - Select All/Unselect All button in layer control Subsets tab
-           (Pognonec 18 May 2016)
     </detail>
   </item>
 
@@ -1351,7 +1341,6 @@
       Various loose ends that I didn't include in the topcat v4.6
       initial activation action overhaul.
         - improve ShellActivationType GUI (quoted words)
-        - SkyView action
         - ObsCore link invocation
         - Error reporting for RA/Dec expressions is overzealous
         - Download action required: UrlInvoker?
@@ -1562,7 +1551,6 @@
   <item summary="Java9 build">
     <detail>
       Make sure that it builds correctly with Java 9.
-      And Java 7 and 8 come to that.
     </detail>
   </item>
 
