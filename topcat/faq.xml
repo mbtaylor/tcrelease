@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.88 2019/03/14 13:11:58 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.89 2019/11/05 17:02:37 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -462,7 +462,10 @@ organisations.  In chronological order:
 <li>2014/07 - 2017/03: (50%) STFC Gaia-CU9 grant ST/L002388/1</li>
 <li>2015/04 - 2017/03: (50%) STFC grant ST/M000907/1</li>
 <li>2017/04 - 2018/03: STFC grant ST/M000907/1</li>
-<li>2018/04 - 2021/03: STFC grant ST/R000700/1</li>
+<li>2018/04 - 2019/03: STFC grant ST/R000700/1</li>
+<li>2019/04 - 2021/03: (50%) STFC grant ST/R000700/1</li>
+<li>2019/04 - 2021/03: (50%) STFC Gaia-CU9 grant ST/S001980/1</li>
+<li>2021/04 - 2021/12: (?) STFC Gaia-CU9 grant ST/S001980/1</li>
 </ul>
 (some of these grants cover projects additional to TOPCAT/STILTS/STIL,
 but included support for that work).
