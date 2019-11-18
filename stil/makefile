@@ -1,9 +1,9 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = "3.3-3+"
-PKG_VERS_ = 3.3.3
-PKG_DATE = "9 May 2019"
+PKG_VERS = "3.4"
+PKG_VERS_ = 3.4
+PKG_DATE = "18 November 2019"
 
 ARTIFACT_PKG = stil-io-$(PKG_VERS_)
 ARTIFACTS = $(ARTIFACT_PKG).jar \
@@ -41,7 +41,7 @@ $(TEST_JAR): $(TEST_JSRC) stil.jar
 	rm -rf tmp
 	mkdir tmp
 	javac -sourcepath . \
-              -source 1.5 \
+              -source 1.8 \
               -d tmp \
               -classpath $(EXT_CLASSPATH):stil.jar \
               $(TEST_JSRC)
@@ -193,9 +193,9 @@ javadocs: stil.jar stil_src
                 -windowtitle STIL \
                 -doctitle "STIL<br>Starlink Tables Infrastructure Library" \
                 -link http://docs.oracle.com/javase/6/docs/api \
-                -source 1.5 \
+                -source 1.8 \
                 -overview stil_overview.html \
-                -classpath stil.jar \
+                -classpath stil.jar:$(STARJAVA)/lib/array/array.jar:$(STARJAVA)/lib/pal/pal.jar:$(STARJAVA)/lib/srb/srb.jar:$(STARJAVA)/lib/astrogrid/astrogrid.jar \
                 -sourcepath stil_src \
                 uk.ac.starlink.cdf \
                 uk.ac.starlink.connect \
@@ -258,9 +258,9 @@ $(ARTIFACT_PKG)-javadoc.jar: $(ARTIFACT_PKG)-sources.jar stil.jar
 	javadoc -d tmp/jdoc \
                 -quiet \
                 -windowtitle STIL-IO \
-                -source 1.5 \
+                -source 1.8 \
                 -overview stil_overview.html \
-                -classpath stil.jar:$(STARJAVA)lib/junit/junit.jar \
+                -classpath stil.jar:$(STARJAVA)/lib/array/array.jar:$(STARJAVA)/lib/pal/pal.jar:$(STARJAVA)/lib/srb/srb.jar:$(STARJAVA)/lib/astrogrid/astrogrid.jar \
                 -sourcepath tmp/src \
                 uk.ac.starlink.cdf \
                 uk.ac.starlink.connect \

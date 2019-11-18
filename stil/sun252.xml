@@ -23,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.228 2019/11/18 15:48:47 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.229 2019/11/18 16:28:45 mbt Exp $</px></version></history>
 <docdate>9 May 2019</docdate>
 
 <contactlist>
@@ -204,7 +204,7 @@ implements this interface.
 
 <p>A few items of the table metadata 
 (<javadoc class="uk.ac.starlink.table.StarTable" 
-          member="getName()">name</javadoc>,
+          member="getName--">name</javadoc>,
  <javadoc class="uk.ac.starlink.table.StarTable"
           member="getURL()">URL</javadoc>)
 are available directly as values from the <code>StarTable</code> interface.
