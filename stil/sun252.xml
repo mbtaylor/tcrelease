@@ -1,6 +1,6 @@
 <?xml version='1.0'?>
 <!DOCTYPE sun SYSTEM "docs.dtd" [
-  <!ENTITY coredocs       "http://docs.oracle.com/javase/6/docs/api/">
+  <!ENTITY coredocs       "https://docs.oracle.com/javase/8/docs/api/">
   <!ENTITY starjavadocs   "http://andromeda.star.bris.ac.uk/starjavadocs/">
 
   <!-- Import entity definitions from other packages including customisation -->
@@ -23,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.229 2019/11/18 16:28:45 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.230 2019/11/18 18:24:10 mbt Exp $</px></version></history>
 <docdate>9 May 2019</docdate>
 
 <contactlist>
@@ -206,11 +206,11 @@ implements this interface.
 (<javadoc class="uk.ac.starlink.table.StarTable" 
           member="getName--">name</javadoc>,
  <javadoc class="uk.ac.starlink.table.StarTable"
-          member="getURL()">URL</javadoc>)
+          member="getURL--">URL</javadoc>)
 are available directly as values from the <code>StarTable</code> interface.
 A general parameter mechanism is provided for storing other items,
 for instance user-defined ones.
-The <javadoc class="uk.ac.starlink.table.StarTable" member="getParameters()"/>
+The <javadoc class="uk.ac.starlink.table.StarTable" member="getParameters--"/>
 method returns a list of 
 <javadoc class="uk.ac.starlink.table.DescribedValue"/>
 objects which contain a scalar or array value and some metadata describing it
@@ -222,8 +222,8 @@ This list can be read or altered as required.
 
 <p>The <code>StarTable</code> interface also contains
 the methods 
-<javadoc class="uk.ac.starlink.table.StarTable" member="getColumnCount()"/>
-and <javadoc class="uk.ac.starlink.table.StarTable" member="getRowCount()"/>
+<javadoc class="uk.ac.starlink.table.StarTable" member="getColumnCount--"/>
+and <javadoc class="uk.ac.starlink.table.StarTable" member="getRowCount--"/>
 to determine the shape of the table.  Note however that for tables
 with sequential-only access, it may not be possible to ascertain
 the number of rows - in this case <code>getRowCount</code> will return -1.
@@ -243,13 +243,13 @@ the values contained in that column
 (the value associated with that column for each row in the table).
 A <code>ColumnInfo</code> contains information about the
 <javadoc class="uk.ac.starlink.table.ValueInfo"
-         member="getName()">name</javadoc>,
+         member="getName--">name</javadoc>,
 <javadoc class="uk.ac.starlink.table.ValueInfo"
-         member="getUnitString()">units</javadoc>,
+         member="getUnitString--">units</javadoc>,
 <javadoc class="uk.ac.starlink.table.ValueInfo"
-         member="getUCD()">UCD</javadoc>,
+         member="getUCD--">UCD</javadoc>,
 <javadoc class="uk.ac.starlink.table.ValueInfo"
-         member="getContentClass()">class</javadoc>
+         member="getContentClass--">class</javadoc>
 etc of a column, as well as a mechanism for storing additional
 ('auxiliary') user-defined metadata.
 It also provides methods for rendering the values in the column
@@ -258,7 +258,7 @@ under various circumstances.
 
 <p>The class associated with a column, obtained from the 
 <javadoc class="uk.ac.starlink.table.ValueInfo"
-         member="getContentClass()"/> method, 
+         member="getContentClass--"/> method, 
 is of particular importance.  Every object in the column described
 by that metadata should be an instance of the 
 <javadoc class="java.lang.Class" docset="&coredocs;"/> that
@@ -308,7 +308,7 @@ the dimensionality should be stored in the <code>ColumnInfo</code>'s
 shape attribute.
 Thus to store a 3x2 array of integers, a 6-element array of type
 <code>int[]</code> would be used, and the <code>ColumnInfo</code>'s
-<javadoc class="uk.ac.starlink.table.ValueInfo" member="getShape()"/> 
+<javadoc class="uk.ac.starlink.table.ValueInfo" member="getShape--"/> 
 method would return a two-element array <code>(3,2)</code>.
 </p>
 
@@ -328,7 +328,7 @@ is an <code>Object</code>, and information about its class
 <p><code>StarTable</code>s come in two flavours, 
 random-access and sequential-only;
 you can tell which one a given table is by using its 
-<javadoc class="uk.ac.starlink.table.StarTable" member="isRandom()"/>
+<javadoc class="uk.ac.starlink.table.StarTable" member="isRandom--"/>
 method, and how its data can be accessed is determined by this.
 In either case, most of the data access methods are declared to
 throw an <javadoc class="java.io.IOException" docset="&coredocs;"/>
@@ -341,20 +341,20 @@ to signal any data access error.
 <p>It is always possible to access a table's data sequentially,
 that is starting with the first row and reading forward a row at
 a time to the last row; it may or may not be possible to tell in advance
-(using <javadoc class="uk.ac.starlink.table.StarTable" member="getRowCount()"/>)
+(using <javadoc class="uk.ac.starlink.table.StarTable" member="getRowCount--"/>)
 how many rows there are.
 To perform sequential access, use the
-<javadoc class="uk.ac.starlink.table.StarTable" member="getRowSequence()"/>
+<javadoc class="uk.ac.starlink.table.StarTable" member="getRowSequence--"/>
 method to get a
 <javadoc class="uk.ac.starlink.table.RowSequence"/> object,
 which is an iterator 
 over the rows in the table.
 The <code>RowSequence</code>'s 
-<javadoc class="uk.ac.starlink.table.RowSequence" member="next()"/>
+<javadoc class="uk.ac.starlink.table.RowSequence" member="next--"/>
 method moves forward a row without returning any data;
 to obtain the data use either
-<javadoc class="uk.ac.starlink.table.RowSequence" member="getCell(int)"/>
-or <javadoc class="uk.ac.starlink.table.RowSequence" member="getRow()"/>;
+<javadoc class="uk.ac.starlink.table.RowSequence" member="getCell-int-"/>
+or <javadoc class="uk.ac.starlink.table.RowSequence" member="getRow--"/>;
 the relative efficiencies of these depend on the implementation, but
 in general if you want all or nearly all of the values in a row
 it is a good idea to use <code>getRow</code>, if you just want one
@@ -423,11 +423,11 @@ replacing the <code>print</code> call with:
 <subhead><title>Random Access</title></subhead>
 
 <p>If a table's 
-<javadoc class="uk.ac.starlink.table.StarTable" member="isRandom()"/>
+<javadoc class="uk.ac.starlink.table.StarTable" member="isRandom--"/>
 method returns true, then it is possible to access the cells of a 
 table in any order.  This is done using the 
-<javadoc class="uk.ac.starlink.table.StarTable" member="getCell(long, int)"/>
-or <javadoc class="uk.ac.starlink.table.StarTable" member="getRow(long)"/>
+<javadoc class="uk.ac.starlink.table.StarTable" member="getCell-long-int-"/>
+or <javadoc class="uk.ac.starlink.table.StarTable" member="getRow-long-"/>
 methods directly on the table itself (not on a <code>RowSequence</code>).
 Similar comments about 
 whether to use <code>getCell</code> or <code>getRow</code> apply as
@@ -449,7 +449,7 @@ will be thrown.
 <p>What do you do if you have a sequential-only table and you
 need to perform random access on it?
 The <javadoc class="uk.ac.starlink.table.Tables" 
-             member="randomTable(uk.ac.starlink.table.StarTable)"
+             member="randomTable-uk.ac.starlink.table.StarTable-"
              codetext="Tables.randomTable"/>
 utility method
 takes any table and returns one which is guaranteed to provide random access.
@@ -570,9 +570,9 @@ stands, you can do one or both of the following:
     <javadoc class="uk.ac.starlink.table.StarTableFactory"/>,
     either programmatically using the
     <javadoc class="uk.ac.starlink.table.StarTableFactory"
-             member="getDefaultBuilders()"/> or
+             member="getDefaultBuilders--"/> or
     <javadoc class="uk.ac.starlink.table.StarTableFactory"
-             member="getKnownBuilders()"/> methods,
+             member="getKnownBuilders--"/> methods,
     or by setting the 
     <code><ref id="property.readers">startable.readers</ref></code>
     system property.
@@ -594,7 +594,7 @@ stands, you can do one or both of the following:
     <javadoc class="uk.ac.starlink.table.StarTableOutput"/>
     either programmatically using the
     <javadoc class="uk.ac.starlink.table.StarTableOutput"
-             member="setHandlers(uk.ac.starlink.table.StarTableWriter[])"/>
+             member="setHandlers-uk.ac.starlink.table.StarTableWriter:A-"/>
     method or by setting the 
     <code><ref id="property.writers">startable.writers</ref></code>
     system property.
@@ -687,7 +687,7 @@ be easily recognised, but not for text-based formats such as
 comma-separated values.  You can access and modify the list of 
 auto-detecting handlers using the 
 <javadoc class="uk.ac.starlink.table.StarTableFactory"
-         member="getDefaultBuilders()"/> method.
+         member="getDefaultBuilders--"/> method.
 By default it contains only handlers for VOTable, CDF, FITS-like formats
 and GBIN.
 </p>
@@ -696,12 +696,12 @@ and GBIN.
 well as the table location.  This can be solicited from the user if it's
 not known at build time; the known format names can be got from the
 <javadoc class="uk.ac.starlink.table.StarTableFactory"
-         member="getKnownFormats()"/> method. 
+         member="getKnownFormats--"/> method. 
 The list of format handlers 
 that can be used in this way can be accessed or
 modified using the
 <javadoc class="uk.ac.starlink.table.StarTableFactory"
-         member="getKnownBuilders()"/> method; it usually contains all
+         member="getKnownBuilders--"/> method; it usually contains all
 the ones in the default handler list, but doesn't have to.
 Table construction in named format mode might look like this:
 <blockcode>
@@ -744,7 +744,7 @@ you should do something like this:
 Setting the <code>requireRandom</code> flag on the factory 
 ensures that any table returned from its <code>makeStarTable</code>
 methods returns <code>true</code> from its 
-<javadoc class="uk.ac.starlink.table.StarTable" member="isRandom()"/>
+<javadoc class="uk.ac.starlink.table.StarTable" member="isRandom--"/>
 method.
 (Note prior to STIL version 2.1 this flag only provided a hint to the
 factory that random tables were wanted - now it is enforced.)
@@ -767,8 +767,7 @@ In particular both the FITS and VOTable input handlers permit this.
 <p>The most straightforward way of doing this is to use the
 <code>StarTableFactory</code>'s 
 <javadoc class="uk.ac.starlink.table.StarTableFactory"
-         member="makeStarTable(java.io.InputStream,
-                               uk.ac.starlink.table.TableBuilder)"
+  member="makeStarTable-java.io.InputStream-uk.ac.starlink.table.TableBuilder-"
          codetext="makeStarTable(InputStream,TableBuilder)"/> method.
 The following snippet reads a FITS table from standard input:
 <blockcode><hidden>public StarTable readTableFromInput( InputStream in )
@@ -788,9 +787,7 @@ implement a <javadoc class="uk.ac.starlink.table.TableSink"/> object
 which will be messaged with the input table's metadata and data as
 they are encountered, and pass it to the 
 <javadoc class="uk.ac.starlink.table.TableBuilder"
-         member="streamStarTable(java.io.InputStream,
-                                 uk.ac.starlink.table.TableSink,
-                                 java.lang.String)"/>
+         member="streamStarTable-java.io.InputStream-uk.ac.starlink.table.TableSink-java.lang.String-"/>
 method of a suitable <code>TableBuilder</code>.  
 This of course is cheaper on resources than
 storing the data.  The following code prints the name of the 
@@ -853,9 +850,8 @@ described in <ref id="genericInput">the previous section</ref>;
 it mediates between code which wants to output a table and a
 set of format-specific output handler objects.
 The <javadoc class="uk.ac.starlink.table.StarTableOutput"
-             member="writeStarTable(uk.ac.starlink.table.StarTable,
-                                    java.lang.String,
-                                    java.lang.String)"/> method
+             member="writeStarTable-uk.ac.starlink.table.StarTable-java.lang.String-java.lang.String-"/>
+method
 is used to write out a <code>StarTable</code> object.
 When invoking this method, you specify the location to which 
 you want to output the table 
@@ -864,7 +860,7 @@ This is usually a short string like "fits" associated with one of
 the registered output handlers - a list of known formats can be
 got using the 
 <javadoc class="uk.ac.starlink.table.StarTableOutput"
-         member="getKnownFormats()"/> method.
+         member="getKnownFormats--"/> method.
 </p>
 
 <p>Use is straightforward:
@@ -883,7 +879,7 @@ you could equally use the relevant
 However, it doesn't have to be - it is turned into an output stream
 by the <code>StarTableOutput</code>'s
 <javadoc class="uk.ac.starlink.table.StarTableOutput"
-         member="getOutputStream(java.lang.String)"/> method.
+         member="getOutputStream-java.lang.String-"/> method.
 By default this assumes that the location is a filename except when 
 it has the special value "-" which is interpreted as standard output.
 However, you can override this method to write to more exotic locations.
@@ -996,7 +992,7 @@ this fools the handler into thinking that the file cannot be mapped.
 <p>Header cards in the table's HDU header will be
 made available as table parameters
 (see <javadoc class="uk.ac.starlink.table.StarTable"
-              member="getParameters()"/>).
+              member="getParameters--"/>).
 Only header cards which are not used to specify the table format itself
 are visible as parameters (e.g. NAXIS, TTYPE* etc cards are not).
 HISTORY and COMMENT cards are run together as one multi-line value.
@@ -1423,9 +1419,7 @@ will under normal circumstances permit output of a table in any
 of these formats.  Which format is used is determined by the 
 "format" string passed to 
 <javadoc class="uk.ac.starlink.table.StarTableOutput"
-         member="writeStarTable(uk.ac.starlink.table.StarTable, 
-                                java.lang.String,
-                                java.lang.String)"
+         member="writeStarTable-uk.ac.starlink.table.StarTable-java.lang.String-java.lang.String-"
          codetext="StarTableOutput.writeStarTable"/>
 as indicated in the following table; if a null format string
 is supplied, the name of the destination string may be used 
@@ -1791,7 +1785,7 @@ By default this prompt is to standard output (expecting a response
 on standard input), but some other mechanism, for instance a 
 graphical one, can be used by modifying the factory's
 <javadoc class="uk.ac.starlink.table.StarTableFactory"
-         member="getJDBCHandler()">JDBCHandler</javadoc>.
+         member="getJDBCHandler--">JDBCHandler</javadoc>.
 </p>
 
 <subsubsect id="jdbcConfig">
@@ -1906,7 +1900,7 @@ a table.  This can be done either by passing the query string directly to
 a <javadoc class="uk.ac.starlink.table.jdbc.JDBCHandler"/> or
 by passing it to the generic
 <javadoc class="uk.ac.starlink.table.StarTableFactory"
-         member="makeStarTable(java.lang.String)"
+         member="makeStarTable-java.lang.String-"
          codetext="StarTableFactory.makeStarTable"/>
 method (any string starting 'jdbc:' in the latter case is assumed to
 be an SQL query string).
@@ -2206,7 +2200,7 @@ the same procedure.
 
 <p>By way of example: the
 <javadoc class="uk.ac.starlink.table.Tables"
-         member="randomTable(uk.ac.starlink.table.StarTable)"/>
+         member="randomTable-uk.ac.starlink.table.StarTable-"/>
 method takes a (possibly non-random-access) table and returns a random-access
 one containing the same data.  Here is roughly how it does it:
 <blockcode>
@@ -2408,21 +2402,19 @@ some methods as below) and install it on the Swing
 <code>JComponent</code> which is to
 do be the drag source/drop target using its
 <javadoc class="javax.swing.JComponent"
-         member="setTransferHandler(javax.swing.TransferHandler)"
+         member="setTransferHandler-javax.swing.TransferHandler-"
          docset="&coredocs;"/> method.
 </p>
 
 <p>To allow a Swing component to accept tables that are dropped onto it,
 implement <code>TransferHandler</code>'s 
 <javadoc class="javax.swing.TransferHandler"
-         member="canImport(javax.swing.JComponent,
-                           java.awt.datatransfer.DataFlavor[])"
-         docset="&coredocs;"/>
+  member="canImport-javax.swing.JComponent-java.awt.datatransfer.DataFlavor:A-"
+  docset="&coredocs;"/>
 and
 <javadoc class="javax.swing.TransferHandler"
-         member="importData(javax.swing.JComponent,
-                            java.awt.datatransfer.Transferable)"
-         docset="&coredocs;"/>
+  member="importData-javax.swing.JComponent-java.awt.datatransfer.Transferable-"
+  docset="&coredocs;"/>
 methods like this:
 <blockcode>
 <hidden>
@@ -2454,7 +2446,7 @@ Then any time a table is dropped on that window, your
 
 <p>To allow tables to be dragged off of a component, implement the
 <javadoc class="javax.swing.TransferHandler"
-         member="createTransferable(javax.swing.JComponent)"
+         member="createTransferable-javax.swing.JComponent-"
          docset="&coredocs;"/>
 method like this:
 <blockcode>
@@ -2472,11 +2464,11 @@ method like this:
 </blockcode>
 (you may want to override 
 <javadoc class="javax.swing.TransferHandler"
-         member="getSourceActions(javax.swing.JComponent)"
+         member="getSourceActions-javax.swing.JComponent-"
          docset="&coredocs;"/>
 and
 <javadoc class="javax.swing.TransferHandler"
-         member="getVisualRepresentation(java.awt.datatransfer.Transferable)"
+         member="getVisualRepresentation-java.awt.datatransfer.Transferable-"
          docset="&coredocs;"/>
 as well.
 For some Swing components 
@@ -2487,10 +2479,8 @@ this is all that is required.
 For others, you will need to arrange to recognise the drag gesture
 and trigger the <code>TransferHandler</code>'s 
 <javadoc class="javax.swing.TransferHandler"
-         member="exportAsDrag(javax.swing.JComponent,
-                              java.awt.event.InputEvent,
-                              int)"
-         docset="&coredocs;"/> method as well;
+    member="exportAsDrag-javax.swing.JComponent-java.awt.event.InputEvent-int-"
+    docset="&coredocs;"/> method as well;
 you can use a <javadoc class="uk.ac.starlink.util.gui.DragListener"/> 
 for this or see its source code for an example of how to do it.
 </p>
@@ -2692,7 +2682,7 @@ capitalizes its base table's name:
 </blockcode>
 As you can see, this has a constructor which passes the base table to
 the <javadoc class="uk.ac.starlink.table.WrapperStarTable"
-             member="WrapperStarTable(uk.ac.starlink.table.StarTable)"/>
+             member="WrapperStarTable-uk.ac.starlink.table.StarTable-"/>
 constructor itself, which takes the base table as an argument.
 Wrapper tables which do any meaningful wrapping will have
 a constructor which takes a table, though they may take additional
@@ -3155,7 +3145,7 @@ which retains the entire structure of the document.
 
 <p>When a <code>StarTable</code> is created by reading a TABLE element,
 its parameter list (as accessed using 
-<javadoc class="uk.ac.starlink.table.StarTable" member="getParameters()"/>)
+<javadoc class="uk.ac.starlink.table.StarTable" member="getParameters--"/>)
 is assembled by collecting all the PARAM elements in the TABLE element
 and all the PARAM and INFO elements in its parent RESOURCE.
 When a VOTable is written, all the parameters are written as
@@ -3169,7 +3159,7 @@ PARAMs in the TABLE.
 
 <p>There is a one-to-one correspondence between a <code>StarTable</code>'s
 <code>ColumnInfo</code> objects (accessed using 
-<javadoc class="uk.ac.starlink.table.StarTable" member="getColumnInfo(int)"/>)
+<javadoc class="uk.ac.starlink.table.StarTable" member="getColumnInfo-int-"/>)
 and the FIELD elements contained in the corresponding TABLE.
 The attributes of each fields are interpreted (for reading)
 or determined (for writing) in a number of different ways:
@@ -3444,9 +3434,7 @@ If you're after one of several TABLE elements in a document,
 you can specify this by giving its number as the URL's
 fragment ID (the bit after the '#' sign, or the third argument of
 <javadoc class="uk.ac.starlink.votable.VOTableBuilder"
-         member="streamStarTable(java.io.InputStream,
-                                 uk.ac.starlink.table.TableSink,
-                                 java.lang.String)"/>
+         member="streamStarTable-java.io.InputStream-uk.ac.starlink.table.TableSink-java.lang.String-"/>
 for streaming).
 </p>
 
@@ -3522,9 +3510,9 @@ this is an API defined by the
 <webref url="http://www.w3.org/TR/DOM-Level-2-Core/">W3C</webref> 
 representing a tree-like structure of elements and attributes which can be 
 navigated by using methods like 
-<javadoc class="org.w3c.dom.Node" member="getFirstChild()"
+<javadoc class="org.w3c.dom.Node" member="getFirstChild--"
          docset="&coredocs;"/> and
-<javadoc class="org.w3c.dom.Node" member="getParentNode()"
+<javadoc class="org.w3c.dom.Node" member="getParentNode--"
          docset="&coredocs;"/>.
 </p>
 
@@ -3538,7 +3526,7 @@ standard one (it implements the DOM API) but has some special features.
     interface).
     This provides a few convenience methods such as 
     <javadoc class="uk.ac.starlink.votable.VOElement" 
-             member="getChildrenByName(java.lang.String)"/>
+             member="getChildrenByName-java.lang.String-"/>
     which can be useful but don't
     do anything that you couldn't do with the <code>Element</code> interface
     alone.
@@ -3550,7 +3538,7 @@ standard one (it implements the DOM API) but has some special features.
     For instance every GROUP element in the tree is represented
     by a <javadoc class="uk.ac.starlink.votable.GroupElement"/>;
     this class has a method
-    <javadoc class="uk.ac.starlink.votable.GroupElement" member="getFields()"/>
+    <javadoc class="uk.ac.starlink.votable.GroupElement" member="getFields--"/>
     which returns all the FIELD elements associated with that group
     (this method examines its FIELDref children and locates their 
     FIELD elements elsewhere in the DOM).
@@ -3573,7 +3561,7 @@ standard one (it implements the DOM API) but has some special features.
     previously defined ones.
     If you need to locate cross-references by hand you can use the
     <javadoc class="org.w3c.dom.Document"
-             member="getElementById(java.lang.String)" docset="&coredocs;"/>
+             member="getElementById-java.lang.String-" docset="&coredocs;"/>
     method.
     </li>
 
@@ -3641,7 +3629,7 @@ adapter class.
 You can interrogate the resulting object for its data and metadata 
 in the usual way as described in <ref id="starTable"/>.
 This <code>StarTable</code> may or may not provide random access
-(<javadoc class="uk.ac.starlink.table.StarTable" member="isRandom()"/>
+(<javadoc class="uk.ac.starlink.table.StarTable" member="isRandom--"/>
 may or may not return true), according to how the data were obtained.
 If it's a binary stream from a remote URL it may only be possible to
 read rows from start to finish a row at a time, but if it was in
@@ -3653,7 +3641,7 @@ If you need random access for a table and you don't have it
 
 <p>It is possible to access the table data directly (without
 making it into a <code>StarTable</code>) by using the 
-<javadoc class="uk.ac.starlink.votable.TableElement" member="getData()"/>
+<javadoc class="uk.ac.starlink.votable.TableElement" member="getData--"/>
 method of the <code>TableElement</code>, but in this case you need
 to work a bit harder to extract some of the data and metadata in
 useful forms.  See the <javadoc class='uk.ac.starlink.votable.TabularData'/>
@@ -3749,11 +3737,11 @@ existing SAX callback interfaces such as <code>ContentHandler</code>,
 <code>LexicalHandler</code> etc.  You define a <code>TableHandler</code>
 by implementing the methods 
 <javadoc class="uk.ac.starlink.votable.TableHandler"
-         member="startTable(uk.ac.starlink.table.StarTable)"/>,
+         member="startTable-uk.ac.starlink.table.StarTable-"/>,
 <javadoc class="uk.ac.starlink.votable.TableHandler"
-         member="rowData(java.lang.Object[])"/> and
+         member="rowData-java.lang.Object:A-"/> and
 <javadoc class="uk.ac.starlink.votable.TableHandler"
-         member="endTable()"/>.
+         member="endTable--"/>.
 </p>
 
 <p>For full details of how to use this, see the appropriate javadocs,
@@ -3858,7 +3846,7 @@ to mean (2).
 However, if you want to work around the problem and interpret (1) to mean (3),
 by using <code>VOElementFactory</code>'s
 <javadoc class="uk.ac.starlink.votable.VOElementFactory"
-         member="setStrict(boolean)"/> method or
+         member="setStrict-boolean-"/> method or
 <javadoc class="uk.ac.starlink.votable.VOElementFactory"
          member="STRICT_DEFAULT"/> variable,
 or from outside the program by setting the system property
@@ -3924,9 +3912,9 @@ The writer can be configured/constructed to write its output in any of
 the formats described in <ref id='voFormats'/> (TABLEDATA,
 inline FITS etc) by using its
 <javadoc class="uk.ac.starlink.votable.VOTableWriter"
-         member="setDataFormat(uk.ac.starlink.votable.DataFormat)"/> and
+         member="setDataFormat-uk.ac.starlink.votable.DataFormat-"/> and
 <javadoc class="uk.ac.starlink.votable.VOTableWriter"
-         member="setInline(boolean)"/> methods.
+         member="setInline-boolean-"/> methods.
 In the case of streamed output which is not inline,
 the streamed (BINARY or FITS) data will be written to a 
 with a name similar to that of the main XML output file.
@@ -3979,14 +3967,12 @@ superstructure you wish.
 the table it will serialize and the data format it will use, 
 you should invoke its 
 <javadoc class="uk.ac.starlink.votable.VOSerializer"
-         member="writeFields(java.io.BufferedWriter)"/> method followed by
+         member="writeFields-java.io.BufferedWriter-"/> method followed by
 either 
 <javadoc class="uk.ac.starlink.votable.VOSerializer"
-         member="writeInlineDataElement(java.io.BufferedWriter)"/> or 
+         member="writeInlineDataElement-java.io.BufferedWriter-"/> or 
 <javadoc class="uk.ac.starlink.votable.VOSerializer"
-         member="writeHrefDataElement(java.io.BufferedWriter,
-                                      java.lang.String,
-                                      java.io.DataOutput)"/>.
+         member="writeHrefDataElement-java.io.BufferedWriter-java.lang.String-java.io.DataOutput-"/>.
 For inline output, the output should be sent to the same stream 
 to which the XML itself is written.  In the latter case however, 
 you can decide where the streamed data go, allowing possibilities such
@@ -4120,7 +4106,7 @@ or
 
 <p>This section contains a list of
 <javadoc class="java.lang.System" docset="&coredocs;"
-         member="getProperties()">system properties</javadoc>
+         member="getProperties--">system properties</javadoc>
 which influence the behaviour of STIL.  You don't have to set any
 of these; the relevant components will use reasonable defaults if
 they are undefined.  Note that in certain security contexts it may not
@@ -4157,7 +4143,7 @@ See <ref id="jdbcConfig"/> for more details.
 employed to fix bugs in which certain <code>InputStream</code> 
 implementations lie about their abiilty to do <code>mark/reset</code>
 operations
-(<javadoc class="java.io.InputStream" docset="&coredocs;" member="mark(int)"/>
+(<javadoc class="java.io.InputStream" docset="&coredocs;" member="mark-int-"/>
 returns true when it should return false).
 Several classes in various versions of Sun's J2SE do this.
 It can result in an error with a message like
@@ -4621,7 +4607,7 @@ functions:
   <dt>RowSequence interface modified</dt>
   <dd><p>The <javadoc class="uk.ac.starlink.table.RowSequence"/> interface
       has been modified; a new
-      <javadoc class="uk.ac.starlink.table.RowSequence" member="close()"/>
+      <javadoc class="uk.ac.starlink.table.RowSequence" member="close--"/>
       method has been introduced, and the old
       <code>advance()</code> and <code>getRowIndex()</code> methods have been
       withdrawn (these latter were not very useful and in some cases 
@@ -4641,8 +4627,7 @@ functions:
       This has led to backwardly-incompatible changes to public interfaces and
       classes:
       <javadoc class="uk.ac.starlink.table.TableBuilder"
-               member="makeStarTable(uk.ac.starlink.util.DataSource, boolean,
-                                     uk.ac.starlink.table.StoragePolicy)"/>
+               member="makeStarTable-uk.ac.starlink.util.DataSource-boolean-uk.ac.starlink.table.StoragePolicy-"/>
       now takes a new <code>StoragePolicy</code> argument, and
       <javadoc class="uk.ac.starlink.votable.VOElementFactory"/>'s methods
       are now instance methods rather than static ones.
@@ -4664,9 +4649,9 @@ functions:
       <code>makeStarTable</code> methods and the withdrawal of the
       <code>getBuilders</code> method in favour of two new methods
       <javadoc class="uk.ac.starlink.table.StarTableFactory"
-               member="getDefaultBuilders()"/> and
+               member="getDefaultBuilders--"/> and
       <javadoc class="uk.ac.starlink.table.StarTableFactory"
-               member="getKnownBuilders()"/>
+               member="getKnownBuilders--"/>
       (similarly for setter methods) which deal with the handlers 
       used in automatic detection mode and the ones available for
       named format mode respectively.
@@ -4855,9 +4840,7 @@ functions:
     <dt>Table output to streams</dt>
     <dd><p><code>StarTableOutput</code> now has a new method 
         <javadoc class="uk.ac.starlink.table.StarTableOutput"
-                 member="writeStarTable(uk.ac.starlink.table.StarTable,
-                                        java.io.OutputStream,
-                                        uk.ac.starlink.table.StarTableWriter)"/>
+                 member="writeStarTable-uk.ac.starlink.table.StarTable-java.io.OutputStream-uk.ac.starlink.table.StarTableWriter-"/>
         which writes a table to an <code>OutputStream</code> as well
         as the one which writes to a location string (usually filename).
         This is supported by changes to the <code>writeStarTable</code>
@@ -4887,7 +4870,7 @@ functions:
     <dt>StarTable parameter method</dt>
     <dd><p>A new utility method 
         <javadoc class="uk.ac.starlink.table.StarTable"
-                 member="setParameter(uk.ac.starlink.table.DescribedValue)"/>
+                 member="setParameter-uk.ac.starlink.table.DescribedValue-"/>
         has been added to the <code>StarTable</code> interface.
     </p></dd>
 
@@ -4976,9 +4959,7 @@ functions:
       <dt>TableBuilder streaming</dt>
       <dd><p>A new method
           <javadoc class="uk.ac.starlink.table.TableBuilder"
-                   member="streamStarTable(java.io.InputStream,
-                                           uk.ac.starlink.table.TableSink,
-                                           java.lang.String)"/>
+                   member="streamStarTable-java.io.InputStream-uk.ac.starlink.table.TableSink-java.lang.String-"/>
           has been added to the <code>TableBuilder</code> interface 
           to provide improved support for table streaming.
           </p></dd>
@@ -5067,7 +5048,7 @@ functions:
 <ul>
 <li>New method
     <javadoc class="uk.ac.starlink.table.StarTableWriter" 
-             member="getMimeType()"
+             member="getMimeType--"
              ><code>StarTableWriter.getMimeType</code></javadoc>
     has been introduced.</li>
 </ul>
@@ -5159,10 +5140,9 @@ Additionally, there are the following minor improvements and bugfixes:
     <ul>
     <li>Added
         <javadoc class="uk.ac.starlink.table.Tables"
-                 member="getUtype(uk.ac.starlink.table.ValueInfo)"/> and
+                 member="getUtype-uk.ac.starlink.table.ValueInfo-"/> and
         <javadoc class="uk.ac.starlink.table.Tables"
-                 member="setUtype(uk.ac.starlink.table.ValueInfo,
-                                  java.lang.String)"/> 
+         member="setUtype-uk.ac.starlink.table.ValueInfo-java.lang.String-"/> 
         utility methods.</li>
     <li>Added
         <javadoc class="uk.ac.starlink.table.RowPipe"/> interface and
@@ -5236,7 +5216,7 @@ Additionally, there are the following minor improvements and bugfixes:
         </ul>
     </li>
     <li>New method <javadoc class="uk.ac.starlink.table.StoragePolicy"
-                            member="makeByteStore()"/>
+                            member="makeByteStore--"/>
         introduced in class <code>StoragePolicy</code>.</li>
     <li>Various <code>ValueInfo</code> keys for FITS-specific 
         column auxiliary metadata items are now available as static members of 
@@ -5473,7 +5453,7 @@ Additionally, there are the following minor improvements and bugfixes:
             The Adaptive storage policy is the new default.
             </li>
         <li>Added method <javadoc class="uk.ac.starlink.table.ByteStore"
-                                  member="toByteBuffers()"/>
+                                  member="toByteBuffers--"/>
             to <code>ByteStore</code> class.
             </li>
         <li>Implementation changes in Disk storage policy to reduce memory
@@ -5874,7 +5854,7 @@ Additionally, there are the following minor improvements and bugfixes:
     <ul>
     <li>Add a new method
         <javadoc class="uk.ac.starlink.table.join.MatchEngine"
-                 member="getScoreScale()">getScoreScale</javadoc>
+                 member="getScoreScale--">getScoreScale</javadoc>
         to the <code>MatchEngine</code> interface.
         This is required to support reasonable behaviour for <em>Best</em>
         matching of <code>CombinationMatchEngine</code>s.
@@ -5937,9 +5917,7 @@ Additionally, there are the following minor improvements and bugfixes:
         of existing GaiaRoot-like objects, without having to read them
         directly from a GBIN file.  See
         <javadoc class="uk.ac.starlink.gbin.GbinStarTable"
-           member="createCollectionTable(uk.ac.starlink.gbin.GbinTableProfile,
-                                         java.lang.Class,
-                                         java.util.Collection)"
+           member="createCollectionTable-uk.ac.starlink.gbin.GbinTableProfile-java.lang.Class-java.util.Collection-"
                  >GbinStarTable.createCollectionTable</javadoc>.</li>
     <li>Update PixTools to 2017-09-06 version
         (https://github.com/kuropat/eag-HEALPix,
@@ -6068,7 +6046,7 @@ Additionally, there are the following minor improvements and bugfixes:
             <javadoc class="uk.ac.starlink.table.TimeMapper"/>
             from their
             <javadoc class="uk.ac.starlink.table.ValueInfo"
-                     member="getDomainMappers()"/> method.</li>
+                     member="getDomainMappers--"/> method.</li>
         </ul>
         </li>
     <li><code>FIELD/@ref</code> attributes are no longer imported as
