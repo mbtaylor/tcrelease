@@ -23,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.227 2019/06/05 12:00:46 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.228 2019/11/18 15:48:47 mbt Exp $</px></version></history>
 <docdate>9 May 2019</docdate>
 
 <contactlist>
@@ -64,6 +64,7 @@ import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 import org.xml.sax.XMLReader;
+import uk.ac.starlink.fits.BintableStarTable;
 import uk.ac.starlink.fits.FitsTableBuilder;
 import uk.ac.starlink.table.AbstractStarTable;
 import uk.ac.starlink.table.ArrayColumn;
@@ -1025,6 +1026,14 @@ keyword is ignored, and the 1024-element array-valued column variant
 is not understood.
 </p>
 
+<p>Any 64-bit integer column with a non-zero integer offset
+(<code>TFORMn='K'</code>, <code>TSCALn=1</code>, <code>TZEROn&lt;&gt;0</code>)
+is represented in the read table as Strings giving the decimal integer value,
+since no numeric type in Java is capable of representing the whole range of
+possible inputs.  Such columns are most commonly seen representing
+unsigned long values.
+</p>
+
 </subsubsect>
 
 <subsubsect id="inColfits">
@@ -1511,6 +1520,27 @@ auxiliary metadata item to <code>Boolean.TRUE</code>, e.g.:
     colInfo.setAuxDatum(new DescribedValue(Tables.UBYTE_FLAG_INFO, Boolean.TRUE));
 <hidden>}</hidden>
 </blockcode>
+</p>
+
+<p>Writing columns containing (scalar or array) unsigned long values
+cannot be done straightforwardly, since, like FITS, the Java long
+type is signed.
+Instead, you can provide a column of java <code>String</code> values
+giving the integer representation of the numbers required,
+and set the value of the
+<javadoc class="uk.ac.starlink.fits.BintableStarTable" member="LONGOFF_INFO"
+         codetext="BintableStarTable.LONGOFF_INFO"/>
+auxiliary metadata item to the string representation of the offset 2**63,
+e.g.:
+<blockcode>
+<hidden>static void setUnsignedLongFlag(ColumnInfo colInfo){</hidden>
+   colInfo.setAuxDatum(new DescribedValue(BintableStarTable.LONGOFF_INFO, "9223372036854775808263"));
+<hidden>}</hidden>
+</blockcode>
+This will result in the values being written, where in range, with FITS headers
+<code>TFORMnn = 'K'</code>, <code>TZEROnn = '9223372036854775808263'</code>.
+The same mechanism can be used for other long offsets if required
+(though not for other integer types).
 </p>
 
 <p>See the "Binary Table Extension" section of the 
@@ -4231,8 +4261,16 @@ other purposes in future versions.
 
 <p>Possible values are:
 <ul>
-<li><code>sun</code>: Buffers are unmapped using non-J2SE classes including
+<li><code>sun</code>: Best efforts unmapping based on available
+    <code>sun.misc</code> classes, discovered by reflection.
+    </li>
+<li><code>cleaner</code>: Buffers are unmapped using non-J2SE classes including
     <code>sun.misc.Cleaner</code>, discovered by reflection.
+    Expected to work for java6 through java8.
+    </li>
+<li><code>unsafe</code>: Buffers are unmapped using non-J2SE classes including
+    <code>sun.misc.Unsafe</code>, discovered by reflection.
+    Expected to work for java9 and possibly later versions.
     </li>
 <li><code>none</code>: No attempt is made to unmap buffers explicitly.
     They will be unmapped only when garbage collected.
@@ -6095,6 +6133,24 @@ Additionally, there are the following minor improvements and bugfixes:
 <dt>Next Version</dt>
 <dd><p>
     <ul>
+    <li>Provide String-based support for offset (e.g. unsigned) 64-bit integers
+        in FITS files.
+        64-bit integer columns (<code>TFORMn='K'</code>)
+        with non-zero integer offsets
+        (<code>TSCALn=1</code>, <code>TZEROn&lt;&gt;0</code>)
+        are now read from FITS as Strings (see <ref id="inFits"/>),
+        and such Strings can be written to FITS as long integers
+        (see <ref id="outFits"/>).
+        In previous versions an attempt was made to represent
+        in-range values as Java longs, using a null value
+        for out-of-range values.</li>
+    <li>Avoid sometimes losing precision when reading ASCII/CSV values
+        in the range +/-(1e-38..1e-45).</li>
+    <li>Permit FITS and VOTable files with zero-length string columns.
+        Previously all-null or zero-length string columns were
+        sometimes forced to single-character values.</li>
+    <li>Update mapped file unmapping implementation to work 
+        for java9+.</li>
     </ul>
     </p></dd>
 
