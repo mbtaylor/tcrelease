@@ -58,7 +58,7 @@ BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_jars.zip \
               $(COVERIMAGE).png \
               artifacts.zip $(ARTIFACTS)
 
-XDOC_ETC_FILES = toHTML1.xslt toHTML.xslt toFo.xslt xhtml.xslt docs.dtd \
+XDOC_ETC_FILES = toHTML.xslt toFo.xslt xhtml.xslt docs.dtd \
                  $(STYLESHEET)
 
 GBIN_DOC_FILES = gbin-stil-intro.xdoc gbin-stil-notes.xdoc
