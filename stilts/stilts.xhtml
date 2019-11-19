@@ -47,34 +47,40 @@
 
 <center>
   <h3>
-  <u><strong>Version 3.1-6 released 9 May 2019</strong></u>
+  <u><strong>Version 3.2 released 18 November 2019</strong></u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
 
-    <dt><strong><em>New:</em> Plot command enhancements</strong></dt>
-    <dd>New Aux scaling options
-        <code>histogram</code>/<code>histolog</code>;
-        New polygon-plotting layer types
-        <a href="sun256/layer-poly4.html">poly4</a>,
-        <a href="sun256/layer-mark4.html">mark4</a>,
-        <a href="sun256/layer-polygon.html">polygon</a>;
-        New Sky projection <code>Car0</code>;
-        Aux shading added to <a href="sun256/layer-line.html">line</a> layer;
-        Scale bar added to sky plots;
-        <a href="sun256/layer-healpix.html">HEALPix</a> plots up to level 20.
+    <dt><span style='color:red;'><strong><em>Note:</em> TOPCAT now requires Java 8</strong></span></dt>
+    <dd>Previous versions of TOPCAT ran on Java 6, but from this release
+        you need Java 8 or any later version.
+        Java 8 has been around since 2014, so it should be available
+        for all but the most ancient platforms.
         </dd>
 
-    <dt><strong><em>New:</em> HEALPix-FITS support</strong></dt>
-    <dd>The <a href="sun256/outFormats.html">FITS output handlers</a>
-        can now write HEALPix maps in the semi-standard HEALPix-FITS format.
+    <dt><strong><em>New:</em>
+                <a href="sun&docnum;/cone.html">cone</a> command</strong></dt>
+    <dd>New command can perform simple positional searches using VO protocols
+        <em>Simple Cone Search</em>,
+        <em>Simple Image Access</em> and
+        <em>Simple Spectral Access</em>.
+        Nothing complicated, but can be convenient.
         </dd>
 
-    <dt><strong><em>New:</em> VOTable 1.4 support</strong></dt>
-    <dd>TIMESYS elements can be read and written,
-        and the validators can test version 1.4 VOTables.
+    <dt><strong><em>New:</em>
+                <a href="sun&docnum;/uk.ac.starlink.ttools.func.URLs.html"
+                   >URLs</a> functions</strong></dt>
+    <dd>New utility functions to construct URLs for interacting with
+        external services: hips2fits, Simbad, NED, arXiv, DOIs, bibcodes.
+        </dd>
+
+    <dt><strong><em>New:</em> Multithreaded visualisation</strong></dt>
+    <dd>Interactive plots can now benefit from parallelism on multi-core
+        machines to run much faster with large datasets.
+        Look out for more parallelisation in future versions.
         </dd>
 
     </dl>
@@ -137,7 +143,8 @@ can process is effectively unlimited.  For other tasks, tables of a
 few million rows usually do not present a problem.
 </p>
 
-<p>STILTS is written in pure Java (Java SE 6 or later),
+<p>STILTS is written in pure Java
+(Java SE 8 or later; versions prior to STILTS 3.2 were Java SE 6),
 and can be run from the command line or from Jython,
 or embedded into java applications.
 The STILTS application is released under the GNU
@@ -218,8 +225,12 @@ two VOTable-specific commands:
 
 </ul>
 
-eight Virtual Observatory/external data service access commands:
+nine Virtual Observatory/external data service access commands:
 <ul>
+
+<li><strong><code><a href="sun&docnum;/cone.html"
+                     >cone</a></code></strong>
+    - Cone-search like queries (including SIA and SSA)</li>
 
 <li><strong><code><a href="sun&docnum;/tapquery.html"
                      >tapquery</a></code></strong>,
@@ -392,7 +403,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v3.1-6, released 9 May 2019.
+<p>The current release of STILTS is v3.2, released 18 November 2019.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
