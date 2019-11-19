@@ -45,7 +45,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.6-3 released 9 May 2019</strong></u>
+      <u><strong>Version 4.7 released 18 November 2019</strong></u>
     </div>
   </font>
 </center>
@@ -53,43 +53,33 @@
   <div>
     <dl>
 
-    <dt><strong><em>New:</em> Adaptive colour map scaling</strong></dt>
-    <dd>Adaptive scaling options <strong>histogram</strong> and
-        <strong>histolog</strong> are now available alongside
-        linear, log etc for scaling colour maps;
-        this can make it much easier to see structure in aux-coloured plots.
+    <dt><span style='color:red;'><strong><em>Note:</em> TOPCAT now requires Java 8</strong></span></dt>
+    <dd>Previous versions of TOPCAT ran on Java 6, but from this release
+        you need Java 8 or any later version.
+        Java 8 has been around since 2014, so it should be available
+        for all but the most ancient platforms.
         </dd>
 
-    <dt><strong><em>Improved:</em> Interactive shape selections</strong></dt>
-    <dd>The <a href="sun253/FigurePanel.html">Draw Algebraic Subset</a>
-        option now works in Sky as well as Plane plots, and has new
-        shape types Box, Ellipse and Circle alongside Polygon, Below etc.
-        On completion the expression is
-        <a href="sun253/MultiSubsetQueryWindow.html">displayed in ADQL</a>.
+    <dt><strong><em>New:</em> Multithreaded visualisation</strong></dt>
+    <dd>Most processing for the interactive visualisation now
+        runs in parallel across multiple cores where available
+        for large (&gt;10<sup>5</sup> row) datasets.
+        That means that navigating around large plots should be much
+        smoother on multicore machines.
+        Look out for more parallelisation in future versions.
         </dd>
 
-    <dt><strong><em>New:</em> Polygon plotting</strong>
-        <img src="images/quadplot.png"/>
-        <img src="images/FORM_POLYLINE.png"/>
-        <img src="images/FORM_MARKS4.png"/></dt>
-    <dd>There is a new
-        <a href="sun253/GangLayerControl_quad.html"
-           >Quad Position Layer Control</a>
-        for plotting quadrilaterals, and
-        <a href="sun253/form-polygon.html">Polygon Form</a>
-        for polygons with arbitrary numbers of points.
-        </dd>
-
-    <dt><strong><em>New:</em> Distance measurement</strong>
-        <img src="images/measure.png"/></dt>
-    <dd>A new <a href="sun253/MeasurePanel.html">measurement tool</a>
-        lets you interactively measure distances on Sky or Plane plots,
-        and the Sky plot now displays a scale bar near the bottom.
-        </dd>
-
-    <dt><strong><em>New:</em> HEALPix-FITS support</strong></dt>
-    <dd>HEALPix maps using the semi-standard FITS serialization can now
-        be read and written.
+    <dt><strong><em>New:</em> Hips2fits interface</strong></dt>
+    <dd>New activation actions 
+        <a href="sun253/ViewHips2fitsActivationType.html"
+           >Display HiPS Cutout</a> and
+        <a href="sun253/SendHips2fitsActivationType.html"
+           >Send HiPS Cutout</a>
+        let you view in a window or send to other SAMP clients
+        cutouts from the many available all-sky HiPS survey image services.
+        These work by talking to the excellent
+        <a href="http://alasky.u-strasbg.fr/hips-image-services/hips2fits"
+           >Hips2fits</a> service provided by CDS.
         </dd>
 
     </dl>
@@ -134,7 +124,7 @@
     <li><a href="#starjava">Starjava</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.6-3 released 9 May 2019</i></li>
+    &#8212; <i>Version 4.7 released 18 November 2019</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -255,9 +245,10 @@ The hyperlinks are to the relevant parts of the user document.
     <a href="sun253/SQLTableLoadDialog.html">SQL query</a></li>
 <li>Communicate with external VO and non-VO data services, including
     <a href="sun253/TapTableLoadDialog.html">TAP</a>,
+    <a href="sun253/ConeSearchDialog.html">cone search</a>,
     <a href="sun253/VizierTableLoadDialog.html">VizieR</a>,
     <a href="sun253/CdsUploadMatchWindow.html">CDS X-Match</a>,
-    <a href="sun253/ConeSearchDialog.html">cone search</a>,
+    <a href="sun253/ViewHips2fitsActivationType.html">CDS Hips2fits</a>,
     <a href="sun253/SiapTableLoadDialog.html">SIA</a>,
     <a href="sun253/SsapTableLoadDialog.html">SSA</a> or
     <a href="sun253/DatalinkWindow.html">DataLink</a></li>
@@ -359,7 +350,8 @@ answer mail directly to
 <hr/>
 <h2><a name="screenshots"/>&bullet;Screenshots</h2>
 
-<p>You can see screenshots of TOPCAT in action in the following places:
+<p>You can see screenshots of TOPCAT in action in the following places
+<em>(note: most of these are not very up to date)</em>:
 <ul>
 <li>The <a href="screenshots.html">TOPCAT gallery</a> 
     is a page containing lots of window screenshots</li>
@@ -371,7 +363,7 @@ answer mail directly to
     (August 2007)</li>
 <li>SUN/253's <a href="sun253/windows.html">windows appendix</a> 
     details all of TOPCAT's windows with illustrations</li>
-<li>There's a (rather outdated) montage of some of the windows
+<li>There's a montage of some of the windows
     TOPCAT provides below; click on it for a full size version</li>
 </ul>
 </p>
@@ -384,8 +376,8 @@ answer mail directly to
 <h2><a name="install"/>&bullet;Downloads</h2>
 
 <p>TOPCAT is written in the Java language using the
-Java 2 Standard Edition version 6,
-and should run on any Java SE 6 or more recent system.
+Java 2 Standard Edition version 8,
+and should run on any Java SE 8 or more recent system.
 This means it can be run on a wide range of platforms, without requiring
 any recompilation - you just need to ensure that you have a
 suitable Java Runtime Environment (JRE).
@@ -396,6 +388,17 @@ you can obtain the Java SE for Linux, Mac OS X, MS Windows and Solaris from
 unless you will be doing development work).
 Java SE Runtime Enviroments (sometimes called JVMs or Java Virtual Machines)
 for other platforms may be available from operating system vendors.
+OpenJDK is also suitable.
+</p>
+
+<p>If starting TOPCAT fails with an error like
+<code>java.lang.UnsupportedClassVersionError</code>,
+you have a version of Java that is too old, and you should
+upgrade to Java 8 or later.
+If you're unable or unwilling to do that and you only have the
+rather ancient Java 6, you can still use TOPCAT version
+<a href="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/v4.6-3/">v4.6-3</a>
+or older.
 </p>
 
 <p>Having got Java, There are several ways to download TOPCAT, 
@@ -493,6 +496,7 @@ See the comments in the previous item for the difference between
 </p>
 <p>When it works well, WebStart can make download and running very easy.
 Sometimes however it seems to cause trouble that is difficult to diagnose,
+and it's also being phased out in later Java versions,
 so the <a href="#standalone">standalone jar file</a> is generally
 recommended instead.
 </p>
@@ -542,8 +546,8 @@ the <a href="https://wiki.debian.org/DebianAstro">Debian Astro</a> bundle
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.6-3</strong>, 
-released 9 May 2019.
+<p>The most recent public release of TOPCAT is <strong>version 4.7</strong>, 
+released 18 November 2019.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
