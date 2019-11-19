@@ -23,8 +23,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.230 2019/11/18 18:24:10 mbt Exp $</px></version></history>
-<docdate>9 May 2019</docdate>
+<history><version><px>$Id: sun252.xml,v 1.231 2019/11/19 11:58:50 mbt Exp $</px></version></history>
+<docdate>18 November 2019</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -6108,7 +6108,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next Version</dt>
+<dt>Version 3.4 (18 November 2019)</dt>
 <dd><p>
     <ul>
     <li>Provide String-based support for offset (e.g. unsigned) 64-bit integers
