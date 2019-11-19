@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.89 2019/11/05 17:02:37 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.90 2019/11/19 11:50:31 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -338,7 +338,7 @@ on what to do next.
 Your mileage may vary somewhat, but the sequence will be along these lines:
 <verbatim>
    % cd starjava/source
-   % setenv STAR_JAVA /usr/java/jdk1.6.0/bin/java <em>.. or wherever</em>
+   % setenv STAR_JAVA /usr/java/jdk1.8.0/bin/java <em>.. or wherever</em>
    % cd ant
    % bin/ant build install
    % cd ..
@@ -379,7 +379,8 @@ and more importantly it gives me a chance to fix it in future versions.
 </question>
 
 <question>
-<q>Why doesn't TOPCAT display sky images/show movies/speak my weight?</q>
+<q>Why doesn't TOPCAT
+   display interactive sky images/show movies/speak my weight?</q>
 <a><p>I have a long list of features that I'd like to add eventually,
 some of which will probably get done and some of which will probably not.
 However, I'm always interested in new suggestions.  The existing feature set
@@ -510,10 +511,10 @@ Feel free to <ref id="sourceCode">take a look</ref> to see whether you agree.
 <sect>
 <subhead><title>Downloading and Starting TOPCAT</title></subhead>
 
-<question>
+<question id="requisites">
 <q>What do I need to run TOPCAT?</q>
 <a><p>You need a Java SE (Java 2 Standard Edition) runtime environment 
-version 1.6 or above
+version 8 or above
 (see <ref id="jreVersion"/>) and, usually, one of the TOPCAT jar files
 (<webref url="topcat-lite.jar">topcat-lite.jar</webref> or
  <webref url="topcat-full.jar">topcat-full.jar</webref>,
@@ -522,20 +523,20 @@ Since Java is available for almost all modern machines, TOPCAT will
 run on almost any computer with a screen, for instance Linux, Solaris,
 Mac OSX and MS Windows.
 </p>
-<p>It will not run on a phone, iPad, or within a web browser.
+<p>It will not run on a phone or iPad, or within a web browser.
 </p></a>
 </question>
 
 <question id="jreVersion">
 <q>What version of Java do I need?</q>
-<a><p>The short answer is that any non-ancient version
-of the Java 2 Standard Edition should be OK - specifically Java SE 6 or later.
+<a><p>Current versions of TOPCAT/STILTS require Java SE 8 or later.
+This Java version has been available since 2014, so it is likely to
+be installed already, and if not should be available, for any but
+the most ancient platforms.
 </p>
 
-<p>On Mac OS X any known version (Apple Java 6 or Oracle Java 7, 8 or 9)
-should work.  Some issues with old versions of Java on OS X have been
-reported however, so if you are experiencing problems then updating
-to a more recent version may help.  In that case, apparently updating
+<p>If you need to update Java on OS X, for instance if your java installation
+is Java 6, then apparently updating
 the JDK rather than the JRE is a good idea, since otherwise the version
 that runs when invoked using <code>/usr/bin/java</code> is not updated.
 Thanks to Jon Loveday for this information.
@@ -546,18 +547,40 @@ If you do not already have this, you can obtain it from
 <webref url="http://java.sun.com/javase/downloads/index.jsp"
         >Oracle's Java SE page</webref> "Java Runtime Environment"
 is what you want.
-If for some strange reason you need to run using Java 1.4,
-you can use a TOPCAT version older than version 3.6,
-or a version older than 4.3-3 for Java 1.5.
 </p>
 
 <p>Recent versions of OpenJDK have been reported to work tolerably well,
 though some people have also experienced problems with them.
 For the present I will continue to develop using Oracle's Java,
 so it remains the recommended platform.
-</p></a>
+</p>
+
+<p>If you are unable or unwilling to upgrade your Java installation,
+you can use an older TOPCAT version:
+<webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/v4.6-3/"
+                                                 >v4.6-3</webref> (2019)
+or earlier will run on Java 6,
+<webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/v4.3-2/"
+                                                 >v4.3-2</webref> (2015)
+or earlier will run on Java 5, and
+<webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/v3.5-2/"
+                                                 >v3.5-2</webref> (2010)
+or earlier will run on Java 4.
+</p>
+</a>
 </question>
 
+<question>
+<q>I get an error like "java.lang.UnsupportedClassVersionError"</q>
+
+<a><p>This means that the Java version you have installed is
+too old to run TOPCAT.
+Since TOPCAT v4.7 (STILTS v3.2) you will need at least Java 8
+(<ref id="requisites"/>).
+Upgrade your java to a more recent version <ref id="jreVersion"/>
+and try again.
+</p></a>
+</question>
 
 <question>
 <q>What's the best way to download and run TOPCAT?</q>
@@ -610,7 +633,7 @@ are not identical to the "official" releases available from
 They should work OK, but the version may lag behind the official release,
 some of the external library versions are a bit different,
 a few of the more obscure features may be missing, etc.
-Differences in behaviour between the two are possible,
+Version skew apart, differences in behaviour between the two are possible,
 but not expected to be significant.
 </p></a>
 </question>
@@ -829,12 +852,8 @@ compared to applications written in compiled languages such as C.
 If it's not starting, or failing to complete even very simple actions,
 the most likely explanation is that the version of Java you are using
 is broken or incomplete.
-You should try to install or reinstall java (pretty much any version
-of the JRE or JDK should be OK) for your system.
-Oracle java is preferred, and can be downloaded from
-<webref url="http://java.sun.com">java.sun.com</webref>,
-but other versions may be OK.  GNU Java/OpenJDK used to cause
-problems, but mostly seem to work these days.
+You should try to install or reinstall Java for your system;
+see <ref id="requisites"/> and <ref id="jreVersion"/>.
 </p>
 <p>If you have a <strong>Mac</strong>,
 see also <ref id="damaged-dmg-yeah-right"/>.
@@ -930,11 +949,12 @@ Some good tips are:
 <ul>
 <li>Use FITS files rather than other formats such as ASCII or VOTable
     (this will also make loading large tables much faster).</li>
-<li>If you are <em>not</em> using FITS files, it may help to 
-    start TOPCAT with the <code>-disk</code> flag
-    (this is less important since v3.5).</li>
 <li>Allocate more heap memory to java.  You can do this using the
     <code>-Xmx</code> flag.</li>
+<li>It used to be worth sometimes starting TOPCAT
+    with the <code>-disk</code> flag.
+    But since v3.5 TOPCAT uses an adaptive storage policy,
+    and now this is rarely necessary.</li>
 </ul>
 See <docxref doc="sun253" loc="largeTables">&sun253;</docxref> 
 for more discussion.
@@ -956,11 +976,9 @@ in addition to the usual table data and metadata.
 It can be used to save a single table or several in the same file.
 To reload the session data, simply reload the saved file into TOPCAT
 like a normal table.
-Note however that this saves information about which rows are in which
-subsets as flags, rather than the rule for subset inclusion
-(such as an algebraic expression).
 </p>
-<p>In previous versions, the only way you could do this was to create
+<p>An alternative way, for instance if you want to communicate the
+subset contents to a non-TOPCAT application, is to create
 a new boolean column representing the subset(s) to save, 
 and save the table with that column.
 You could create the new column from the 
@@ -1037,7 +1055,7 @@ arrow heads.
 
 <question>
 <q>How can I join two tables with the same row numbers side by side?</q>
-<a><p>TOPCAT's crossmatching facilities are very smart and very flexible.
+<a><p>TOPCAT's crossmatching facilities are fairly smart and flexible.
 So much so that they can do stupid, easy things as well as clever, hard ones.
 If you have tables that want joining together without reordering the
 rows, choose the <label>Exact Value</label> algorithm and use the
@@ -1206,6 +1224,9 @@ is a set of command-line tools which provide much of the same
 functionality as TOPCAT.  You can write scripts using these 
 applications if you want to automate the kind of table processing
 that TOPCAT can do.
+For generating STILTS plots corresponding to TOPCAT plots,
+the <docxref doc="sun253" loc="StiltsControl">Stilts Control</docxref>
+in TOPCAT's plot windows may be useful.
 </p></a>
 </question>
 
@@ -1257,24 +1278,6 @@ one internally when it starts up.
 is the PLatform for AStronomical Tool InterConnection; it was
 an earlier protocol that did effectively the same thing as SAMP,
 but is now more or less obsolete.
-</p></a>
-</question>
-
-<question>
-<q>Can I select the image viewer for TOPCAT to send images to?</q>
-<a><p>Currently it is possible to choose the image viewer for the
-<docxref doc="sun253" loc="ViewImageActivationType"
-         >Display Image</docxref>,
-<docxref doc="sun253" loc="RegionViewImageActivationType"
-         >Display Image Region</docxref> and
-<docxref doc="sun253" loc="SendImageActivationType"
-         >Send FITS Image</docxref>
-activation actions, but not the
-<docxref doc="sun253" loc="CutoutActivationType"
-         >Display Cutout Image</docxref>
-action.
-</p>
-<p>Hopefully this will be rationalised and improved in a future version.
 </p></a>
 </question>
 
@@ -1343,7 +1346,8 @@ or by loading it into TOPCAT using a <code>file:</code>-type URL, e.g
 contains a reference to itself via a <code>$id</code> identifier,
 the program may hang.  It might recover - if you can edit the expression
 so it doesn't contain such a reference any more, do so.
-In any case, try to avoid doing this.
+In version 4.6-3 and later, TOPCAT will usually prevent you from doing
+this.
 </p></a>
 </question>
 
@@ -1413,19 +1417,6 @@ with this question.</em></p>
 displayed can get their pixels scrambled when they are scrolled.
 This must be some kind of bug in Java or maybe some display drivers.
 It seems to have more than one possible cause.
-</p>
-
-<p>If you're on a Mac and the scrambling happens when you scroll up
-and down, you may be able to fix it by using a newer version of Java.
-To find out which version you are actually using, 
-use the <strong>Help|About TOPCAT</strong> top-level menu item,
-and look for the "JVM" entry.
-Depending on how you start it up, TOPCAT can sometimes find an old
-version that causes problems.  If the JVM entry says something about
-Java 6 or 1.6, and you think you have a later version (Java 8 or 1.8?)
-installed, that may be the problem.  Try to persuade it to use the
-newer version.  I'm not sure exactly how - uninstall the old Java version?
-If any Mac user can supply advice on that I'll put it here.
 </p>
 
 <p>If the scrambling happens when you scroll to the right,
@@ -1615,18 +1606,6 @@ By then, it ought to be better at guessing OS, so you hopefully
 will not need to worry about it.
 </p>
 
-<p>If you're using the old-style plot windows or an older topcat version,
-running on java 1.6 seems to make it work OK.
-Although apparently Oracle has removed the ability to select
-Apple's Java 1.6 from it's Java preference pane,
-you may be able to launch topcat using Java 1.6 by typing:
-<blockcode>
-   export JAVA_HOME=`/usr/libexec/java_home -v 1.6`
-   java -jar /path/to/topcat-full.jar
-</blockcode>
-</p>
-<p><em>Thanks to Juan de Dios Santander Vela
-for help with this question.</em></p>
 </a>
 </question>
 
@@ -1674,14 +1653,15 @@ in the window you're in for some context-specific documentation.
 <q>It's not in/I'm too lazy to read the manual.</q>
 <a><p>The best thing is to subscribe to, then send a message to,
 the <webref url="http://www.star.bris.ac.uk/~mbt/topcat-lists.html"
-            >topcat-user</webref> mailing list.
-I am usually monitoring this, and you will probably get a reply quite soon.
+            >topcat-user</webref> mailing list
+(if it's a question you think others might be interested in too)
+or to
+<webref url="mailto:m.b.taylor@bristol.ac.uk">m.b.taylor@bristol.ac.uk</webref>
+(if it's quite specific).
+I am usually monitoring the mailing list,
+and you will probably get a reply quite soon.
 </p>
-<p>If for some reason you don't want to do that, then by all means
-contact me by mail.
-I'd rather answer questions on usage than have people assume something
-doesn't work when it does.
-</p></a>
+</a>
 </question>
 
 </sect>
