@@ -1236,6 +1236,7 @@
           .. probably more
         - default style for (e.g.) histogram shape (Alexey Mints 9 Mar 2017)
         - JDBC connection credentials (Olivier Marchal 5 Dec 2017)
+        - all plot2.config options (Benjamin Steltner 3 Dec 2019)
     </detail>
   </item>
 
