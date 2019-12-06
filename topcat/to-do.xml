@@ -1667,4 +1667,12 @@
     <request person="Alberto Micol" date="12 Jul 2019"/>
   </item>
 
+  <item summary="projections">
+    <detail>
+      Batiste wants additional projections Mollweide and Robinson.
+      Useful for planet people apparently.
+    </detail>
+    <request person="Batiste Rousseau" date="5 Dec 2019"/>
+  </item>
+
 </list>
