@@ -1676,4 +1676,22 @@
     <request person="Batiste Rousseau" date="5 Dec 2019"/>
   </item>
 
+  <item summary="fix DataLink refs">
+    <detail>
+      This is a mess.  When tying service desriptors together with
+      results RESOURCEs, I do it using nesting within RESOURCE elements.
+      This is really an internal topcat thing, since you don't get
+      multiple results RESOURCEs returned from any known DAL services.
+      That nesting is not in the DataLink 1.0 standard; I requested it
+      to go in DataLink 1.1, but Markus pointed out it's not necessary
+      since you can use ref/ID relations to make the link
+      (https://github.com/ivoa-std/DataLink/pull/34).
+      So I should do that.  However, at the moment I don't do correct
+      management of ID strings, in that topcat can write a multi-table
+      VOTable document with the same ID string used in multiple tables.
+      Oh dear.  Probably wait until it actually causes anybody trouble
+      before attempting to fix it.
+    </detail>
+  </item>
+
 </list>
