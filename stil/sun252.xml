@@ -23,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.232 2019/11/19 12:56:56 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.233 2020/02/06 22:52:33 mbt Exp $</px></version></history>
 <docdate>18 November 2019</docdate>
 
 <contactlist>
@@ -6153,6 +6153,16 @@ Additionally, there are the following minor improvements and bugfixes:
         for java9+.</li>
     </ul>
     </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
+    <li>FITS ASCII table extensions with TFORM values of <code>In</code>
+        are now treated as 64-bit integers for <code>n&gt;=10</code>
+        rather than <code>n&gt;10</code>.</li>
+    </ul>
+    </p>
+    </dd>
 
 </dl>
 </p>
