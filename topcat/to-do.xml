@@ -639,7 +639,8 @@
       VizieR format (also apparently in use by AAS as MRT -
       Greg Schwarz at ADASS 2013 said that).
       Maybe even try to guess by filename (csv) (Phil Evans 26 Feb 2014,
-      Mike Hudson 1 Feb 2017, Christopher Clark (20 Feb 2018))
+      Mike Hudson 1 Feb 2017, Christopher Clark (20 Feb 2018),
+      Dafydd Wyn Evans at CU0 plenary 30 Jan 2020)
     </detail>
   </item>
 
@@ -1039,6 +1040,17 @@
     <request person="Paul Harrison" date="Heidelberg interop etc"/>
     <request person="Ivan Zolotukhin" date="Heidelberg interop?"/>
     <request person="Laurent Borges" date="Heidelberg interop?"/>
+  </item>
+
+  <item summary="Import STILTS plot commands">
+    <detail>
+      Would like to be able to do the opposite of the stilts plot window:
+      persist the plot state using a stilts command.
+      Loads of people have asked for this, but I can't find it elsewhere
+      in this document.
+    </detail>
+    <request person="Boris Gaensicke" date="25 Feb 2020"/>
+    <request person="Francisco Jiminez-Esteban" date="Heidelberg DR1 mtg?"/>
   </item>
 
   <item summary="HTML5 plots">
