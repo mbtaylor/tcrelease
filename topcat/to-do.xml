@@ -1048,6 +1048,7 @@
       persist the plot state using a stilts command.
       Loads of people have asked for this, but I can't find it elsewhere
       in this document.
+      Alternatively save plot session in some other format.
     </detail>
     <request person="Boris Gaensicke" date="25 Feb 2020"/>
     <request person="Francisco Jiminez-Esteban" date="Heidelberg DR1 mtg?"/>
