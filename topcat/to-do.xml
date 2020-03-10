@@ -1187,9 +1187,7 @@
   <item summary="Improve axis labelling">
     <detail>
       Parse strings according to VOUnit syntax to generate LaTeX axis labels?
-      Write 10^3 instead of 1E3?
     </detail>
-    <request person="Rabitz" date="9 Jun 2015"/>
   </item>
 
   <item summary="Transpose in topcat">
@@ -1422,8 +1420,6 @@
         - present time variable in numeric column selectors
              (e.g. add isoToMjd(time) as one of the selector options?
                    or (new) timeToMjd(time) that uses DomainMapper?)
-        - support some kind of data product-specific plot control
-             (drive it externally from SAMP? custom plot windows?)
     </detail>
     <request person="Pedro Osuna" date="5 Mar 2015, 2 Jun 2015"/>
     <request person="Silvia Dalla" date="12 May 2015"/>
@@ -1492,17 +1488,6 @@
       about how that would work.  And he's busy.  Maybe one day.
       Some progress on this Nov 2016.
       See also k3match.
-    </detail>
-  </item>
-
-  <item summary="Jupyter JyStilts notebooks">
-    <detail>
-      I'd like to be able to write Jupyter notebooks with JyStilts
-      content, including graphic output.
-      Tried at ADASS 2016 to find some experts in non-python Jupyter
-      backends, but no luck.  Thomas Boch (and others)
-      uses Jupyter+Binder though, may be useful.
-      ADASS 2017: sounds like this will become a big deal.
     </detail>
   </item>
 
