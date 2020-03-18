@@ -146,7 +146,8 @@ stil_src:
 	rm -rf stil_src
 	mkdir stil_src
 	cd stil_src; \
-        for package in cdf connect gbin fits mirage table util votable; do \
+        for package in \
+            cdf connect gbin feather fits mirage table util votable; do \
            tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
 	find stil_src -name .svn -type d -prune \
@@ -171,6 +172,7 @@ stil.jar stil_jars.zip:
 	java -classpath $(STARJAVA_LIB)/util/util.jar \
                         uk.ac.starlink.util.SuperJar \
             $(STARJAVA_LIB)/table/table.jar \
+            $(STARJAVA_LIB)/feather/feather.jar \
             $(STARJAVA_LIB)/fits/fits.jar \
             $(STARJAVA_LIB)/votable/votable.jar \
             $(STARJAVA_LIB)/cdf/cdf.jar \
@@ -194,11 +196,13 @@ javadocs: stil.jar stil_src
                 -doctitle "STIL<br>Starlink Tables Infrastructure Library" \
                 -link http://docs.oracle.com/javase/6/docs/api \
                 -source 1.8 \
+                -Xdoclint:all,-missing \
                 -overview stil_overview.html \
                 -classpath stil.jar:$(STARJAVA)/lib/array/array.jar:$(STARJAVA)/lib/pal/pal.jar:$(STARJAVA)/lib/srb/srb.jar:$(STARJAVA)/lib/astrogrid/astrogrid.jar \
                 -sourcepath stil_src \
                 uk.ac.starlink.cdf \
                 uk.ac.starlink.connect \
+                uk.ac.starlink.feather \
                 uk.ac.starlink.gbin \
                 uk.ac.starlink.mirage \
                 uk.ac.starlink.table \
@@ -259,11 +263,13 @@ $(ARTIFACT_PKG)-javadoc.jar: $(ARTIFACT_PKG)-sources.jar stil.jar
                 -quiet \
                 -windowtitle STIL-IO \
                 -source 1.8 \
+                -Xdoclint:all,-missing \
                 -overview stil_overview.html \
                 -classpath stil.jar:$(STARJAVA)/lib/array/array.jar:$(STARJAVA)/lib/pal/pal.jar:$(STARJAVA)/lib/srb/srb.jar:$(STARJAVA)/lib/astrogrid/astrogrid.jar \
                 -sourcepath tmp/src \
                 uk.ac.starlink.cdf \
                 uk.ac.starlink.connect \
+                uk.ac.starlink.feather \
                 uk.ac.starlink.gbin \
                 uk.ac.starlink.mirage \
                 uk.ac.starlink.table \
