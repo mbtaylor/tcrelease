@@ -1686,4 +1686,14 @@
     </detail>
   </item>
 
+  <item summary="System Browser for plot file export">
+    <detail>
+      Saving a file gives you the option of using the system-specific
+      System Browser, but some other saves, e.g. plot export,
+      just gives you the FilestoreBrowser.  Maybe add system browser
+      option here too.
+    </detail>
+    <request person="John Murrell" date="17 Mar 2020"/>
+  </item>
+
 </list>
