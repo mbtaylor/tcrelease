@@ -23,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.234 2020/03/18 14:01:29 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.235 2020/04/17 10:46:54 mbt Exp $</px></version></history>
 <docdate>18 November 2019</docdate>
 
 <contactlist>
@@ -6212,6 +6212,8 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Add <ref id="inFeather">input</ref>
         and <ref id="outFeather">output</ref> support
         for the Feather disk storage format.</li>
+    <li>Improve performance when reading long String values
+        from FITS files.</li>
     </ul>
     </p>
     </dd>
