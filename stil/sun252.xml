@@ -23,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.235 2020/04/17 10:46:54 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.236 2020/05/15 20:37:54 mbt Exp $</px></version></history>
 <docdate>18 November 2019</docdate>
 
 <contactlist>
@@ -112,7 +112,8 @@ import uk.ac.starlink.votable.VOTableWriter;
 <px>STIL is a set of Java class libraries which allow input,
 manipulation and output of tabular data and metadata.
 Among its key features are support for many tabular formats
-(including VOTable, FITS, CDF, Feather, text-based formats and SQL databases)
+(including VOTable, FITS, ECSV, CDF, Feather, text-based formats
+and SQL databases)
 and support for dealing with very large tables in limited memory.
 </px>
 
@@ -682,7 +683,8 @@ In this mode, you only need to specify the table location, like this:
         return new StarTableFactory().makeStarTable( file.toString() );
     }
 </blockcode>
-This mode is available for formats such as FITS, VOTable, Feather and CDF
+This mode is available for formats such as
+FITS, VOTable, ECSV, Feather and CDF
 that can
 be easily recognised, but not for text-based formats such as 
 comma-separated values.  You can access and modify the list of 
@@ -690,7 +692,7 @@ auto-detecting handlers using the
 <javadoc class="uk.ac.starlink.table.StarTableFactory"
          member="getDefaultBuilders()"/> method.
 By default it contains only handlers for VOTable, CDF, FITS-like formats,
-Feather and GBIN.
+ECSV, Feather and GBIN.
 </p>
 
 <p>In named format mode, you have to specify the name of the format as
@@ -934,6 +936,7 @@ format detection mode.
     VOTable        VOTable 1.0/1.1/1.2/1.3/1.4                 yes                 yes
     colfits-plus   Column-oriented FITS with VOTable metadata  yes                  no
     colfits-basic  Column-oriented FITS                         no                  no
+    ECSV           Extended Character-Separated Values         yes                  no
     CDF            NASA Common Data Format                     yes                  no
     Feather        Feather format                              yes                  no
     ASCII          Whitespace-separated ASCII                   no                  no
@@ -1126,6 +1129,18 @@ this section, is given in <ref id="votable"/>.
 </p>
 </subsubsect>
 
+<subsubsect id="inEcsv">
+<subhead><title>ECSV</title></subhead>
+
+<p>The <javadoc class="uk.ac.starlink.ecsv.EcsvTableBuilder"/> class
+reads tables in the 
+<webref url="https://github.com/astropy/astropy-APEs/blob/master/APE6.rst"
+        >Extended Character Separated Values</webref> format,
+which was developed as part of the Astropy project.
+</p>
+
+</subsubsect>
+
 <subsubsect id="inCdf">
 <subhead><title>CDF</title></subhead>
 
@@ -1145,7 +1160,7 @@ but should be capable of reading all single-CDF files.
 <subsubsect id="inFeather">
 <subhead><title>Feather</title></subhead>
 
-<p>The <javadoc class="uk.ac.starlink.cdf.FeatherTableBuilder"/> class
+<p>The <javadoc class="uk.ac.starlink.feather.FeatherTableBuilder"/> class
 can read files in Feather format.
 Feather is a column-oriented binary disk-based format
 based on Apache Arrow and supported by (at least) Python, R and Julia.
@@ -1679,6 +1694,21 @@ See <ref id="voOutVersion"/> for more explanation.
 </p>
 
 </subsubsect>
+
+<subsubsect id="outEcsv">
+<subhead><title>ECSV</title></subhead>
+
+<p>The <javadoc class="uk.ac.starlink.ecsv.EcsvTableWriter"/> class
+can write tables in the
+<webref url="https://github.com/astropy/astropy-APEs/blob/master/APE6.rst"
+        >Extended Character Separated Values</webref> format,
+which was developed as part of the Astropy project.
+According to configuration, it can write using the space or comma
+as the field delimiter.
+</p>
+
+</subsubsect>
+
 
 <subsubsect id="outFeather">
 <subhead><title>Feather</title></subhead>
@@ -4560,6 +4590,10 @@ functions:
 <dt><code>uk.ac.bristol.star.fbs.*</code></dt>
 <dd><p>Feather table processing.</p></dd>
 
+<dt><code>uk.ac.starlink.ecsv</code></dt>
+<dt><code>org.yaml.snakeyaml.*</code></dt>
+<dd><p>ECSV table processing</p></dd>
+
 <dt><code>org.apache.tools.bzip2</code></dt>
 <dd><p>Decompressing streams in BZIP2 format</p></dd>
 
@@ -6214,6 +6248,9 @@ Additionally, there are the following minor improvements and bugfixes:
         for the Feather disk storage format.</li>
     <li>Improve performance when reading long String values
         from FITS files.</li>
+    <li>Add <ref id="inEcsv">input</ref>
+        and <ref id="outEcsv">output</ref> support
+        for the ECSV file format.</li>
     </ul>
     </p>
     </dd>

@@ -22,8 +22,8 @@ STYLESHEET = sun-style.css
 IMAGES = stil_large.png stil_small.png starlinklogo3.png $(COVERIMAGE).png
 XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
-CHECK_LINKS = java9 -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
-                               uk.ac.starlink.xdoc.LinkChecker
+CHECK_LINKS = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
+                              uk.ac.starlink.xdoc.LinkChecker
 SVG2PNG = java -jar /mbt/local/src/batik-1.6/batik-rasterizer.jar
 FOP = java -classpath \
       $(XDOC_LIB)/fop.jar:$(XDOC_LIB)/avalon-framework-cvs-20020806.jar \
@@ -147,7 +147,7 @@ stil_src:
 	mkdir stil_src
 	cd stil_src; \
         for package in \
-            cdf connect gbin feather fits mirage table util votable; do \
+            cdf connect ecsv gbin feather fits mirage table util votable; do \
            tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
 	find stil_src -name .svn -type d -prune \
@@ -175,6 +175,7 @@ stil.jar stil_jars.zip:
             $(STARJAVA_LIB)/feather/feather.jar \
             $(STARJAVA_LIB)/fits/fits.jar \
             $(STARJAVA_LIB)/votable/votable.jar \
+            $(STARJAVA_LIB)/ecsv/ecsv.jar \
             $(STARJAVA_LIB)/cdf/cdf.jar \
             $(STARJAVA_LIB)/gbin/gbin.jar \
             $(STARJAVA_LIB)/connect/connect.jar \
@@ -202,6 +203,7 @@ javadocs: stil.jar stil_src
                 -sourcepath stil_src \
                 uk.ac.starlink.cdf \
                 uk.ac.starlink.connect \
+                uk.ac.starlink.ecsv \
                 uk.ac.starlink.feather \
                 uk.ac.starlink.gbin \
                 uk.ac.starlink.mirage \
@@ -269,6 +271,7 @@ $(ARTIFACT_PKG)-javadoc.jar: $(ARTIFACT_PKG)-sources.jar stil.jar
                 -sourcepath tmp/src \
                 uk.ac.starlink.cdf \
                 uk.ac.starlink.connect \
+                uk.ac.starlink.ecsv \
                 uk.ac.starlink.feather \
                 uk.ac.starlink.gbin \
                 uk.ac.starlink.mirage \
