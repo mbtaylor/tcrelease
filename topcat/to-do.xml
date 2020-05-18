@@ -1699,4 +1699,14 @@
     <request person="John Murrell" date="17 Mar 2020"/>
   </item>
 
+  <item summary="Scale bar for (sky)ellipse plotter">
+    <detail>
+      When plotting sky ellipses, if they represent something other than
+      the physical size (e.g. polarisation vectors) there's no way
+      to read off the quantitative value of the vector magnitudes.
+      It would be nice to have a scale bar like the sky scale bar.
+    </detail>
+    <request person="Antonio Magalhaes" date="16 May 2020"/>
+  </item>
+
 </list>
