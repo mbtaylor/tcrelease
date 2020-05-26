@@ -23,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.236 2020/05/15 20:37:54 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.237 2020/05/26 15:08:42 mbt Exp $</px></version></history>
 <docdate>18 November 2019</docdate>
 
 <contactlist>
@@ -4524,8 +4524,8 @@ and contains code from the following non-Starlink libraries:
     is used for some parts of the FITS table handling.</li>
 <li><webref url="http://ant.apache.org/">Ant</webref>'s 
     Bzip2 compression/decompression code</li>
-<li><webref url="http://home.fnal.gov/~kuropat/HEALPIX/PixTools.html"
-            >PixTools</webref>
+<li><webref url="https://github.com/cds-astro/cds-healpix-java"
+            >cds-healpix-java</webref>
     is used for HEALPix-based table joins with astronomical coordinates</li>
 <li><webref url="http://www.skyserver.org/htm/">HTM</webref>
     is used for HTM-based table joins with astronomical coordinates</li>
@@ -4606,12 +4606,11 @@ functions:
 <dt><code>org.json</code></dt>
 <dd><p>JSON library used with as part of Feather support.</p></dd>
 
+<dt><code>cds.healpix.*</code></dt>
+<dd><p>HEALPix-based (sky) cross-matching</p></dd>
+
 <dt><code>edu.jhu.*</code></dt>
 <dd><p>HTM-based (sky) cross-matching</p></dd>
-
-<dt><code>gov.fnal.eag.healpix</code></dt>
-<dt><code>javax.vecmath</code></dt>
-<dd><p>HEALPix-based (sky) cross-matching</p></dd>
 
 <dt><code>uk.ac.starlink.ttools.*</code></dt>
 <dt><code>gnu.jel.*</code></dt>
@@ -6251,6 +6250,13 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Add <ref id="inEcsv">input</ref>
         and <ref id="outEcsv">output</ref> support
         for the ECSV file format.</li>
+    <li>Replace <code>PixtoolsHealpixSkyPixellator</code> with
+        <javadoc class="uk.ac.starlink.table.join.CdsHealpixSkyPixellator"/>,
+        based on the
+        <webref url="https://github.com/cds-astro/cds-healpix-java"
+                >cds-healpix-java</webref> library
+        from F-X Pineau (CDS).
+        The new implementation is generally faster.</li>
     </ul>
     </p>
     </dd>
