@@ -551,14 +551,6 @@
 
   </list>
 
-  <item summary="Generics in starjava">
-    <detail>
-      Go through some or all of starjava codebase and use J2SE5 generics.
-      API too or not?
-      Also introduce parameterised ComboBoxModel/JComboBox utility class.
-    </detail>
-  </item>
-
   <item summary="To-do display">
     <detail>
       Write display stylesheet for this to-do list.
@@ -745,7 +737,6 @@
            2d (not too hard) and 3d (hard) plots - Evanthia (27/02/2014)
       - Option for putting config panel to right of plot panel
       - Add asterisk-like plot marker (Evanthia 5 Mar 2014)
-      - Thicker lines for open square etc (Ben Sep 2017)
       - Add more options for pair link (arrow, triangle etc)
       - Histogram layers side by side (Phil Evans 10 Mar 2014,
            Vaccari 29 Oct 2014, Frank Primini 13 Apr 2015,
@@ -1287,12 +1278,8 @@
           that I normally ignore at release time.
         - work out what's going on with the xslt-fo errors
         - fix broken links in topcat/stilts/stil web page test targets
-        - simplify build system? (dist target in build.xml files?
-          signing jar files at install time?)
+        - simplify build system? (dist target in build.xml files?)
       Eliminate build warnings.
-
-      If I ever get to java7, retire
-      uk.ac.starlink.topcat.AutoRequestFocusRunner.
     </detail>
   </item>
 
@@ -1385,9 +1372,6 @@
   <item summary="Time Plot">
     <detail>
       Finish/improve Time Plot window.
-      Better selection of time axis (look for things in time domain?)
-      Manual selection of time axis and units/domains.
-      Improve domain identification in VOTableDomainMappers.
       Sort rows by time before plot.
       Annotate spectrogram vertical axis properly in topcat.
       Audio for spectrograms!
@@ -1415,21 +1399,6 @@
     <request person="Mara Salvato" date="27 Oct 2017"/>
     <request person="Jon Zwart" date="27 Oct 2017"/>
     <request person="Carlos Vasquez" date="20 Apr 2018"/>
-  </item>
-
-  <item summary="solar">
-    <detail>
-      Pedro wants to get topcat working for Solar Orbiter data.
-      I've had some discussions with him about this.
-      Requirement/desiderata:
-        - stacked plots
-        - write CDFs
-        - present time variable in numeric column selectors
-             (e.g. add isoToMjd(time) as one of the selector options?
-                   or (new) timeToMjd(time) that uses DomainMapper?)
-    </detail>
-    <request person="Pedro Osuna" date="5 Mar 2015, 2 Jun 2015"/>
-    <request person="Silvia Dalla" date="12 May 2015"/>
   </item>
 
   <item summary="Surface plotting?">
@@ -1533,14 +1502,9 @@
       getRowReader method on StarTable alongside getRowSequence
       that can read rows in a single thread.
       Currently, some StarTable implementations, in particular
-      the all-important mapped FITS file reader, synchronizes
-      read access using the StarTable random data access methods,
-      which means that attempted concurrent use of them is contested
-      and very slow.  There are other ways round it I suppose -
-      make sure getRowSequence is not based on the random-access reads
-      (give them their own cloned ByteBuffer).
-      Aug 2017: I've worked round this by using ThreadLocals.
-      There is a performance cost, but it seems to be small.
+      the all-important mapped FITS file reader, uses ThreadLocals
+      for the StarTable random data access methods which is presumably
+      not optimal.  There is a performance cost, but it seems to be small.
     </detail>
   </item>
 
@@ -1637,30 +1601,6 @@
       Carlos Roman asked for this.
     </detail>
     <request person="Carlos Roman" date="16 Jul 2019"/>
-  </item>
-
-  <item summary="java8">
-    <detail>
-      It's probably time to move to java 8.
-      Lambdas, concurrency, streams.
-      java.util.Base64.
-      AutoClosable.
-      https://docs.oracle.com/javafx/2/swing/swing-fx-interoperability.htm
-                                             SimpleSwingBrowser.java.htm
-      See classic-stylesheet.css in this dir
-      (https://stackoverflow.com/questions/11839580/how-do-i-use-the-old-javadoc-style-theme-with-jdk-7)
-    </detail>
-  </item>
-
-  <item summary="ECSV">
-    <detail>
-      Extended CSV format came up on the astropy-dev mailing list and
-      topcat got mentioned so I weighed in.  LSST/Tim Jenness use it
-      because it's git-friendly, and Christophe Deil and others like it
-      because it's human readable.  Requires YAML.
-      https://groups.google.com/forum/#!topic/astropy-dev/iOha8R59PX8
-    </detail>
-    <request person="Christophe Deil" date="20 Sep 2019"/>
   </item>
 
   <item summary="projections">
