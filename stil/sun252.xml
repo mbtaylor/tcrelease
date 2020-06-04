@@ -23,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.237 2020/05/26 15:08:42 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.238 2020/06/04 17:21:25 mbt Exp $</px></version></history>
 <docdate>18 November 2019</docdate>
 
 <contactlist>
@@ -6239,17 +6239,14 @@ Additionally, there are the following minor improvements and bugfixes:
 <dt>Next version</dt>
 <dd><p>
     <ul>
-    <li>FITS ASCII table extensions with TFORM values of <code>In</code>
-        are now treated as 64-bit integers for <code>n&gt;=10</code>
-        rather than <code>n&gt;10</code>.</li>
-    <li>Add <ref id="inFeather">input</ref>
-        and <ref id="outFeather">output</ref> support
-        for the Feather disk storage format.</li>
-    <li>Improve performance when reading long String values
-        from FITS files.</li>
-    <li>Add <ref id="inEcsv">input</ref>
-        and <ref id="outEcsv">output</ref> support
-        for the ECSV file format.</li>
+    <li>The <label>ECSV</label> (Enhanced Character Separated Values)
+        storage format is now supported for
+        <ref id="inEcsv">input</ref> and
+        <ref id="outEcsv">output</ref>.</li>
+    <li>The <label>Feather</label>
+        storage format is now supported for
+        <ref id="inFeather">input</ref> and
+        <ref id="outFeather">output</ref>.</li>
     <li>Replace <code>PixtoolsHealpixSkyPixellator</code> with
         <javadoc class="uk.ac.starlink.table.join.CdsHealpixSkyPixellator"/>,
         based on the
@@ -6257,6 +6254,11 @@ Additionally, there are the following minor improvements and bugfixes:
                 >cds-healpix-java</webref> library
         from F-X Pineau (CDS).
         The new implementation is generally faster.</li>
+    <li>FITS ASCII table extensions with TFORM values of <code>In</code>
+        are now treated as 64-bit integers for <code>n&gt;=10</code>
+        rather than <code>n&gt;10</code>.</li>
+    <li>Improve performance when reading long String values
+        from FITS files.</li>
     </ul>
     </p>
     </dd>
