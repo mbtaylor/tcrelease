@@ -23,8 +23,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.238 2020/06/04 17:21:25 mbt Exp $</px></version></history>
-<docdate>18 November 2019</docdate>
+<history><version><px>$Id: sun252.xml,v 1.239 2020/06/05 12:08:34 mbt Exp $</px></version></history>
+<docdate>5 June 2019</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -1139,6 +1139,54 @@ reads tables in the
 which was developed as part of the Astropy project.
 </p>
 
+<p>ECSV files are composed of a YAML header followed by a CSV-like body,
+and are intended to be a human-readable and maybe even human-writable format
+with rich metadata.
+Most of the per-column and per-table metadata used by STIL
+is preserved when de/serializing to this format.
+STIL currently supports ECSV 0.9.
+</p>
+
+<p>There are various ways to format the YAML header,
+but a simple example of an ECSV file looks like this:
+<verbatim>
+# %ECSV 0.9
+# ---
+# delimiter: ','
+# datatype: [
+#   { name: index,   datatype: int32   },
+#   { name: Species, datatype: string  },
+#   { name: Name,    datatype: string  },
+#   { name: Legs,    datatype: int32   },
+#   { name: Height,  datatype: float64, unit: m },
+#   { name: Mammal,  datatype: bool    },
+# ]
+index,Species,Name,Legs,Height,Mammal
+1,pig,Bland,4,,True
+2,cow,Daisy,4,2,True
+3,goldfish,Dobbin,,0.05,False
+4,ant,,6,0.001,False
+5,ant,,6,0.001,False
+6,human,Mark,2,1.9,True
+</verbatim>
+If you follow this pattern, it's possible to write your own ECSV files by
+taking an existing <ref id="inCSV">CSV</ref> file
+and decorating it with a header that gives column datatypes,
+and possibly other metadata such as units.
+This allows you to force the datatype of given columns
+(the CSV reader guesses datatype based on content, but can get it wrong)
+and also allows STIL to read the file much more efficiently,
+and to recognise the file format automatically.
+</p>
+
+<p>The datatypes that work well with STIL are
+<code>bool</code>,
+<code>int8</code>, <code>int16</code>, <code>int32</code>, <code>int64</code>,
+<code>float32</code>, <code>float64</code>
+and
+<code>string</code>.
+</p>
+
 </subsubsect>
 
 <subsubsect id="inCdf">
@@ -1335,6 +1383,23 @@ was not obtained directly from Microsoft.
 Note that you can <em>not</em> use a "<code>#</code>" character
 (or anything else) to introduce "comment" lines.
 </p>
+
+<p>Because the CSV format contains no metadata beyond column names,
+STIL is forced to guess the datatype of the values in each column.
+It does this by reading the whole file through once and guessing
+on the basis of what it has seen.  This has the disadvantages:
+<ul>
+<li>Sometimes it guesses a different type than what you want
+    (e.g. 32-bit integer rather than 64-bit integer)</li>
+<li>It's slow to read.</li>
+</ul>
+This means that CSV is not generally recommended if you can
+use another format instead.
+If you're stuck with a large CSV file that's misbehaving or slow
+to use, one possibility is to turn it into an
+<ref id="inEcsv">ECSV</ref> file by adding some header lines by hand.
+</p>
+
 
 </subsubsect>
 
@@ -6236,7 +6301,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 3.4-1 (5 June 2020)</dt>
 <dd><p>
     <ul>
     <li>The <label>ECSV</label> (Enhanced Character Separated Values)
