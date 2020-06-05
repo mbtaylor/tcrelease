@@ -47,40 +47,42 @@
 
 <center>
   <h3>
-  <u><strong>Version 3.2 released 18 November 2019</strong></u>
+  <u><strong>Version 3.2-1 released 5 June 2020</strong></u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
 
-    <dt><span style='color:red;'><strong><em>Note:</em> STILTS now requires Java 8</strong></span></dt>
-    <dd>Previous versions of STILTS ran on Java 6, but from this release
-        you need Java 8 or any later version.
-        Java 8 has been around since 2014, so it should be available
-        for all but the most ancient platforms.
+    <dt><strong><em>New:</em>
+                I/O support for ECSV and Feather file formats</strong></dt>
+    <dd>The 
+        <a href="https://github.com/astropy/astropy-APEs/blob/master/APE6.rst"
+           >Enhanced Comma-Separated Values</a>
+        (metadata-rich and fairly efficient text format;
+         good for interoperating with Python) and
+        <a href="https://github.com/wesm/feather">Feather</a>
+        (efficient binary format; good for interoperating with R)
+        formats can now be used for reading and writing tables in STILTS.
         </dd>
 
     <dt><strong><em>New:</em>
-                <a href="sun&docnum;/cone.html">cone</a> command</strong></dt>
-    <dd>New command can perform simple positional searches using VO protocols
-        <em>Simple Cone Search</em>,
-        <em>Simple Image Access</em> and
-        <em>Simple Spectral Access</em>.
-        Nothing complicated, but can be convenient.
+                Faster crossmatching</strong></dt>
+    <dd>Implementation changes including adopting the
+        <a href="https://github.com/cds-astro/cds-healpix-java"
+           >cds-healpix-java</a> library for HEALPix manipulation
+        make many large sky crossmatches considerably faster.
         </dd>
 
     <dt><strong><em>New:</em>
-                <a href="sun&docnum;/uk.ac.starlink.ttools.func.URLs.html"
-                   >URLs</a> functions</strong></dt>
-    <dd>New utility functions to construct URLs for interacting with
-        external services: hips2fits, Simbad, NED, arXiv, DOIs, bibcodes.
-        </dd>
-
-    <dt><strong><em>New:</em> Multithreaded visualisation</strong></dt>
-    <dd>Interactive plots can now benefit from parallelism on multi-core
-        machines to run much faster with large datasets.
-        Look out for more parallelisation in future versions.
+                Area plotting capability</strong></dt>
+    <dd>New plot layers
+        <a href="sun&docnum;/layer-area.html">area</a>,
+        <a href="sun&docnum;/layer-central.html">central</a> and
+        <a href="sun&docnum;/layer-arealabel.html">arealabel</a>
+        can plot region data specified
+        as STC-S (e.g. from ObsCore/EPN-TAP <code>s_region</code> columns),
+        coordinate array, or ASCII MOCs.
         </dd>
 
     </dl>
@@ -109,8 +111,8 @@ It deals with the processing of tabular data;
 the package has been designed for,
 but is not restricted to, astronomical tables such as object catalogues.
 Some of the tools are generic and can work with multiple formats
-(including FITS, VOTable, CDF, GBIN, CSV, SQL and ASCII), and others
-are specific to the VOTable format.
+(including FITS, VOTable, CDF, ECSV, Feather, GBIN, CSV, SQL and ASCII),
+and others are specific to the VOTable format.
 In some ways, STILTS forms the command-line counterpart of
 the GUI table analysis tool
 <a href="http://www.starlink.ac.uk/topcat/">TOPCAT</a>.
@@ -403,7 +405,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v3.2, released 18 November 2019.
+<p>The current release of STILTS is v3.2-1, released 5 June 2020.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
