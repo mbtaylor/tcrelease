@@ -2,6 +2,7 @@
 
 <!DOCTYPE html [
   <!ENTITY nbsp ' '>
+  <!ENTITY docnum '253'>
   <!ENTITY bullet '<img src="images/tc_sok_24.png" alt="* "/>&nbsp;'>
 ]>
 
@@ -45,7 +46,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.7 released 18 November 2019</strong></u>
+      <u><strong>Version 4.7-1 released 5 June 2020</strong></u>
     </div>
   </font>
 </center>
@@ -53,33 +54,44 @@
   <div>
     <dl>
 
-    <dt><span style='color:red;'><strong><em>Note:</em> TOPCAT now requires Java 8</strong></span></dt>
-    <dd>Previous versions of TOPCAT ran on Java 6, but from this release
-        you need Java 8 or any later version.
-        Java 8 has been around since 2014, so it should be available
-        for all but the most ancient platforms.
+    <dt><strong><em>New:</em>
+                I/O support for ECSV and Feather file formats</strong></dt>
+    <dd>The <a href="sun&docnum;/inEcsv.html"
+               >Enhanced Character-Separated Values</a>
+        (metadata-rich and fairly efficient text format;
+         good for interoperating with Python) and
+        <a href="sun&docnum;/inFeather.html">Feather</a>
+        (efficient binary format; good for interoperating with R)
+        formats can now be used for reading and writing tables in TOPCAT.
         </dd>
 
-    <dt><strong><em>New:</em> Multithreaded visualisation</strong></dt>
-    <dd>Most processing for the interactive visualisation now
-        runs in parallel across multiple cores where available
-        for large (&gt;10<sup>5</sup> row) datasets.
-        That means that navigating around large plots should be much
-        smoother on multicore machines.
-        Look out for more parallelisation in future versions.
+    <dt><strong><em>New:</em>
+                Faster crossmatching</strong></dt>
+    <dd>Implementation changes including adopting the
+        <a href="https://github.com/cds-astro/cds-healpix-java"
+           >cds-healpix-java</a> library for HEALPix manipulation
+        make many large sky crossmatches considerably faster.
         </dd>
 
-    <dt><strong><em>New:</em> Hips2fits interface</strong></dt>
-    <dd>New activation actions 
-        <a href="sun253/ViewHips2fitsActivationType.html"
-           >Display HiPS Cutout</a> and
-        <a href="sun253/SendHips2fitsActivationType.html"
-           >Send HiPS Cutout</a>
-        let you view in a window or send to other SAMP clients
-        cutouts from the many available all-sky HiPS survey image services.
-        These work by talking to the excellent
-        <a href="http://alasky.u-strasbg.fr/hips-image-services/hips2fits"
-           >Hips2fits</a> service provided by CDS.
+    <dt><strong><em>New:</em>
+                Area plotting capability</strong></dt>
+    <dd>The new
+        <a href="sun&docnum;/GangLayerControl_area.html">Area Layer Control</a>,
+        offering forms
+        <a href="sun&docnum;/form-area.html">Area</a>,
+        <a href="sun&docnum;/form-central.html">Central</a> and
+        <a href="sun&docnum;/form-arealabel.html">AreaLabel</a>,
+        can plot region data specified
+        as STC-S (e.g. from ObsCore/EPN-TAP <code>s_region</code> columns),
+        coordinate array, or ASCII MOCs.
+        </dd>
+
+    <dt><strong><em>New:</em>
+                Time Plot ready for use</strong></dt>
+    <dd>The <a href="sun&docnum;/TimePlotWindow.html">Time Plot</a> window,
+        until now considered experimental,
+        now has more usability features and is available
+        from the top-level toolbar.
         </dd>
 
     </dl>
@@ -119,12 +131,12 @@
 <li><a href="#install">Downloads</a></li>
 <ul>
     <li><a href="#standalone">Jar File</a></li>
-    <li><a href="#webstart">WebStart</a></li>
     <li><a href="#osx">MacOS X</a></li>
+    <li><a href="#webstart">WebStart</a></li>
     <li><a href="#starjava">Starjava</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.7 released 18 November 2019</i></li>
+    &#8212; <i>Version 4.7-1 released 5 June 2020</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -137,6 +149,8 @@ for analysis and manipulation of source catalogues and other tables,
 though it can be used for non-astronomical data as well.
 It understands a number of different astronomically important formats
 (including FITS, VOTable and CDF) and more formats can be added.
+It is especially good at <em>interactive exploration of large
+(multi-million row, lots of columns) tables</em>.
 </p>
 
 <p>It offers a variety of ways to view and analyse tables,
@@ -212,6 +226,7 @@ The hyperlinks are to the relevant parts of the user document.
         <a href="sun253/ShapeMode.html">configurable density shading</a>,
         <a href="sun253/form-vector.html">vectors</a>,
         <a href="sun253/form-xyellipse.html">ellipses</a>,
+        <a href="sun253/GangLayerControl_area.html">areas</a>,
         <a href="sun253/GangLayerControl_quad.html">polygons</a>,
         <a href="sun253/form-contour.html">contours</a>,
         <a href="sun253/form-grid.html">density maps</a>,
@@ -233,8 +248,6 @@ The hyperlinks are to the relevant parts of the user document.
 <li>Perform flexible and fast <a href="sun253/join.html">matching of rows</a> 
     in the <a href="sun253/MatchWindow1.html">same</a> or 
            <a href="sun253/MatchWindow.html">different</a> tables</li>
-<li><a href="sun253/ConcatWindow.html">Concatenate</a> 
-    the rows of existing tables to create new ones</li>
 <li>Cause various <a href="sun253/activation.html">things to happen</a>
     when a row or plotted point is selected.</li>
 <li><a href="sun253/interop.html">Communicate</a> with other applications
@@ -257,6 +270,8 @@ The hyperlinks are to the relevant parts of the user document.
     <a href="sun253/SiaMultiWindow.html">SIA</a> or
     <a href="sun253/SsaMultiWindow.html">SSA</a> queries,
     to join a local to a remote catalogue or image/spectrum archive.</li>
+<li><a href="sun253/ConcatWindow.html">Concatenate</a> 
+    the rows of existing tables to create new ones</li>
 <li><a href="sun253/SaveQueryWindow.html">Write</a> 
     modified tables out in original or different 
     <a href="sun253/outFormats.html">format</a> to
@@ -272,12 +287,14 @@ The hyperlinks are to the relevant parts of the user document.
 
 <p>Supported table <a href="sun253/inFormats.html">input formats</a> include:
 <ul>
-<li>FITS TABLE (ASCII table) or BINTABLE (binary table) extensions</li>
+<li>FITS BINTABLE (binary table) or TABLE (ASCII table) extensions</li>
 <li>VOTables in any of the format variants (TABLEDATA, FITS, BINARY, BINARY2)
     or versions</li>
 <li>ASCII tables in a number of variations</li>
 <li>CDF files</li>
-<li>Comma-Separated Values</li>
+<li>Feather files</li>
+<li>Comma-Separated Values (CSV)</li>
+<li>Enhanced Character-Separated Values (ECSV)</li>
 <li>Results of SQL queries on relational databases</li>
 <li>IPAC format</li>
 <li>GBIN files</li>
@@ -288,7 +305,8 @@ and supported <a href="sun253/outFormats.html">output formats</a> include:
 <li>VOTables in any of the format variants (TABLEDATA, FITS, BINARY, BINARY2)
     or versions</li>
 <li>Plain ASCII text</li>
-<li>Comma-Separated Values</li>
+<li>Comma-Separated Values (CSV)</li>
+<li>Enhanced Character-Separated Values (ECSV)</li>
 <li>New table exported to an SQL-compatible relational database</li>
 <li>IPAC format</li>
 <li>HTML TABLE element</li>
@@ -350,19 +368,21 @@ answer mail directly to
 <hr/>
 <h2><a name="screenshots"/>&bullet;Screenshots</h2>
 
-<p>You can see screenshots of TOPCAT in action in the following places
-<em>(note: most of these are not very up to date)</em>:
+<p>You can see screenshots of TOPCAT in action in the following places:
 <ul>
-<li>The <a href="screenshots.html">TOPCAT gallery</a> 
-    is a page containing lots of window screenshots</li>
-<li>The <a href="v4_graphics.html">TOPCAT V4 graphics</a> page
-    showcases some features of the new-style plotting windows introduced 
-    in version 4 (March 2013)</li>
-<li>The <a href="screenshots_v3.html">TOPCAT V3 screenshots</a> page 
-    showcases some of the features introduced at version 3 
-    (August 2007)</li>
 <li>SUN/253's <a href="sun253/windows.html">windows appendix</a> 
     details all of TOPCAT's windows with illustrations</li>
+<li><em>[somewhat outdated]</em>
+    The <a href="screenshots.html">TOPCAT gallery</a> 
+    is a page containing lots of window screenshots</li>
+<li><em>[somewhat outdated]</em>
+    The <a href="v4_graphics.html">TOPCAT V4 graphics</a> page
+    showcases some features of the new-style plotting windows introduced 
+    in version 4 (March 2013)</li>
+<li><em>[very outdated]</em>
+    The <a href="screenshots_v3.html">TOPCAT V3 screenshots</a> page 
+    showcases some of the features introduced at version 3 
+    (August 2007)</li>
 <li>There's a montage of some of the windows
     TOPCAT provides below; click on it for a full size version</li>
 </ul>
@@ -418,9 +438,9 @@ pick up a single Jar file containing
 the required classes:
 <ul>
 <li><a href="topcat-full.jar" reportfilesize="true">topcat-full.jar</a>
-    - core facilities plus some optional extras</li>
+    - standard version</li>
 <li><a href="topcat-lite.jar" reportfilesize="true">topcat-lite.jar</a>
-   - core facilities</li>
+    - slightly slimmed down version missing a few rarely-used features</li>
 </ul>
 <small>
   (Note: if you try to download these directly your browser may
@@ -453,11 +473,25 @@ they need.  The optional extras provided by <code>topcat-full</code> include:
 <li>MySpace and SRB remote file browsing for table load/save</li>
 </ul>
 Even <code>topcat-full</code> lacks a few of the niche features 
-(proper coordinate handling in SoG, NDF viewing in hierachy view),
+(proper coordinate handling in SoG, NDF viewing in hierarchy view),
 since these require native libraries; for these you will need the
 Full Starjava installation described below.
 </p>
 </dd>
+
+
+<dt><a name="osx"/><b><u>MacOS X</u></b></dt>
+
+<dd><p>If you have an Apple Mac, you can pick up the following for 
+    easy installation:
+    <blockquote><a href="topcat-full.dmg"
+                   reportfilesize="true">topcat-full.dmg</a></blockquote>
+    A couple of FAQ entries are relevant:
+    <a href="faq.html#macFlags"
+       >how to set flags for memory usage etc</a> and
+    <a href="faq.html#damaged-dmg-yeah-right"
+       >problem with "damaged" dmg file</a>.
+    </p></dd>
 
 
 <dt><a name="webstart"/><b><u>WebStart</u></b></dt>
@@ -466,6 +500,8 @@ Full Starjava installation described below.
 <p><a href="http://java.sun.com/products/javawebstart/">WebStart</a> 
 is a Java technology which enables one-click download,
 installation, updating and invocation of Java applications over the web. 
+It's quite convenient, but somewhat deprecated or completely missing
+in more recent versions of Java, and sometimes doesn't work properly.
 If you have Java's WebStart installed, you can install and invoke
 TOPCAT in one click from one of the following links:
 <ul>
@@ -502,19 +538,6 @@ recommended instead.
 </p>
 </dd>
 
-<dt><a name="osx"/><b><u>MacOS X</u></b></dt>
-
-<dd><p>If you have an Apple Mac, you can pick up the following for 
-    easy installation:
-    <blockquote><a href="topcat-full.dmg"
-                   reportfilesize="true">topcat-full.dmg</a></blockquote>
-    A couple of FAQ entries are relevant:
-    <a href="faq.html#macFlags"
-       >how to set flags for memory usage etc</a> and
-    <a href="faq.html#damaged-dmg-yeah-right"
-       >problem with "damaged" dmg file</a>.
-    </p></dd>
-
 <dt><a name="starjava"/><b><u>Full Starjava Installation</u></b></dt>
 
 <dd>
@@ -546,8 +569,8 @@ the <a href="https://wiki.debian.org/DebianAstro">Debian Astro</a> bundle
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.7</strong>, 
-released 18 November 2019.
+<p>The most recent public release of TOPCAT is <strong>version 4.7-1</strong>, 
+released 5 June 2020.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
@@ -565,7 +588,7 @@ section of SUN/253.
     <a href="http://www.starlink.ac.uk/stilts/">STILTS</a>, the STIL Tool Set.  
     STILTS offers many of the same facilities as TOPCAT (and some additional
     ones) in the form of command-line tools, which can be invoked
-    from the Unix/DOS command-line prompt, or from Jython.
+    from the Unix/Windows command-line prompt, or from Jython.
     </dd>
 
 <dt><strong>Other Resources relating to the code</strong></dt>
@@ -660,7 +683,7 @@ section of SUN/253.
 </dl>
 </p>
 
-<p>TOPCAT is currently (2019) under active development, 
+<p>TOPCAT is currently (2020) under active development, 
 and I'm very open to user feedback.  
 Any comments, questions, requests, bugs etc, 
 please either post to the <a href="#lists">topcat-user</a> list

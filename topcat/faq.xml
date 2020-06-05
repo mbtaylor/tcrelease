@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.90 2019/11/19 11:50:31 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.91 2020/06/05 13:56:57 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -489,7 +489,7 @@ in Cambridge and
 <question>
 <q>What are its future prospects?</q>
 <a><p>TOPCAT has no assured long term funding, but has managed for
-the last decade or so to hop from one funding source to another
+the last decade or two to hop from one funding source to another
 without falling between the cracks.
 At time of writing things are looking positive for the near future: 
 funding is secured until mid 2021 by grants from STFC,
@@ -625,6 +625,7 @@ In such distributions, you should be able to just do
 </verbatim>
 to get both packages.
 These should appear in Ubuntu 17.10 and Debian 10.
+This is not however guaranteed to give you the most recent versions.
 </p>
 <p><strong>Note</strong> however that these versions
 are not identical to the "official" releases available from
@@ -884,10 +885,15 @@ can store rich metadata (units, UCDs, column descriptions etc)
 which may be something you want.
 </p>
 <p>If you want to do processing of a table in some other language
-such as IDL or Python or Perl, a number of ASCII-based formats are 
-available.  Of these, CSV (Comma-Separated Values) 
-is usually the best choice - the others can sometimes 
-truncate long string values.
+such as Python, IDL or Perl, a number of other formats are available.
+<webref url="sun253/inEcsv.html">ECSV</webref>
+is good for interoperating with Python,
+<webref url="sun253/inFeather.html">Feather</webref>
+is efficient for interoperating with R,
+and
+<webref url="sun253/inCsv.html">CSV</webref> (Comma-Separated Values),
+while inefficient and having various problems,
+is generally a workable lowest-common-denominator solution.
 </p></a>
 </question>
 
@@ -1646,6 +1652,9 @@ window.
 <a><p>Try consulting <docxref doc="sun253">&sun253;</docxref>.
 Or at least the relevant part - click the <label>Help</label> button
 in the window you're in for some context-specific documentation.
+The <label>Find</label> field in the
+<webref url="sun253/HelpWindow.html">Help Window</webref>
+is also good for locating the right part of the documentation.
 </p></a>
 </question>
 
