@@ -23,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.239 2020/06/05 12:08:34 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.240 2020/06/10 11:15:42 mbt Exp $</px></version></history>
 <docdate>5 June 2019</docdate>
 
 <contactlist>
@@ -6327,6 +6327,12 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p>
     </dd>
+
+<dt>Next Version</dt>
+<dd><p>
+    <ul>
+    </ul>
+    </p></dd>
 
 </dl>
 </p>
