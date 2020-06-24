@@ -23,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.241 2020/06/10 11:27:37 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.242 2020/06/24 11:46:56 mbt Exp $</px></version></history>
 <docdate>5 June 2019</docdate>
 
 <contactlist>
@@ -6334,6 +6334,8 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Fix ECSV output bug: encoding was incorrect for metadata
         scalars with certain non-alphanumeric first characters,
         leading to invalid YAML.</li>
+    <li>Remove some unhelpful per-column metadata items from
+        ECSV output.</li>
     </ul>
     </p></dd>
 
