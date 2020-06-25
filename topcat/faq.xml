@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.91 2020/06/05 13:56:57 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.92 2020/06/25 12:11:12 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1326,6 +1326,40 @@ Here is a STILTS command which effectively does what is described above:
 
 <sect id="knownIssues">
 <subhead><title>Known Bugs and Issues (Current version)</title></subhead>
+
+<question id="catalina-permissions">
+<q>I can't see my Documents/Downloads/etc folders on MacOS Catalina+</q>
+<a><p>It seems that in Catalina (and later versions?) of MacOS,
+certain directories are effectively invisible from the various
+file choosers, e.g. the
+<docxref doc="sun253" loc="FilestoreTableLoadDialog">Filestore Browser</docxref>
+used in the
+<docxref doc="sun253" loc="LoadWindow">Load</docxref> and
+<docxref doc="sun253" loc="SaveQueryWindow">Save</docxref> windows.
+</p>
+
+<p>This seems to be related to new security restrictions introduced in this
+version of MacOS;
+I think it <em>might</em> be to do with the way that TOPCAT
+is launched from the .dmg file
+(further reading for enthusiasts
+<webref url="https://developer.apple.com/forums/thread/132986">here</webref>
+and
+<webref url="https://github.com/tofi86/universalJavaApplicationStub/issues/85"
+        >here</webref>).
+I currently can't work out how to solve it, but some workarounds are possible:
+from the Load and Save windows, there is the option to use the
+<docxref doc="sun253" loc="SystemTableLoadDialog">System Browser</docxref>
+as an alternative to the Filestore Browser.
+If you do that, you should get the standard MacOS Chooser,
+which ought to be able to see all the directories.
+Alternatively, if you start topcat using
+<verbatim>
+   java -jar topcat-full.jar
+</verbatim>
+rather than by clicking on the icon, it seems to work OK.
+</p></a>
+</question>
 
 <question>
 <q>Overwriting mapped FITS file causes Java crash</q>
