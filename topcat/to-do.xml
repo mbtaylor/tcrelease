@@ -1649,4 +1649,17 @@
     <request person="Antonio Magalhaes" date="16 May 2020"/>
   </item>
 
+  <item summary="OSX build">
+    <detail>
+      There are problems with the OSX packaging; post-Catalina,
+      it seems that some directories are not visible
+      (http://www.star.bristol.ac.uk/~mbt/topcat/faq.html#catalina-permissions).
+      See https://github.com/tofi86/universalJavaApplicationStub/issues/85;
+      but maybe I don't need UJAStub any more, since I'm not supporting
+      Java 6.  Likely I should use Oracle's appbundler, or this fork:
+      https://github.com/TheInfiniteKind/appbundler
+      Would probably fix it and reduce the complication.
+    </detail>
+  </item>
+
 </list>
