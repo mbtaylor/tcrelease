@@ -23,7 +23,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.242 2020/06/24 11:46:56 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.243 2020/07/06 12:21:01 mbt Exp $</px></version></history>
 <docdate>5 June 2019</docdate>
 
 <contactlist>
@@ -6336,6 +6336,8 @@ Additionally, there are the following minor improvements and bugfixes:
         leading to invalid YAML.</li>
     <li>Remove some unhelpful per-column metadata items from
         ECSV output.</li>
+    <li>Prevented <code>HealpixSkyPixellator.calculateDefaultK</code>
+        from returning -1 for large angles.</li>
     </ul>
     </p></dd>
 
