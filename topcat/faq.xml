@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.93 2020/06/25 17:08:21 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.94 2020/08/03 22:42:14 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -253,8 +253,8 @@ and functionality:
     <em>(Conference paper, 4pp)</em>
     </p></dd>
 
-<dt><webref url="&ADSURL;2015arXiv151206567T"
-                  ><code>2015arXiv151206567T</code></webref>
+<dt><webref url="&ADSURL;017ASPC..512..589T"
+                  ><code>017ASPC..512..589T</code></webref>
     TOPCAT's TAP Client</dt>
 <dd><p>TAP client, including service discovery and GUI.
     <em>(Conference paper, 4pp)</em>
@@ -268,16 +268,16 @@ and functionality:
     <em>(Refereed paper for Informatics journal, 18pp)</em>
     </p></dd>
 
-<dt><webref url="&ADSURL;2017arXiv171101885T"
-                  ><code>2017arXiv171101885T</code></webref>
+<dt><webref url="&ADSURL;2020ASPC..522...67T"
+                  ><code>2020ASPC..522...67T</code></webref>
     TOPCAT: Working with Data and Working with Users</dt>
 <dd><p>Overview of approach to the technical and human issues 
     that have been tackled during TOPCAT development history.
     <em>(Invited conference paper, 10pp)</em>
     </p></dd>
 
-<dt><webref url="&ADSURL;2018arXiv181109480T"
-                  ><code>2018arXiv181109480T</code></webref>
+<dt><webref url="&ADSURL;2019ASPC..523...43T"
+                  ><code>2019ASPC..523...43T</code></webref>
     TOPCAT and Gaia</dt>
 <dd><p>Discusses some of the features of TOPCAT introduced, or relevant,
     for data from Gaia, especially DR2.
