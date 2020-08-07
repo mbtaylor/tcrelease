@@ -1,8 +1,8 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = "3.4-1+"
-PKG_VERS_ = 3.4.1+
+PKG_VERS = "4.0-"
+PKG_VERS_ = 4.0-
 PKG_DATE = "5 June 2020"
 
 ARTIFACT_PKG = stil-io-$(PKG_VERS_)
@@ -195,7 +195,7 @@ javadocs: stil.jar stil_src
                 -quiet \
                 -windowtitle STIL \
                 -doctitle "STIL<br>Starlink Tables Infrastructure Library" \
-                -link http://docs.oracle.com/javase/6/docs/api \
+                -link http://docs.oracle.com/javase/8/docs/api \
                 -source 1.8 \
                 -Xdoclint:all,-missing \
                 -overview stil_overview.html \
@@ -211,7 +211,6 @@ javadocs: stil.jar stil_src
                 uk.ac.starlink.table.formats \
                 uk.ac.starlink.table.gui \
                 uk.ac.starlink.table.jdbc \
-                uk.ac.starlink.table.join \
                 uk.ac.starlink.table.storage \
                 uk.ac.starlink.util \
                 uk.ac.starlink.votable \
@@ -241,7 +240,6 @@ $(ARTIFACT_PKG).jar: stil.jar
 	mkdir tmp
 	cd tmp && \
 	jar xf ../stil.jar uk/ac/starlink/ && \
-        rm -r uk/ac/starlink/table/join && \
 	jar cf ../$@ uk
 	rm -rf tmp
 
@@ -251,7 +249,7 @@ $(ARTIFACT_PKG)-sources.jar: stil_src.zip
 	mkdir tmp
 	cd tmp && \
 	jar xf ../stil_src.zip && \
-        rm -rf uk/ac/starlink/table/join uk/ac/starlink/votable/soap && \
+        rm -rf uk/ac/starlink/votable/soap && \
 	jar cf ../$@ uk
 	rm -rf tmp
 
