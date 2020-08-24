@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.94 2020/08/03 22:42:14 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.95 2020/08/24 11:48:22 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -253,8 +253,8 @@ and functionality:
     <em>(Conference paper, 4pp)</em>
     </p></dd>
 
-<dt><webref url="&ADSURL;017ASPC..512..589T"
-                  ><code>017ASPC..512..589T</code></webref>
+<dt><webref url="&ADSURL;2017ASPC..512..589T"
+                  ><code>2017ASPC..512..589T</code></webref>
     TOPCAT's TAP Client</dt>
 <dd><p>TAP client, including service discovery and GUI.
     <em>(Conference paper, 4pp)</em>
