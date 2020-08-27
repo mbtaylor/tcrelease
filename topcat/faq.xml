@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.95 2020/08/24 11:48:22 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.96 2020/08/27 17:23:40 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1287,7 +1287,7 @@ but is now more or less obsolete.
 </p></a>
 </question>
 
-<question>
+<question id="offset-match">
 <q>Can I calculate the difference between column values in adjacent rows?</q>
 <a><p>The <docxref doc="sun253" loc="jel">expression language</docxref> 
 used by TOPCAT works entirely within a single row, so doing things
@@ -1303,8 +1303,8 @@ in the <docxref doc="sun253" loc="MatchWindow">Pair Match Window</docxref>,
 by using the <label>Exact Value</label> match algorithm, 
 using the same table for both inputs, with the 
 <label>Matched Value Column</label>
-set to "<code>index</code>" and "<code>index+1</code>" respectively.
-The "<code>index</code>" (or equivalently "<code>$0</code>") token is
+set to "<code>$index</code>" and "<code>$index+1</code>" respectively.
+The "<code>$index</code>" (or equivalently "<code>$0</code>") token is
 a magic column which evaluates to the row number in the table.
 You can then add a column B with an expression like "<code>A_2-A_1</code>"
 to get the difference.  If required, you could then match the part of the
@@ -1314,7 +1314,7 @@ table containing the new column back to the original table.
 Here is a STILTS command which effectively does what is described above:
 <verbatim>
    stilts tmatch2 in1=table.fits in2=table.fits \
-                  matcher=exact values1=index+1 values2=index join=1or2 \
+                  matcher=exact values1='$index+1' values2='$index' join=1or2 \
                   ocmd='addcol b a_2-a_1'
 </verbatim>
 </p></a>
