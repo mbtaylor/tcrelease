@@ -753,6 +753,9 @@
            compatible columns is filled in (Glass 24 Nov 2016)
       - Auto-populate some items by UCD, e.g. pmra, pmdec for vectors,
            errors for error bars
+      - Improve auto-population by layer type: for a sky plot with shapes
+        but no sky coords, post an Area layer not a Mark one, like Healpix
+        (see GroupControlManager)
     </detail>
   </item>
 
