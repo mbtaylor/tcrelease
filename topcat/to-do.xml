@@ -1665,4 +1665,21 @@
     </detail>
   </item>
 
+  <item summary="Reword match window fields">
+    <detail>
+      The Match window, and probably other places, says e.g. "RA column",
+      "Matched Value column".  It shouldn't say "column" there, since it
+      can be an expression.  Reword it.
+    </detail>
+    <request person="Miquel Colom I Bernadich" date="28 Sep 2020"/>
+  </item>
+
+  <item summary="CDS X-Match errors">
+    <detail>
+      The CDS X-Match service offers the option "By position including error",
+      but the topcat/stilts clients don't.  Why?
+    </detail>
+    <request person="Miquel Colom I Bernadich" date="28 Sep 2020"/>
+  </item>
+
 </list>
