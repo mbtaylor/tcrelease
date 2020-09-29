@@ -1662,7 +1662,10 @@
       Java 6.  Likely I should use Oracle's appbundler, or this fork:
       https://github.com/TheInfiniteKind/appbundler
       Would probably fix it and reduce the complication.
+      Also issues with java 6 and java 8 coexistence.
     </detail>
+    <request person="Antonio Mario Magalhaes" date="28 Sep 2020"/>
+    <request person="Richard Beare" date="29 Sep 2020"/>
   </item>
 
   <item summary="Reword match window fields">
