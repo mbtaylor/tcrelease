@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.96 2020/08/27 17:23:40 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.97 2020/10/02 23:45:59 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1409,21 +1409,33 @@ the topcat-full.dmg file apparently can result in the message:
 <blockquote>
    "TOPCAT is damaged and can't be opened, you should eject the disk image"
 </blockquote>
-or possibly (not so far reported, but looks like it might happen):
+or maybe
+<blockquote>
+   "TOPCAT.app can't be opened because Apple can't check it for malicious software
+</blockquote>
+or
 <blockquote>
    "TOPCAT can't be opened because it is from an unidentified developer"
 </blockquote>
 </p>
 
-<p>It seems that this is in Mountain Lion and later,
+<p>It seems that in Mountain Lion and later,
 security settings (a.k.a. GateKeeper) default to not letting you run
 anything from anywhere other than the Mac App Store or from signed
 applications.  Unfortunately, this results in it reporting java-based
 non-signed applications as "damaged".
 </p>
 
-<p>There are two workarounds for this.
-One is to eliminate the quarantine flag for the file from the command line.
+<p>There are three? workarounds for this
+(though that may be MacOS-version dependent).
+Apparently, opening the file by using Ctrl-click rather than
+double-click will allow you to add a security exception to
+trust this file.  If you do this once, subsequent usage
+should work in the usual way.
+</p>
+
+<p>Another option is to eliminate the quarantine flag for the file
+from the command line.
 If TOPCAT is in the current path, you can type
 <blockcode>
    xattr -d com.apple.quarantine TOPCAT.app
@@ -1450,13 +1462,15 @@ Here is a
 (for a different application, but you get the idea).
 </p>
 
-<p>I may be able to fix this one day if I can work out how to sign an
-OS X application (I think I have a respectable certificate, but don't
-know how to use <code>codesign</code>).  Offers of help welcome.
+<p>I think the underlying problem is that I'm not a trusted Apple
+developer, because I don't want to pay the non-negligable amount of
+money that costs.  If anybody knows otherwise how to fix it, advice
+is welcome.
 </p>
 
-<p><em>Thanks to Juan de Dios Santander Vela for help
-with this question.</em></p>
+<p><em>Thanks to various people who have helped with answering this question,
+including Juan de Dios Santander Vela, Jarle Brinchmann and Marina Kounkel.
+</em></p>
 </a>
 </question>
 
