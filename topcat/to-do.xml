@@ -1685,11 +1685,4 @@
     <request person="Miquel Colom I Bernadich" date="28 Sep 2020"/>
   </item>
 
-  <item summary="X-Y swap button">
-    <detail>
-      Swap X and Y values in Plane plot position panel.
-    </detail>
-    <request person="Daniel Michalik" date="28 Sep 2020"/>
-  </item>
-
 </list>
