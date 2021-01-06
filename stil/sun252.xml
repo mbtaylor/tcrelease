@@ -3,10 +3,34 @@
   <!ENTITY coredocs       "https://docs.oracle.com/javase/8/docs/api/">
   <!ENTITY starjavadocs   "http://andromeda.star.bris.ac.uk/starjavadocs/">
 
+  <!-- I/O handler text. -->
+  <!ENTITY in-ascii SYSTEM 'in-ascii.xml'>
+  <!ENTITY in-cdf SYSTEM 'in-cdf.xml'>
+  <!ENTITY in-colfits SYSTEM 'in-colfits-basic.xml'>
+  <!ENTITY in-csv SYSTEM 'in-csv.xml'>
+  <!ENTITY in-ecsv SYSTEM 'in-ecsv.xml'>
+  <!ENTITY in-feather SYSTEM 'in-feather.xml'>
+  <!ENTITY in-fits SYSTEM 'in-fits.xml'>
+  <!ENTITY in-gbin SYSTEM 'in-gbin.xml'>
+  <!ENTITY in-ipac SYSTEM 'in-ipac.xml'>
+  <!ENTITY in-tst SYSTEM 'in-tst.xml'>
+  <!ENTITY in-votable SYSTEM 'in-votable.xml'>
+  <!ENTITY in-wdc SYSTEM 'in-wdc.xml'>
+  <!ENTITY out-ascii SYSTEM 'out-ascii.xml'>
+  <!ENTITY out-csv SYSTEM 'out-csv.xml'>
+  <!ENTITY out-colfits SYSTEM 'out-colfits-plus.xml'>
+  <!ENTITY out-ecsv SYSTEM 'out-ecsv.xml'>
+  <!ENTITY out-feather SYSTEM 'out-feather.xml'>
+  <!ENTITY out-fits SYSTEM 'out-fits-plus.xml'>
+  <!ENTITY out-html SYSTEM 'out-html.xml'>
+  <!ENTITY out-ipac SYSTEM 'out-ipac.xml'>
+  <!ENTITY out-latex SYSTEM 'out-latex.xml'>
+  <!ENTITY out-mirage SYSTEM 'out-mirage.xml'>
+  <!ENTITY out-text SYSTEM 'out-text.xml'>
+  <!ENTITY out-tst SYSTEM 'out-tst.xml'>
+  <!ENTITY out-votable SYSTEM 'out-votable.xml'>
+
   <!-- Import entity definitions from other packages including customisation -->
-  <!ENTITY gbin.stil.intro SYSTEM "gbin-stil-intro.xdoc">
-  <!ENTITY gbin.stil.notes SYSTEM "gbin-stil-notes.xdoc">
-  <!ENTITY gbin-package-name "STIL">
   <!ENTITY URL.HEALPIX_FITS
          "https://healpix.sourceforge.io/data/examples/healpix_fits_specs.pdf">
 ]>
@@ -23,7 +47,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.245 2020/08/24 10:43:43 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.246 2021/01/06 16:04:24 mbt Exp $</px></version></history>
 <docdate>24 August 2020</docdate>
 
 <contactlist>
@@ -676,7 +700,9 @@ is that the factory hands the stream to each of the handlers in its
 <em>default handler list</em> 
 in turn, and the first one that recognises the format (usually based on
 looking at the first few bytes) attempts to make a table from it.
-The filename is not used in any way to guess the format.
+If this fails, a handler may be identified by looking at the file name,
+if available (e.g. a filename or URL ending in "<code>.csv</code>" will
+be tried as a CSV file).
 In this mode, you only need to specify the table location, like this:
 <blockcode>
     public StarTable loadTable( File file ) throws IOException {
@@ -686,8 +712,9 @@ In this mode, you only need to specify the table location, like this:
 This mode is available for formats such as
 FITS, VOTable, ECSV, Feather and CDF
 that can
-be easily recognised, but not for text-based formats such as 
-comma-separated values.  You can access and modify the list of 
+be easily recognised, but is not reliable for text-based formats such as 
+comma-separated values without recognisable filenames.
+You can access and modify the list of 
 auto-detecting handlers using the 
 <javadoc class="uk.ac.starlink.table.StarTableFactory"
          member="getDefaultBuilders()"/> method.
@@ -712,6 +739,8 @@ Table construction in named format mode might look like this:
         return new StarTableFactory().makeStarTable( file.toString(), "fits" );
     }
 </blockcode>
+This format also offers the possibility of configuring input handler
+options in the handler name.
 </p>
 
 <p>If the table format is known at build time, you can alternatively use the
@@ -912,8 +941,15 @@ This can be done as follows:
 <p>The table input handlers supplied with STIL are listed in
 this section, along with notes on any peculiarities they have in
 turning a string into a <code>StarTable</code>.  
-By default, any of these can be used in a <code>StarTableFactory</code>'s 
-named format mode, but only some of them in automatic format detection mode.
+Each of the following subsections describes one or more
+implementations of the <javadoc class="uk.ac.starlink.table.TableBuilder"/>
+interface.  These can be used standalone, or with a
+<javadoc class="uk.ac.starlink.table.StarTableFactory"/>.
+Some of these formats can be detected automatically
+(the <code>StarTableFactory</code> is capable of working out which
+registered handler can work with a given file,
+possibly using a supplied filename to help the guesswork)
+while others must have the handler specified explicitly.
 </p>
 
 <p>In most cases the string supplied to name the table that 
@@ -925,62 +961,18 @@ character to give additional information about where in that stream
 the table is located.
 </p>
 
-<p>This table summarises which input handlers are available, what
-format strings they use, and whether they are tried in automatic
-format detection mode.
-<verbatim>
-    Format string  Format Read                          Automatic Format Mode?  Multiple Tables?
-    -------------  -----------                          ----------------------  ----------------
-    FITS           FITS BINTABLE or ASCII extension            yes                 yes
-    FITS-plus      FITS with VOTable metadata in HDU#0         yes                 yes
-    VOTable        VOTable 1.0/1.1/1.2/1.3/1.4                 yes                 yes
-    colfits-plus   Column-oriented FITS with VOTable metadata  yes                  no
-    colfits-basic  Column-oriented FITS                         no                  no
-    ECSV           Extended Character-Separated Values         yes                  no
-    CDF            NASA Common Data Format                     yes                  no
-    Feather        Feather format                              yes                  no
-    ASCII          Whitespace-separated ASCII                   no                  no
-    CSV            Comma-separated values                       no                  no
-    IPAC           IPAC Table Format                            no                  no
-    GBIN           Gaia/DPAC internal data format              yes                  no
-    WDC            World Data Centre format                     no                  no
-</verbatim>
-</p>
 
 <subsubsect id="inFits">
 <subhead><title>FITS</title></subhead>
+&in-fits;
 
-<p>The <javadoc class="uk.ac.starlink.fits.FitsTableBuilder"/> class
-can read FITS binary (BINTABLE) and ASCII (TABLE) table extensions.
-Unless told otherwise the <code>StarTableFactory.makeStarTable</code> method
-will find the first table extension in the named FITS file.
-</p>
-
-<p>If the name supplied to the <code>StarTableFactory</code>
-ends in a "#" sign followed by an identifier however, it means that the
-requested table is in the indicated extension of a multi-extension FITS file.
-This identifier may be given in one of two forms:
-<ul>
-<li>The numeric index of the HDU.  The first extension
-    (first HDU after the primary HDU) is numbered 1.
-    Thus in a compressed FITS table named "spec23.fits.gz"
-    with one primary HDU and two BINTABLE extensions,
-    you would view the first one using the name "spec23.fits.gz"
-    or "spec23.fits.gz#1" and the second one using the name "spec23.fits.gz#2".
-    The suffix "#0" is never used for a legal
-    FITS file, since the primary HDU cannot contain a table.
-    </li>
-<li>The name of the extension.  This is the value of the EXTNAME header
-    in the HDU, or alternatively the value of EXTNAME followed by "-"
-    followed by the value of EXTVER.  This follows the recommendation in
-    the FITS standard that EXTNAME and EXTVER headers can be used to
-    identify an HDU.
-    So in a multi-extension FITS file "cat.fits" where a table extension
-    has EXTNAME='UV_DATA' and EXTVER=1, it could be referenced as
-    "cat.fits#UV_DATA" or "cat.fits#UV_DATA-1".
-    Matching of these names is case-insensitive.
-    </li>
-</ul>
+<p>There are actually two FITS-based input handlers,
+<javadoc class="uk.ac.starlink.fits.FitsTableBuilder"/> and
+<javadoc class="uk.ac.starlink.votable.FitsPlusTableBuilder"/>.
+The former will work on any FITS file, and acquires its metadata
+only from the FITS header of the relevant TABLE/BINTABLE HDU itself;
+the latter works on <ref id="fitsPlus">FITS-plus</ref> files,
+and acquires metadata from the embedded VOTable header.
 </p>
 
 <p>To retrieve all the tables in a multi-extension FITS files,
@@ -988,87 +980,16 @@ use one of the <code>makeStarTables</code> methods of
 <code>StarTableFactory</code> instead.
 </p>
 
-<p>If the table is stored in a FITS binary table extension in a file
-on local disk in uncompressed form, then the file will be <em>mapped</em>
-rather than read when the <code>StarTable</code> is constructed,
-which means that constructing the StarTable is very fast.
-If you want to inhibit this behaviour, you can refer to the file as a URL, 
-for instance using the designation 'file:spec23.fits' rather 
-than 'spec23.fits'; 
-this fools the handler into thinking that the file cannot be mapped.
-</p>
-
-<p>Header cards in the table's HDU header will be
-made available as table parameters
-(see <javadoc class="uk.ac.starlink.table.StarTable"
-              member="getParameters()"/>).
-Only header cards which are not used to specify the table format itself
-are visible as parameters (e.g. NAXIS, TTYPE* etc cards are not).
-HISTORY and COMMENT cards are run together as one multi-line value.
-</p>
-
-<p>Currently, binary tables are read more efficiently than ASCII ones.
-</p>
-
-<p>The <javadoc class="uk.ac.starlink.votable.FitsPlusTableBuilder"/>
-handler also reads a variant of the FITS format - see <ref id="outFitsplus"/>.
-</p>
-
-<p>This handler can read tables with more than the BINTABLE limit of
-999 columns, as discussed in <ref id="wideFits"/>.
-</p>
-
-<p>There is some support for the semi-standard
-<webref url="&URL.HEALPIX_FITS;">HEALPix-FITS</webref> convention.
-The information in the FITS headers defined by that convention,
-if present, is stored as values of the <code>HPX_*_INFO</code>
-parameters defined by class
-<javadoc class="uk.ac.starlink.table.HealpixTableInfo"/>.
-These headers can thus be round-tripped if the file is output in 
-FITS format - see <ref id="outFits"/>.
-Support for this convention is not perfect; the <code>BAD_DATA</code>
-keyword is ignored, and the 1024-element array-valued column variant
-is not understood.
-</p>
-
-<p>Any 64-bit integer column with a non-zero integer offset
-(<code>TFORMn='K'</code>, <code>TSCALn=1</code>, <code>TZEROn&lt;&gt;0</code>)
-is represented in the read table as Strings giving the decimal integer value,
-since no numeric type in Java is capable of representing the whole range of
-possible inputs.  Such columns are most commonly seen representing
-unsigned long values.
-</p>
-
 </subsubsect>
 
 <subsubsect id="inColfits">
 <subhead><title>Column-oriented FITS</title></subhead>
+&in-colfits;
 
-<p>As well as normal binary and ASCII FITS tables, STIL supports
-FITS files which contain tabular data stored in column-oriented format.
-This means that the table is stored in a BINTABLE extension HDU,
-but that BINTABLE has a single row, with each cell of that row 
-holding a whole column's worth of data.  The final (slowest-varying)
-dimension of each of these cells (declared via the TDIMn header cards)
-is the same, namely, the number of rows in the table that is represented.
-The point of this is that all the cells of a given column are stored
-contiguously, which for very large, and especially very wide tables
-means that certain access patterns (basically, ones which access
-only a small proportion of the columns in a table) can be much more
-efficient since they require less I/O overhead in reading data blocks.
-</p>
-
-<p>Such tables are perfectly legal FITS files, but most non-STIL software
-will probably not recognise them as tables in the usual way.
-This format is mostly intended for the case where you have a large
-table in some other format (possibly the result of an SQL query)
-and you wish to cache it in a way which can be read efficiently
-by a STIL-based application.
-</p>
-
-<p>Like normal FITS, there are two handlers for this format:
+<p>Like <ref id="inFits">normal FITS</ref>,
+there are two handlers for this format:
 <javadoc class="uk.ac.starlink.votable.ColFitsPlusTableBuilder"/> 
-(like <ref id="outFitsplus">FITS-plus</ref>) 
+(like <ref id="fitsPlus">FITS-plus</ref>) 
 can read a VOTable as metadata from the primary HDU,
 and
 <javadoc class="uk.ac.starlink.fits.ColFitsTableBuilder"/>
@@ -1077,45 +998,14 @@ This handler can read tables with more than the BINTABLE limit of
 999 columns, as discussed in <ref id="wideFits"/>.
 </p>
 
-<p>For performance reasons, it is advisable to access colfits files
-uncompressed on disk. Reading them from a remote URL, or in gzipped form,
-may be rather slow (in earlier versions it was not supported at all).
-</p>
-
 </subsubsect>
 
 <subsubsect id="inVotable">
 <subhead><title>VOTable</title></subhead>
+&in-votable;
 
-<p>The <javadoc class="uk.ac.starlink.votable.VOTableBuilder"/> class
-reads VOTables; it should handle any table
-which conforms to the VOTable 1.0, 1.1, 1.2, 1.3 or (draft) 1.4 specifications
-(as well as quite a few which violate them).
-In particular, it can deal with 
-a DATA element whose content is encoded using any of the serialization formats
-TABLEDATA, BINARY, FITS or (for VOTable version 1.3+) BINARY2.
-</p>
-
-<p>While VOTable documents often contain a single table, the format
-describes a hierarchical structure which can contain zero or more
-TABLE elements.
-By default, the <code>StarTableFactory.makeStarTable</code> method
-will find the first one in the document for you, which in the 
-(common) case that the document contains only one table is just
-what you want.
-If you're after one of the others, identify it with a zero-based 
-index number after a '#' sign at the end of the table designation.
-So if the following document is called 'cats.xml':
-<verbatim><![CDATA[
-    <VOTABLE>
-      <RESOURCE>
-        <TABLE name="Star Catalogue"> ... </TABLE>
-        <TABLE name="Galaxy Catalogue"> ... </TABLE>
-      </RESOURCE>
-    </VOTABLE>
-]]></verbatim>
-then 'cats.xml' or 'cats.xml#0' refers to the "Star Catalogue" and
-'cats.xml#1' refers to the "Galaxy Catalogue".
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.votable.VOTableBuilder"/>.
 </p>
 
 <p>To retrieve all of the tables from a given VOTable document,
@@ -1131,387 +1021,90 @@ this section, is given in <ref id="votable"/>.
 
 <subsubsect id="inEcsv">
 <subhead><title>ECSV</title></subhead>
+&in-ecsv;
 
-<p>The <javadoc class="uk.ac.starlink.ecsv.EcsvTableBuilder"/> class
-reads tables in the 
-<webref url="https://github.com/astropy/astropy-APEs/blob/master/APE6.rst"
-        >Extended Character Separated Values</webref> format,
-which was developed as part of the Astropy project.
-</p>
-
-<p>ECSV files are composed of a YAML header followed by a CSV-like body,
-and are intended to be a human-readable and maybe even human-writable format
-with rich metadata.
-Most of the per-column and per-table metadata used by STIL
-is preserved when de/serializing to this format.
-STIL currently supports ECSV 0.9.
-</p>
-
-<p>There are various ways to format the YAML header,
-but a simple example of an ECSV file looks like this:
-<verbatim>
-# %ECSV 0.9
-# ---
-# delimiter: ','
-# datatype: [
-#   { name: index,   datatype: int32   },
-#   { name: Species, datatype: string  },
-#   { name: Name,    datatype: string  },
-#   { name: Legs,    datatype: int32   },
-#   { name: Height,  datatype: float64, unit: m },
-#   { name: Mammal,  datatype: bool    },
-# ]
-index,Species,Name,Legs,Height,Mammal
-1,pig,Bland,4,,True
-2,cow,Daisy,4,2,True
-3,goldfish,Dobbin,,0.05,False
-4,ant,,6,0.001,False
-5,ant,,6,0.001,False
-6,human,Mark,2,1.9,True
-</verbatim>
-If you follow this pattern, it's possible to write your own ECSV files by
-taking an existing <ref id="inCSV">CSV</ref> file
-and decorating it with a header that gives column datatypes,
-and possibly other metadata such as units.
-This allows you to force the datatype of given columns
-(the CSV reader guesses datatype based on content, but can get it wrong)
-and also allows STIL to read the file much more efficiently,
-and to recognise the file format automatically.
-</p>
-
-<p>The datatypes that work well with STIL are
-<code>bool</code>,
-<code>int8</code>, <code>int16</code>, <code>int32</code>, <code>int64</code>,
-<code>float32</code>, <code>float64</code>
-and
-<code>string</code>.
+<p>The handler class for files of this format is
+<javadoc class="uk.ac.starlink.ecsv.EcsvTableBuilder"/>.
 </p>
 
 </subsubsect>
 
 <subsubsect id="inCdf">
 <subhead><title>CDF</title></subhead>
+&in-cdf;
 
-<p>The <javadoc class="uk.ac.starlink.cdf.CdfTableBuilder"/> class
-reads tables in NASA's
-<webref url="http://cdf.gsfc.nasa.gov/">Common Data Format</webref>
-(note it does not work for netCDF or other similar formats).
-It uses the external
-<webref url="http://www.star.bristol.ac.uk/~mbt/jcdf/">JCDF</webref>
-library,
-which is not based on the official CDF release,
-but should be capable of reading all single-CDF files.
+<p>The handler class for files of this format is
+<javadoc class="uk.ac.starlink.cdf.CdfTableBuilder"/>.
 </p>
 
 </subsubsect>
 
 <subsubsect id="inFeather">
 <subhead><title>Feather</title></subhead>
+&in-feather;
 
-<p>The <javadoc class="uk.ac.starlink.feather.FeatherTableBuilder"/> class
-can read files in Feather format.
-Feather is a column-oriented binary disk-based format
-based on Apache Arrow and supported by (at least) Python, R and Julia.
-Some description of it is available at
-<webref url="https://github.com/wesm/feather"/> and
-<webref url="https://blog.rstudio.com/2016/03/29/feather/"/>.
-It can be used for large datasets, but it does not support
-array-valued columns.
-It can be a useful format to use for exchanging data with R,
-for which FITS I/O is reported to be slow.
-</p>
-
-<p>At present CATEGORY type columns are not supported,
-and metadata associated with TIME, DATE and TIMESTAMP
-columns is not retrieved.
-</p>
-
-<p>The feather reader can only read files that are on disk, not streamed.
+<p>The handler class for files of this format is 
+<javadoc class="uk.ac.starlink.feather.FeatherTableBuilder"/>.
 </p>
 
 </subsubsect>
 
 <subsubsect id="inAscii">
 <subhead><title>ASCII</title></subhead>
+&in-ascii;
 
-<p>In many cases tables are stored in some sort of unstructured plain
-text format, with cells separated by spaces or some other delimiters.
-The <javadoc class="uk.ac.starlink.table.formats.AsciiTableBuilder"/>
-class attempts to read these and interpret what's there
-in sensible ways, but since there are so
-many possibilities of different delimiters and formats for exactly
-how values are specified, it won't always succeed.
-</p>
-
-<p>Here are the rules for how the ASCII-format table handler reads tables:
-<ul>
-<li>Bytes in the file are interpreted as ASCII characters</li>
-<li>Each table row is represented by a single line of text</li>
-<li>Lines are terminated by one or more contiguous line termination
-    characters: line feed (0x0A) or carriage return (0x0D)</li>
-<li>Within a line, fields are separated by one or more whitespace
-    characters: space (" ") or tab (0x09)</li>
-<li>A field is either an unquoted sequence of non-whitespace characters,
-    or a sequence of non-newline characters between matching
-    single (') or double (") quote characters -
-    spaces are therefore allowed in quoted fields</li>
-<li>Within a quoted field, whitespace characters are permitted and are
-    treated literally</li>
-<li>Within a quoted field, any character preceded by a backslash character
-    ("\") is treated literally.  This allows quote characters to appear
-    within a quoted string.</li>
-<li>An empty quoted string (two adjacent quotes) or the string
-    "<code>null</code> (unquoted) represents
-    the null value</li>
-<li>All data lines must contain the same number of fields (this is the
-    number of columns in the table)</li>
-<li>The data type of a column is guessed according to the fields that
-    appear in the table.  If all the fields in one column can be parsed
-    as integers (or null values), then that column will turn into an
-    integer-type column.  The types that are tried, in order of
-    preference, are:
-       <code>Boolean</code>,
-       <code>Short</code>
-       <code>Integer</code>,
-       <code>Long</code>,
-       <code>Float</code>,
-       <code>Double</code>,
-       <code>String</code>
-    </li>
-<li>Empty lines are ignored</li>
-<li>Anything after a hash character "#" (except one in a quoted string)
-    on a line is ignored as far as table data goes;
-    any line which starts with a "!" is also ignored.
-    However, lines which start with a "#" or "!" at the start of the table
-    (before any data lines) will be interpreted as metadata as follows:
-    <ul>
-    <li>The last "#"/"!"-starting line before the first data line may
-        contain
-        the column names.  If it has the same number of fields as
-        there are columns in the table, each field will be taken to be
-        the title of the corresponding column.  Otherwise, it will be
-        taken as a normal comment line.</li>
-    <li>Any comment lines before the first data line not covered by the
-        above will be concatenated to form the "description" parameter
-        of the table.</li>
-    </ul>
-    </li>
-</ul>
-</p>
-
-<p>If the list of rules above looks frightening, don't worry,
-in many cases it ought
-to make sense of a table without you having to read the small print.
-Here is an example of a suitable ASCII-format table:
-<verbatim>
-    #
-    # Here is a list of some animals.
-    #
-    # RECNO  SPECIES         NAME         LEGS   HEIGHT/m
-      1      pig             "Pigling Bland"  4  0.8
-      2      cow             Daisy        4      2
-      3      goldfish        Dobbin       ""     0.05
-      4      ant             ""           6      0.001
-      5      ant             ""           6      0.001
-      6      ant             ''           6      0.001
-      7      "queen ant"     'Ma\'am'     6      2e-3
-      8      human           "Mark"       2      1.8
-</verbatim>
-In this case it will identify the following columns:
-<verbatim>
-    Name       Type
-    ----       ----
-    RECNO      Integer
-    SPECIES    String
-    NAME       String
-    LEGS       Integer
-    HEIGHT/m   Float
-</verbatim>
-It will also use the text "<code>Here is a list of some animals</code>"
-as the Description parameter of the table.
-Without any of the comment lines, it would still interpret the table,
-but the columns would be given the names <code>col1</code>..<code>col5</code>.
-</p>
-
-<p>If you understand the format of your files but they don't exactly
-match the criteria above, the best thing is probably to write a 
-simple free-standing program or script which will convert them 
-into the format described here.
-You may find Perl, awk or sed suitable languages for this sort of thing.
-Alternatively, you could write a new input handler as explained in 
-<ref id="pluggableIO"/> - you may find it easiest to subclass 
-the <javadoc class="uk.ac.starlink.table.formats.StreamStarTable"
-         codetext="uk.ac.starlink.table.formats.StreamStarTable"/> class
-in this case.
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.table.formats.AsciiTableBuilder"/>.
 </p>
 
 </subsubsect>
 
 <subsubsect id="inCSV">
 <subhead><title>Comma-Separated Values</title></subhead>
+&in-csv;
 
-<p>The <javadoc class="uk.ac.starlink.table.formats.CsvTableBuilder"/>
-handler can read data in the semi-standard CSV format.
-The intention is that it understands the version of that format
-spoken by MS Excel amongst others, 
-though the documentation on which it is based
-was not obtained directly from Microsoft.
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.table.formats.CsvTableBuilder"/>.
 </p>
-
-<p>The rules for data which it understands are as follows:
-<ul>
-<li>Each row must have the same number of comma-separated fields.
-    </li>
-<li>Whitespace (space or tab) adjacent to a comma is ignored.
-    </li>
-<li>Adjacent commas, or a comma at the start or end of a line
-    (whitespace apart) indicates a null field.
-    </li>
-<li>Lines are terminated by any sequence of carriage-return or newline
-    characters ('\r' or '\n')
-    (a corollary of this is that blank lines are ignored).
-    </li>
-<li>Cells may be enclosed in double quotes; quoted values may contain
-    linebreaks (or any other character); a double quote character within
-    a quoted value is represented by two adjacent double quotes.
-    </li>
-<li>The first line <em>may</em> be a header line containing column names
-    rather than a row of data.  Exactly the same syntactic rules are
-    followed for such a row as for data rows.
-    </li>
-</ul>
-Note that you can <em>not</em> use a "<code>#</code>" character
-(or anything else) to introduce "comment" lines.
-</p>
-
-<p>Because the CSV format contains no metadata beyond column names,
-STIL is forced to guess the datatype of the values in each column.
-It does this by reading the whole file through once and guessing
-on the basis of what it has seen.  This has the disadvantages:
-<ul>
-<li>Sometimes it guesses a different type than what you want
-    (e.g. 32-bit integer rather than 64-bit integer)</li>
-<li>It's slow to read.</li>
-</ul>
-This means that CSV is not generally recommended if you can
-use another format instead.
-If you're stuck with a large CSV file that's misbehaving or slow
-to use, one possibility is to turn it into an
-<ref id="inEcsv">ECSV</ref> file by adding some header lines by hand.
-</p>
-
 
 </subsubsect>
 
 <subsubsect id="inTst">
 <subhead><title>Tab-Separated Table</title></subhead>
+&in-tst;
 
-<p>The <javadoc class="uk.ac.starlink.table.formats.TstTableBuilder"/> class
-reads the Tab-Separated Table (TST) format, which is used by a number of 
-astronomical software packages including Starlink's 
-<webref url="http://astro.dur.ac.uk/~pdraper/gaia/gaia.html">GAIA</webref>,
-and ESO's <webref url="http://archive.eso.org/skycat/">SkyCat</webref>
-on which it is based.  
-A definition of the format can be found in
-<webref url="http://starlink.jach.hawaii.edu/docs/ssn75.htx/node38.html"
-        >Starlink Software Note 75</webref>.
-The implementation here ignores all comment lines: special comments
-such as the "<code>#column-units:</code>" are not processed.
-</p>
-
-<p>An example looks like this:
-<verbatim><![CDATA[
-    Simple TST example; stellar photometry catalogue.
-
-    A.C. Davenhall (Edinburgh) 26/7/00.
-
-    Catalogue of U,B,V colours.
-    UBV photometry from Mount Pumpkin Observatory,
-    see Sage, Rosemary and Thyme (1988).
-
-    # Start of parameter definitions.
-    EQUINOX: J2000.0
-    EPOCH: J1996.35
-
-    id_col: -1
-    ra_col: 0
-    dec_col: 1
-
-    # End of parameter definitions.
-    ra<tab>dec<tab>V<tab>B_V<tab>U_B
-    --<tab>---<tab>-<tab>---<tab>---
-    5:09:08.7<tab> -8:45:15<tab>  4.27<tab>  -0.19<tab>  -0.90
-    5:07:50.9<tab> -5:05:11<tab>  2.79<tab>  +0.13<tab>  +0.10
-    5:01:26.3<tab> -7:10:26<tab>  4.81<tab>  -0.19<tab>  -0.74
-    5:17:36.3<tab> -6:50:40<tab>  3.60<tab>  -0.11<tab>  -0.47
-    [EOD]
-]]></verbatim>
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.table.formats.TstTableBuilder"/>.
 </p>
 
 </subsubsect>
 
 <subsubsect id="inIpac">
 <subhead><title>IPAC</title></subhead>
+&in-ipac;
 
-<p>The <javadoc class="uk.ac.starlink.table.formats.IpacTableBuilder"/> class
-reads tables in the text-based format used by 
-CalTech's Infrared Processing and Analysis Center, which is defined at
-<webref 
-   url="http://irsa.ipac.caltech.edu/applications/DDGEN/Doc/ipac_tbl.html"/>.
-Tables can store column name, type, units and null values, as well
-as table parameters.  They typically have a filename extension
-"<code>.tbl</code>" and are used for Spitzer data amongst other
-things.  An example looks like this:
-<verbatim>
-   \title='Animals'
-   \ This is a table with some animals in it.
-   |   RECNO |    SPECIES |          NAME |    LEGS | HEIGHT   |
-   |    char |       char |          char |     int | double   |
-   |         |            |               |         | m        |
-   |         |            |          null |         |          |
-            1          pig   Pigling Bland         4        0.8
-            2          cow           Daisy         4          2
-            3     goldfish          Dobbin         0       0.05
-            4          ant            null         6      0.001
-</verbatim>
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.table.formats.IpacTableBuilder"/>.
 </p>
 
 </subsubsect>
 
 <subsubsect id="inGbin">
 <subhead><title>GBIN</title></subhead>
+&in-gbin;
 
-&gbin.stil.intro;
-&gbin.stil.notes;
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.gbin.GbinTableBuilder"/>.
+</p>
 
 </subsubsect>
 
 <subsubsect id="inWdc">
 <subhead><title>WDC</title></subhead>
+&in-wdc;
 
-<p>Some support is provided for files produced by the
-<webref url="http://www.wdc.rl.ac.uk/"
-        >World Data Centre for Solar Terrestrial Physics</webref>.
-The format itself apparently has no name, but files in this format
-look something like the following:
-<verbatim>
-  Column formats and units - (Fixed format columns which are single space seperated.)
-  ------------------------
-  Datetime (YYYY mm dd HHMMSS)            %4d %2d %2d %6d      -
-                                          %1s
-  aa index - 3-HOURLY (Provisional)       %3d                  nT
-
-  2000 01 01 000000  67
-  2000 01 01 030000  32
-      ...
-</verbatim>
-</p>
-
-<p>The handler class 
-<javadoc class="uk.ac.starlink.table.formats.WDCTableBuilder"/> 
-is experimental;
-it was reverse-engineered from looking at a couple of
-data files in the target format, and may not be very robust.
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.table.formats.WDCTableBuilder"/>.
 </p>
 
 </subsubsect>
@@ -1535,64 +1128,34 @@ of these formats.  Which format is used is determined by the
                                 java.lang.String,
                                 java.lang.String)"
          codetext="StarTableOutput.writeStarTable"/>
-as indicated in the following table; if a null format string
+as described in the following subsections.
+If a null format string
 is supplied, the name of the destination string may be used 
 to select a format (e.g. a destination ending ".fits" will, unless
 otherwise specified, result in writing FITS format).
-<verbatim>
-    Format string         Format written               Associated file extension  Multiple Tables?
-    -------------         --------------               -------------------------  ----------------
-    jdbc                  SQL database                                                 no
-    fits, fits-plus       FITS-plus binary table         .fits, .fit, .fts            yes
-    fits-basic            FITS binary table                                           yes
-    fits-var              FITS with var-length arrays                                 yes
-    fits-healpix          FITS for HEALPix maps                                       yes
-    colfits               Column-oriented FITS           .colfits                      no
-    votable-tabledata     TABLEDATA-format VOTable       .xml, .vot                   yes
-    votable-binary-inline Inline BINARY-format VOTable                                yes
-    votable-binary-href   External BINARY-format VOTable                              yes
-    votable-fits-inline   Inline FITS-format VOTable                                  yes
-    votable-fits-href     External FITS-format VOTable                                yes
-    text                  Human-readable plain text      .txt                         yes
-    ascii                 Machine-readable text                                        no
-    csv                   Comma-separated value          .csv                          no
-    csv-noheader          Comma-sep. values, no header                                 no
-    html                  Standalone HTML document       .html, .htm                  yes
-    html-element          HTML TABLE element                                          yes
-    latex                 LaTeX tabular environment      .tex                          no
-    latex-document        LaTeX freestanding document                                  no
-    mirage                Mirage input format                                          no
-</verbatim>
-More detail on all these formats is given in the following sections.
 </p>
 
-<p>In some cases, more control can be exercised over the exact 
-output format by using the format-specific table writers themselves
-(these are listed in the following sections), 
-since they may offer additional configuration methods.
-The only advantage of using a <code>StarTableOutput</code> to mediate
-between them is to make it easy to switch between output formats,
+<p>Alternatively, the format-specific
+<javadoc class="uk.ac.starlink.table.StarTableWriter"/>
+implementation classes themselves can be used directly.
+These have configuration methods corresponding to the
+format name options listed below; consult the relevant
+javadocs for details.
+The main advantage of using a <code>StarTableOutput</code> to mediate
+between output handler implementations
+is to make it easy to switch between output formats,
 especially if this is being done by the user at runtime.
 </p>
 
 <subsubsect id="outFits">
 <subhead><title>FITS</title></subhead>
+&out-fits;
 
-<p>The FITS handler,
+<p>The handler classes for these formats are
 <javadoc class="uk.ac.starlink.fits.FitsTableWriter"/>,
-will output a FITS file with N+1 HDUs for N tables; the first
-(primary) HDU has no interesting content, and subsequent ones
-(the extensions) are of type BINTABLE, one for each output table.
-</p>
-
-<p>A variant handler,
-<javadoc class="uk.ac.starlink.fits.VariableFitsTableWriter"/>
-is also provided.  This behaves in much the same way,
-but in the case of columns which contain variable-shaped arrays
-(ones for which the last element of ColumnInfo.getShape() is negative)
-it will store the array data in the 'heap' following the table data
-in the BINTABLE HDU, using the 'P' or 'Q' data type specifiers in the
-relevant TFORMn header cards.
+<javadoc class="uk.ac.starlink.votable.FitsPlusTableWriter"/>,
+<javadoc class="uk.ac.starlnk.fits.HealpixFitsTableWriter"/> and
+<javadoc class="uk.ac.starlink.fits.VariableFitsTableWriter"/>.
 </p>
 
 <p>To write the FITS header for the table extension, certain things
@@ -1654,7 +1217,7 @@ The same mechanism can be used for other long offsets if required
 <p>See the "Binary Table Extension" section of the 
 <webref url="http://fits.gsfc.nasa.gov/fits_standard.html"
         >FITS standard</webref> for more details of the FITS BINTABLE format.
-This handler can write tables with more than the BINTABLE limit of
+These handler can write tables with more than the BINTABLE limit of
 999 columns, as discussed in <ref id="wideFits"/>.
 </p>
 
@@ -1678,81 +1241,31 @@ items mentioned above are present, and will reorder and rename
 columns as required for maximum compatibility.
 </p>
 
-<p><code>StarTableOutput</code> will write in FITS format 
-(using the default handler)
-format string "fits" is used, or the format string is null and
-the destination string ends in ".fits".
-</p>
-
-</subsubsect>
-
-<subsubsect id="outFitsplus">
-<subhead><title>FITS-plus</title></subhead>
-
-<p>A variant form of FITS file is written by the 
-<javadoc class="uk.ac.starlink.votable.FitsPlusTableWriter"/> handler.
-This is the same as the <ref id="outFits">basic form</ref>,
-except that the primary HDU (HDU#0)
-contains a 1-d array of characters which form the text of a DATA-less
-VOTable.  The FITS tables in the subsequent extensions are understood to 
-contain the data.  The point of this is that the VOTable can contain
-all the rich metadata about the table(s), but the bulk data are in a form 
-which can be read efficiently.  Crucially, the resulting FITS file
-is a perfectly good FITS table on its own, so non-VOTable-aware readers
-can read it in just the usual way, though of course they do not 
-benefit from the additional metadata stored in the VOTable header.
-</p>
-
-<p>While the normal VOTable/FITS encoding has some of these advantages,
-it is inconvenient in that either (for in-line data) the FITS file is
-base64-encoded and so hard to read efficiently, in particular for
-random access or (for referenced data) the table is split across two files.
+<p>For column-oriented FITS output, see <ref id="outColfits"/>.
 </p>
 
 </subsubsect>
 
 <subsubsect id="outColfits">
 <subhead><title>Column-oriented FITS</title></subhead>
+&out-colfits;
 
-<p>As described in <ref id="inColfits"/>, STIL supports FITS files
-in which each column is stored as a single cell of a one-row BINTABLE
-extension.  Two writers are provided,
-<javadoc class="uk.ac.starlink.votable.ColFitsPlusTableWriter"/>
-which writes VOTable-format metadata as a byte array in the primary
-HDU as for <ref id="outFitsplus">FITS-plus</ref>,
-and
-<javadoc class="uk.ac.starlink.fits.ColFitsTableWriter"/>
-which writes a blank primary HDU.
+<p>The handler classes for these formats are
+<javadoc class="uk.ac.starlink.fits.ColFitsTableWriter"/> and
+<javadoc class="uk.ac.starlink.votable.ColFitsPlusTableWriter"/>.
+</p>
+
+<p>For row-oriented FITS output, see <ref id="outFits"/>.
 </p>
 
 </subsubsect>
 
 <subsubsect id="outVotable">
 <subhead><title>VOTable</title></subhead>
+&out-votable;
 
-<p>The VOTable handler, 
-<javadoc class="uk.ac.starlink.votable.VOTableWriter"/>, 
-can write VOTables in a variety of flavours
-(see <ref id="voFormats"/>).  In all cases, a <code>StarTableOutput</code>
-will write a well-formed VOTable document with a single RESOURCE element
-holding one or more TABLE elements.  The different output formats
-(TABLEDATA/FITS/BINARY, inline/href) are determined by configuration
-options on the handler instance.  The default handler writes to
-inline TABLEDATA format.
-</p>
-
-<p>The href-type formats write a (short) XML file and FITS or binary
-files with a similar name 
-into the same directory, holding the metadata and bulk data
-respectively.  The reference from the one to the other is a relative
-URL, so if one is moved, they both should be.
-</p>
-
-<p>The options
-"<code>votable-binary2-inline</code>" and "<code>votable-binary2-href</code>"
-will only be available
-if the default VOTable output version is set to version 1.3 or greater.
-See <ref id="voOutVersion"/> for more explanation.
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.votable.VOTableWriter"/>.
 </p>
 
 <p>For more control over writing VOTables, consult <ref id="voOutput"/>.
@@ -1762,14 +1275,10 @@ See <ref id="voOutVersion"/> for more explanation.
 
 <subsubsect id="outEcsv">
 <subhead><title>ECSV</title></subhead>
+&out-ecsv;
 
-<p>The <javadoc class="uk.ac.starlink.ecsv.EcsvTableWriter"/> class
-can write tables in the
-<webref url="https://github.com/astropy/astropy-APEs/blob/master/APE6.rst"
-        >Extended Character Separated Values</webref> format,
-which was developed as part of the Astropy project.
-According to configuration, it can write using the space or comma
-as the field delimiter.
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.ecsv.EcsvTableWriter"/>.
 </p>
 
 </subsubsect>
@@ -1777,127 +1286,90 @@ as the field delimiter.
 
 <subsubsect id="outFeather">
 <subhead><title>Feather</title></subhead>
+&out-feather;
 
-<p>The Feather handler,
-<javadoc class="uk.ac.starlink.feather.FeatherTableWriter"/>,
-can write files to the Feather format described in
-<ref id="inFeather"/>.
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.feather.FeatherTableWriter"/>.
 </p>
 
 </subsubsect>
 
 <subsubsect id="outAscii">
 <subhead><title>ASCII</title></subhead>
+&out-ascii;
 
-<p>The <javadoc class="uk.ac.starlink.table.formats.AsciiTableWriter"/>
-class writes to a simple text format which is intended to be machine readable
-(and fairly human readable as well).
-It can be read in by the ASCII input handler, and is described in more
-detail in <ref id="inAscii"/>.
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.table.formats.AsciiTableWriter"/>.
 </p>
 
 </subsubsect>
 
 <subsubsect id="outCSV">
 <subhead><title>Comma-Separated Values</title></subhead>
+&out-csv;
 
-<p>The <javadoc class="uk.ac.starlink.table.formats.CsvTableWriter"/>
-class writes to the semi-standard CSV format, which may optionally 
-including an initial line containing column names.  
-It can be read by the CSV input handler, and is described in more
-detail in <ref id="inCSV"/>.
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.table.formats.CsvTableWriter"/>.
 </p>
 
 </subsubsect>
 
 <subsubsect id="outTst">
 <subhead><title>Tab-Separated Table</title></subhead>
+&out-tst;
 
-<p>The <javadoc class="uk.ac.starlink.table.formats.TstTableWriter"/>
-class writes to the text-based Tab-Separated Table format.
-It can be read in by the TST input handler, and is described in more
-detail in <ref id="inTst"/>.
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.table.formats.TstTableWriter"/>.
 </p>
 
 </subsubsect>
 
 <subsubsect id="outIpac">
 <subhead><title>IPAC</title></subhead>
+&out-ipac;
 
-<p>The <javadoc class="uk.ac.starlink.table.formats.IpacTableWriter"/>
-class writes tables in the text-based format used by
-CalTech's Infrared Processing and Analysis Center, which is defined at
-<webref 
-   url="http://irsa.ipac.caltech.edu/applications/DDGEN/Doc/ipac_tbl.html"/>.
-It can be read in by the IPAC input handler, and is described in more
-detail in <ref id="inIpac"/>.
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.table.formats.IpacTableWriter"/>.
 </p>
 
 </subsubsect>
 
-<subsubsect>
+<subsubsect id="outText">
 <subhead><title>Plain Text</title></subhead>
+&out-text;
 
-<p>The <javadoc class="uk.ac.starlink.table.formats.TextTableWriter"/>
-class writes to a simple text-based format which is designed to
-be read by humans.  According to configuration, this may or may not
-output table parameters as name:value pairs at before the table data
-themselves.
-</p>
-
-<p>Here is an example of a short table written in this format:
-<verbatim>
-   +-------+----------+--------+------+--------+--------+
-   | index | Species  | Name   | Legs | Height | Mammal |
-   +-------+----------+--------+------+--------+--------+
-   | 1     | pig      | Bland  | 4    | 0.8    | true   |
-   | 2     | cow      | Daisy  | 4    | 2.0    | true   |
-   | 3     | goldfish | Dobbin | 0    | 0.05   | false  |
-   | 4     | ant      |        | 6    | 0.0010 | false  |
-   | 5     | ant      |        | 6    | 0.0010 | false  |
-   | 6     | human    | Mark   | 2    | 1.9    | true   |
-   +-------+----------+--------+------+--------+--------+
-</verbatim>
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.table.formats.TextTableWriter"/>.
 </p>
 
 </subsubsect>
 
-<subsubsect>
+<subsubsect id="outHtml">
 <subhead><title>HTML</title></subhead>
+&out-html;
 
-<p>The <javadoc class="uk.ac.starlink.table.formats.HTMLTableWriter"/>
-class writes tables as HTML 3.2 
-<webref url="http://www.w3.org/TR/REC-html32#table">TABLE</webref> elements.
-According to configuration this may be a freestanding HTML document
-or the TABLE element on its own (suitable for incorporation into larger
-HTML documents).
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.table.formats.HTMLTableWriter"/>.
 </p>
 
 </subsubsect>
 
-<subsubsect>
+<subsubsect id="outLatex">
 <subhead><title>LaTeX</title></subhead>
+&out-latex;
 
-<p>The <javadoc class="uk.ac.starlink.table.formats.LatexTableWriter"/>
-class writes tables as LaTeX <code>tabular</code> environments,
-either on their own or wrapped in a LaTeX document.
-For obvious reasons, this isn't too suitable for tables with very 
-many columns.
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.table.formats.LatexTableWriter"/>.
 </p>
 
 </subsubsect>
 
 <subsubsect>
 <subhead><title>Mirage</title></subhead>
+&out-mirage;
 
-<p><webref url="http://www.bell-labs.com/project/mirage/index.html"
-           plaintextref="yes">Mirage</webref>
-is a powerful standalone tool developed at Bell Labs for
-interactive analysis
-of multidimensional data.  It has not however been developed in recent years.
-It uses its own file format for input.
-The <javadoc class="uk.ac.starlink.mirage.MirageTableWriter"/>
-class can write tables in this format.
+<p>The handler class for this format is
+<javadoc class="uk.ac.starlink.mirage.MirageTableWriter"/>.
 </p>
 </subsubsect>
 
@@ -2093,6 +1565,109 @@ which would write a new table called "newtab" in the MySQL database
 
 <subsect id="fitsConventions">
 <subhead><title>Non-Standard FITS Conventions</title></subhead>
+
+<p>STIL uses a few private conventions when writing and reading FITS files.
+These are not private in the sense that non-STIL code is prevented from
+cooperating with them, but STIL does not assume that other code,
+or FITS tables it encounters, will use these conventions.
+Instead, they offer (in some cases) added value for tables that were
+written by STIL and are subsequently re-read by STIL, while causing
+the minimum of trouble for non-STIL readers.
+</p>
+
+<subsubsect id="fitsPlus">
+<subhead><title>FITS-plus</title></subhead>
+
+<p>When writing tables to FITS BINTABLE format,
+STIL can optionally store additional metadata in the FITS file
+using a private convention known as "FITS-plus".
+The table is written exactly as usual in a BINTABLE extension HDU,
+but the primary HDU (HDU#0) contains a sequence of characters,
+stored as a 1-d array of bytes using UTF-8 encoding,
+which forms the text of a DATA-less VOTable document.
+Note that the Primary HDU cannot be used to store table data,
+so under normal circumstances has no interesting content
+in a FITS file used just for table storage.
+The FITS tables in the subsequent extensions are understood to 
+contain the data.
+</p>
+
+<p>The point of this is that the VOTable can contain
+all the rich metadata about the table(s), but the bulk data are in a form 
+which can be read efficiently.  Crucially, the resulting FITS file
+is a perfectly good FITS table on its own, so non-VOTable-aware readers
+can read it in just the usual way, though of course they do not 
+benefit from the additional metadata stored in the VOTable header.
+</p>
+
+<p>In practice, STIL normally writes FITS files using this convention
+(it writes the VOTable metadata into the Primary HDU)
+and when reading a FITS files it looks for use of this convention
+(examines the Primary HDU for VOTable metadata and uses it if present).
+But if an input file does not follow this convention, the metadata
+is taken directly from the BINTABLE header as normal.
+Non-FITS-plus-aware (i.e. non-STIL) readers will ignore the
+Primary HDU, since it has no purpose in a standard FITS file
+containing only a table, and it doesn't look like anything else
+that such readers are usually expecting.
+The upshot is that for nearly all purposes you can forget about
+use of this convention when writing and reading FITS tables
+using STIL and other libraries, but STIL may be able to recover
+rich metadata from files that it has written itself.
+</p>
+
+<p>To be recognised as a FITS-plus file, the Primary HDU (and hence
+the FITS file) must begin like this:
+<verbatim>
+    SIMPLE  =              T
+    BITPIX  =              8
+    NAXIS   =              1
+    NAXIS1  =            ???
+    VOTMETA =              T
+</verbatim>
+The sequence and values of the given header cards must be as shown,
+except for <code>NAXIS1</code> which contains the number of bytes
+in the data block; any comments are ignored.
+</p>
+
+<p>The content of the Primary HDU must be a VOTable document
+containing zero or more <code>TABLE</code> elements, one for each
+BINTABLE extension appearing later in the FITS file.
+Each such TABLE must <em>not</em> contain a <code>DATA</code> child;
+the table content is taken from the BINTABLE in the next unused
+table HDU.
+For instance the Primary HDU content annotating a single table
+might look like this:
+<verbatim><![CDATA[
+   <?xml version='1.0'?>
+   <VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3">
+   <RESOURCE>
+   <TABLE nrows="1000">
+     <FIELD datatype="double" name="RA" ucd="pos.eq.ra;meta.main"/>
+     <FIELD datatype="double" name="Dec" ucd="pos.eq.dec;meta.main"/>
+     <!-- Dummy VOTable - no DATA element here -->
+   </TABLE>
+   </RESOURCE>
+   </VOTABLE>
+]]></verbatim>
+The first extension HDU would then contain the two-column BINTABLE
+corresponding to the given metadata.
+</p>
+
+<p>The VOTable metadata MUST be compatible with the structure
+of the annotated BINTABLE(s) in terms of number and datatypes of columns.
+</p>
+
+<p><strong>Note:</strong>
+This arrangement bears some similarity to VOTable/FITS encoding,
+in which the output file is a VOTable which references an inline or
+external FITS file containing the bulk data.  However, the VOTable/FITS
+format is inconvenient in that either (for in-line data) the FITS file is
+base64-encoded and so hard to read efficiently especially for
+random access, or (for referenced data) the table is split across two files.
+</p>
+
+</subsubsect>
 
 <subsubsect id="wideFits">
 <subhead><title>Wide FITS</title></subhead>
@@ -2876,11 +2451,6 @@ with brief descriptions:
 <dd><p>Views its base table with only some of the rows showing.
 </p></dd>
 
-<dt><javadoc class="uk.ac.starlink.table.RandomWrapperStarTable"/></dt>
-<dd><p>Caches a snapshot of its base table's data in a (fast?) 
-random-access structure.
-</p></dd>
-
 <dt><javadoc class="uk.ac.starlink.table.gui.ProgressBarStarTable"/></dt>
 <dd><p>Behaves exactly like its base table, but any RowSequence taken out
 on it controls a 
@@ -3179,22 +2749,6 @@ in which the last column is the sum of the others:
 </p>
 </subsubsect>
 
-</subsect>
-
-<subsect>
-<subhead><title>Table Joins</title></subhead>
-
-<p>Some fairly sophisticated classes for performing table joins 
-(by matching values of columns between tables) are
-available in the <javadoc class="uk.ac.starlink.table.join."/> package.
-These work and are used in 
-<webref url="http://www.starlink.ac.uk/topcat/">TOPCAT</webref>, 
-but are not described further in this document, 
-and they are subject to changes in future releases.
-Read the javadocs for the <javadoc class="uk.ac.starlink.table.join."/> package,
-or watch this space, or contact the author if you are keen to use this
-functionality.
-</p>
 </subsect>
 
 </sect>
@@ -4665,23 +4219,8 @@ functions:
 <dt><code>uk.ac.starlink.mirage</code></dt>
 <dd><p>Mirage-format table output</p></dd>
 
-<dt><code>uk.ac.starlink.table.join</code></dt>
-<dd><p>Cross-matching (not fully documented).</p></dd>
-
 <dt><code>org.json</code></dt>
 <dd><p>JSON library used with as part of Feather support.</p></dd>
-
-<dt><code>cds.healpix.*</code></dt>
-<dd><p>HEALPix-based (sky) cross-matching</p></dd>
-
-<dt><code>edu.jhu.*</code></dt>
-<dd><p>HTM-based (sky) cross-matching</p></dd>
-
-<dt><code>uk.ac.starlink.ttools.*</code></dt>
-<dt><code>gnu.jel.*</code></dt>
-<dd><p>Table tools from the
-    <webref url="http://www.starlink.ac.uk/stilts/">STILTS</webref>
-    package.</p></dd>
 
 <dt><code>uk.ac.starlink.table.gui</code></dt>
 <dd><p>Graphical components for tables, mainly load/save dialogues.</p></dd>
@@ -4877,8 +4416,7 @@ functions:
       </p></dd>
 
   <dt>New 'FITS-plus' format introduced</dt>
-  <dd><p>Handlers are introduced for a variant of FITS called 'FITS-plus'
-      (see <ref id="outFitsplus"/>).
+  <dd><p>Handlers are introduced for a variant of FITS called 'FITS-plus'.
       This is a FITS file with a BINTABLE extension in HDU#1 as usual, 
       but with the VOTable text containing its metadata stored in
       a byte array in the primary HDU.  This means that the rich VOTable
@@ -4915,7 +4453,7 @@ functions:
   <dt>Table matching</dt>
   <dd><p>There have been several changes including performance enhancements
       and improved functionality in the table matching classes in the
-      package <javadoc class="uk.ac.starlink.table.join."/>.
+      package <code>uk.ac.starlink.table.join</code>..
       These work and have full javadocs, but
       they are still experimental, subject to substantial change in future
       releases, and not documented properly in this document.
@@ -5334,7 +4872,7 @@ Additionally, there are the following minor improvements and bugfixes:
 <dd><p>
     <ul>
     <li>Improvements and modifications to crossmatching functionality in
-        <javadoc class="uk.ac.starlink.table.join."/> package,
+        <code>uk.ac.starlink.table.join</code>,
         including multi-pair join.</li>
     <li>FITS reader now imports table HDU header cards as table parameters.</li>
     <li>Embedded spaces in output ASCII format table column names 
@@ -6020,9 +5558,8 @@ Additionally, there are the following minor improvements and bugfixes:
 <dd><p>
     <ul>
     <li>Add a new method
-        <javadoc class="uk.ac.starlink.table.join.MatchEngine"
-                 member="getScoreScale()">getScoreScale</javadoc>
-        to the <code>MatchEngine</code> interface.
+        <code>getScoreScale()</code>
+        to the <code>uk.ac.starlink.table.join.MatchEngine</code> interface.
         This is required to support reasonable behaviour for <em>Best</em>
         matching of <code>CombinationMatchEngine</code>s.
         It is a backwardly-incompatible change, but I'm not aware of
@@ -6313,7 +5850,8 @@ Additionally, there are the following minor improvements and bugfixes:
         <ref id="inFeather">input</ref> and
         <ref id="outFeather">output</ref>.</li>
     <li>Replace <code>PixtoolsHealpixSkyPixellator</code> with
-        <javadoc class="uk.ac.starlink.table.join.CdsHealpixSkyPixellator"/>,
+        <code>CdsHealpixSkyPixellator</code>
+        in the <code>uk.ac.starlink.table.join</code> package,
         based on the
         <webref url="https://github.com/cds-astro/cds-healpix-java"
                 >cds-healpix-java</webref> library
@@ -6328,7 +5866,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </p>
     </dd>
 
-<dt>Version 3.4-2 (24 August 2020)</dt>
+<dt>Version 4.0</dt>
 <dd><p>
     <ul>
     <li>Fix ECSV output bug: encoding was incorrect for metadata
@@ -6338,6 +5876,28 @@ Additionally, there are the following minor improvements and bugfixes:
         ECSV output.</li>
     <li>Prevented <code>HealpixSkyPixellator.calculateDefaultK</code>
         from returning -1 for large angles.</li>
+    <li>The classes in the namespace
+        <code>uk.ac.starlink.table.join</code>
+        (table joins and crossmatches)
+        has been removed from the STIL package.
+        Those classes are still available elsewhere,
+        but the functionality is distinct from the I/O that
+        STIL mostly provides, there was never corresponding
+        tutorial text in the user document,
+        they required external dependencies that sometimes
+        complicated STIL deployment, and most STIL users
+        would not have required them.</li>
+    <li>Class <code>uk.ac.starlink.table.RandomWrapperStarTable</code>
+        has been withdrawn; the implementation was complicated and
+        hard to upgrade, and it was probably(?) never used.</li>
+    <li>Improve exception handling in
+           <javadoc class="uk.ac.starlink.table.StreamTableSink"
+        />/<javadoc class="uk.ac.starlink.table.OnceRowPipe"/>
+        implementations, make interruption work better.</li>
+    <li>Descriptions of input handlers (<ref id="tableBuilders"/>)
+        and output handlers (<ref id="starTableWriters"/>) updated.</li>
+    <li>Add new description <ref id="fitsPlus"/> of the
+        FITS-plus convention.</li>
     </ul>
     </p></dd>
 

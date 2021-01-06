@@ -1,11 +1,11 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = "3.4-2"
-PKG_VERS_ = "3.4.2"
+PKG_VERS = "4.0-"
+PKG_VERS_ = 4.0-
 PKG_DATE = "24 August 2020"
 
-ARTIFACT_PKG = stil-io-$(PKG_VERS_)
+ARTIFACT_PKG = stil-$(PKG_VERS_)
 ARTIFACTS = $(ARTIFACT_PKG).jar \
             $(ARTIFACT_PKG)-sources.jar \
             $(ARTIFACT_PKG)-javadoc.jar
@@ -15,7 +15,6 @@ STARJAVA_SRC = $(STARJAVA)/source
 STARJAVA_LIB = $(STARJAVA)/lib
 XDOC_LIB = $(STARJAVA)/lib/xdoc
 XDOC_ETC = $(STARJAVA)/etc/xdoc
-GBIN_DOC = $(STARJAVA)/docs/gbin
 INSTALL_DIR = /home/mbt/public_html/$(PKG_NAME)
 COVERIMAGE = stil_arch
 STYLESHEET = sun-style.css
@@ -30,6 +29,7 @@ FOP = java -classpath \
       org.apache.fop.apps.Fop -q
 
 EXT_CLASSPATH = $(STARJAVA_LIB)/util/util.jar:$(STARJAVA_LIB)/xdoc/xdoc.jar:$(STARJAVA_LIB)/junit/junit.jar
+STILTS_JAR = $(STARJAVA_LIB)/ttools/stilts-app.jar
 
 CODE_TEST = CodeTest
 TEST_JAR = stil_test.jar
@@ -61,13 +61,39 @@ BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_jars.zip \
 XDOC_ETC_FILES = toHTML1.xslt toHTML.xslt toFo.xslt xhtml.xslt docs.dtd \
                  $(STYLESHEET)
 
-GBIN_DOC_FILES = gbin-stil-intro.xdoc gbin-stil-notes.xdoc
+HANDLER_DOCS = in-ascii.xml \
+               in-cdf.xml \
+               in-colfits-basic.xml \
+               in-csv.xml \
+               in-ecsv.xml \
+               in-feather.xml \
+               in-fits.xml \
+               in-gbin.xml \
+               in-ipac.xml \
+               in-tst.xml \
+               in-votable.xml \
+               in-wdc.xml \
+               out-ascii.xml \
+               out-csv.xml \
+               out-colfits-plus.xml \
+               out-ecsv.xml \
+               out-feather.xml \
+               out-fits-plus.xml \
+               out-html.xml \
+               out-ipac.xml \
+               out-latex.xml \
+               out-mirage.xml \
+               out-text.xml \
+               out-tst.xml \
+               out-votable.xml \
+
+$(HANDLER_DOCS): $(STILTS_JAR)
+	java -Djava.awt.headless=true \
+             -classpath $(STILTS_JAR) \
+             uk.ac.starlink.ttools.build.HandlerDoc -files
 
 $(XDOC_ETC_FILES): $(XDOC_ETC)/$@
 	cp $(XDOC_ETC)/$@ .
-
-$(GBIN_DOC_FILES): $(GBIN_DOC)/$@
-	cp $(GBIN_DOC)/$@ .
 
 build: $(BUILT_FILES) $(IMAGES)
 
@@ -94,9 +120,8 @@ artifacts: artifacts.zip
 
 clean:
 	rm -rf javadocs sun252 stil_src tmp sun252.fo $(COVERIMAGE).png
-	rm -f $(BUILT_FILES)
+	rm -f $(BUILT_FILES) $(HANDLER_DOCS)
 	rm -f $(XDOC_ETC_FILES)
-	rm -f $(GBIN_DOC_FILES)
 	rm -f $(TEST_JAR)
 	rm -f $(CODE_TEST).java
 
@@ -110,7 +135,7 @@ index.html: stil.xhtml xhtml.xslt stil.version stil_src.zip stil.jar \
                     -param DATE $(PKG_DATE) \
                     xhtml.xslt stil.xhtml >$@
 
-sun252.html: sun252.xml docs.dtd $(GBIN_DOC_FILES) \
+sun252.html: sun252.xml docs.dtd $(HANDLER_DOCS) \
              toHTML1.xslt $(COVERIMAGE).png $(STYLESHEET)
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
                     -param JAVADOCS javadocs/ \
@@ -118,7 +143,7 @@ sun252.html: sun252.xml docs.dtd $(GBIN_DOC_FILES) \
                     -param CSS_HREF $(STYLESHEET) \
                     toHTML1.xslt sun252.xml >$@
 
-sun252: sun252.xml docs.dtd $(GBIN_DOC_FILES) \
+sun252: sun252.xml docs.dtd $(HANDLER_DOCS) \
         toHTML.xslt toHTML1.xslt $(COVERIMAGE).png $(STYLESHEET)
 	rm -rf sun252
 	java -classpath $(EXT_CLASSPATH) uk.ac.starlink.xdoc.MultiXML \
@@ -130,7 +155,7 @@ sun252: sun252.xml docs.dtd $(GBIN_DOC_FILES) \
              sun252.xml sun252
 	cp $(COVERIMAGE).png $(STYLESHEET) sun252/
 
-sun252.fo: sun252.xml docs.dtd $(GBIN_DOC_FILES) toFo.xslt $(COVERIMAGE).svg
+sun252.fo: sun252.xml docs.dtd $(HANDLER_DOCS) toFo.xslt $(COVERIMAGE).svg
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
                     -param JAVADOCS javadocs/ \
                     -param COVERIMAGE $(COVERIMAGE).svg \
@@ -195,7 +220,7 @@ javadocs: stil.jar stil_src
                 -quiet \
                 -windowtitle STIL \
                 -doctitle "STIL<br>Starlink Tables Infrastructure Library" \
-                -link http://docs.oracle.com/javase/6/docs/api \
+                -link http://docs.oracle.com/javase/8/docs/api \
                 -source 1.8 \
                 -Xdoclint:all,-missing \
                 -overview stil_overview.html \
@@ -211,7 +236,6 @@ javadocs: stil.jar stil_src
                 uk.ac.starlink.table.formats \
                 uk.ac.starlink.table.gui \
                 uk.ac.starlink.table.jdbc \
-                uk.ac.starlink.table.join \
                 uk.ac.starlink.table.storage \
                 uk.ac.starlink.util \
                 uk.ac.starlink.votable \
@@ -233,15 +257,14 @@ $(CODE_TEST).java: toJava.xslt docs.dtd sun252.xml
 	$(XSLTPROC) -param CLASSNAME $(CODE_TEST) \
                     toJava.xslt sun252.xml >$@
 
-artifacts.zip: $(ARTIFACTS) stil-io.txt
-	jar cfM $@ $(ARTIFACTS) stil-io.txt
+artifacts.zip: $(ARTIFACTS)
+	jar cfM $@ $(ARTIFACTS)
 
 $(ARTIFACT_PKG).jar: stil.jar
 	rm -rf tmp
 	mkdir tmp
 	cd tmp && \
 	jar xf ../stil.jar uk/ac/starlink/ && \
-        rm -r uk/ac/starlink/table/join && \
 	jar cf ../$@ uk
 	rm -rf tmp
 
@@ -251,7 +274,7 @@ $(ARTIFACT_PKG)-sources.jar: stil_src.zip
 	mkdir tmp
 	cd tmp && \
 	jar xf ../stil_src.zip && \
-        rm -rf uk/ac/starlink/table/join uk/ac/starlink/votable/soap && \
+        rm -rf uk/ac/starlink/votable/soap && \
 	jar cf ../$@ uk
 	rm -rf tmp
 
@@ -263,7 +286,7 @@ $(ARTIFACT_PKG)-javadoc.jar: $(ARTIFACT_PKG)-sources.jar stil.jar
 	cp stil_overview.html tmp/jdoc/
 	javadoc -d tmp/jdoc \
                 -quiet \
-                -windowtitle STIL-IO \
+                -windowtitle STIL \
                 -source 1.8 \
                 -Xdoclint:all,-missing \
                 -overview stil_overview.html \
