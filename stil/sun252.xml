@@ -47,7 +47,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.246 2021/01/06 16:04:24 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.247 2021/01/06 18:18:34 mbt Exp $</px></version></history>
 <docdate>24 August 2020</docdate>
 
 <contactlist>
@@ -97,9 +97,13 @@ import uk.ac.starlink.table.ColumnStarTable;
 import uk.ac.starlink.table.DescribedValue;
 import uk.ac.starlink.table.JoinStarTable;
 import uk.ac.starlink.table.RandomStarTable;
+import uk.ac.starlink.table.RowAccess;
+import uk.ac.starlink.table.RowCollector;
 import uk.ac.starlink.table.RowListStarTable;
 import uk.ac.starlink.table.RowPermutedStarTable;
+import uk.ac.starlink.table.RowRunner;
 import uk.ac.starlink.table.RowSequence;
+import uk.ac.starlink.table.RowSplittable;
 import uk.ac.starlink.table.RowStore;
 import uk.ac.starlink.table.StarTable;
 import uk.ac.starlink.table.StarTableFactory;
@@ -110,6 +114,7 @@ import uk.ac.starlink.table.TableSequence;
 import uk.ac.starlink.table.TableSink;
 import uk.ac.starlink.table.Tables;
 import uk.ac.starlink.table.URLValueInfo;
+import uk.ac.starlink.table.WrapperRowAccess;
 import uk.ac.starlink.table.WrapperRowSequence;
 import uk.ac.starlink.table.WrapperStarTable;
 import uk.ac.starlink.table.gui.TableSaveChooser;
@@ -444,18 +449,35 @@ replacing the <code>print</code> call with:
 
 </subsubsect>
 
-<subsubsect>
+<subsubsect id="randomAccess">
 <subhead><title>Random Access</title></subhead>
 
 <p>If a table's 
 <javadoc class="uk.ac.starlink.table.StarTable" member="isRandom()"/>
 method returns true, then it is possible to access the cells of a 
-table in any order.  This is done using the 
+table in any order.
+</p>
+
+<p>The most straightforward way to do this is using the 
 <javadoc class="uk.ac.starlink.table.StarTable" member="getCell(long, int)"/>
 or <javadoc class="uk.ac.starlink.table.StarTable" member="getRow(long)"/>
 methods directly on the table itself (not on a <code>RowSequence</code>).
-Similar comments about 
-whether to use <code>getCell</code> or <code>getRow</code> apply as
+These methods are supposed to be general safe for use
+from multiple threads concurrently;
+however depending on the implementation that may be enforced in
+a way that slows down concurrent access (for instance using synchronization).
+</p>
+
+<p>The preferred alternative in multithreaded contexts is to use the
+<javadoc class="uk.ac.starlink.table.StarTable" member="getRowAccess"/>
+method to obtain a <javadoc class="uk.ac.starlink.table.RowAccess"/> object.
+A <code>RowAccess</code> can be used for random access within a single thread,
+in a way that may (depending on the implementation)
+avoid contention for resources.
+</p>
+
+<p>Similar comments about 
+whether to use the by-cell or by-row methods apply as
 in <ref id="sequential">the previous section</ref>.
 </p>
 
@@ -466,6 +488,85 @@ an
 <javadoc class="java.lang.UnsupportedOperationException" docset="&coredocs;"/>
 will be thrown.
 </p>
+</subsubsect>
+
+<subsubsect id="parallel">
+<subhead><title>Parallel Processing</title></subhead>
+
+<p>STIL version 4 introduces support for parallel processing of
+tabular data.  This somewhat resembles, but is not based on,
+the streams framework from Java 8.
+To perform a parallel operation on a <code>StarTable</code>,
+you must implement a <javadoc class="uk.ac.starlink.table.RowCollector"/>,
+and pass it along with a target table to the method
+<javadoc class="uk.ac.starlink.table.RowRunner"
+         member="collect(uk.ac.starlink.table.RowCollector,
+                         uk.ac.starlink.table.StarTable)"/>
+method of a suitable
+<javadoc class="uk.ac.starlink.table.RowRunner"/>.
+The <code>RowRunner</code> instance determines whether execution is
+done sequentially or in parallel; usually <code>RowRunner.DEFAULT</code>
+is a suitable instance (if there are many rows and multiple cores
+are available it will run in parallel; if there are few rows or
+the hardware only provides a single core it will run sequentially).
+The <code>RowRunner</code> accesses the table data using the
+<javadoc class="uk.ac.starlink.table.StarTable" member="getRowSplittable"/>
+method of the table in question;
+the <code>RowSplittable</code> thus obtained behaves a bit like a
+<code>java.util.Spliterator</code> in that it can be recursively
+divided up into smaller pieces amenable to parallel processing.
+Although all <code>StarTable</code> must implement
+the <code>getRowSplittable</code> method,
+actual splitting cannot always be implemented,
+so depending on the behaviour of the table in question,
+there is no guarantee that processing will actually be
+performed in parallel.
+</p>
+
+<p>Here is an example of how to sum the contents of a column
+using (potentially) parallel processing:
+<blockcode><![CDATA[
+    static double sumColumnParallel( StarTable table, int icol ) throws IOException {
+        double[] acc = RowRunner.DEFAULT.collect( new SumCollector( icol ), table );
+        return acc[ 0 ];
+    }
+
+    /**
+     * RowCollector implementation that sums values from a single column,
+     * using a 1-element double[] array to accumulate values into.
+     */
+    static class SumCollector extends RowCollector<double[]> {
+        final int icol_;
+        SumCollector( int icol ) {
+            icol_ = icol;
+        }
+        public double[] createAccumulator() {
+            return new double[ 1 ];
+        }
+        public double[] combine(double[] acc1, double[] acc2) {
+            acc1[ 0 ] += acc2[ 0 ];
+            return acc1;
+        }
+        public void accumulateRows( RowSplittable rseq, double[] acc ) throws IOException {
+            while ( rseq.next() ) {
+                Object value = rseq.getCell( icol_ );
+                if ( value instanceof Number ) {
+                    acc[ 0 ] += ((Number) value).doubleValue();
+                }
+            }
+        }
+    }
+]]></blockcode>
+</p>
+
+<p>The level of parallelism available from the JVM is determined from
+the system property
+<code>java.util.concurrent.ForkJoinPool.common.parallelism</code>,
+which is normally set to one less than the number of processing cores
+on the current machine.
+Parallel processing can be inhibited by setting this value to 1.
+</p>
+
 </subsubsect>
 
 <subsubsect id="randomTable">
@@ -488,7 +589,12 @@ data structure which can provide random access, returning a new
 StarTable object based on that data structure.
 Exactly what kind of data structure is used for caching the data 
 for later use is determined by the <code>StoragePolicy</code>
-currently in effect - this is described in <ref id="storagePolicy"/>.
+currently in effect - this is described in <ref id="storagePolicy"/>,
+and the
+<javadoc class="uk.ac.starlink.table.StoragePolicy"
+         member="randomTable(uk.ac.starlink.table.StarTable)"
+         codetext="StoragePolicy.randomTable"/>
+method may be used explicitly instead to control this.
 </p>
 
 <p>Clearly, this might be an expensive process.  For this reason
@@ -2378,7 +2484,11 @@ but making some some modifications before it returns it to the caller.
 Tables can be wrapped around each other many layers deep like an onion.
 This is rather like the way that 
 <javadoc class="java.io.FilterInputStream" docset="&coredocs;"
-         codetext="java.io.FilterInputStream"/>s work.
+         codetext="java.io.FilterInputStream"/>s
+and to some extent
+<javadoc class="java.util.stream.Stream" docset="&coredocs;"
+         codetext="java.util.stream.Stream"/>s
+work.
 </p>
 
 <p>Although they don't have to, most wrapper table classes inherit
@@ -2642,7 +2752,10 @@ In this case it is only necessary to implement the
 method; 
 <javadoc class="uk.ac.starlink.table.RandomStarTable"/> 
 implements the other data access methods 
-(<code>getRow</code>, <code>getRowSequence</code>) in terms of this.
+(<code>getRow</code>, <code>getRowSequence</code>, <code>getRowAccess</code>)
+in terms of this.
+Note that for more complicated behaviour, more methods may need
+to be implemented.
 </p>
 
 </subsubsect>
@@ -2705,16 +2818,37 @@ method which may be required if the base table is random-access.
         public RowSequence getRowSequence() throws IOException {
             final RowSequence baseSeq = baseTable_.getRowSequence();
             return new WrapperRowSequence( baseSeq ) {
-
                 public Object getCell( int icol ) throws IOException {
                     if ( icol != 0 ) throw new IllegalArgumentException();
                     return calculateSum( baseSeq.getRow() );
                 }
-
                 public Object[] getRow() throws IOException {
                     return new Object[] { getCell( 0 ) };
                 }
             };
+        }
+
+        // Do the same for the RowAccess.
+        public RowAccess getRowAccess() throws IOException {
+            final RowAccess baseAcc = baseTable_.getRowAccess();
+            return new WrapperRowAccess( baseAcc ) {
+                public Object getCell( int icol ) throws IOException {
+                    if ( icol != 0 ) throw new IllegalArgumentException();
+                    return calculateSum( baseAcc.getRow() );
+                }
+                public Object[] getRow() throws IOException {
+                    return new Object[] { getCell( 0 ) };
+                }
+            };
+        }
+
+        // getRowSplittable must also be overridden.  Here we use the
+        // basic implementation from the utility class Tables,
+        // but if you expect to be doing parallel processing a
+        // more careful implementation based on the base table's
+        // RowSplittable may be required.
+        public RowSplittable getRowSplittable() throws IOException {
+            return Tables.getDefaultRowSplittable( this );
         }
 
         // This method does the arithmetic work, summing all the numeric 
@@ -3829,6 +3963,20 @@ The default value is typically "<code>/tmp</code>" on Unix-like platforms.
 
 </subsect>
 
+<subsect id="property.parallelism">
+<subhead><title>java.util.concurrent.ForkJoinPool.common.parallelism</title>
+         </subhead>
+
+<p><code>java.util.concurrent.ForkJoinPool.common.parallelism</code>
+is a standard Java system property which controls the number of
+processing cores apparently available from the system.
+By default it is typically set to one less than the number
+of cores on the current machine.
+To inhibit parallelisation you can set this to 1.
+</p>
+
+</subsect>
+
 <subsect id="property.jdbc">
 <subhead><title>jdbc.drivers</title></subhead>
 
@@ -4100,8 +4248,8 @@ packages:
 <p>STIL is released under the terms of the 
 <webref url="http://www.gnu.org/copyleft/lgpl.html" plaintextref="yes"
         >GNU Lesser General Public License</webref>.
-It has been developed and tested under Sun's Java J2SE1.6.0 
-but is believed to run under other 1.6/6.0 or later versions of the J2SE.
+It has been developed and tested under Sun's Java SE 8,
+but is believed to run under other 8/1.8 or later versions of the Java SE.
 </p>
 
 <p>An attempt is made to keep backwardly-incompatible changes to 
@@ -4143,11 +4291,6 @@ and contains code from the following non-Starlink libraries:
     is used for some parts of the FITS table handling.</li>
 <li><webref url="http://ant.apache.org/">Ant</webref>'s 
     Bzip2 compression/decompression code</li>
-<li><webref url="https://github.com/cds-astro/cds-healpix-java"
-            >cds-healpix-java</webref>
-    is used for HEALPix-based table joins with astronomical coordinates</li>
-<li><webref url="http://www.skyserver.org/htm/">HTM</webref>
-    is used for HTM-based table joins with astronomical coordinates</li>
 <li><webref url="http://www.star.bristol.ac.uk/~mbt/jcdf">JCDF</webref>
     is used for reading CDF files</li>
 <li><webref url="https://github.com/mbtaylor/jarrow">JARROW</webref>
@@ -4220,7 +4363,7 @@ functions:
 <dd><p>Mirage-format table output</p></dd>
 
 <dt><code>org.json</code></dt>
-<dd><p>JSON library used with as part of Feather support.</p></dd>
+<dd><p>JSON library used as part of Feather support.</p></dd>
 
 <dt><code>uk.ac.starlink.table.gui</code></dt>
 <dd><p>Graphical components for tables, mainly load/save dialogues.</p></dd>
@@ -5898,6 +6041,15 @@ Additionally, there are the following minor improvements and bugfixes:
         and output handlers (<ref id="starTableWriters"/>) updated.</li>
     <li>Add new description <ref id="fitsPlus"/> of the
         FITS-plus convention.</li>
+    <li>New method <code>StarTable.getRowAccess</code> added for
+        single-threaded random access, see <ref id="randomAccess"/>.</li>
+    <li>Support for parallel table data processing added,
+        see <ref id="parallel"/>.</li>
+    <li>Several changes to the <code>StarTable</code> interface:
+        new methods <code>getRowAccess</code>,
+        <code>getRowSplittable</code> and <code>close</code>,
+        as well as new default methods
+        <code>getParameterByName</code> and <code>setParameter</code>.</li>
     </ul>
     </p></dd>
 
