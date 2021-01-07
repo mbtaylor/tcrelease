@@ -92,6 +92,12 @@ $(HANDLER_DOCS): $(STILTS_JAR)
              -classpath $(STILTS_JAR) \
              uk.ac.starlink.ttools.build.HandlerDoc -files
 
+scheme-docs.xml: $(STILTS_JAR)
+	java -Djava.awt.headless=true \
+             -classpath $(STILTS_JAR) \
+             uk.ac.starlink.ttools.build.SchemeDoc -stil -nostilts \
+             >$@
+
 $(XDOC_ETC_FILES): $(XDOC_ETC)/$@
 	cp $(XDOC_ETC)/$@ .
 
@@ -120,7 +126,7 @@ artifacts: artifacts.zip
 
 clean:
 	rm -rf javadocs sun252 stil_src tmp sun252.fo $(COVERIMAGE).png
-	rm -f $(BUILT_FILES) $(HANDLER_DOCS)
+	rm -f $(BUILT_FILES) $(HANDLER_DOCS) scheme-docs.xml
 	rm -f $(XDOC_ETC_FILES)
 	rm -f $(TEST_JAR)
 	rm -f $(CODE_TEST).java
@@ -135,7 +141,7 @@ index.html: stil.xhtml xhtml.xslt stil.version stil_src.zip stil.jar \
                     -param DATE $(PKG_DATE) \
                     xhtml.xslt stil.xhtml >$@
 
-sun252.html: sun252.xml docs.dtd $(HANDLER_DOCS) \
+sun252.html: sun252.xml docs.dtd $(HANDLER_DOCS) scheme-docs.xml \
              toHTML1.xslt $(COVERIMAGE).png $(STYLESHEET)
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
                     -param JAVADOCS javadocs/ \
@@ -143,7 +149,7 @@ sun252.html: sun252.xml docs.dtd $(HANDLER_DOCS) \
                     -param CSS_HREF $(STYLESHEET) \
                     toHTML1.xslt sun252.xml >$@
 
-sun252: sun252.xml docs.dtd $(HANDLER_DOCS) \
+sun252: sun252.xml docs.dtd $(HANDLER_DOCS) scheme-docs.xml \
         toHTML.xslt toHTML1.xslt $(COVERIMAGE).png $(STYLESHEET)
 	rm -rf sun252
 	java -classpath $(EXT_CLASSPATH) uk.ac.starlink.xdoc.MultiXML \
@@ -155,7 +161,8 @@ sun252: sun252.xml docs.dtd $(HANDLER_DOCS) \
              sun252.xml sun252
 	cp $(COVERIMAGE).png $(STYLESHEET) sun252/
 
-sun252.fo: sun252.xml docs.dtd $(HANDLER_DOCS) toFo.xslt $(COVERIMAGE).svg
+sun252.fo: sun252.xml docs.dtd $(HANDLER_DOCS) scheme-docs.xml \
+           toFo.xslt $(COVERIMAGE).svg
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
                     -param JAVADOCS javadocs/ \
                     -param COVERIMAGE $(COVERIMAGE).svg \

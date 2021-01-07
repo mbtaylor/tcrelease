@@ -30,6 +30,9 @@
   <!ENTITY out-tst SYSTEM 'out-tst.xml'>
   <!ENTITY out-votable SYSTEM 'out-votable.xml'>
 
+  <!-- Description of table schemes. -->
+  <!ENTITY scheme-docs SYSTEM 'scheme-docs.xml'>
+
   <!-- Import entity definitions from other packages including customisation -->
   <!ENTITY URL.HEALPIX_FITS
          "https://healpix.sourceforge.io/data/examples/healpix_fits_specs.pdf">
@@ -47,7 +50,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.247 2021/01/06 18:18:34 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.248 2021/01/07 16:52:27 mbt Exp $</px></version></history>
 <docdate>24 August 2020</docdate>
 
 <contactlist>
@@ -1041,6 +1044,94 @@ This can be done as follows:
 
 </subsect>
 
+<subsect id="handlerSpec">
+<subhead><title>Specifying I/O Handlers</title></subhead>
+
+<p>In auto mode (if a handler name or instance is not supplied
+to the input/output handler when reading/writing a table)
+the I/O framework tries to guess the right handler to use,
+based on file content and/or filename.  This is often sufficient.
+However, for both input and output the framework allows
+the caller to supply explicitly a handler instance
+(<javadoc class="uk.ac.starlink.table.TableBuilder"
+ />/<javadoc class="uk.ac.starlink.table.StarTableWriter"/>)
+or a string identifying such an instance.
+In the case of an instance, it can be constructed and configured
+in the usual way using constructor arguments or mutator methods;
+see the per-handler javadocs.
+</p>
+
+<p>In the case of a String defining the handler
+(e.g. methods
+ <javadoc class="uk.ac.starlink.StarTableFactory"
+          member="makeStarTable(uk.ac.starlink.util.DataSource,
+                                java.lang.String)"
+          codetext="StarTableFactory.makeStarTable(DataSource,String)"/>,
+ <javadoc class="uk.ac.starlink.StarTableOutput"
+          member="writeStarTable(uk.ac.starlink.table.StarTable,
+                                 java.lang.String,
+                                 java.lang.String)"
+          codetext="writeStarTable(StarTable,String,String)"/>)
+the basic content of the string can be
+<em>either</em> the registered name of one of the handlers known to
+the framework,
+<em>or</em> the classname of a class having a no-arg constructor which
+implements the relevant handler interface.
+</p>
+
+<p>So for instance the content of a method to write a table in
+VOTable format like this:
+<blockcode>
+    void writeAsVOTable(StarTableOutput sto, StarTable table) throws IOException <hidden>{}</hidden>
+</blockcode>
+could be written in any of the following ways:
+<blockcode>
+<hidden>    void writeAsVOTable1(StarTableOutput sto, StarTable table) throws IOException {
+</hidden>        sto.writeStarTable( table, System.out, new VOTableWriter() );
+        sto.writeStarTable( table, "-", "votable" );
+        sto.writeStarTable( table, "-", "uk.ac.starlink.votable.VOTableWriter" );<hidden>
+    }</hidden>
+</blockcode>
+</p>
+
+<p>However, since STIL v4, the string form may also specify
+handler options in parenthesis, if such options are provided by
+the handler in question.
+So for instance the following are also possible:
+<blockcode>
+<hidden>    void writeAsVOTable2(StarTableOutput sto, StarTable table, OutputStream out) throws IOException {
+</hidden>        sto.writeStarTable( table, "-", "votable(version=V12)" );
+        sto.writeStarTable( table, "-", "uk.ac.starlink.votable.VOTableWriter(version=V12" );<hidden>
+    }</hidden>
+</blockcode>
+which will write VOTables conforming to version 1.1 of the VOTable
+handler specification.
+These options are comma-separated <code>name=value</code> pairs,
+and the <code>name</code> is mapped to bean-like configuration
+methods on the handler class by use of the
+<javadoc class="uk.ac.starlink.util.ConfigMethod" codetext="@ConfigMethod"/>
+annotation.  See the javadocs, and the
+<javadoc class="uk.ac.starlink.votable.VOTableWriter"
+         member="setVotableVersion"
+         codetext="VOTableWriter.setVotableVersion"/>
+method for an example.
+When using STIL programmatically, these string-based options are
+not really required since the mutator methods can be used,
+but it can be very useful if the format string has been passed in
+from a user.
+</p>
+
+<p>This configuration capability is much more flexible than the
+few hard coded handler variant options that were provided in
+STIL versions prior to version 4.
+So e.g. "<code>votable(format=BINARY2,inline=true)</code>" is now preferred to
+the older form "<code>votable-binary2-inline</code>",
+though the older forms are retained for backward compatiblity.
+</p>
+
+ 
+</subsect>
+
 <subsect id="tableBuilders">
 <subhead><title>Supplied Input Handlers</title></subhead>
 
@@ -1481,194 +1572,6 @@ columns as required for maximum compatibility.
 
 </subsect>
 
-<subsect id="jdbc">
-<subhead><title>I/O using SQL databases</title></subhead>
-
-<p>With appropriate configuration, STIL can read and write
-tables from a relational database such as 
-<webref url="http://www.mysql.com/">MySQL</webref>.
-You can obtain a <code>StarTable</code> which is the result 
-of a given SQL query on a database table, 
-or store a <code>StarTable</code> as a new table in an existing
-database.
-Note that this does <em>not</em> allow you to work on the database 'live'.
-The classes that control these operations mostly live in the
-<javadoc class="uk.ac.starlink.table.jdbc."/> package.
-</p>
-
-<p>If a username and/or password is required for use of the table, 
-and this is not specified in the query URL,
-<code>StarTableFactory</code> will arrange to prompt for it.
-By default this prompt is to standard output (expecting a response
-on standard input), but some other mechanism, for instance a 
-graphical one, can be used by modifying the factory's
-<javadoc class="uk.ac.starlink.table.StarTableFactory"
-         member="getJDBCHandler()">JDBCHandler</javadoc>.
-</p>
-
-<subsubsect id="jdbcConfig">
-<subhead><title>JDBC Configuration</title></subhead>
-
-<p>Java/STIL does not come with the facility to use any particular
-SQL database "out of the box"; some additional configuration must
-be done before it can work.  
-This is standard JDBC practice,
-as explained in the documentation of the
-<javadoc class="java.sql.DriverManager" docset="&coredocs;" 
-         codetext="java.sql.DriverManager"/>
-class.
-In short, what you need to do is define the 
-"<code>jdbc.drivers</code>" system property 
-to include the name(s) of the JDBC driver(s) which you wish
-to use.  For instance to enable use of MySQL with the Connector/J
-database you might start up java with a command line like this:
-<verbatim>
-    java -classpath /my/jars/mysql-connector-java-3.0.8-stable-bin.jar:myapp.jar
-         -Djdbc.drivers=com.mysql.jdbc.Driver 
-         my.path.MyApplication
-</verbatim>
-One gotcha to note is that an invocation like this will not work
-if you are using '<code>java -jar</code>' to invoke your application;
-if the <code>-jar</code> flag is used then any class path set on
-the command line or in the CLASSPATH environment variable or elsewhere
-is completely ignored.  This is a consequence of Java's security model.
-</p>
-
-<p>For both the reader and the writer described below, the string
-passed to specify the database query/table may or may not require
-additional authentication before the read/write can be carried out.
-The general rule is that an attempt will be made to connect with
-the database without asking the user for authentication, 
-but if this fails the user
-will be queried for username and password, following which a second
-attempt will be made.  If username/password has already been 
-solicited, this will be used on subsequent connection attempts.
-How the user is queried (e.g. whether it's done graphically or
-on the command line) is controlled by the 
-<javadoc class="uk.ac.starlink.table.jdbc.JDBCHandler"/>'s 
-<javadoc class="uk.ac.starlink.table.jdbc.JDBCAuthenticator"/> object,
-which can be set by application code if required.
-If generic I/O is being used, you can use the
-<code>get/setJDBCHandler</code> methods of the
-<javadoc class="uk.ac.starlink.table.StarTableFactory"/> or
-<javadoc class="uk.ac.starlink.table.StarTableOutput"/> being used.
-</p>
-
-<p>To the author's knowledge, STIL has so far been used
-with the RDBMSs and drivers listed below.
-Note however that
-<strong>this information is incomplete and out of date</strong>.
-If you have updates, feel free to pass them on and they may be
-incorporated here.
-<dl>
-<dt><webref url="http://www.mysql.com/">MySQL</webref></dt>
-<dd><p>MySQL has been tested on Linux with the
-    <webref url="http://www.mysql.com/products/connector/j/"
-            >Connector/J</webref> driver and seems to work;
-    tested versions are server 3.23.55 with driver 3.0.8 and
-    server 4.1.20 with driver 5.0.4.
-    Sometimes tables with very many (hundreds of) columns cannot be
-    written owing to SQL statement length restrictions.
-    Note there is known to be a column metadata bug in version 3.0.6 of the
-    driver which can cause a ClassCastException error when tables are written.
-    </p></dd>
-
-<dt><webref url="http://www.postgresql.org/">PostgreSQL</webref></dt>
-<dd><p>PostgreSQL 7.4.1 apparently works with its own JDBC driver.
-    Note the performance of this driver appears to be rather poor,
-    at least for writing tables.
-    </p></dd>
-
-<dt><webref url="http://www.oracle.com/">Oracle</webref></dt>
-<dd><p>You can use Oracle with the JDBC driver that comes as part of its
-    <webref url="http://www.oracle.com/technetwork/database/database-technologies/instant-client/"
-            >Basic Instant Client Package</webref>.
-    URLs look something like "<code>jdbc:oracle:thin:@//hostname:1521/database#SELECT ...</code>".
-    </p></dd>
-
-<dt><webref url="http://www.microsoft.com/SQL">SQL Server</webref></dt>
-<dd><p>There is more than one JDBC driver known to work with
-    SQL Server, including
-    <webref url="http://jtds.sourceforge.net/">jTDS</webref>
-    and its own driver.
-    Some evidence suggests that jTDS may be the better choice,
-    but your mileage may vary.
-    </p></dd>
-
-<dt><webref url="https://www.sap.com/uk/products/sybase-ase.html"
-            >Sybase ASE</webref></dt>
-<dd><p>There has been a successful use of Sybase 12.5.2 and jConnect
-    (jconn3.jar) using a JDBC URL like
-    "<code>jdbc:sybase:Tds:hostname:port/dbname?user=XXX&amp;password=XXX#SELECT...</code>".
-    An earlier attempt using Sybase ASE 11.9.2 failed.
-    </p></dd>
-
-</dl>
-It is probably possible to use other RDBMSs and drivers,
-but you may have to do some homework.
-</p>
-
-</subsubsect>
-
-<subsubsect>
-<subhead><title>Reading from a Database</title></subhead>
-
-<p>You can view the result of an SQL query on a relational database as
-a table.  This can be done either by passing the query string directly to
-a <javadoc class="uk.ac.starlink.table.jdbc.JDBCHandler"/> or
-by passing it to the generic
-<javadoc class="uk.ac.starlink.table.StarTableFactory"
-         member="makeStarTable(java.lang.String)"
-         codetext="StarTableFactory.makeStarTable"/>
-method (any string starting 'jdbc:' in the latter case is assumed to
-be an SQL query string).
-The form of this query string is as follows:
-<verbatim><![CDATA[
-    jdbc:<driver-specific-url>#<sql-query>
-]]></verbatim> 
-The exact form is dependent on the JDBC driver which is installed.
-Here is an example for MySQL:
-<verbatim>
-    jdbc:mysql://localhost/astro1?user=mbt#SELECT ra, dec FROM swaa WHERE vmag&lt;18
-</verbatim>
-If the username and/or password are required for the query but are
-not specified in the query string, they will be prompted for.
-</p>
-
-<p>Note that the StarTable does not represent the JDBC table itself,
-but a query on table.  You can get a StarTable representing the
-whole JDBC table with a query like <code>SELECT * from table-name</code>,
-but this may be expensive for large tables.
-</p>
-
-
-</subsubsect>
-
-<subsubsect>
-<subhead><title>Writing to a Database</title></subhead>
-
-<p>You can write out a <code>StarTable</code> as a new table in
-an SQL-compatible RDBMS.  Note this will require appropriate access
-privileges and may overwrite any existing table of the same name.
-The general form of the string which specifies the destination of
-the table being written is:
-<verbatim><![CDATA[
-    jdbc:<driver-specific-url>#<new-table-name>
-]]></verbatim>
-</p>
-
-<p>Here is an example for MySQL with Connector/J:
-<verbatim>
-    jdbc:mysql://localhost/astro1?user=mbt#newtab
-</verbatim>
-which would write a new table called "newtab" in the MySQL database 
-"astro1" on the local host with the access privileges of user mbt.
-</p>
-
-</subsubsect>
-
-</subsect>
-
 <subsect id="fitsConventions">
 <subhead><title>Non-Standard FITS Conventions</title></subhead>
 
@@ -1965,6 +1868,209 @@ The details have been filled in by Mark Taylor (Bristol),
 and discussed in some detail on the FITSBITS list in
 <webref url="https://listmgr.nrao.edu/pipermail/fitsbits/2017-July/002967.html"
         >July 2017</webref>.
+</p>
+
+</subsubsect>
+
+</subsect>
+
+<subsect id="tableScheme">
+<subhead><title>Table Schemes</title></subhead>
+
+<p>When a string is used to specify a table,
+it is usually the name of an external resource (file or URL)
+containing a byte stream.
+However, STIL also provides a pluggable interface for
+referencing tables that do not originate from a byte scheme.
+This is done using the <javadoc class="uk.ac.starlink.table.TableScheme"/>
+interface, either directly, or via a
+<code>StarTableFactory</code> that maintains a list of registered schemes.
+</p>
+
+<p>The form of a scheme specification is:
+<verbatim>
+   :&lt;scheme-name&gt;:&lt;scheme-specific-part&gt;
+</verbatim>
+where &lt;scheme-name&gt; is a registered scheme name or
+the classname of a class that implements <code>TableScheme</code>
+and has a no-arg constructor.
+So for instance "<code>in=:loop:10</code>" specifies
+a 10-row single-column table,
+as described by the <ref id="scheme-loop">loop</ref> scheme documentation
+below.
+</p>
+
+<p>The following subsections describe the schemes provided with STIL.
+Others can be implemented and installed into the <code>StarTableFactory</code>
+using the
+<javadoc class="uk.ac.starlink.table.StarTableFactory"
+         member="addScheme(uk.ac.starlink.table.TableScheme)"/> method,
+or at runtime using the
+<code>startable.schemes</code> system property.
+as required.
+</p>
+
+&scheme-docs;
+
+</subsect>
+
+
+<subsect id="jdbc">
+<subhead><title>I/O using SQL databases</title></subhead>
+
+<p>With appropriate configuration, STIL can read and write
+tables from a relational database such as 
+<webref url="http://www.mysql.com/">MySQL</webref>.
+You can obtain a <code>StarTable</code> which is the result 
+of a given SQL query on a database table, 
+or store a <code>StarTable</code> as a new table in an existing
+database.
+Note that this does <em>not</em> allow you to work on the database 'live'.
+The classes that control these operations mostly live in the
+<javadoc class="uk.ac.starlink.table.jdbc."/> package.
+</p>
+
+<p>If a username and/or password is required for use of the table, 
+and this is not specified in the query URL,
+<code>StarTableFactory</code> will arrange to prompt for it.
+By default this prompt is to standard output (expecting a response
+on standard input), but some other mechanism, for instance a 
+graphical one, can be used by modifying the factory's
+<javadoc class="uk.ac.starlink.table.StarTableFactory"
+         member="getJDBCHandler()">JDBCHandler</javadoc>.
+</p>
+
+<subsubsect id="jdbcConfig">
+<subhead><title>JDBC Configuration</title></subhead>
+
+<p>Java/STIL does not come with the facility to use any particular
+SQL database "out of the box"; some additional configuration must
+be done before it can work.  
+This is standard JDBC practice,
+as explained in the documentation of the
+<javadoc class="java.sql.DriverManager" docset="&coredocs;" 
+         codetext="java.sql.DriverManager"/>
+class.
+In short, what you need to do is define the 
+"<code>jdbc.drivers</code>" system property 
+to include the name(s) of the JDBC driver(s) which you wish
+to use.  For instance to enable use of MySQL with the Connector/J
+database you might start up java with a command line like this:
+<verbatim>
+    java -classpath /my/jars/mysql-connector-java-3.0.8-stable-bin.jar:myapp.jar
+         -Djdbc.drivers=com.mysql.jdbc.Driver 
+         my.path.MyApplication
+</verbatim>
+One gotcha to note is that an invocation like this will not work
+if you are using '<code>java -jar</code>' to invoke your application;
+if the <code>-jar</code> flag is used then any class path set on
+the command line or in the CLASSPATH environment variable or elsewhere
+is completely ignored.  This is a consequence of Java's security model.
+</p>
+
+<p>For both the reader and the writer described below, the string
+passed to specify the database query/table may or may not require
+additional authentication before the read/write can be carried out.
+The general rule is that an attempt will be made to connect with
+the database without asking the user for authentication, 
+but if this fails the user
+will be queried for username and password, following which a second
+attempt will be made.  If username/password has already been 
+solicited, this will be used on subsequent connection attempts.
+How the user is queried (e.g. whether it's done graphically or
+on the command line) is controlled by the 
+<javadoc class="uk.ac.starlink.table.jdbc.JDBCHandler"/>'s 
+<javadoc class="uk.ac.starlink.table.jdbc.JDBCAuthenticator"/> object,
+which can be set by application code if required.
+If generic I/O is being used, you can use the
+<code>get/setJDBCHandler</code> methods of the
+<javadoc class="uk.ac.starlink.table.StarTableFactory"/> or
+<javadoc class="uk.ac.starlink.table.StarTableOutput"/> being used.
+</p>
+
+<p>To the author's knowledge, STIL has so far been used
+with the RDBMSs and drivers listed below.
+Note however that
+<strong>this information is incomplete and out of date</strong>.
+If you have updates, feel free to pass them on and they may be
+incorporated here.
+<dl>
+<dt><webref url="http://www.mysql.com/">MySQL</webref></dt>
+<dd><p>MySQL has been tested on Linux with the
+    <webref url="http://www.mysql.com/products/connector/j/"
+            >Connector/J</webref> driver and seems to work;
+    tested versions are server 3.23.55 with driver 3.0.8 and
+    server 4.1.20 with driver 5.0.4.
+    Sometimes tables with very many (hundreds of) columns cannot be
+    written owing to SQL statement length restrictions.
+    Note there is known to be a column metadata bug in version 3.0.6 of the
+    driver which can cause a ClassCastException error when tables are written.
+    </p></dd>
+
+<dt><webref url="http://www.postgresql.org/">PostgreSQL</webref></dt>
+<dd><p>PostgreSQL 7.4.1 apparently works with its own JDBC driver.
+    Note the performance of this driver appears to be rather poor,
+    at least for writing tables.
+    </p></dd>
+
+<dt><webref url="http://www.oracle.com/">Oracle</webref></dt>
+<dd><p>You can use Oracle with the JDBC driver that comes as part of its
+    <webref url="http://www.oracle.com/technetwork/database/database-technologies/instant-client/"
+            >Basic Instant Client Package</webref>.
+    URLs look something like "<code>jdbc:oracle:thin:@//hostname:1521/database#SELECT ...</code>".
+    </p></dd>
+
+<dt><webref url="http://www.microsoft.com/SQL">SQL Server</webref></dt>
+<dd><p>There is more than one JDBC driver known to work with
+    SQL Server, including
+    <webref url="http://jtds.sourceforge.net/">jTDS</webref>
+    and its own driver.
+    Some evidence suggests that jTDS may be the better choice,
+    but your mileage may vary.
+    </p></dd>
+
+<dt><webref url="https://www.sap.com/uk/products/sybase-ase.html"
+            >Sybase ASE</webref></dt>
+<dd><p>There has been a successful use of Sybase 12.5.2 and jConnect
+    (jconn3.jar) using a JDBC URL like
+    "<code>jdbc:sybase:Tds:hostname:port/dbname?user=XXX&amp;password=XXX#SELECT...</code>".
+    An earlier attempt using Sybase ASE 11.9.2 failed.
+    </p></dd>
+
+</dl>
+It is probably possible to use other RDBMSs and drivers,
+but you may have to do some homework.
+</p>
+
+</subsubsect>
+
+<subsubsect>
+<subhead><title>Reading from a Database</title></subhead>
+
+<p>See the <ref id="scheme-jdbc">JDBC Scheme</ref>.
+</p>
+
+</subsubsect>
+
+<subsubsect>
+<subhead><title>Writing to a Database</title></subhead>
+
+<p>You can write out a <code>StarTable</code> as a new table in
+an SQL-compatible RDBMS.  Note this will require appropriate access
+privileges and may overwrite any existing table of the same name.
+The general form of the string which specifies the destination of
+the table being written is:
+<verbatim><![CDATA[
+    jdbc:<driver-specific-url>#<new-table-name>
+]]></verbatim>
+</p>
+
+<p>Here is an example for MySQL with Connector/J:
+<verbatim>
+    jdbc:mysql://localhost/astro1?user=mbt#newtab
+</verbatim>
+which would write a new table called "newtab" in the MySQL database 
+"astro1" on the local host with the access privileges of user mbt.
 </p>
 
 </subsubsect>
@@ -4038,6 +4144,19 @@ its format name when doing the load.
 
 </subsect>
 
+<subsect id="property.schemes">
+<subhead><title>startable.schemes</title></subhead>
+
+<p>The <code>startable.schemes</code> property
+Can be set to a (colon-separated) list of custom table scheme handler classes.  Each class must implement the
+<javadoc class="uk.ac.starlink.table.TableScheme"/> interface,
+and must have a no-arg constructor.
+The schemes thus named will be available
+alongside the standard ones listed in <ref id="tableScheme"/>.
+</p>
+
+</subsect>
+
 <subsect id="property.storage">
 <subhead><title>startable.storage</title></subhead>
 
@@ -6050,6 +6169,41 @@ Additionally, there are the following minor improvements and bugfixes:
         <code>getRowSplittable</code> and <code>close</code>,
         as well as new default methods
         <code>getParameterByName</code> and <code>setParameter</code>.</li>
+    <li>Auto file format detection now examines filenames to help
+        guess input file format, supported by new
+        <code>TableBuilder.looksLikeFile</code> method.</li>
+    <li><code>RowSequence</code> and <code>StarTable</code>
+        now implement <code>java.io.Closeable</code>
+        so can be used in try-with-resources statements.</li>
+    <li><code>RowData</code> introduced as super-interface of
+        <code>RowSequence</code>.</li>
+    <li>Withdraw class <code>RandomWrapperStarTable</code>
+        (probably never was or should have been used).</li>
+    <li>Add <code>ValueInfo.getXtype()</code> method.</li>
+    <li>Add <code>Documented</code> interface to improve
+        auto-documentation of IO handlers.</li>
+    <li>Aux data access methods are now on the <code>ValueInfo</code>
+        interface, rather than on (<code>ValueInfo</code>'s subtype)
+        the <code>ColumnInfo</code> class.  This means that
+        table parameters, as well as table columns, can now sport
+        auxiliary metadata.  That should really always have been
+        the case.</li>
+    <li>I/O handler configuration options may be configured by
+        user-supplied string, see <ref id="handlerSpec"/>
+        Config options provided for several handler implementations;
+        more may be forthcoming in future releases.</li>
+    <li>Fix bug that could give unhelpful table load error message
+        for very short non-FITS files in auto-detection mode.</li>
+    <li>Introduce <javadoc class="uk.ac.starlink.table.TableScheme"/>
+        interface, which can be used to load tables not serialized as
+        byte streams.</li>
+    <li>Some other implementation changes and minor API changes.</li>
+    <li>Clarified requirements of
+        <javadoc class="uk.ac.starlink.table.RandomStarTable"/>;
+        implemented data access methods <em>must</em> be thread-safe.</li>
+    <li>COOSYS and TIMESYS attributes are now preserved
+        during VOTable I/O for table PARAMs
+        (as well as for FIELDs, which was already the case).</li>
     </ul>
     </p></dd>
 
