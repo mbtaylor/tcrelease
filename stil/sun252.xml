@@ -50,7 +50,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.248 2021/01/07 16:52:27 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.249 2021/01/07 18:46:58 mbt Exp $</px></version></history>
 <docdate>24 August 2020</docdate>
 
 <contactlist>
@@ -472,7 +472,7 @@ a way that slows down concurrent access (for instance using synchronization).
 </p>
 
 <p>The preferred alternative in multithreaded contexts is to use the
-<javadoc class="uk.ac.starlink.table.StarTable" member="getRowAccess"/>
+<javadoc class="uk.ac.starlink.table.StarTable" member="getRowAccess()"/>
 method to obtain a <javadoc class="uk.ac.starlink.table.RowAccess"/> object.
 A <code>RowAccess</code> can be used for random access within a single thread,
 in a way that may (depending on the implementation)
@@ -513,7 +513,7 @@ is a suitable instance (if there are many rows and multiple cores
 are available it will run in parallel; if there are few rows or
 the hardware only provides a single core it will run sequentially).
 The <code>RowRunner</code> accesses the table data using the
-<javadoc class="uk.ac.starlink.table.StarTable" member="getRowSplittable"/>
+<javadoc class="uk.ac.starlink.table.StarTable" member="getRowSplittable()"/>
 method of the table in question;
 the <code>RowSplittable</code> thus obtained behaves a bit like a
 <code>java.util.Spliterator</code> in that it can be recursively
@@ -1063,11 +1063,11 @@ see the per-handler javadocs.
 
 <p>In the case of a String defining the handler
 (e.g. methods
- <javadoc class="uk.ac.starlink.StarTableFactory"
+ <javadoc class="uk.ac.starlink.table.StarTableFactory"
           member="makeStarTable(uk.ac.starlink.util.DataSource,
                                 java.lang.String)"
           codetext="StarTableFactory.makeStarTable(DataSource,String)"/>,
- <javadoc class="uk.ac.starlink.StarTableOutput"
+ <javadoc class="uk.ac.starlink.table.StarTableOutput"
           member="writeStarTable(uk.ac.starlink.table.StarTable,
                                  java.lang.String,
                                  java.lang.String)"
@@ -1112,7 +1112,7 @@ methods on the handler class by use of the
 <javadoc class="uk.ac.starlink.util.ConfigMethod" codetext="@ConfigMethod"/>
 annotation.  See the javadocs, and the
 <javadoc class="uk.ac.starlink.votable.VOTableWriter"
-         member="setVotableVersion"
+         member="setVotableVersion(uk.ac.starlink.votable.VOTableVersion)"
          codetext="VOTableWriter.setVotableVersion"/>
 method for an example.
 When using STIL programmatically, these string-based options are
@@ -1351,7 +1351,7 @@ especially if this is being done by the user at runtime.
 <p>The handler classes for these formats are
 <javadoc class="uk.ac.starlink.fits.FitsTableWriter"/>,
 <javadoc class="uk.ac.starlink.votable.FitsPlusTableWriter"/>,
-<javadoc class="uk.ac.starlnk.fits.HealpixFitsTableWriter"/> and
+<javadoc class="uk.ac.starlink.fits.HealpixFitsTableWriter"/> and
 <javadoc class="uk.ac.starlink.fits.VariableFitsTableWriter"/>.
 </p>
 
