@@ -50,7 +50,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.249 2021/01/07 18:46:58 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.250 2021/01/07 18:58:08 mbt Exp $</px></version></history>
 <docdate>24 August 2020</docdate>
 
 <contactlist>
@@ -248,7 +248,7 @@ method returns a list of
 <javadoc class="uk.ac.starlink.table.DescribedValue"/>
 objects which contain a scalar or array value and some metadata describing it
 (name, units, 
-<webref url="http://vizier.u-strasbg.fr/doc/UCD.htx"
+<webref url="https://www.ivoa.net/documents/UCD1+/"
         >Unified Content Descriptor</webref>).
 This list can be read or altered as required.
 </p>
