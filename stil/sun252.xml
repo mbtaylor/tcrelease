@@ -50,7 +50,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.251 2021/01/08 17:36:01 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.252 2021/01/08 23:28:51 mbt Exp $</px></version></history>
 <docdate>24 August 2020</docdate>
 
 <contactlist>
@@ -465,10 +465,10 @@ table in any order.
 <javadoc class="uk.ac.starlink.table.StarTable" member="getCell(long, int)"/>
 or <javadoc class="uk.ac.starlink.table.StarTable" member="getRow(long)"/>
 methods directly on the table itself (not on a <code>RowSequence</code>).
-These methods are supposed to be general safe for use
+These methods are supposed to be in general safe for use
 from multiple threads concurrently;
 however depending on the implementation that may be enforced in
-a way that slows down concurrent access (for instance using synchronization).
+a way that slows down concurrent access, for instance using synchronization.
 </p>
 
 <p>The preferred alternative in multithreaded contexts is to use the
@@ -498,15 +498,15 @@ will be thrown.
 
 <p>STIL version 4 introduces support for parallel processing of
 tabular data.  This somewhat resembles, but is not based on,
-the streams framework from Java 8.
+parts of the streams framework from Java 8.
 To perform a parallel operation on a <code>StarTable</code>,
-you must implement a <javadoc class="uk.ac.starlink.table.RowCollector"/>,
-and pass it along with a target table to the method
+you must provide an instance of the class
+<javadoc class="uk.ac.starlink.table.RowCollector"/>,
+and pass it along with a target table to the
 <javadoc class="uk.ac.starlink.table.RowRunner"
          member="collect(uk.ac.starlink.table.RowCollector,
                          uk.ac.starlink.table.StarTable)"/>
-method of a suitable
-<javadoc class="uk.ac.starlink.table.RowRunner"/>.
+method of a suitable <javadoc class="uk.ac.starlink.table.RowRunner"/>.
 The <code>RowRunner</code> instance determines whether execution is
 done sequentially or in parallel; usually <code>RowRunner.DEFAULT</code>
 is a suitable instance (if there are many rows and multiple cores
@@ -518,7 +518,7 @@ method of the table in question;
 the <code>RowSplittable</code> thus obtained behaves a bit like a
 <code>java.util.Spliterator</code> in that it can be recursively
 divided up into smaller pieces amenable to parallel processing.
-Although all <code>StarTable</code> must implement
+Although all <code>StarTable</code>s must implement
 the <code>getRowSplittable</code> method,
 actual splitting cannot always be implemented,
 so depending on the behaviour of the table in question,
@@ -1071,7 +1071,7 @@ see the per-handler javadocs.
           member="writeStarTable(uk.ac.starlink.table.StarTable,
                                  java.lang.String,
                                  java.lang.String)"
-          codetext="writeStarTable(StarTable,String,String)"/>)
+          codetext="StarTableOutput.writeStarTable(StarTable,String,String)"/>)
 the basic content of the string can be
 <em>either</em> the registered name of one of the handlers known to
 the framework,
@@ -1095,7 +1095,7 @@ could be written in any of the following ways:
 </p>
 
 <p>However, since STIL v4, the string form may also specify
-handler options in parenthesis, if such options are provided by
+handler options in parenthesis, if such options are offered by
 the handler in question.
 So for instance the following are also possible:
 <blockcode>
@@ -1110,7 +1110,7 @@ These options are comma-separated <code>name=value</code> pairs,
 and the <code>name</code> is mapped to bean-like configuration
 methods on the handler class by use of the
 <javadoc class="uk.ac.starlink.util.ConfigMethod" codetext="@ConfigMethod"/>
-annotation.  See the javadocs, and the
+annotation.  See the <code>ConfigMethod</code> javadocs, and e.g. the
 <javadoc class="uk.ac.starlink.votable.VOTableWriter"
          member="setVotableVersion(uk.ac.starlink.votable.VOTableVersion)"
          codetext="VOTableWriter.setVotableVersion"/>
@@ -1891,7 +1891,7 @@ interface, either directly, or via a
 <verbatim>
    :&lt;scheme-name&gt;:&lt;scheme-specific-part&gt;
 </verbatim>
-where &lt;scheme-name&gt; is a registered scheme name or
+where <code>&lt;scheme-name&gt;</code> is a registered scheme name or
 the classname of a class that implements <code>TableScheme</code>
 and has a no-arg constructor.
 So for instance
@@ -1910,7 +1910,6 @@ using the
          member="addScheme(uk.ac.starlink.table.TableScheme)"/> method,
 or at runtime using the
 <code>startable.schemes</code> system property.
-as required.
 </p>
 
 &scheme-docs;
@@ -6162,16 +6161,12 @@ Additionally, there are the following minor improvements and bugfixes:
             guess input file format.</li>
         <li><code>StarTable.close()</code> can now be called to
             release global resources such as file descriptors and
-            (maybe) mapped files.</li>
+            (where unmapping is supported) mapped files.</li>
         </ul>
         </p></dd>
     <dt>API changes</dt>
     <dd><p>
         <ul>
-        <li>New method <code>looksLikeFile</code> added to
-            <code>TableBuilder</code> interface,
-            to enable filename-based (file extension-based)
-            input format guessing.</li>
         <li>New data access methods added to <code>StarTable</code> interface
             to support multithreaded processing:
             <code>getRowAccess</code>, <code>getRowSplittable</code>.</li>
@@ -6185,6 +6180,10 @@ Additionally, there are the following minor improvements and bugfixes:
         <li><code>RowSequence</code> and <code>StarTable</code>
             now implement <code>java.io.Closeable</code>
             so they can be used in try-with-resources statements.</li>
+        <li>New method <code>looksLikeFile</code> added to
+            <code>TableBuilder</code> interface,
+            to enable filename-based (file extension-based)
+            input format guessing.</li>
         <li>Aux data access methods
             <code>getAuxData</code>, <code>getAuxDatumByName</code>,
             <code>setAuxDatum</code> are now on the <code>ValueInfo</code>
@@ -6210,14 +6209,14 @@ Additionally, there are the following minor improvements and bugfixes:
         <li>The classes in the namespace
             <code>uk.ac.starlink.table.join</code>
             (table joins and crossmatches)
-            has been removed from the STIL package.
+            are no longer part of the STIL library.
             Those classes are still available elsewhere,
             but the functionality is distinct from the I/O that
             STIL mostly provides, there was never corresponding
             tutorial text in the user document,
             they required external dependencies that sometimes
-            complicated STIL deployment, and most STIL users
-            would not have required them.</li>
+            complicated STIL deployment, and they are not required
+            by most STIL users.</li>
         </ul>
         </p></dd>
     <dt>Documentation</dt>
@@ -6248,8 +6247,7 @@ Additionally, there are the following minor improvements and bugfixes:
         <li>Prevented <code>HealpixSkyPixellator.calculateDefaultK</code>
             from returning -1 for large angles.</li>
         <li>Improve exception handling in
-               <javadoc class="uk.ac.starlink.table.StreamTableSink"
-            />/<javadoc class="uk.ac.starlink.table.OnceRowPipe"/>
+            <code>StreamTableSink</code>/<code>OnceRowPipe</code>
             implementations, make interruption work better.</li>
         <li>Fix bug that could give unhelpful table load error message
             for very short non-FITS files in auto-detection mode.</li>
