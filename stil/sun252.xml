@@ -50,7 +50,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.250 2021/01/07 18:58:08 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.251 2021/01/08 17:36:01 mbt Exp $</px></version></history>
 <docdate>24 August 2020</docdate>
 
 <contactlist>
@@ -1894,8 +1894,11 @@ interface, either directly, or via a
 where &lt;scheme-name&gt; is a registered scheme name or
 the classname of a class that implements <code>TableScheme</code>
 and has a no-arg constructor.
-So for instance "<code>in=:loop:10</code>" specifies
-a 10-row single-column table,
+So for instance
+<blockcode><hidden>void dummy11() throws IOException {
+</hidden>    StarTable rows10 = new StarTableFactory().makeStarTable( ":loop:10" );
+<hidden>}</hidden></blockcode>
+creates a 10-row single-column table,
 as described by the <ref id="scheme-loop">loop</ref> scheme documentation
 below.
 </p>
@@ -6129,82 +6132,130 @@ Additionally, there are the following minor improvements and bugfixes:
     </dd>
 
 <dt>Version 4.0</dt>
-<dd><p>
-    <ul>
-    <li>Fix ECSV output bug: encoding was incorrect for metadata
-        scalars with certain non-alphanumeric first characters,
-        leading to invalid YAML.</li>
-    <li>Remove some unhelpful per-column metadata items from
-        ECSV output.</li>
-    <li>Prevented <code>HealpixSkyPixellator.calculateDefaultK</code>
-        from returning -1 for large angles.</li>
-    <li>The classes in the namespace
-        <code>uk.ac.starlink.table.join</code>
-        (table joins and crossmatches)
-        has been removed from the STIL package.
-        Those classes are still available elsewhere,
-        but the functionality is distinct from the I/O that
-        STIL mostly provides, there was never corresponding
-        tutorial text in the user document,
-        they required external dependencies that sometimes
-        complicated STIL deployment, and most STIL users
-        would not have required them.</li>
-    <li>Class <code>uk.ac.starlink.table.RandomWrapperStarTable</code>
-        has been withdrawn; the implementation was complicated and
-        hard to upgrade, and it was probably(?) never used.</li>
-    <li>Improve exception handling in
-           <javadoc class="uk.ac.starlink.table.StreamTableSink"
-        />/<javadoc class="uk.ac.starlink.table.OnceRowPipe"/>
-        implementations, make interruption work better.</li>
-    <li>Descriptions of input handlers (<ref id="tableBuilders"/>)
-        and output handlers (<ref id="starTableWriters"/>) updated.</li>
-    <li>Add new description <ref id="fitsPlus"/> of the
-        FITS-plus convention.</li>
-    <li>New method <code>StarTable.getRowAccess</code> added for
-        single-threaded random access, see <ref id="randomAccess"/>.</li>
-    <li>Support for parallel table data processing added,
-        see <ref id="parallel"/>.</li>
-    <li>Several changes to the <code>StarTable</code> interface:
-        new methods <code>getRowAccess</code>,
-        <code>getRowSplittable</code> and <code>close</code>,
-        as well as new default methods
-        <code>getParameterByName</code> and <code>setParameter</code>.</li>
-    <li>Auto file format detection now examines filenames to help
-        guess input file format, supported by new
-        <code>TableBuilder.looksLikeFile</code> method.</li>
-    <li><code>RowSequence</code> and <code>StarTable</code>
-        now implement <code>java.io.Closeable</code>
-        so can be used in try-with-resources statements.</li>
-    <li><code>RowData</code> introduced as super-interface of
-        <code>RowSequence</code>.</li>
-    <li>Withdraw class <code>RandomWrapperStarTable</code>
-        (probably never was or should have been used).</li>
-    <li>Add <code>ValueInfo.getXtype()</code> method.</li>
-    <li>Add <code>Documented</code> interface to improve
-        auto-documentation of IO handlers.</li>
-    <li>Aux data access methods are now on the <code>ValueInfo</code>
-        interface, rather than on (<code>ValueInfo</code>'s subtype)
-        the <code>ColumnInfo</code> class.  This means that
-        table parameters, as well as table columns, can now sport
-        auxiliary metadata.  That should really always have been
-        the case.</li>
-    <li>I/O handler configuration options may be configured by
-        user-supplied string, see <ref id="handlerSpec"/>
-        Config options provided for several handler implementations;
-        more may be forthcoming in future releases.</li>
-    <li>Fix bug that could give unhelpful table load error message
-        for very short non-FITS files in auto-detection mode.</li>
-    <li>Introduce <javadoc class="uk.ac.starlink.table.TableScheme"/>
-        interface, which can be used to load tables not serialized as
-        byte streams.</li>
-    <li>Some other implementation changes and minor API changes.</li>
-    <li>Clarified requirements of
-        <javadoc class="uk.ac.starlink.table.RandomStarTable"/>;
-        implemented data access methods <em>must</em> be thread-safe.</li>
-    <li>COOSYS and TIMESYS attributes are now preserved
-        during VOTable I/O for table PARAMs
-        (as well as for FIELDs, which was already the case).</li>
-    </ul>
+<dd><p>This major release provides support for parallel processing of
+    table data, enhances table I/O specification options,
+    addresses some long-standing issues that require
+    backwardly incompatible API changes, and breaks out crossmatching
+    classes into a separate package.  The documentation has been
+    extended accordingly.
+    Library users using existing STIL functionality for table I/O should
+    not need to make too many code changes when upgrading from STIL v3,
+    but those providing <code>StarTable</code> or I/O handler implementations
+    may need to modify their implementations in accordance with the API
+    changes; see below for details.
+    <dl>
+    <dt>Notable new functionality</dt>
+    <dd><p>
+        <ul>
+        <li>Support for parallel table data processing added,
+            see <ref id="parallel"/>.</li>
+        <li>Improved patterns for threadsafe random access using
+            <code>StarTable.getRowAccess</code> method,
+            see <ref id="randomAccess"/>.</li>
+        <li>I/O handler configuration options may be configured by
+            user-supplied string, see <ref id="handlerSpec"/>.
+            Config options are provided for several handler implementations;
+            more may be forthcoming in future releases.</li>
+        <li>Table Schemes introduced, which can be used to load tables
+            not serialized as byte streams, see <ref id="tableScheme"/>.</li>
+        <li>Auto file format detection now examines filenames to help
+            guess input file format.</li>
+        <li><code>StarTable.close()</code> can now be called to
+            release global resources such as file descriptors and
+            (maybe) mapped files.</li>
+        </ul>
+        </p></dd>
+    <dt>API changes</dt>
+    <dd><p>
+        <ul>
+        <li>New method <code>looksLikeFile</code> added to
+            <code>TableBuilder</code> interface,
+            to enable filename-based (file extension-based)
+            input format guessing.</li>
+        <li>New data access methods added to <code>StarTable</code> interface
+            to support multithreaded processing:
+            <code>getRowAccess</code>, <code>getRowSplittable</code>.</li>
+        <li>New <code>default</code> methods added to StarTable interface
+            for convenience in parameter handling:
+            <code>getParameterByName</code> and <code>setParameter</code>.</li>
+        <li><code>StarTable</code> has a new <code>close</code> method
+            that should relinquish any non-heap-based resources
+            (file descriptors, mapped files).
+            In most cases this can be implemented as a no-op.</li>
+        <li><code>RowSequence</code> and <code>StarTable</code>
+            now implement <code>java.io.Closeable</code>
+            so they can be used in try-with-resources statements.</li>
+        <li>Aux data access methods
+            <code>getAuxData</code>, <code>getAuxDatumByName</code>,
+            <code>setAuxDatum</code> are now on the <code>ValueInfo</code>
+            interface, rather than on (<code>ValueInfo</code>'s subtype)
+            the <code>ColumnInfo</code> class.  This means that
+            table parameters, as well as table columns, can now sport
+            auxiliary metadata.  That should really always have been
+            the case.</li>
+        <li>Add <code>ValueInfo.getXtype</code> method.</li>
+        <li>Clarified requirements of class <code>RandomStarTable</code>;
+            implemented data access methods <em>must</em> be thread-safe.</li>
+        <li><code>RowData</code> introduced as super-interface of
+            <code>RowSequence</code>.</li>
+        <li>Class <code>RandomWrapperStarTable</code> has been withdrawn;
+            the implementation was complicated and
+            hard to upgrade, and it was probably(?) never used.</li>
+        <li>Some other minor API changes.</li>
+        </ul>
+        </p></dd>
+    <dt>Package contents</dt>
+    <dd><p>
+        <ul>
+        <li>The classes in the namespace
+            <code>uk.ac.starlink.table.join</code>
+            (table joins and crossmatches)
+            has been removed from the STIL package.
+            Those classes are still available elsewhere,
+            but the functionality is distinct from the I/O that
+            STIL mostly provides, there was never corresponding
+            tutorial text in the user document,
+            they required external dependencies that sometimes
+            complicated STIL deployment, and most STIL users
+            would not have required them.</li>
+        </ul>
+        </p></dd>
+    <dt>Documentation</dt>
+    <dd><p>
+        <ul>
+        <li>Descriptions of input handlers (<ref id="tableBuilders"/>)
+            and output handlers (<ref id="starTableWriters"/>) updated.</li>
+        <li>Add new documentation section <ref id="fitsPlus"/>
+            describing the the FITS-plus convention.</li>
+        <li>Add <code>Documented</code> interface to improve
+            auto-documentation of I/O handlers.
+            Handler documentation now resides in the code itself,
+            and is extracted programmatically to generate entries
+            in user documentation.</li>
+        </ul>
+        </p></dd>
+    <dt>Miscellaneous enhancements and bugfixes</dt>
+    <dd><p>
+        <ul>
+        <li>COOSYS and TIMESYS attributes are now preserved
+            during VOTable I/O for table PARAMs
+            (as well as for FIELDs, which was already the case).</li>
+        <li>Fix ECSV output bug: encoding was incorrect for metadata
+            scalars with certain non-alphanumeric first characters,
+            leading to invalid YAML.</li>
+        <li>Remove some unhelpful per-column metadata items from
+            ECSV output.</li>
+        <li>Prevented <code>HealpixSkyPixellator.calculateDefaultK</code>
+            from returning -1 for large angles.</li>
+        <li>Improve exception handling in
+               <javadoc class="uk.ac.starlink.table.StreamTableSink"
+            />/<javadoc class="uk.ac.starlink.table.OnceRowPipe"/>
+            implementations, make interruption work better.</li>
+        <li>Fix bug that could give unhelpful table load error message
+            for very short non-FITS files in auto-detection mode.</li>
+        </ul>
+        </p></dd>
+    </dl>
     </p></dd>
 
 </dl>
