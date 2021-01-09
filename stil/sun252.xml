@@ -50,7 +50,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.252 2021/01/08 23:28:51 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.253 2021/01/09 01:29:31 mbt Exp $</px></version></history>
 <docdate>24 August 2020</docdate>
 
 <contactlist>
@@ -6215,8 +6215,10 @@ Additionally, there are the following minor improvements and bugfixes:
             STIL mostly provides, there was never corresponding
             tutorial text in the user document,
             they required external dependencies that sometimes
-            complicated STIL deployment, and they are not required
-            by most STIL users.</li>
+            complicated STIL deployment, and they are not needed
+            by most STIL users.
+            The dependencies <code>cdshealpix.jar</code> and
+            <code>htmIndex.jar</code> are no longer required.</li>
         </ul>
         </p></dd>
     <dt>Documentation</dt>
@@ -6239,6 +6241,8 @@ Additionally, there are the following minor improvements and bugfixes:
         <li>COOSYS and TIMESYS attributes are now preserved
             during VOTable I/O for table PARAMs
             (as well as for FIELDs, which was already the case).</li>
+        <li>Add miscellaneous utility methods in <code>Tables</code>
+            class etc.</li>
         <li>Fix ECSV output bug: encoding was incorrect for metadata
             scalars with certain non-alphanumeric first characters,
             leading to invalid YAML.</li>
