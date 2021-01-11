@@ -47,62 +47,22 @@
 
 <center>
   <h3>
-  <u><strong>Version 3.2-2 released 24 August 2020</strong></u>
+  <u><strong>Version 3.3 released 23 October 2020</strong></u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>Update:</em> Several bugs fixed</strong></dt>
-    <dd>This is mainly a bugfix release.</dd>
-    <dt><strong><em>New:</em> SVG plot output option</strong></dt>
-    <dd><a href="sun&docnum;/graphicExporter.html">Graphics Export Formats</a>
-        now include Scalable Vector Graphics alongside PDF, PNG, EPS, JPEG
-        etc.</dd>
-    </dl>
-  </div>
-</font>
-
-<center>
-  <h3>
-  <u><strong>Version 3.2-1 released 5 June 2020</strong></u>
-  </h3>
-</center>
-<font size="+0">
-  <div>
-    <dl>
-
     <dt><strong><em>New:</em>
-                I/O support for ECSV and Feather file formats</strong></dt>
-    <dd>The 
-        <a href="https://github.com/astropy/astropy-APEs/blob/master/APE6.rst"
-           >Enhanced Character-Separated Values</a>
-        (metadata-rich and fairly efficient text format;
-         good for interoperating with Python) and
-        <a href="https://github.com/wesm/feather">Feather</a>
-        (efficient binary format; good for interoperating with R)
-        formats can now be used for reading and writing tables in STILTS.
+                <a href="sun256/PlotServlet.html">Plot Server</a></strong></dt>
+    <dd>STILTS now comes with support for client-server visualisation
+        in the browser.  See
+        <a href="https://andromeda.star.bristol.ac.uk:8080/plotserv/"
+           >some example interactive plots here</a>
+        or try running a
+        <a href="https://hub.docker.com/repository/docker/mbtaylor/plotserv"
+           >docker image</a> yourself.
         </dd>
-
-    <dt><strong><em>New:</em>
-                Faster crossmatching</strong></dt>
-    <dd>Implementation changes including adopting the
-        <a href="https://github.com/cds-astro/cds-healpix-java"
-           >cds-healpix-java</a> library for HEALPix manipulation
-        make many large sky crossmatches considerably faster.
-        </dd>
-
-    <dt><strong><em>New:</em>
-                Area plotting capability</strong></dt>
-    <dd>New plot layers
-        <a href="sun&docnum;/layer-area.html">area</a>,
-        <a href="sun&docnum;/layer-central.html">central</a> and
-        <a href="sun&docnum;/layer-arealabel.html">arealabel</a>
-        can plot region data specified
-        as STC-S (e.g. from ObsCore/EPN-TAP <code>s_region</code> columns),
-        coordinate array, or ASCII MOCs.
-        </dd>
-
     </dl>
   </div>
 </font>
@@ -423,7 +383,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v3.2-2, released 24 August 2020.
+<p>The current release of STILTS is v3.3, released 23 October 2020.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>

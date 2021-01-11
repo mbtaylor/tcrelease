@@ -113,6 +113,9 @@ install: build
            $(PKG_NAME) $(INSTALL_DIR)/
 	cd $(INSTALL_DIR); jar xf $(PKG_NAME)_doc.zip
 
+update: build
+	cp index.html $(INSTALL_DIR)
+
 plot2data: build
 	java -classpath stilts.jar uk.ac.starlink.ttools.build.Plot2Example \
              -mode copydata \
