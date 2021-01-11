@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.97 2020/10/02 23:45:59 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.98 2021/01/11 16:40:31 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1506,7 +1506,7 @@ The details of this problem seem to depend on exactly what hardware
 and software you have.
 Here are some measures that might fix it:
 <ul>
-<li>On Linux, upgrade to Java 9 or greater
+<li>On Linux, upgrade to Java 9 (a.k.a. 1.9) or greater
     (you can find what version you're using by looking at the JVM item
     in the Help|About TOPCAT menu item).
     Apparently, from this version java respects the value of the
