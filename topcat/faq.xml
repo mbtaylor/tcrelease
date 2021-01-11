@@ -14,7 +14,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.98 2021/01/11 16:40:31 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.99 2021/01/11 16:53:40 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1456,10 +1456,6 @@ You can run TOPCAT, and a dialog will be shown telling you the application
 is not signed. Once you accept it, you can revert, if you want, your
 security settings to the default setting, Allow applications downloaded
 from: Mac App Store and identified developers.
-Here is a
-<webref url="https://www.my-private-network.co.uk/knowledge-base/apple-related-questions/osx-unsigned-apps.html"
-   >more detailed explanation</webref>
-(for a different application, but you get the idea).
 </p>
 
 <p>I think the underlying problem is that I'm not a trusted Apple
