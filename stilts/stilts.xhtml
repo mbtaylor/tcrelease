@@ -47,6 +47,46 @@
 
 <center>
   <h3>
+  <u><strong>Version 3.4 released 11 January 2021</strong></u>
+  </h3>
+</center>
+<font size="+0">
+  <div>
+    <dl>
+    <dt><strong><em>New:</em>
+        More multithreaded operations</strong></dt>
+    <dd>Filters
+        <a href="sun256/stats.html"><code>stats</code></a> and
+        <a href="sun256/sort.html"><code>sort</code></a>,
+        output modes
+        <a href="sun256/mode-stats.html"><code>stats</code></a> and
+        <a href="sun256/mode-count.html"><code>count</code></a>,
+        and task
+        <a href="sun256/tskymap.html"><code>tskymap</code></a>
+        now run in parallel, should be much faster for large datasets
+        on multi-core machines.</dd>
+    <dt><strong><em>New:</em>
+        Auto mode guesses input file types better</strong></dt>
+    <dd>STILTS can now guess file formats by filename,
+        so e.g. you don't need "<code>ifmt=csv</code>" for *.csv files.</dd>
+    <dt><strong><em>New:</em>
+        <a href="sun256/TableScheme.html">Table Schemes</a></strong></dt>
+    <dd>Arbitrary sized tables can be generated giving e.g. plausible
+        <a href="sun256/scheme-skysim.html">source catalogues</a> or
+        <a href="sun256/scheme-attractor.html">chaotic attractors</a>.</dd>
+    <dt><strong><em>New:</em>
+        Configurable I/O handlers</strong></dt>
+    <dd>Adjust I/O format at runtime, e.g.
+        <code>ofmt="<a href='sun256/outVotable.html'
+                       >votable</a>(version=V13,format=BINARY)"</code> or
+        <code>ifmt="<a href='sun256/inEcsv.html'
+                       >ecsv</a>(header=edr3-header.ecsv)</code>.</dd>
+    </dl>
+  </div>
+</font>
+
+<center>
+  <h3>
   <u><strong>Version 3.3 released 23 October 2020</strong></u>
   </h3>
 </center>
@@ -383,7 +423,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v3.3, released 23 October 2020.
+<p>The current release of STILTS is v3.4, released 11 January 2021.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
