@@ -50,7 +50,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.253 2021/01/09 01:29:31 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.254 2021/01/11 13:42:52 mbt Exp $</px></version></history>
 <docdate>24 August 2020</docdate>
 
 <contactlist>
@@ -6130,7 +6130,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </p>
     </dd>
 
-<dt>Version 4.0</dt>
+<dt>Version 4.0 (11 January 2021)</dt>
 <dd><p>This major release provides support for parallel processing of
     table data, enhances table I/O specification options,
     addresses some long-standing issues that require
