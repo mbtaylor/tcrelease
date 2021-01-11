@@ -47,18 +47,25 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.7-3 released 23 October 2020</strong></u>
+      <u><strong>Version 4.8 released 11 January 2021</strong></u>
     </div>
   </font>
 </center>
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>Improved:</em> MacOS packaging</strong></dt>
-    <dd>The <a href="topcat-full.dmg">topcat-full.dmg</a> file provided
-        for MacOS installation has been reworked;
-        it ought to present fewer problems for Mac users with older
-        java versions on their machines.</dd>
+    <dt><strong><em>New:</em>
+        Auto mode guesses input file types better</strong></dt>
+    <dd>TOPCAT can now guess file formats by filename,
+        so e.g. you don't need to choose "CSV" for *.csv files.
+        </dd>
+    <dt><strong><em>Improved:</em>
+        More multithreaded operations</strong></dt>
+    <dd>The <a href="sun253/StatsWindow.html">Statistics Window</a> and
+        <a href="sun253/order.html">Sort</a> operation now run in parallel,
+        and concurrent access to synthetic columns or subsets works better;
+        performance for certain things should be better on multi-core machines.
+        </dd>
     </dl>
   </div>
 </font>
