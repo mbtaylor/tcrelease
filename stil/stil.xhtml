@@ -66,11 +66,10 @@ and can be extended to cope with others.
 <li>Pluggable architecture allows addition of new formats</li>
 <li>Any-to-any format conversion is trivial</li>
 <li>Access to large tables is possible (not constrained by memory)</li>
+<li>Framework for parallel processing of large tables</li>
 <li>Multi-table read and write for appropriate formats</li>
 <li>Full javadocs and programmer's tutorial/overview documentation</li>
 <li>GUI components provided including table drag and drop support</li>
-<li>Sophisticated crossmatching capabilities
-    <em>(not documented apart from javadocs)</em></li>
 </ul>
 </p>
 
@@ -100,7 +99,7 @@ One section of the user guide is dedicated to
 <hr/>
 <h2><a name="formats"/>&stil_bullet;Supported Formats</h2>
 
-<p>The following formats are currently supported for table input:
+<p>Formats including the following are currently supported for table input:
 <ul>
 <li>FITS</li>
 <li>VOTable</li>
@@ -110,10 +109,8 @@ One section of the user guide is dedicated to
 <li>SQL</li>
 <li>ASCII</li>
 <li>Comma-Separated Value</li>
-<li>Tab-Separated Table</li>
 <li>IPAC</li>
 <li>GBIN</li>
-<li>World Data Center</li>
 </ul>
 and the following for table output:
 <ul>
@@ -129,7 +126,6 @@ and the following for table output:
 <li>Human-readable text</li>
 <li>HTML</li>
 <li>LaTeX</li>
-<li>Mirage</li>
 </ul>
 </p>
 
@@ -189,12 +185,11 @@ of STIL.
 <p>If you like Maven, the
 <a href="https://bintray.com/opencadc/software/stil-io"
    >STIL-IO maven package</a>
-is available; this covers the classes required for table I/O
-and their dependencies, but not those required for crossmatching
-(<code>uk.ac.starlink.table.join</code> package).
-Thanks to Brian Major at CADC for organising this.
-Note that the maven package is not always updated promptly;
-if you need a version that is not in the repo, please ask.
+is available; this currently covers the classes required for table I/O
+and their dependencies, but currently only for a few STIL versions
+(v3.3.2 and v3.4.2);
+thanks to Brian Major at CADC for organising this.
+I hope to add a v4.0 STIL package soon.
 </p>
 
 <p>Previous versions can be found at 
