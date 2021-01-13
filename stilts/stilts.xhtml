@@ -71,16 +71,17 @@
         so e.g. you don't need "<code>ifmt=csv</code>" for *.csv files.</dd>
     <dt><strong><em>New:</em>
         <a href="sun256/TableScheme.html">Table Schemes</a></strong></dt>
-    <dd>Arbitrary sized tables can be generated giving e.g. plausible
-        <a href="sun256/scheme-skysim.html">source catalogues</a> or
-        <a href="sun256/scheme-attractor.html">chaotic attractors</a>.</dd>
+    <dd>Arbitrary sized tables can be generated giving e.g.
+        <a href="sun256/scheme-attractor.html">chaotic attractors</a>
+        or plausible <a href="sun256/scheme-skysim.html"
+                        >simulated source catalogues</a>.</dd>
     <dt><strong><em>New:</em>
         Configurable I/O handlers</strong></dt>
     <dd>Adjust I/O format at runtime, e.g.
         <code>ofmt="<a href='sun256/outVotable.html'
                        >votable</a>(version=V13,format=BINARY)"</code> or
         <code>ifmt="<a href='sun256/inEcsv.html'
-                       >ecsv</a>(header=edr3-header.ecsv)</code>.</dd>
+                       >ecsv</a>(header=edr3-header.ecsv)"</code>.</dd>
     </dl>
   </div>
 </font>
@@ -127,11 +128,11 @@ is a set of command-line tools based on
 the Starlink Tables Infrastructure Library.
 It deals with the processing of tabular data; 
 the package has been designed for,
-but is not restricted to, astronomical tables such as object catalogues.
+but is not restricted to, astronomical tables such as source catalogues.
 Some of the tools are generic and can work with multiple formats
 (including FITS, VOTable, CDF, ECSV, Feather, GBIN, CSV, SQL and ASCII),
 and others are specific to the VOTable format.
-In some ways, STILTS forms the command-line counterpart of
+STILTS is the command-line counterpart of
 the GUI table analysis tool
 <a href="http://www.starlink.ac.uk/topcat/">TOPCAT</a>.
 The package is robust, fully documented, and 
@@ -160,7 +161,7 @@ These facilities can be put together in very flexible and efficient ways.
 
 <p>For tasks in which the data can be streamed, the size of table STILTS
 can process is effectively unlimited.  For other tasks, tables of a
-few million rows usually do not present a problem.
+few million rows and a few hundred columns usually do not present a problem.
 </p>
 
 <p>STILTS is written in pure Java
@@ -378,7 +379,7 @@ to answer mail directly to
 <hr/>
 <h2><a name="install"/>&bullet;Downloads</h2>
 
-<p>The easiest way to download STILTS is from one or more
+<p>You can download STILTS from one
 of the following links:
 <ul>
 <li><strong>Main jar file</strong>
