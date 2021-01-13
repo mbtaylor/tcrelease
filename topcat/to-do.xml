@@ -609,35 +609,6 @@
     <request person="Ole Streicher" date="22 May 2017"/>
   </item>
 
-  <item summary="Parameterised table I/O handlers">
-    <detail>
-      Sometimes you want to supply options to the table format.
-      E.g. csv(|), ascii-preprocess(grep -v ^COMMENT:),
-      coltypes(float,double,string), colnames(index,ra,dec),
-      votable(version=1.3,serialization=BINARY2),
-      ascii-prefer-double-to-float (Zhiyuan Ma, mail 28 Jun 2014).
-      Could be done by changing the conventions for
-      TableBuilder/StarTableWriter reflective instantiation.
-      Another option is an ASCII-like/Unicode switch for CSV/ASCII etc files;
-      see my email to Maria del Mar Sierra 25 Apr 2014
-      (though maybe it should just take note of character encoding).
-    </detail>
-    <request person="Jean Coupon" date="23 Mar 2015"/>
-  </item>
-
-  <item summary="Alternative ASCII file formats">
-    <detail>
-      OK maybe I should support a smorgasbord of ASCII-alike table input
-      (and output?) formats.
-      Options: R format (trivial), TSV, SExtractor format,
-      VizieR format (also apparently in use by AAS as MRT -
-      Greg Schwarz at ADASS 2013 said that).
-      Maybe even try to guess by filename (csv) (Phil Evans 26 Feb 2014,
-      Mike Hudson 1 Feb 2017, Christopher Clark (20 Feb 2018),
-      Dafydd Wyn Evans at CU0 plenary 30 Jan 2020)
-    </detail>
-  </item>
-
   <item summary="Honour HTTP 503s">
     <detail>
       TOPCAT/STILTS should back off from making repeated HTTP requests
@@ -1054,28 +1025,6 @@
     <request person="Nahuel Cabral" date="21 Apr 2020"/>
   </item>
 
-  <item summary="HTML5 plots">
-    <detail>
-      It is eminently possible to run stilts on the server, next to the
-      data, with a suitable custom shared DataStoreFactory.
-      The main thing that would be required is for ConfigKeys to have
-      a createHtmlWidget method.
-      No, the main thing would be javascript to control interactive
-      navigation.
-    </detail>
-    <request person="Bob Mann" date="often"/>
-    <request person="Stelios Voutsinas" date="20 Oct 2014"/>
-  </item>
-
-  <item summary="SAMP MOC MType">
-    <detail>
-      Mark H is using, I think table.load.fits to pass MOCs to Aladin.
-      This really should be a MOC-specific MType.
-      I've bugged Thomas Boch about this a lot, but (Dec 2015) he still
-      hasn't done it.  See email 7 Nov 2014.
-    </detail>
-  </item>
-
   <item summary="Coverage functions">
     <detail>
       Add functions related to sky coverage.
@@ -1097,7 +1046,7 @@
     <detail>
       tycho2.fits is 200Mb.
       Convert to tycho2.csv - 300Mb
-      AdaptiveByteStore - 200Mb scrach file.
+      AdaptiveByteStore - 200Mb scratch file.
       With -memory - needs 1200Mb!
     </detail>
   </item>
@@ -1277,10 +1226,7 @@
     <detail>
       At the same time:
         - strip out 1.4isms/1.5isms (extclasspath??)
-        - do a release dry run and fix up all the various href failures etc
-          that I normally ignore at release time.
         - work out what's going on with the xslt-fo errors
-        - fix broken links in topcat/stilts/stil web page test targets
         - simplify build system? (dist target in build.xml files?)
       Eliminate build warnings.
     </detail>
@@ -1487,30 +1433,6 @@
     <request person="Alexey Mints" date="2 Mar 2018"/>
   </item>
 
-  <item summary="StarTable.close">
-    <detail>
-      Probably StarTable ought to have a close method to dispose of
-      any resources it's hanging on to - this can be necessary if
-      you're mucking about with thousands of the critters.
-      See github issue #7 (vforchi, 09/2016) or Jochen Liske's
-      tcat problem (04/2017).  But it should only be done at a
-      major STIL update.
-    </detail>
-    <request person="Gregory Mantelet" date="26 Jun 2017"/>
-  </item>
-
-  <item summary="Random reader">
-    <detail>
-      To support multi-threading reliably, I really ought to add a
-      getRowReader method on StarTable alongside getRowSequence
-      that can read rows in a single thread.
-      Currently, some StarTable implementations, in particular
-      the all-important mapped FITS file reader, uses ThreadLocals
-      for the StarTable random data access methods which is presumably
-      not optimal.  There is a performance cost, but it seems to be small.
-    </detail>
-  </item>
-
   <item summary="tcube output format">
     <detail>
       At present the only output format for tcube is a FITS image.
@@ -1521,12 +1443,6 @@
     <request date="26 Oct 2017" person="Hans-Bernd Eggenstein"/>
     <request date="12 Feb 2018" person="Miriam Cortes"/>
     <request date="4 Jun 2018" person="Sergey Klioner"/>
-  </item>
-
-  <item summary="Java9 build">
-    <detail>
-      Make sure that it builds correctly with Java 9.
-    </detail>
   </item>
 
   <item summary="Radian plots">
@@ -1650,22 +1566,6 @@
       It would be nice to have a scale bar like the sky scale bar.
     </detail>
     <request person="Antonio Magalhaes" date="16 May 2020"/>
-  </item>
-
-  <item summary="OSX build">
-    <detail>
-      There are problems with the OSX packaging; post-Catalina,
-      it seems that some directories are not visible
-      (http://www.star.bristol.ac.uk/~mbt/topcat/faq.html#catalina-permissions).
-      See https://github.com/tofi86/universalJavaApplicationStub/issues/85;
-      but maybe I don't need UJAStub any more, since I'm not supporting
-      Java 6.  Likely I should use Oracle's appbundler, or this fork:
-      https://github.com/TheInfiniteKind/appbundler
-      Would probably fix it and reduce the complication.
-      Also issues with java 6 and java 8 coexistence.
-    </detail>
-    <request person="Antonio Mario Magalhaes" date="28 Sep 2020"/>
-    <request person="Richard Beare" date="29 Sep 2020"/>
   </item>
 
   <item summary="Reword match window fields">
