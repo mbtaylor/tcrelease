@@ -1,6 +1,7 @@
 <?xml version='1.0'?>
 <!DOCTYPE faqdoc SYSTEM "faqdoc.dtd" [
   <!ENTITY sun253 "the manual">
+  <!ENTITY sun252 "SUN/252">
   <!ENTITY ADSURL "http://adsabs.harvard.edu/abs/">
 ]>
 
@@ -14,7 +15,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.100 2021/01/13 12:34:30 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.101 2021/01/13 12:53:35 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -493,7 +494,7 @@ in Cambridge and
 the last decade or two to hop from one funding source to another
 without falling between the cracks.
 At time of writing things are looking positive for the near future: 
-funding is secured until mid 2021 by grants from STFC,
+funding is secured until mid 2024 by grants from STFC,
 the UK's main funding body for astronomical research.
 </p>
 
@@ -876,9 +877,14 @@ see also <ref id="damaged-dmg-yeah-right"/>.
 specifically FITS BINTABLE extensions in uncompressed files on disk.
 If your tables are large, using FITS rather than some other format
 will both save memory (enabling you to work with larger datasets)
-and speed up table loading.  If your data is initially in some other
+and speed up table loading.
+For very large, and especially very wide tables
+(bigger than available RAM),
+the <docxref doc="sun253" loc="inColfits">colfits</docxref>
+format may be a better choice.
+If your data is initially in some other
 format (e.g. an ASCII-based one) it is often a good idea to convert once
-to FITS and subsequently use the FITS file within TOPCAT.
+to a FITS-based format and subsequently use the FITS file within TOPCAT.
 </p>
 <p>If your tables are small then the efficiency doesn't matter so much.
 VOTable and FITS-plus, and to a lesser extent basic FITS, 
@@ -909,7 +915,9 @@ In most cases, TOPCAT writes FITS-plus by default, and reads either.
 Nearly all of the time, you shouldn't need to worry about the difference.
 </p>
 <p>There is more detailed information in 
-<docxref doc="sun253" loc="outFits">&sun253;</docxref>.
+<docxref doc="sun253" loc="outFits">&sun253;</docxref>;
+see also
+<docxref doc="sun252" loc="fitsPlus">&sun252;</docxref>.
 </p></a>
 </question>
 
@@ -974,7 +982,7 @@ since it can <em>stream</em> data in some circumstances.
 
 <question>
 <q>Can I save a Row Subset?</q>
-<a><p>Since version 3.6 (August 2010), the <label>Session</label> save option
+<a><p>The <label>Session</label> save option
 in the <docxref doc="sun253" loc="SaveQueryWindow">Save Window</docxref>
 can be used to save your entire session (for some or all of the loaded
 tables).  Unlike the <label>Current Table</label> save option,
@@ -1031,7 +1039,8 @@ This is good in that it means it can work with tables in various
 different formats.  However, it also means that data/metadata structure
 which is very specific to a particular data format may not be accommodated.
 Things like VOTable &lt;GROUP&gt; and &lt;RESOURCE&gt; elements fall
-into this category.
+into this category, except in some specific cases
+(e.g. where they related to TIMESYS/COOSYS elements).
 </p>
 <p>To put it another way, both load and save operations in TOPCAT
 result in a sort of format translation (to and from TOPCAT's internal
@@ -1084,7 +1093,7 @@ correctness seriously, and if you think you've found an anomaly,
 please report it.
 </p>
 
-<p>The following bugs affecting crossmatching have been reported
+<p>The following bugs affecting correctness of crossmatching have been reported
 in recent years:
 <ol>
 <li>A bug was reported on 23 May 2011 by Yannick Roehlly concerning
@@ -1141,7 +1150,7 @@ in recent years:
 </ol>
 </p>
 
-<p>No other crossmatching bug has been reported in recent years.
+<p>No other crossmatching correctness bug has been reported in recent years.
 </p>
 
 <p>One thing which can be confusing is matching objects in crowded regions,
