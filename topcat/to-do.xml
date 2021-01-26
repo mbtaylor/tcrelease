@@ -182,6 +182,13 @@
       <request person="Zhiyuan Ma" date="22 Jan 2019"/>
     </item>
 
+    <item summary="TOPCAT/STILTS interoperability">
+      <detail>
+        I have a stilts panel in the topcat plot windows, but there should
+        be some others, especially: crossmatch, CDS Upload, TAP.
+      </detail>
+    </item>
+
     <item summary="FITS compression">
       <detail>
         Since 10 Jun 2016, tile-compressed tables are agreed to be part
