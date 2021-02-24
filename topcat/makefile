@@ -11,7 +11,8 @@ CHECK_LINKS = java9 -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
 # Note 1.8.0_25 apparently failed to sign my jars, don't know why
 JARSIGNER = /mbt/local/java/jdk1.8.0_151/bin/jarsigner
 # TSA = http://sha256timestamp.ws.symantec.com/sha256/timestamp
-TSA = http://timestamp.comodoca.com
+# TSA = http://timestamp.comodoca.com
+TSA = http://timestamp.sectigo.com
 
 LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
             starlinklogo3.png TopCat2.png tc3.png activshot.png plotshot.png \
@@ -65,14 +66,14 @@ update: build
 signed-jars: $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
              $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar
 	$(JARSIGNER) \
-            -keystore $(MBT_DIR)/certs/comodo-uob.p12 \
+            -keystore $(MBT_DIR)/certs/sectigo-uob.p12 \
             -storetype pkcs12 \
             -tsa $(TSA) \
             -signedjar topcat-lite.jar \
             $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar \
             uob
 	$(JARSIGNER) \
-            -keystore $(MBT_DIR)/certs/comodo-uob.p12 \
+            -keystore $(MBT_DIR)/certs/sectigo-uob.p12 \
             -storetype pkcs12 \
             -tsa $(TSA) \
             -signedjar topcat-full.jar \
