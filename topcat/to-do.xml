@@ -1592,4 +1592,12 @@
     <request person="Miquel Colom I Bernadich" date="28 Sep 2020"/>
   </item>
 
+  <item summary="Unit/UCD validation">
+    <detail>
+      Add validation (-&gt; warnings?) for units and UCDs in tap services
+      (taplint) and VOTables (votlint), using Unity and Ucidy validation
+      libraries.
+    </detail>
+  </item>
+
 </list>
