@@ -50,7 +50,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.256 2021/01/13 18:04:17 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.257 2021/03/19 14:05:39 mbt Exp $</px></version></history>
 <docdate>24 August 2020</docdate>
 
 <contactlist>
@@ -6264,6 +6264,22 @@ Additionally, there are the following minor improvements and bugfixes:
 <dd><p>
     <ul>
     <li>JDBC output no longer attempts to create VARCHAR(0) columns.</li>
+    <li>Add configuration option <code>header</code> for
+        <ref id="inCSV">CSV input handler</ref>,
+        to indicate whether header line is present.</li>
+    <li>Add configuration option <code>maxSample</code> for
+        <ref id="inCSV">CSV</ref> and <ref id="inAscii">ASCII</ref>
+        input handlers to reduce 2-pass read time.</li>
+    <li>Fix bugs that meant writing long (&gt;2Gb)
+        <ref id="outFits">fits-var</ref> files could output
+        illegal/corrupted FITS.</li>
+    <li>Variable-length array-valued columns in FITS tables
+        (<code>P</code>/<code>Q</code> descriptors)
+        can now be read even in compressed or streamed input.</li>
+    <li>Fixed long-standing bug in <code>FileByteStore.copy()</code>;
+        this potentially serious issue could have caused broken
+        file caching of any/all streams, but mostly seemed to
+        affect large (&gt;2Gb) streams in practice.</li>
     </ul>
     </p></dd>
 
