@@ -50,8 +50,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.259 2021/04/16 14:35:34 mbt Exp $</px></version></history>
-<docdate>24 August 2020</docdate>
+<history><version><px>$Id: sun252.xml,v 1.260 2021/04/16 14:40:03 mbt Exp $</px></version></history>
+<docdate>16 April 2021</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -6259,32 +6259,32 @@ Additionally, there are the following minor improvements and bugfixes:
     </dl>
     </p></dd>
 
-<dt>Next Version</dt>
+<dt>Version 4.0-1 (16 April 2021)</dt>
 <dd><p>
     <ul>
-    <li>JDBC output no longer attempts to create VARCHAR(0) columns.</li>
+    <li>Variable-length array-valued columns in FITS tables
+        (<code>P</code>/<code>Q</code> descriptors)
+        can now be read even in compressed or streamed input.</li>
     <li>Add configuration option <code>header</code> for
         <ref id="inCSV">CSV input handler</ref>,
         to indicate whether header line is present.</li>
     <li>Add configuration option <code>maxSample</code> for
         <ref id="inCSV">CSV</ref> and <ref id="inAscii">ASCII</ref>
         input handlers to reduce 2-pass read time.</li>
-    <li>Fix bugs that meant writing long (&gt;2Gb)
-        <ref id="outFits">fits-var</ref> files could output
-        illegal/corrupted FITS.</li>
-    <li>Variable-length array-valued columns in FITS tables
-        (<code>P</code>/<code>Q</code> descriptors)
-        can now be read even in compressed or streamed input.</li>
-    <li>Fixed long-standing bug in <code>FileByteStore.copy()</code>;
-        this potentially serious issue could have caused broken
-        file caching of any/all streams, but mostly seemed to
-        affect large (&gt;2Gb) streams in practice.</li>
     <li>The <ref id="outFits">fits-var</ref> output handler now avoids
         use of the THEAP keyword (no pre-heap gap is written).
         Heap padding is legal FITS, but bugs in other
         FITS software mean that some third party components
         (including <code>fverify</code>) have problems
         with such files.</li>
+    <li>Fix bugs that meant writing long (&gt;2Gb)
+        <ref id="outFits">fits-var</ref> files could output
+        illegal/corrupted FITS.</li>
+    <li>Fixed long-standing bug in <code>FileByteStore.copy()</code>;
+        this potentially serious issue could have caused broken
+        file caching of any/all streams, but mostly seemed to
+        affect large (&gt;2Gb) streams in practice.</li>
+    <li>JDBC output no longer attempts to create VARCHAR(0) columns.</li>
     </ul>
     </p></dd>
 
