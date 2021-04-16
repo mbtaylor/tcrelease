@@ -50,7 +50,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.258 2021/04/16 14:34:24 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.259 2021/04/16 14:35:34 mbt Exp $</px></version></history>
 <docdate>24 August 2020</docdate>
 
 <contactlist>
@@ -6279,6 +6279,12 @@ Additionally, there are the following minor improvements and bugfixes:
         this potentially serious issue could have caused broken
         file caching of any/all streams, but mostly seemed to
         affect large (&gt;2Gb) streams in practice.</li>
+    <li>The <ref id="outFits">fits-var</ref> output handler now avoids
+        use of the THEAP keyword (no pre-heap gap is written).
+        Heap padding is legal FITS, but bugs in other
+        FITS software mean that some third party components
+        (including <code>fverify</code>) have problems
+        with such files.</li>
     </ul>
     </p></dd>
 
