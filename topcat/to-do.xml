@@ -1603,4 +1603,14 @@
     </detail>
   </item>
 
+  <item summary="VOTable maximum array length specification">
+    <detail>
+      Would like to be able to specify e.g. arraysize="20*" rather than
+      just arraysize="*" for array-valued columns with known maximum size;
+      probably by specifying that information by hand, otherwise an
+      extra pass is required when writing.
+    </detail>
+    <request person="Vincenzo Forchi" date="16 Apr 2021"/>
+  </item>
+
 </list>
