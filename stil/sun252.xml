@@ -50,7 +50,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.257 2021/03/19 14:05:39 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.258 2021/04/16 14:34:24 mbt Exp $</px></version></history>
 <docdate>24 August 2020</docdate>
 
 <contactlist>
@@ -4404,7 +4404,6 @@ document and the STIL software, including:
 </p>
 
 <p>STIL is written in <webref url="http://java.sun.com/">Java</webref>
-by <webref url="http://www.sun.com">Sun Microsysystems Inc.</webref>
 and contains code from the following non-Starlink libraries:
 <ul>
 <li><webref url="http://heasarc.gsfc.nasa.gov/docs/heasarc/fits/java/v0.9/"
@@ -5195,7 +5194,7 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Sexagesimal field identification for ASCII input files less stringent
         (now permits minutes or seconds equal to 60).</li>
     <li>HEALPix bug fix
-        (<webref url="http://home.fnal.gov/~kuropat/HEALPIX/PixTools.html"
+        (<webref url="https://github.com/kuropat/eag-HEALPix"
                  >PixTools</webref> bug fix update).</li>
     <li>Take more steps to use <code>StoragePolicy</code> when loading JDBC
         tables, avoiding some JDBC-driver-based out of memory issues.</li>
