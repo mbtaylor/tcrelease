@@ -50,7 +50,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.260 2021/04/16 14:40:03 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.261 2021/04/22 09:06:26 mbt Exp $</px></version></history>
 <docdate>16 April 2021</docdate>
 
 <contactlist>
@@ -6287,6 +6287,12 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>JDBC output no longer attempts to create VARCHAR(0) columns.</li>
     </ul>
     </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
+    </ul>
+    </p>
 
 </dl>
 </p>
