@@ -50,7 +50,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.262 2021/04/22 09:12:04 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.263 2021/04/27 16:42:31 mbt Exp $</px></version></history>
 <docdate>16 April 2021</docdate>
 
 <contactlist>
@@ -6292,6 +6292,8 @@ Additionally, there are the following minor improvements and bugfixes:
 <dd><p>
     <ul>
     <li>Space-delimited ECSV files now write empty fields quoted.</li>
+    <li>Fix long-standing logic error in ASCII/CSV input handler that
+        could misidentify column types and cause read failures.</li>
     </ul>
     </p></dd>
 
