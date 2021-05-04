@@ -9,6 +9,7 @@
   <!ENTITY in-colfits SYSTEM 'in-colfits-basic.xml'>
   <!ENTITY in-csv SYSTEM 'in-csv.xml'>
   <!ENTITY in-ecsv SYSTEM 'in-ecsv.xml'>
+  <!ENTITY in-mrt SYSTEM 'in-mrt.xml'>
   <!ENTITY in-feather SYSTEM 'in-feather.xml'>
   <!ENTITY in-fits SYSTEM 'in-fits.xml'>
   <!ENTITY in-gbin SYSTEM 'in-gbin.xml'>
@@ -50,7 +51,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.263 2021/04/27 16:42:31 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.264 2021/05/04 16:35:30 mbt Exp $</px></version></history>
 <docdate>16 April 2021</docdate>
 
 <contactlist>
@@ -144,7 +145,7 @@ import uk.ac.starlink.votable.VOTableWriter;
 <px>STIL is a set of Java class libraries which allow input,
 manipulation and output of tabular data and metadata.
 Among its key features are support for many tabular formats
-(including VOTable, FITS, ECSV, CDF, Feather, text-based formats
+(including VOTable, FITS, ECSV, MRT, CDF, Feather, text-based formats
 and SQL databases)
 and support for dealing with very large tables in limited memory.
 </px>
@@ -819,7 +820,7 @@ In this mode, you only need to specify the table location, like this:
     }
 </blockcode>
 This mode is available for formats such as
-FITS, VOTable, ECSV, Feather and CDF
+FITS, VOTable, ECSV, MRT, Feather and CDF
 that can
 be easily recognised, but is not reliable for text-based formats such as 
 comma-separated values without recognisable filenames.
@@ -828,7 +829,7 @@ auto-detecting handlers using the
 <javadoc class="uk.ac.starlink.table.StarTableFactory"
          member="getDefaultBuilders()"/> method.
 By default it contains only handlers for VOTable, CDF, FITS-like formats,
-ECSV, Feather and GBIN.
+ECSV, MRT, Feather and GBIN.
 </p>
 
 <p>In named format mode, you have to specify the name of the format as
@@ -1222,6 +1223,16 @@ this section, is given in <ref id="votable"/>.
 
 <p>The handler class for files of this format is
 <javadoc class="uk.ac.starlink.ecsv.EcsvTableBuilder"/>.
+</p>
+
+</subsubsect>
+
+<subsubsect id="inMrt">
+<subhead><title>Machine-Readable Table</title></subhead>
+&in-mrt;
+
+<p>The handler class for files of this format is
+<javadoc class="uk.ac.starlink.table.formats.MrtTableBuilder"/>.
 </p>
 
 </subsubsect>
@@ -6294,6 +6305,8 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Space-delimited ECSV files now write empty fields quoted.</li>
     <li>Fix long-standing logic error in ASCII/CSV input handler that
         could misidentify column types and cause read failures.</li>
+    <li>Add support for reading AAS 
+        <ref id="inMrt">Machine-Readable Table</ref> format.</li>
     </ul>
     </p></dd>
 
