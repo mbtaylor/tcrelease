@@ -51,7 +51,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.264 2021/05/04 16:35:30 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.265 2021/05/06 13:25:47 mbt Exp $</px></version></history>
 <docdate>16 April 2021</docdate>
 
 <contactlist>
@@ -6307,6 +6307,8 @@ Additionally, there are the following minor improvements and bugfixes:
         could misidentify column types and cause read failures.</li>
     <li>Add support for reading AAS 
         <ref id="inMrt">Machine-Readable Table</ref> format.</li>
+    <li>Add new table scheme <ref id="scheme-test">test</ref>
+        (<code>TestTableScheme</code>).</li>
     </ul>
     </p></dd>
 
