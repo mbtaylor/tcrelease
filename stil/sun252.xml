@@ -51,7 +51,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.266 2021/05/10 12:17:39 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.267 2021/05/18 16:13:34 mbt Exp $</px></version></history>
 <docdate>16 April 2021</docdate>
 
 <contactlist>
@@ -6313,6 +6313,22 @@ Additionally, there are the following minor improvements and bugfixes:
         <ref id="outEcsv">output</ref> handlers
         are upgraded to version 1.0 of the ECSV format,
         meaning they can now read and write array-valued columns.</li>
+    <li>Unknown or unsupported column datatype values in ECSV files
+        are now treated like <code>string</code> rather than
+        causing table read failure.</li>
+    <li>FITS TZERO headers are now written correctly with numeric values
+        rather than string values.</li>
+    <li>Empty strings in FITS 1-character columns are now returned as
+        blank values rather than ASCII NUL ('<code>\0</code>').</li>
+    <li>FitsTableWriters now have configuration methods
+        <code>setAllowSignedByte</code>,
+        <code>setAllowZeroLengthString</code>,
+        <code>setWide</code> and <code>setPadCharacter</code>.
+        These should be used in preference to the various custom
+        constructors, which have now been deprecated.</li>
+    <li>Undersized, including zero-length, strings written to FITS
+        columns are now by default terminated with an ASCII NUL
+        rather than in some cases padded with spaces.</li>
     </ul>
     </p></dd>
 
