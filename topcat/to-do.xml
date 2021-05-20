@@ -171,7 +171,7 @@
         obvious fit.  Could be enabled only when async is selected I suppose.
       </detail>
       <request person="Markus Demleitner" date="11 Mar 2016"/>
-      <request person="Jon Campillo" date="15 Feb 2019"/>
+      <request person="Jon Campillo" date="15 Feb 2019, 20 May 2021"/>
     </item>
 
     <item summary="TOPCAT session from STILTS">
@@ -1600,6 +1600,7 @@
       Add validation (-&gt; warnings?) for units and UCDs in tap services
       (taplint) and VOTables (votlint), using Unity and Ucidy validation
       libraries.
+      Also add xtype (DALI) validation.
     </detail>
   </item>
 
