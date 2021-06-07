@@ -1426,7 +1426,11 @@
 
   <item summary="Multithread xmatch">
     <detail>
-      FX thinks it could be worthwhile.  Probably not hard.
+      FX thinks it could be worthwhile.  Probably not hard (probably is hard).
+      At the same time, think about some more specific match optimisations:
+      Exact string matches, exact number matches, sky matches!
+      Pre-filter possible matches using MOC overlaps.
+      Etc.
     </detail>
     <request person="Istvan Dekany"
              date="Heidelberg Gaia DR1 workshop Nov 2016">
