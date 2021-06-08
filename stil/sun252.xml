@@ -51,7 +51,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.268 2021/05/24 14:54:02 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.269 2021/06/08 11:34:49 mbt Exp $</px></version></history>
 <docdate>16 April 2021</docdate>
 
 <contactlist>
@@ -6331,6 +6331,8 @@ Additionally, there are the following minor improvements and bugfixes:
         rather than in some cases padded with spaces.</li>
     <li>Fix regression bug since v4.0 that meant table
         drag'n'drop wasn't working.</li>
+    <li>Fix regression bug since v4.0 that meant <code>jdbc:</code>
+        URLs didn't work.</li>
     </ul>
     </p></dd>
 
