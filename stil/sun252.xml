@@ -9,6 +9,7 @@
   <!ENTITY in-colfits SYSTEM 'in-colfits-basic.xml'>
   <!ENTITY in-csv SYSTEM 'in-csv.xml'>
   <!ENTITY in-ecsv SYSTEM 'in-ecsv.xml'>
+  <!ENTITY in-parquet SYSTEM 'in-parquet.xml'>
   <!ENTITY in-mrt SYSTEM 'in-mrt.xml'>
   <!ENTITY in-feather SYSTEM 'in-feather.xml'>
   <!ENTITY in-fits SYSTEM 'in-fits.xml'>
@@ -21,6 +22,7 @@
   <!ENTITY out-csv SYSTEM 'out-csv.xml'>
   <!ENTITY out-colfits SYSTEM 'out-colfits-plus.xml'>
   <!ENTITY out-ecsv SYSTEM 'out-ecsv.xml'>
+  <!ENTITY out-parquet SYSTEM 'out-parquet.xml'>
   <!ENTITY out-feather SYSTEM 'out-feather.xml'>
   <!ENTITY out-fits SYSTEM 'out-fits-plus.xml'>
   <!ENTITY out-html SYSTEM 'out-html.xml'>
@@ -51,7 +53,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.269 2021/06/08 11:34:49 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.270 2021/06/09 16:31:01 mbt Exp $</px></version></history>
 <docdate>16 April 2021</docdate>
 
 <contactlist>
@@ -145,7 +147,7 @@ import uk.ac.starlink.votable.VOTableWriter;
 <px>STIL is a set of Java class libraries which allow input,
 manipulation and output of tabular data and metadata.
 Among its key features are support for many tabular formats
-(including VOTable, FITS, ECSV, MRT, CDF, Feather, text-based formats
+(including VOTable, FITS, ECSV, Parquet, MRT, CDF, Feather, text-based formats
 and SQL databases)
 and support for dealing with very large tables in limited memory.
 </px>
@@ -820,7 +822,7 @@ In this mode, you only need to specify the table location, like this:
     }
 </blockcode>
 This mode is available for formats such as
-FITS, VOTable, ECSV, MRT, Feather and CDF
+FITS, VOTable, ECSV, Parquet, MRT, Feather and CDF
 that can
 be easily recognised, but is not reliable for text-based formats such as 
 comma-separated values without recognisable filenames.
@@ -829,7 +831,7 @@ auto-detecting handlers using the
 <javadoc class="uk.ac.starlink.table.StarTableFactory"
          member="getDefaultBuilders()"/> method.
 By default it contains only handlers for VOTable, CDF, FITS-like formats,
-ECSV, MRT, Feather and GBIN.
+ECSV, Parquet, MRT, Feather and GBIN.
 </p>
 
 <p>In named format mode, you have to specify the name of the format as
@@ -1237,6 +1239,16 @@ this section, is given in <ref id="votable"/>.
 
 </subsubsect>
 
+<subsubsect id="inParquet">
+<subhead><title>Parquet</title></subhead>
+&in-parquet;
+
+<p>The handler class for files of this format is
+<javadoc class="uk.ac.starlink.parquet.ParquetTableBuilder"/>.
+</p>
+
+</subsubsect>
+
 <subsubsect id="inCdf">
 <subhead><title>CDF</title></subhead>
 &in-cdf;
@@ -1491,6 +1503,15 @@ columns as required for maximum compatibility.
 
 </subsubsect>
 
+<subsubsect id="outParquet">
+<subhead><title>Parquet</title></subhead>
+&out-parquet;
+
+<p>The handler class for files of this format is
+<javadoc class="uk.ac.starlink.parquet.ParquetTableWriter"/>.
+</p>
+
+</subsubsect>
 
 <subsubsect id="outFeather">
 <subhead><title>Feather</title></subhead>
@@ -6333,6 +6354,9 @@ Additionally, there are the following minor improvements and bugfixes:
         drag'n'drop wasn't working.</li>
     <li>Fix regression bug since v4.0 that meant <code>jdbc:</code>
         URLs didn't work.</li>
+    <li>Add Apache Parquet <ref id="inParquet">input</ref> and
+        <ref id="outParquet">output</ref> handlers
+        (note support libraries not present in all distributions).</li>
     </ul>
     </p></dd>
 

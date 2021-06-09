@@ -66,6 +66,7 @@ HANDLER_DOCS = in-ascii.xml \
                in-colfits-basic.xml \
                in-csv.xml \
                in-ecsv.xml \
+               in-parquet.xml \
                in-feather.xml \
                in-fits.xml \
                in-gbin.xml \
@@ -77,6 +78,7 @@ HANDLER_DOCS = in-ascii.xml \
                out-csv.xml \
                out-colfits-plus.xml \
                out-ecsv.xml \
+               out-parquet.xml \
                out-feather.xml \
                out-fits-plus.xml \
                out-html.xml \
@@ -178,8 +180,8 @@ stil_src:
 	rm -rf stil_src
 	mkdir stil_src
 	cd stil_src; \
-        for package in \
-            cdf connect ecsv gbin feather fits mirage table util votable; do \
+        for package in cdf connect ecsv gbin feather fits mirage parquet \
+                       table util votable; do \
            tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
 	find stil_src -name .svn -type d -prune \
@@ -209,6 +211,7 @@ stil.jar stil_jars.zip:
             $(STARJAVA_LIB)/votable/votable.jar \
             $(STARJAVA_LIB)/ecsv/ecsv.jar \
             $(STARJAVA_LIB)/cdf/cdf.jar \
+            $(STARJAVA_LIB)/parquet/parquet.jar \
             $(STARJAVA_LIB)/gbin/gbin.jar \
             $(STARJAVA_LIB)/connect/connect.jar \
             $(STARJAVA_LIB)/mirage/mirage.jar \
@@ -217,6 +220,7 @@ stil.jar stil_jars.zip:
             -xjar ndx.jar \
             -xjar jniast.jar \
             -xjar array.jar \
+            -xjar parquet-mr-stil.jar \
             -oj stil.jar \
             -oz stil_jars.zip
 
@@ -239,6 +243,7 @@ javadocs: stil.jar stil_src
                 uk.ac.starlink.feather \
                 uk.ac.starlink.gbin \
                 uk.ac.starlink.mirage \
+                uk.ac.starlink.parquet \
                 uk.ac.starlink.table \
                 uk.ac.starlink.table.formats \
                 uk.ac.starlink.table.gui \
@@ -305,6 +310,7 @@ $(ARTIFACT_PKG)-javadoc.jar: $(ARTIFACT_PKG)-sources.jar stil.jar
                 uk.ac.starlink.feather \
                 uk.ac.starlink.gbin \
                 uk.ac.starlink.mirage \
+                uk.ac.starlink.parquet \
                 uk.ac.starlink.table \
                 uk.ac.starlink.table.formats \
                 uk.ac.starlink.table.gui \
