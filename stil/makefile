@@ -69,6 +69,7 @@ HANDLER_DOCS = in-ascii.xml \
                in-parquet.xml \
                in-feather.xml \
                in-fits.xml \
+               in-mrt.xml \
                in-gbin.xml \
                in-ipac.xml \
                in-tst.xml \
