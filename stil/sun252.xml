@@ -53,8 +53,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.270 2021/06/09 16:31:01 mbt Exp $</px></version></history>
-<docdate>16 April 2021</docdate>
+<history><version><px>$Id: sun252.xml,v 1.271 2021/06/10 12:31:41 mbt Exp $</px></version></history>
+<docdate>10 June 2021</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -6320,44 +6320,62 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 4.0-2 (10 June 2021)</dt>
 <dd><p>
-    <ul>
-    <li>Space-delimited ECSV files now write empty fields quoted.</li>
-    <li>Fix long-standing logic error in ASCII/CSV input handler that
-        could misidentify column types and cause read failures.</li>
-    <li>Add support for reading AAS 
-        <ref id="inMrt">Machine-Readable Table</ref> format.</li>
-    <li>Add new table scheme <ref id="scheme-test">test</ref>
-        (<code>TestTableScheme</code>).</li>
-    <li>The ECSV <ref id="inEcsv">input</ref> and
-        <ref id="outEcsv">output</ref> handlers
-        are upgraded to version 1.0 of the ECSV format,
-        meaning they can now read and write array-valued columns.</li>
-    <li>Unknown or unsupported column datatype values in ECSV files
-        are now treated like <code>string</code> rather than
-        causing table read failure.</li>
-    <li>FITS TZERO headers are now written correctly with numeric values
-        rather than string values.</li>
-    <li>Empty strings in FITS 1-character columns are now returned as
-        blank values rather than ASCII NUL ('<code>\0</code>').</li>
-    <li>FitsTableWriters now have configuration methods
-        <code>setAllowSignedByte</code>,
-        <code>setAllowZeroLengthString</code>,
-        <code>setWide</code> and <code>setPadCharacter</code>.
-        These should be used in preference to the various custom
-        constructors, which have now been deprecated.</li>
-    <li>Undersized, including zero-length, strings written to FITS
-        columns are now by default terminated with an ASCII NUL
-        rather than in some cases padded with spaces.</li>
-    <li>Fix regression bug since v4.0 that meant table
-        drag'n'drop wasn't working.</li>
-    <li>Fix regression bug since v4.0 that meant <code>jdbc:</code>
-        URLs didn't work.</li>
-    <li>Add Apache Parquet <ref id="inParquet">input</ref> and
-        <ref id="outParquet">output</ref> handlers
-        (note support libraries not present in all distributions).</li>
-    </ul>
+    <dl>
+    <dt>New functionality:</dt>
+    <dd><p>
+        <ul>
+        <li>Apache Parquet format is now supported for
+            <ref id="inParquet">input</ref> and
+            <ref id="outParquet">output</ref>
+            (note not all distributions include Parquet-MR
+            support libraries).</li>
+        <li>AAS Machine-Readable Table (MRT) format is now supported
+            for <ref id="inMrt">input</ref>.</li>
+        <li>ECSV format <ref id="inEcsv">input</ref> and
+            <ref id="outEcsv">output</ref> handlers
+            are upgraded to version 1.0 of the ECSV format,
+            meaning they can now read and write array-valued columns.</li>
+        <li><javadoc class="uk.ac.starlink.fits.AbstractFitsTableWriter"/>
+            and subclasses now have configuration methods
+            <code>setAllowSignedByte</code>,
+            <code>setAllowZeroLengthString</code>,
+            <code>setWide</code> and <code>setPadCharacter</code>.
+            These should be used in preference to the various custom
+            constructors, which have now been deprecated.</li>
+        <li>Add new table scheme <ref id="scheme-test">test</ref>
+            (<code>TestTableScheme</code>).</li>
+        </ul>
+        </p></dd>
+    <dt>Minor enhancements and behaviour changes:</dt>
+    <dd><p>
+        <ul>
+        <li>Space-delimited ECSV files now write empty fields quoted.</li>
+        <li>Unknown or unsupported column datatype values in ECSV files
+            are now treated like <code>string</code> rather than
+            causing table read failure.</li>
+        <li>Empty strings in FITS 1-character columns are now returned as
+            blank values rather than ASCII NUL ('<code>\0</code>').</li>
+        <li>Undersized, including zero-length, strings written to FITS
+            columns are now by default terminated with an ASCII NUL
+            rather than in some cases padded with spaces.</li>
+        </ul>
+        </p></dd>
+    <dt>Bugfixes:</dt>
+    <dd><p>
+        <ul>
+        <li>Fix regression bug since v4.0 that meant table
+            drag'n'drop wasn't working.</li>
+        <li>Fix regression bug since v4.0 that meant <code>jdbc:</code>
+            URLs didn't work.</li>
+        <li>Fix long-standing logic error in ASCII/CSV input handler that
+            could misidentify column types and cause read failures.</li>
+        <li>FITS TZERO headers are now written correctly with numeric values
+            rather than string values.</li>
+        </ul>
+        </p></dd>
+    </dl>
     </p></dd>
 
 </dl>
