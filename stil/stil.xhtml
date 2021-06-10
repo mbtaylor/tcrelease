@@ -58,7 +58,8 @@ in other fields as well.
 
 <p>STIL comes with a range of supported input and output formats
 (including <b>VOTable</b>, <b>FITS</b>, <b>Feather</b>, <b>ECSV</b>,
-<b>SQL</b>, <b>ASCII</b>, <b>CSV</b>, <b>CDF</b>, <b>GBIN</b>)
+<b>SQL</b>, <b>ASCII</b>, <b>CSV</b>, <b>CDF</b>, <b>MRT</b>,
+<b>Parquet</b>, <b>GBIN</b>)
 and can be extended to cope with others.
 </p>
 
@@ -113,6 +114,8 @@ One section of the user guide is dedicated to
 <li>VOTable</li>
 <li>CDF</li>
 <li>ECSV</li>
+<li>MRT</li>
+<li>Parquet</li>
 <li>Feather</li>
 <li>SQL</li>
 <li>ASCII</li>
@@ -125,6 +128,7 @@ and the following for table output:
 <li>FITS</li>
 <li>VOTable</li>
 <li>ECSV</li>
+<li>Parquet</li>
 <li>Feather</li>
 <li>SQL</li>
 <li>ASCII</li>
@@ -189,15 +193,8 @@ in one of their forms - both of these applications contain the whole
 of STIL.
 </p>
 
-<p>If you like Maven, the
-<a href="https://bintray.com/opencadc/software/stil-io"
-   >STIL-IO maven package</a>
-is available; this currently covers the classes required for table I/O
-and their dependencies, but currently only for a few STIL versions
-(v3.3.2 and v3.4.2);
-thanks to Brian Major at CADC for organising this.
-Note however this <em>will be withdrawn soon</em> (1 May 2021?).
-I hope to provide STIL maven packages for v4+ soon.
+<p>STIL is not currently available in a maven-friendly repository,
+but I'm working on it - I hope to make this available mid-2021.
 </p>
 
 <p>Previous versions can be found at 
