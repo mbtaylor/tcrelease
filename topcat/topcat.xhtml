@@ -47,7 +47,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.8 released 11 January 2021</strong></u>
+      <u><strong>Version 4.8-1 released 10 June 2021</strong></u>
     </div>
   </font>
 </center>
@@ -55,17 +55,24 @@
   <div>
     <dl>
     <dt><strong><em>New:</em>
-        Auto mode guesses input file types better</strong></dt>
-    <dd>TOPCAT can now guess file formats by filename,
-        so e.g. you don't need to choose <strong>CSV</strong> from
-        the format selector for *.csv files.
+        More file formats supported</strong></dt>
+    <dd>I/O support added for
+        <a href="sun253/inParquet.html">Apache Parquet</a> format,
+        input support for
+        <a href="sun253/inMrt.html">AAS Machine-Readable Table</a> format,
+        and
+        <a href="sun253/inEcsv.html">ECSV</a> I/O updated to v1.0
+        (array-valued columns).
         </dd>
-    <dt><strong><em>Improved:</em>
-        More multithreaded operations</strong></dt>
-    <dd>The <a href="sun253/StatsWindow.html">Statistics Window</a> and
-        <a href="sun253/order.html">Sort</a> operation now run in parallel,
-        and concurrent access to synthetic columns or subsets works better;
-        performance for certain things should be better on multi-core machines.
+    <dt><strong><em>New:</em>
+        Plot options for array-valued columns</strong></dt>
+    <dd>New <a href="sun253/GangLayerControl_xyarray.html"
+               >XYArray Layer Control</a>
+        for visualising data such as spectrum- or time-series-valued columns.
+        </dd>
+    <dt><strong><em>Bugfixes:</em>
+        </strong></dt>
+    <dd>JDBC, Drag'n'drop, minor crossmatching issue, various other things.
         </dd>
     </dl>
   </div>
@@ -74,8 +81,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Introduction/Tutorial Video
-         (available August 2020)</strong></u>
+      <u><strong>Tutorial Videos</strong></u>
     </div>
   </font>
 </center>
@@ -89,7 +95,16 @@
         <a href="http://andromeda.star.bris.ac.uk/topcat/topcat-shristi2020.pdf"
            >accompanying slides</a>
         as presented to
-        <a href="https://shristiastro.com/">Shristi Astronomy</a> course.
+        <a href="https://shristiastro.com/">Shristi Astronomy</a> course (2020).
+        </dd>
+    <dt><strong>
+        <em>Tutorial:</em> Crossmatching in TOPCAT</strong></dt>
+    <dd>Crossmatching
+        <a href="https://youtu.be/mdMtmy3Zq-Q&amp;t=3582s">video</a> and
+        <a href="http://www.star.bris.ac.uk/~mbt/talks/shristi2021/"
+           >accompanying slides</a>
+        as presented to
+        <a href="https://shristiastro.com/">AstroSprint</a> course (2021)
         </dd>
     </dl>
   </div>
@@ -112,7 +127,7 @@
     <li><a href="#starjava">Starjava</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.8 released 11 January 2021</i></li>
+    &#8212; <i>Version 4.8-1 released 10 June 2021</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -204,6 +219,7 @@ The hyperlinks are to the relevant parts of the user document.
         <a href="sun253/form-xyellipse.html">ellipses</a>,
         <a href="sun253/GangLayerControl_area.html">areas</a>,
         <a href="sun253/GangLayerControl_quad.html">polygons</a>,
+        <a href="sun253/GangLayerControl_xyarray.html">lines</a>,
         <a href="sun253/form-contour.html">contours</a>,
         <a href="sun253/form-grid.html">density maps</a>,
         <a href="sun253/form-kde.html">KDEs</a>,
@@ -273,6 +289,8 @@ The hyperlinks are to the relevant parts of the user document.
 <li>Enhanced Character-Separated Values (ECSV)</li>
 <li>Results of SQL queries on relational databases</li>
 <li>IPAC format</li>
+<li>AAS Machine-Readable Table format</li>
+<li>Apache Parquet</li>
 <li>GBIN files</li>
 </ul>
 and supported <a href="sun253/outFormats.html">output formats</a> include:
@@ -285,6 +303,7 @@ and supported <a href="sun253/outFormats.html">output formats</a> include:
 <li>Enhanced Character-Separated Values (ECSV)</li>
 <li>New table exported to an SQL-compatible relational database</li>
 <li>IPAC format</li>
+<li>Apache Parquet</li>
 <li>HTML TABLE element</li>
 <li>LaTeX <code>tabular</code> environment</li>
 </ul>
@@ -417,12 +436,9 @@ the required classes:
     - standard version</li>
 <li><a href="topcat-lite.jar" reportfilesize="true">topcat-lite.jar</a>
     - slightly slimmed down version missing a few rarely-used features</li>
+<li><a href="topcat-extra.jar" reportfilesize="true">topcat-extra.jar</a>
+    - bloated version including Parquet file format support</li>
 </ul>
-<small>
-  (Note: if you try to download these directly your browser may
-  say something about a failed security check.  Make sure that
-  you save it to a file, for instance by right-clicking in Firefox).
-</small>
 </p>
 
 <p>On Unix-like operating systems, download one or other of these
@@ -449,9 +465,11 @@ they need.  The optional extras provided by <code>topcat-full</code> include:
 <li>MySpace and SRB remote file browsing for table load/save</li>
 </ul>
 Even <code>topcat-full</code> lacks a few of the niche features 
-(proper coordinate handling in SoG, NDF viewing in hierarchy view),
+(proper coordinate handling in SoG, NDF viewing in hierarchy view,
+parquet support),
 since these require native libraries; for these you will need the
-Full Starjava installation described below.
+Full Starjava installation described below,
+or <code>topcat-extra</code> if you just want parquet.
 </p>
 </dd>
 
@@ -545,8 +563,8 @@ the <a href="https://wiki.debian.org/DebianAstro">Debian Astro</a> bundle
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.8</strong>, 
-released 11 January 2021.
+<p>The most recent public release of TOPCAT is <strong>version 4.8-1</strong>, 
+released 10 June 2021.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
@@ -621,8 +639,6 @@ section of SUN/253.
         by Niall Deacon (Hawaii), originally posted on
         <a href="http://www.astrobetter.com/topcat-leader-of-the-catalogue-manipulation-gang"
            >AstroBetter</a> (2010).</li>
-    <li><a href="http://www.mso.anu.edu.au/%7Emurphysj/topcat/TOPCATtutorial.pdf"
-           >Example/tutorial</a> by Simon Murphy (RSAA/ANU) (2011)</li>
     <li><a href="http://andromeda.star.bris.ac.uk/topcat/tutorial/"
            >Tutorial script</a>
         used for a seminar at ARI Heidelberg (2011)</li>

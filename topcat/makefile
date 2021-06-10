@@ -30,7 +30,7 @@ BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
 # ant targets - a standard ant build install will not generate them.
 # The relevant targets are:
 #    export-full (top level) - builds starjava.tar.gz
-#    build-standalone (topcat) - builds topcat-full.jar topcat-lite.jar
+#    build-standalone (topcat) - builds topcat-{full,lite,extra}.jar
 #    docs-pdf (topcat) - builds sun253.pdf
 #    build-osxapp (topcat) - builds dmg file
 # The build-osxapp target doesn't actually build the DMG file,
@@ -39,7 +39,7 @@ BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
 
 
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.png
-COPIED_LIBS = topcat-full.jar topcat-lite.jar
+COPIED_LIBS = topcat-full.jar topcat-lite.jar topcat-extra.jar
 COPIED_ARCHIVES = starjava.tar.gz
 BUILT_ARCHIVES = starjava.zip
 COPIED_XDOC = xhtml.xslt faqdoc.dtd faqToHTML.xslt
@@ -64,7 +64,8 @@ update: build
 # Note they need to be unsigned to start with, so do ant build-standalone
 # in /mbt/starjava/source/topcat, but *not* a subsequent ant install.
 signed-jars: $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
-             $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar
+             $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar \
+             $(TOPCAT_SRC)/lib/topcat/topcat-extra.jar
 	$(JARSIGNER) \
             -keystore $(MBT_DIR)/certs/sectigo-uob.p12 \
             -storetype pkcs12 \
@@ -79,8 +80,16 @@ signed-jars: $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
             -signedjar topcat-full.jar \
             $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
             uob
-	$(JARSIGNER) -verify topcat-full.jar
+	$(JARSIGNER) \
+            -keystore $(MBT_DIR)/certs/sectigo-uob.p12 \
+            -storetype pkcs12 \
+            -tsa $(TSA) \
+            -signedjar topcat-extra.jar \
+            $(TOPCAT_SRC)/lib/topcat/topcat-extra.jar \
+            uob
 	$(JARSIGNER) -verify topcat-lite.jar
+	$(JARSIGNER) -verify topcat-full.jar
+	$(JARSIGNER) -verify topcat-extra.jar
 
 test: build
 	xmllint -noout topcat.xhtml
