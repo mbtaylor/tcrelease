@@ -10,6 +10,13 @@ ARTIFACTS = $(ARTIFACT_PKG).jar \
             $(ARTIFACT_PKG)-sources.jar \
             $(ARTIFACT_PKG)-javadoc.jar
 
+# See https://central.sonatype.org/publish/publish-manual/
+# Uses gpg and ~/.m2/settings.xml
+SIGN_AND_DEPLOY = \
+    mvn gpg:sign-and-deploy-file \
+       -Durl=https://s01.oss.sonatype.org/service/local/staging/deploy/maven2/ \
+       -DrepositoryId=ossrh -DpomFile=pom.xml
+
 STARJAVA = /mbt/starjava
 STARJAVA_SRC = $(STARJAVA)/source
 STARJAVA_LIB = $(STARJAVA)/lib
@@ -56,7 +63,7 @@ $(COVERIMAGE).png: $(COVERIMAGE).svg
 BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_jars.zip \
               stil_src.zip sun252.html index.html sun252.pdf stil.version \
               $(COVERIMAGE).png \
-              artifacts.zip $(ARTIFACTS)
+              $(ARTIFACTS) pom.xml
 
 XDOC_ETC_FILES = toHTML1.xslt toHTML.xslt toFo.xslt xhtml.xslt docs.dtd \
                  $(STYLESHEET)
@@ -108,9 +115,22 @@ build: $(BUILT_FILES) $(IMAGES)
 
 install: build
 	rm -rf $(INSTALL_DIR)/*
-	cp stil_doc.zip stil.jar stil_jars.zip stil_src.zip artifacts.zip \
+	cp stil_doc.zip stil.jar stil_jars.zip stil_src.zip \
            $(INSTALL_DIR)
 	cd $(INSTALL_DIR); jar xf stil_doc.zip
+
+pom.xml: pom.xml.in
+	sed 's/PKG_VERSION/$(PKG_VERS_)/g' <$< >$@
+
+uploadmaven: $(ARTIFACTS) pom.xml
+	$(SIGN_AND_DEPLOY) -Dfile=$(ARTIFACT_PKG).jar
+	$(SIGN_AND_DEPLOY) -Dfile=$(ARTIFACT_PKG)-sources.jar \
+                           -Dclassifier=sources
+	$(SIGN_AND_DEPLOY) -Dfile=$(ARTIFACT_PKG)-javadoc.jar \
+                           -Dclassifier=javadoc
+	@echo
+	@echo "Now close and release from staging repository https://s01.oss.sonatype.org/"
+	@echo "see https://central.sonatype.org/publish/release/"
 
 test: build toHTML.xslt toHTML1.xslt xhtml.xslt docs.dtd $(TEST_JAR)
 	xmllint -noout toHTML.xslt
@@ -125,14 +145,13 @@ test_links: toHTML1.xslt xhtml.xslt $(TEST_JAR)
 	$(CHECK_LINKS) xhtml.xslt stil.xhtml 
 	$(CHECK_LINKS) -param JAVADOCS javadocs/ toHTML1.xslt sun252.xml
 
-artifacts: artifacts.zip
-
 clean:
 	rm -rf javadocs sun252 stil_src tmp sun252.fo $(COVERIMAGE).png
 	rm -f $(BUILT_FILES) $(HANDLER_DOCS) scheme-docs.xml
 	rm -f $(XDOC_ETC_FILES)
 	rm -f $(TEST_JAR)
 	rm -f $(CODE_TEST).java
+	rm -f $(ARTIFACTS) $(ARTIFACTS:=.asc) pom.xml pom.xml.asc
 
 stil.version: makefile
 	echo $(PKG_VERS) > $@
@@ -269,9 +288,6 @@ stil_doc.zip: index.html javadocs $(IMAGES) \
 $(CODE_TEST).java: toJava.xslt docs.dtd sun252.xml
 	$(XSLTPROC) -param CLASSNAME $(CODE_TEST) \
                     toJava.xslt sun252.xml >$@
-
-artifacts.zip: $(ARTIFACTS)
-	jar cfM $@ $(ARTIFACTS)
 
 $(ARTIFACT_PKG).jar: stil.jar
 	rm -rf tmp
