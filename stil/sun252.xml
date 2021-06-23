@@ -53,7 +53,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.271 2021/06/10 12:31:41 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.272 2021/06/23 13:51:33 mbt Exp $</px></version></history>
 <docdate>10 June 2021</docdate>
 
 <contactlist>
@@ -4508,9 +4508,6 @@ functions:
 <dt><code>org.yaml.snakeyaml.*</code></dt>
 <dd><p>ECSV table processing</p></dd>
 
-<dt><code>org.apache.tools.bzip2</code></dt>
-<dd><p>Decompressing streams in BZIP2 format</p></dd>
-
 <dt><code>uk.ac.starlink.mirage</code></dt>
 <dd><p>Mirage-format table output</p></dd>
 
@@ -6376,6 +6373,21 @@ Additionally, there are the following minor improvements and bugfixes:
         </ul>
         </p></dd>
     </dl>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
+    <li>STIL is now available at the
+        <webref url="https://search.maven.org/search?q=g:uk.ac.starlink"
+                >Maven Central Repository</webref>
+        under the groupId <code>uk.ac.starlink</code>.
+        Packaging details may change in future releases.</li>
+    <li>Bzip2 decoding is now done by internal classes
+        (<code>uk.ac.starlink.util.bzip2</code> rather than
+        external apache library; this reduces the dependency
+        requirement in the POM.</li>
+    </ul>
     </p></dd>
 
 </dl>
