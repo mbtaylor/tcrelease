@@ -53,7 +53,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.272 2021/06/23 13:51:33 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.273 2021/07/01 16:35:22 mbt Exp $</px></version></history>
 <docdate>10 June 2021</docdate>
 
 <contactlist>
@@ -6387,6 +6387,8 @@ Additionally, there are the following minor improvements and bugfixes:
         (<code>uk.ac.starlink.util.bzip2</code> rather than
         external apache library; this reduces the dependency
         requirement in the POM.</li>
+    <li>Guess meaning for some non-standard COORDSYS values in 
+        HEALPix-FITS files, e.g. allow "GALACTIC" instead of "G".</li>
     </ul>
     </p></dd>
 
