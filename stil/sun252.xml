@@ -53,7 +53,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.275 2021/07/02 14:31:17 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.276 2021/07/02 14:33:13 mbt Exp $</px></version></history>
 <docdate>2 July 2021</docdate>
 
 <contactlist>
@@ -6382,10 +6382,9 @@ Additionally, there are the following minor improvements and bugfixes:
         <webref url="https://search.maven.org/search?q=g:uk.ac.starlink"
                 >Maven Central Repository</webref>
         under the groupId <code>uk.ac.starlink</code>.
-        At this version there are no dependencies on the ant libraries.
         Packaging details may change in future releases.</li>
     <li>Bzip2 decoding is now done by internal classes
-        (<code>uk.ac.starlink.util.bzip2</code> rather than
+        (<code>uk.ac.starlink.util.bzip2</code>) rather than
         external apache library; this reduces the dependency
         requirement in the POM.</li>
     <li>Guess meaning for some non-standard COORDSYS values in 
