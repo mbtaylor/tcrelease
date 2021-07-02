@@ -53,8 +53,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.273 2021/07/01 16:35:22 mbt Exp $</px></version></history>
-<docdate>10 June 2021</docdate>
+<history><version><px>$Id: sun252.xml,v 1.274 2021/07/02 14:27:02 mbt Exp $</px></version></history>
+<docdate>2 July 2021</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -6375,13 +6375,14 @@ Additionally, there are the following minor improvements and bugfixes:
     </dl>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 4.0-3</dt>
 <dd><p>
     <ul>
     <li>STIL is now available at the
         <webref url="https://search.maven.org/search?q=g:uk.ac.starlink"
                 >Maven Central Repository</webref>
         under the groupId <code>uk.ac.starlink</code>.
+        At this version there are no dependencies on the ant libraries.
         Packaging details may change in future releases.</li>
     <li>Bzip2 decoding is now done by internal classes
         (<code>uk.ac.starlink.util.bzip2</code> rather than
