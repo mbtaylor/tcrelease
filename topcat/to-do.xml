@@ -140,6 +140,8 @@
                distinguished endpoints (see tapsec branch)
           - transmit PHASE=RUN at UWS job creation time (make Walter happy)
           - use preferred xmatch syntax if we get it
+          - additional reserved words in ADQL 2.1
+          - avoid coordsys argument in examples
       </detail>
     </item>
 
@@ -208,23 +210,13 @@
 
     <item summary="FITS header parsing overhaul">
       <detail>
-        FITS v4.0 also includes the CONTINUE convention for long-valued
-        header cards.  That's not supported by nom.tam.fits, at least not
-        the (ancient) version I have.
-        Markus also wants to see HIERARCH because ESO uses it in spectra.
-        I will have to support CONTINUE.  And it would be nice to be
-        free of problems with differnt nom.tam.fits libraries between
-        the official and Debian STIL versions.
+        Would maybe be nice to be free of nom.tam.fits.
         So it would be nice to rewrite FITS header parsing from scratch,
         and either remove nom.tam.fits dependency or restrict it to
         ASCII tables.  May not be a huge amount of work?
         But there's all those dependencies on nom.tam.util.ArrayDataInput etc,
         not sure how embedded that all is.  Hmm.
-
-        LSST (firefly, Trey Roby, Xiuquen, Tim Jenness, + Ole) want the
-        nom.tam.fits build anomaly sorted out too.
       </detail>
-      <request person="Markus Demleitner" date="28 Apr 2017"/>
     </item>
 
     <item summary="GUI memory leaks">
@@ -277,15 +269,6 @@
       ]]>
       </detail>
       <request person="Gilles Landais" date="14 Sep 2010, 30 Sep 2010"/>
-    </item>
-
-    <item summary="Whole-row hash">
-      <detail>
-        Introduce a function that hashes a whole row.
-        Easy in STILTS, hard in TOPCAT.
-        Not very useful I don't think.
-      </detail>
-      <request person="Jesus Varela Lopez" date="24 Sep 2010, 26 Aug 2010"/>
     </item>
 
     <item summary="Sky position conversion extensions">
@@ -1265,21 +1248,6 @@
               would be feasible</request>
   </item>
 
-  <item summary="SAMP HTTPS">
-    <detail>
-      SAMP doesn't work from modern browsers using HTTPS because of
-      mixed content exceptions.  See my apps-samp message from 17 Dec 2014.
-      A change will be necessary for any use with IVOA SSO v2.
-      This may require SAMP v1.4.
-    </detail>
-    <request person="Jesus Salgado/Jose Hernandez/GACS" date="17 Dec 2014">
-      https://issues.cosmos.esa.int/gaia/browse/C9VALBT-2
-    </request>
-    <request person="Guillaume Mella" date="14 Jan 2015"/>
-    <request person="Sonia Zorba" date="ADASS 2016"/>
-    <request person="Peter Hague" date="30 Jun 2017"/>
-  </item>
-
   <item summary="FITS-plus FITS convention registry entry">
     <detail>
       I should write up the FITS-plus convention for submission to the registry
@@ -1313,7 +1281,6 @@
         - SODA invocation option
         - UrlPanel should have its own top-level border in LinkRowPanel
              (LinkRowPanel.placeUrlPanel)
-        - Generic SAMP sender activation function would be useful
         - Array-column plotting? (GAVO gaia.dr2epochflux)
     </detail>
   </item>
