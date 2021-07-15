@@ -53,7 +53,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.276 2021/07/02 14:33:13 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.277 2021/07/15 13:31:11 mbt Exp $</px></version></history>
 <docdate>2 July 2021</docdate>
 
 <contactlist>
@@ -6389,6 +6389,15 @@ Additionally, there are the following minor improvements and bugfixes:
         requirement in the POM.</li>
     <li>Guess meaning for some non-standard COORDSYS values in 
         HEALPix-FITS files, e.g. allow "GALACTIC" instead of "G".</li>
+    </ul>
+    </p></dd>
+
+<dt>Next Version</dt>
+<dd><p>
+    <ul>
+    <li>Columns that are all blank in ASCII-like tables
+        (CSV, ASCII, TST) are now interpreted as type String
+        not boolean.</li>
     </ul>
     </p></dd>
 
