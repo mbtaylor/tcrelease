@@ -1,10 +1,10 @@
 <?xml version="1.0"?>
-<jnlp spec="1.0+" codebase="http://andromeda.star.bris.ac.uk/~mbt/topcat" 
+<jnlp spec="1.0+" codebase="http://www.starlink.ac.uk/topcat" 
                   href="topcat-full.jnlp">
   <information>
     <title>TOPCAT</title>
     <vendor>Mark Taylor, Bristol University, UK</vendor>
-    <homepage href="http://www.starlink.ac.uk/topcat"/>
+    <homepage href="http://www.starlink.ac.uk/topcat/"/>
     <description kind="one-line">"TOPCAT - Full version"</description>
     <icon href="images/tc_sok.gif"/>
     <offline-allowed/>
@@ -18,7 +18,7 @@
     <all-permissions/>
   </security>
   <resources>
-    <j2se version="1.6+"/>
+    <j2se version="1.8+"/>
     <jar href="topcat-full.jar"/>
   </resources>
   <application-desc main-class="uk.ac.starlink.topcat.Driver" />
