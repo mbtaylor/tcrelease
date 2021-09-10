@@ -53,7 +53,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.278 2021/08/03 17:19:16 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.279 2021/09/10 11:17:50 mbt Exp $</px></version></history>
 <docdate>2 July 2021</docdate>
 
 <contactlist>
@@ -6401,6 +6401,9 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Fix serious threading bug that could return nonsense values
         from fixed-length string fields during parallel processing
         of large cached/randomised tables.</li>
+    <li>Files compressed using multi-stream bzip2 compression
+        (e.g. <code>pbzip2</code> output) are now supported
+        alongside single-stream bzip2.</li>
     </ul>
     </p></dd>
 
