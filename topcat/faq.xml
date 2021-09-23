@@ -3,6 +3,7 @@
   <!ENTITY sun253 "the manual">
   <!ENTITY sun252 "SUN/252">
   <!ENTITY ADSURL "http://adsabs.harvard.edu/abs/">
+  <!ENTITY tcarchive "http://andromeda.star.bristol.ac.uk/releases/topcat/">
 ]>
 
 <faqdoc>
@@ -15,7 +16,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.101 2021/01/13 12:53:35 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.102 2021/09/23 08:45:37 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -292,15 +293,13 @@ and functionality:
 <q>Where can I find old/new versions?</q>
 <a><p>The most recent public release is available from the web page.
 Previous versions can be found in the 
-<webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/"
-        >release archive</webref>.
+<webref url="&tcarchive;">release archive</webref>.
 New releases are notified on both the
 <webref url="http://www.star.bris.ac.uk/~mbt/topcat-lists.html"
         >mailing lists</webref>.
 </p>
 <p>There will sometimes be a bleeding-edge version in the 
-<webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/pre/"
-        >pre-release directory</webref> - 
+<webref url="&tcarchive;pre/">pre-release directory</webref> - 
 this may contain fixes and new features not yet available in the public
 release which you can experiment with at your own risk.
 </p></a>
@@ -559,14 +558,11 @@ so it remains the recommended platform.
 
 <p>If you are unable or unwilling to upgrade your Java installation,
 you can use an older TOPCAT version:
-<webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/v4.6-3/"
-                                                 >v4.6-3</webref> (2019)
+<webref url="&tcarchive;v4.6-3/">v4.6-3</webref> (2019)
 or earlier will run on Java 6,
-<webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/v4.3-2/"
-                                                 >v4.3-2</webref> (2015)
+<webref url="&tcarchive;v4.3-2/">v4.3-2</webref> (2015)
 or earlier will run on Java 5, and
-<webref url="ftp://andromeda.star.bris.ac.uk/pub/star/topcat/v3.5-2/"
-                                                 >v3.5-2</webref> (2010)
+<webref url="&tcarchive;v3.5-2/">v3.5-2</webref> (2010)
 or earlier will run on Java 4.
 </p>
 </a>
