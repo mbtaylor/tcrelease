@@ -1589,4 +1589,15 @@
     <request person="Vincenzo Forchi" date="16 Apr 2021"/>
   </item>
 
+  <item summary="STILTS create table window in TOPCAT">
+    <detail>
+      Window in topcat that lets you create a new table from an existing
+      one by typing in filter commands.  I think it would work.
+      Not sure if this is what Rimoldini had in mind, which is maybe
+      modifying an existing table by adding filters that could be (much)
+      harder, e.g. if it modifies row count or sequence.
+    </detail>
+    <request person="Lorenzo Rimoldini" date="23 Sep 2021"/>
+  </item>
+
 </list>
