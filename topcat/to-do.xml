@@ -682,9 +682,6 @@
 
   <item summary="GGO bugs and miscellanea">
     <detail>
-      - Work out why drawing lots of vectors/arrows is slow
-      - Fix vectors/arrows so they are drawn across bounds corners using
-        the region strategy from LineTracer.
       - Add "Tips" tab to different plot types for non-obvious stuff.
       - Each layer should have a transparency control.
       - Sharpen option for density mode.  Shrink smoothing kernel if
@@ -833,18 +830,6 @@
              >exp, log, low-order polynomials</request>
   </item>
 
-  <item summary="Line thickness">
-    <detail>
-      In some cases plotted lines are too thin to show up well:
-         - arrow shafts (Mercedes Ramos, 15 Nov 2016, Gaia)
-         - circles (Kristin Riebe, 27 Feb 2015, Ben Maughan Sep 2017)
-      The same probably applies (though implementation is different)
-      for plot annotations like grid lines, plot boundaries, aux axis
-      outline etc.
-      It would be nice to be able to specify thickness.
-    </detail>
-  </item>
-
   <item summary="Add copy layer control button">
     <detail>
       It would be nice to have a button to allow you to copy a layer
@@ -864,17 +849,6 @@
 
       The create method would be OK, but the configureLike method would
       have to be written by hand for each one.  Fiddly.
-    </detail>
-  </item>
-
-  <item summary="Rewrite vector/ellipse plotters">
-    <detail>
-      The Vector, Ellipse and XYSize forms currently use plot.ErrorRenderer
-      for their implementations.  I can probably do this quite a bit
-      more efficiently (like PairLink) by recoding it from scratch.
-      Also MarkForm, which uses Pixellator instead of Pixer (I think?),
-      see also PixellatorPixerFactory, in fact any use of Pixellator or
-      ErrorRenderer.
     </detail>
   </item>
 
@@ -1359,7 +1333,6 @@
          see http://wiki.ivoa.net/internal/IVOA/InterOpMayy2018DAL/
                    ivoa_201805_micol_polygons.pdf, e.g.
             CONTAINS(POINT('', 5, 5), POLYGON('', 0,0, 0,10, 10,0))
-      Check units and UCDs.
       VOSI1.1 detail=min/max.
       Better queries.
     </detail>
@@ -1568,15 +1541,6 @@
       but the topcat/stilts clients don't.  Why?
     </detail>
     <request person="Miquel Colom I Bernadich" date="28 Sep 2020"/>
-  </item>
-
-  <item summary="Unit/UCD validation">
-    <detail>
-      Add validation (-&gt; warnings?) for units and UCDs in tap services
-      (taplint) and VOTables (votlint), using Unity and Ucidy validation
-      libraries.
-      Also add xtype (DALI) validation.
-    </detail>
   </item>
 
   <item summary="VOTable maximum array length specification">
