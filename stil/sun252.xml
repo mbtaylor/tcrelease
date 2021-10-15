@@ -53,8 +53,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.279 2021/09/10 11:17:50 mbt Exp $</px></version></history>
-<docdate>2 July 2021</docdate>
+<history><version><px>$Id: sun252.xml,v 1.280 2021/10/15 08:22:58 mbt Exp $</px></version></history>
+<docdate>15 October 2021</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -6392,7 +6392,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next Version</dt>
+<dt>Version 4.0-4 (15 Oct 2021)</dt>
 <dd><p>
     <ul>
     <li>Columns that are all blank in ASCII-like tables
