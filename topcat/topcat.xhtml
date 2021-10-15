@@ -48,64 +48,29 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.8-1 released 10 June 2021</strong></u>
+      <u><strong>Version 4.8-2 released 15 October 2021</strong></u>
     </div>
   </font>
 </center>
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em>
-        More file formats supported</strong></dt>
-    <dd>I/O support added for
-        <a href="sun253/inParquet.html">Apache Parquet</a> format,
-        input support for
-        <a href="sun253/inMrt.html">AAS Machine-Readable Table</a> format,
-        and
-        <a href="sun253/inEcsv.html">ECSV</a> I/O updated to v1.0
-        (array-valued columns).
+    <dt><strong><em>New:</em> Plot thick lines</strong></dt>
+    <dd>Line thickness is now configurable for
+        <a href="sun253/form-vector.html">vectors</a>,
+        <a href="sun253/form-error.html">error bars</a>,
+        <a href="sun253/form-area.html">area borders</a>,
+        <a href="sun253/form-link2.html">pair links</a> etc.
         </dd>
-    <dt><strong><em>New:</em>
-        Plot options for array-valued columns</strong></dt>
-    <dd>New <a href="sun253/GangLayerControl_xyarray.html"
-               >XYArray Layer Control</a>
-        for visualising data such as spectrum- or time-series-valued columns.
+    <dt><strong><em>New:</em> Log Window</strong></dt>
+    <dd>The <a href="sun253/LogWindow.html">Log Window</a>
+        now does something useful,
+        e.g. report URLs used during external service access.
         </dd>
-    <dt><strong><em>Bugfixes:</em>
-        </strong></dt>
-    <dd>JDBC, Drag'n'drop, minor crossmatching issue, various other things.
-        </dd>
-    </dl>
-  </div>
-</font>
-
-<center>
-  <font size="+1">
-    <div>
-      <u><strong>Tutorial Videos</strong></u>
-    </div>
-  </font>
-</center>
-<font size="+0">
-  <div>
-    <dl>
-    <dt><strong>
-        <em>Tutorial:</em> Introduction to TOPCAT</strong></dt>
-    <dd>TOPCAT introduction/demo 
-        <a href="https://youtu.be/YBMEZyoZMKw">video</a> and
-        <a href="http://andromeda.star.bris.ac.uk/topcat/topcat-shristi2020.pdf"
-           >accompanying slides</a>
-        as presented to
-        <a href="https://shristiastro.com/">Shristi Astronomy</a> course (2020).
-        </dd>
-    <dt><strong>
-        <em>Tutorial:</em> Crossmatching in TOPCAT</strong></dt>
-    <dd>Crossmatching
-        <a href="https://youtu.be/mdMtmy3Zq-Q&amp;t=3582s">video</a> and
-        <a href="http://www.star.bris.ac.uk/~mbt/talks/shristi2021/"
-           >accompanying materials</a>
-        as presented to
-        <a href="https://shristiastro.com/">AstroSprint</a> course (2021)
+    <dt><strong><em>New:</em> Rotated Ellipse Selection</strong></dt>
+    <dd>The <a href="sun253/FigurePanel.html">Draw Algebraic Subset</a> action
+        now lets you draw and rotate an ellipse for selecting points,
+        and reports its equation.
         </dd>
     </dl>
   </div>
@@ -128,7 +93,7 @@
     <li><a href="#starjava">Starjava</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.8-1 released 10 June 2021</i></li>
+    &#8212; <i>Version 4.8-2 released 15 October 2021</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -563,8 +528,8 @@ the <a href="https://wiki.debian.org/DebianAstro">Debian Astro</a> bundle
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.8-1</strong>, 
-released 10 June 2021.
+<p>The most recent public release of TOPCAT is <strong>version 4.8-2</strong>, 
+released 15 October 2021.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
@@ -655,8 +620,6 @@ section of SUN/253.
     <li><a href="http://dc.g-vo.org/VOTT">Virtual Observatory Text Treasures</a>
         from GAVO contains many nice tutorials, including several
         relating to TOPCAT</li>
-    <li><a href="http://tiny.cc/rc4eyy">VO/TOPCAT/Aladin tutorial</a>
-        by Daniel Asmus (Southampton) for SEPnet (2019)</li>
     <li><a href="http://is.gd/ADQLTutorial">ADQL tutorial</a>
         by Simon Murphy (again, now ARI) (2014)</li>
     <li><a href="http://www.euro-vo.org/?q=science/scientific-tutorials"
