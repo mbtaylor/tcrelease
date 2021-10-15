@@ -122,6 +122,8 @@ install: build
 pom.xml: pom.xml.in
 	sed 's/PKG_VERSION/$(PKG_VERS_)/g' <$< >$@
 
+# First you will be asked for GPG password (it's the same as andromeda login)
+# Sonatype username is mbtaylor.
 uploadmaven: $(ARTIFACTS) pom.xml
 	$(SIGN_AND_DEPLOY) -Dfile=$(ARTIFACT_PKG).jar
 	$(SIGN_AND_DEPLOY) -Dfile=$(ARTIFACT_PKG)-sources.jar \
