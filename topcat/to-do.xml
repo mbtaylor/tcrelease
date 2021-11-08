@@ -1568,4 +1568,15 @@
     <request person="Lorenzo Rimoldini" date="23 Sep 2021"/>
   </item>
 
+  <item summary="Fix Range tab sliders">
+    <detail>
+      The sliders in the Range tabs of topcat plots don't reflect changes
+      made by mouse zooming; they are pretty useless actually.
+      It's hard to do, but might be possible using report keys.
+    </detail>
+    <request person="Markus Demleitner" date="5 Nov 2021">
+      See also my response on 8 Nov.
+    </request>
+  </item>
+
 </list>
