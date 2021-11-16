@@ -57,8 +57,11 @@ $(TEST_JAR): $(TEST_JSRC) stil.jar
 
 $(COVERIMAGE).png: $(COVERIMAGE).svg
 	$(SVG2PNG) -d $(COVERIMAGE).png -m image/png -indexed 8 \
-                   -w 575 -h 375 -a 0,0,460,300 -bg 1.255.255.255 \
+                   -bg 1.255.255.255 \
                    $(COVERIMAGE).svg
+
+$(COVERIMAGE).pdf: $(COVERIMAGE).svg
+	inkscape $(COVERIMAGE).svg --export-pdf=$@
 
 BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_jars.zip \
               stil_src.zip sun252.html index.html sun252.pdf stil.version \
