@@ -1579,4 +1579,13 @@
     </request>
   </item>
 
+  <item summary="Multiple Aux axes">
+    <detail>
+      Reinstate the multiple aux axis capability from Topcat v3-style plots.
+      Wouter seems to want to have different parts of the plot shaded
+      using different shading.
+    </detail>
+    <request person="Wouter Vanhoutte" date="26 Nov 2021"/>
+  </item>
+
 </list>
