@@ -53,7 +53,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.280 2021/10/15 08:22:58 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.281 2021/12/01 18:26:48 mbt Exp $</px></version></history>
 <docdate>15 October 2021</docdate>
 
 <contactlist>
@@ -6405,6 +6405,10 @@ Additionally, there are the following minor improvements and bugfixes:
         (e.g. <code>pbzip2</code> output) are now supported
         alongside single-stream bzip2.</li>
     </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
     </p></dd>
 
 </dl>
