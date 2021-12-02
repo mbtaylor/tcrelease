@@ -180,6 +180,8 @@
       <detail>
         Some people would like to write/modify/fake a topcat session file
         using stilts commands.
+        And maybe related plot-state serialization stuff: duplicate a
+        plot window or panel.  Etc.
       </detail>
       <request person="Zhiyuan Ma" date="22 Jan 2019"/>
       <request person="Gabriel Bihain" date="1 Dec 2021"/>
