@@ -1599,4 +1599,14 @@
     <request person="Mark Bentley" date="1 Dec 2021"/>
   </item>
 
+  <item summary="Stilts plot point identification">
+    <detail>
+      Could stilts report the identity of a point that you click on in an
+      interactive plot?  Main problem is probably in working out what
+      identity is - row index isn't that helpful if you've filtered etc.
+      Could be better than nothing though.
+    </detail>
+    <request person="Gabriel Bihain" date="1 Dec 2021"/>
+  </item>
+
 </list>
