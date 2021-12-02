@@ -1588,4 +1588,12 @@
     <request person="Wouter Vanhoutte" date="26 Nov 2021"/>
   </item>
 
+  <item summary="Array statistics">
+    <detail>
+      Want to calculate a per-element e.g. sum or mean of an array-valued
+      column.
+    </detail>
+    <request person="Mark Bentley" date="1 Dec 2021"/>
+  </item>
+
 </list>
