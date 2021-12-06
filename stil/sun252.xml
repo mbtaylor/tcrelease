@@ -53,7 +53,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.282 2021/12/01 18:31:01 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.283 2021/12/06 12:05:05 mbt Exp $</px></version></history>
 <docdate>15 October 2021</docdate>
 
 <contactlist>
@@ -6412,6 +6412,8 @@ Additionally, there are the following minor improvements and bugfixes:
     <ul>
     <li>Improve identification of TIME_TT2000 columns as time values
        in certain CDF files.</li>
+    <li>Fix failure when attempting to read unsigned 32-bit integer
+        values from parquet files.</li>
     </ul>
     </p></dd>
 
