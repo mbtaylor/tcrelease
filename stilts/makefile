@@ -82,7 +82,7 @@ jystilts.jar: $(PKG_NAME).jar
 	rm -rf tmp
 	mkdir tmp
 	cd tmp; jar xf ../$(PKG_NAME).jar
-	cd tmp; jar xf /mbt/local/jars/jython-standalone-2.5.3.jar
+	cd tmp; jar xf $(STARJAVA)/lib/ttools/jython-standalone-2.7.2.jar
 	cp tmp/stilts.py tmp/Lib/
 	cd tmp; jar cfm ../jystilts.jar META-INF/MANIFEST.MF .
 	rm -rf tmp
