@@ -9,6 +9,7 @@
   <!ENTITY in-colfits SYSTEM 'in-colfits-basic.xml'>
   <!ENTITY in-csv SYSTEM 'in-csv.xml'>
   <!ENTITY in-ecsv SYSTEM 'in-ecsv.xml'>
+  <!ENTITY in-pds4 SYSTEM 'in-pds4.xml'>
   <!ENTITY in-parquet SYSTEM 'in-parquet.xml'>
   <!ENTITY in-mrt SYSTEM 'in-mrt.xml'>
   <!ENTITY in-feather SYSTEM 'in-feather.xml'>
@@ -53,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.283 2021/12/06 12:05:05 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.284 2021/12/14 11:22:41 mbt Exp $</px></version></history>
 <docdate>15 October 2021</docdate>
 
 <contactlist>
@@ -147,8 +148,8 @@ import uk.ac.starlink.votable.VOTableWriter;
 <px>STIL is a set of Java class libraries which allow input,
 manipulation and output of tabular data and metadata.
 Among its key features are support for many tabular formats
-(including VOTable, FITS, ECSV, Parquet, MRT, CDF, Feather, text-based formats
-and SQL databases)
+(including VOTable, FITS, ECSV, PDS4, Parquet, MRT, CDF, Feather,
+text-based formats and SQL databases)
 and support for dealing with very large tables in limited memory.
 </px>
 
@@ -822,7 +823,7 @@ In this mode, you only need to specify the table location, like this:
     }
 </blockcode>
 This mode is available for formats such as
-FITS, VOTable, ECSV, Parquet, MRT, Feather and CDF
+FITS, VOTable, ECSV, PDS4, Parquet, MRT, Feather and CDF
 that can
 be easily recognised, but is not reliable for text-based formats such as 
 comma-separated values without recognisable filenames.
@@ -831,7 +832,7 @@ auto-detecting handlers using the
 <javadoc class="uk.ac.starlink.table.StarTableFactory"
          member="getDefaultBuilders()"/> method.
 By default it contains only handlers for VOTable, CDF, FITS-like formats,
-ECSV, Parquet, MRT, Feather and GBIN.
+ECSV, PDS4, Parquet, MRT, Feather and GBIN.
 </p>
 
 <p>In named format mode, you have to specify the name of the format as
@@ -1225,6 +1226,16 @@ this section, is given in <ref id="votable"/>.
 
 <p>The handler class for files of this format is
 <javadoc class="uk.ac.starlink.ecsv.EcsvTableBuilder"/>.
+</p>
+
+</subsubsect>
+
+<subsubsect id="inPds4">
+<subhead><title>PDS4</title></subhead>
+&in-pds4;
+
+<p>The handler class for files of this format is
+<javadoc class="uk.ac.starlink.pds4.Pds4TableBuilder"/>.
 </p>
 
 </subsubsect>
@@ -4508,6 +4519,10 @@ functions:
 <dt><code>org.yaml.snakeyaml.*</code></dt>
 <dd><p>ECSV table processing</p></dd>
 
+<dt><code>uk.ac.starlink.pds4</code></dt>
+<dt><code>gov.nasa.pds.*</code></dt>
+<dd><p>PDS4 table processing</p></dd>
+
 <dt><code>uk.ac.starlink.mirage</code></dt>
 <dd><p>Mirage-format table output</p></dd>
 
@@ -6414,6 +6429,9 @@ Additionally, there are the following minor improvements and bugfixes:
        in certain CDF files.</li>
     <li>Fix failure when attempting to read unsigned 32-bit integer
         values from parquet files.</li>
+    <li>The <ref id="inPds4">PDS4</ref>
+        (NASA's Planetary Data System v4) file format is now
+        supported for input tables.</li>
     </ul>
     </p></dd>
 
