@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.284 2021/12/14 11:22:41 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.285 2021/12/15 12:01:57 mbt Exp $</px></version></history>
 <docdate>15 October 2021</docdate>
 
 <contactlist>
@@ -6432,6 +6432,7 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>The <ref id="inPds4">PDS4</ref>
         (NASA's Planetary Data System v4) file format is now
         supported for input tables.</li>
+    <li>Bugfix update of JCDF to v1.2-4.</li>
     </ul>
     </p></dd>
 
