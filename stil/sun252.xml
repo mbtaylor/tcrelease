@@ -54,8 +54,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.285 2021/12/15 12:01:57 mbt Exp $</px></version></history>
-<docdate>15 October 2021</docdate>
+<history><version><px>$Id: sun252.xml,v 1.286 2022/01/28 17:13:16 mbt Exp $</px></version></history>
+<docdate>31 January 2022</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -6422,17 +6422,17 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 4.0-5 (31 January 2022)</dt>
 <dd><p>
     <ul>
-    <li>Improve identification of TIME_TT2000 columns as time values
-       in certain CDF files.</li>
-    <li>Fix failure when attempting to read unsigned 32-bit integer
-        values from parquet files.</li>
     <li>The <ref id="inPds4">PDS4</ref>
         (NASA's Planetary Data System v4) file format is now
         supported for input tables.</li>
+    <li>Improve identification of TIME_TT2000 columns as time values
+       in certain CDF files.</li>
     <li>Bugfix update of JCDF to v1.2-4.</li>
+    <li>Fix failure when attempting to read unsigned 32-bit integer
+        values from parquet files.</li>
     </ul>
     </p></dd>
 
