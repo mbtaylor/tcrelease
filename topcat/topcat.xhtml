@@ -48,29 +48,24 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.8-2 released 15 October 2021</strong></u>
+      <u><strong>Version 4.8-3 released 31 January 2022</strong></u>
     </div>
   </font>
 </center>
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em> Plot thick lines</strong></dt>
-    <dd>Line thickness is now configurable for
-        <a href="sun253/form-vector.html">vectors</a>,
-        <a href="sun253/form-error.html">error bars</a>,
-        <a href="sun253/form-area.html">area borders</a>,
-        <a href="sun253/form-link2.html">pair links</a> etc.
+    <dt><strong><em>New:</em>
+        <a href="sun253/inPds4.html">PDS4 support</a></strong></dt>
+    <dd>Tabular data stored in NASA's Planetary Data System v4 format
+        can now be read in.
         </dd>
-    <dt><strong><em>New:</em> Log Window</strong></dt>
-    <dd>The <a href="sun253/LogWindow.html">Log Window</a>
-        now does something useful,
-        e.g. report URLs used during external service access.
-        </dd>
-    <dt><strong><em>New:</em> Rotated Ellipse Selection</strong></dt>
-    <dd>The <a href="sun253/FigurePanel.html">Draw Algebraic Subset</a> action
-        now lets you draw and rotate an ellipse for selecting points,
-        and reports its equation.
+    <dt><strong><em>New:</em>
+        Plot forms <a href="sun253/form-statline.html">statline</a> and
+                   <a href="sun253/form-statmark.html">statmark</a>
+        </strong></dt>
+    <dd>Plot mean (or maximum, or median, or quantile...) lines/points
+        for array-valued columns such as spectra.
         </dd>
     </dl>
   </div>
@@ -93,7 +88,7 @@
     <li><a href="#starjava">Starjava</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.8-2 released 15 October 2021</i></li>
+    &#8212; <i>Version 4.8-3 released 31 January 2022</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -528,8 +523,8 @@ the <a href="https://wiki.debian.org/DebianAstro">Debian Astro</a> bundle
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.8-2</strong>, 
-released 15 October 2021.
+<p>The most recent public release of TOPCAT is <strong>version 4.8-3</strong>, 
+released 31 January 2022.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
@@ -644,7 +639,7 @@ section of SUN/253.
 </dl>
 </p>
 
-<p>TOPCAT is currently (2021) under active development, 
+<p>TOPCAT is currently (2022) under active development, 
 and I'm very open to user feedback.  
 Any comments, questions, requests, bugs etc, 
 please either post to the <a href="#lists">topcat-user</a> list
