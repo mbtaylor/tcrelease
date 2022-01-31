@@ -16,7 +16,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.102 2021/09/23 08:45:37 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.103 2022/01/31 10:59:47 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -402,7 +402,7 @@ tables, and things which would require non-Java code to be introduced.
 
 <question>
 <q>What license is TOPCAT released under?</q>
-<a><p>The application is releaed under the GNU General Public Licence 
+<a><p>The application is released under the GNU General Public Licence 
 (<webref url="http://www.gnu.org/licenses/gpl.html">GPL</webref>).
 However, many of the underlying libraries are available under more
 permissive licenses such as the LGPL.  There is some more information
