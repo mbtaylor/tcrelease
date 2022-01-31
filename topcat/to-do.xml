@@ -136,8 +136,6 @@
         Several things following from 2016+ TAP protocol stack upgrade:
           - use column_index/table_index hints
           - take note of table column restrictions for uploaded tables
-          - overhaul TAP access properly in view of multiple securityMethod-
-               distinguished endpoints (see tapsec branch)
           - transmit PHASE=RUN at UWS job creation time (make Walter happy)
           - use preferred xmatch syntax if we get it
           - additional reserved words in ADQL 2.1
@@ -1259,7 +1257,6 @@
         - SODA invocation option
         - UrlPanel should have its own top-level border in LinkRowPanel
              (LinkRowPanel.placeUrlPanel)
-        - Array-column plotting? (GAVO gaia.dr2epochflux)
     </detail>
   </item>
 
@@ -1274,7 +1271,6 @@
   <item summary="Time Plot">
     <detail>
       Finish/improve Time Plot window.
-      Sort rows by time before plot.
       Annotate spectrogram vertical axis properly in topcat.
       Audio for spectrograms!
       Fold time axis for periodogram viewing; slider for period parameter
@@ -1397,20 +1393,6 @@
     </request>
   </item>
 
-  <item summary="tcube output format">
-    <detail>
-      At present the only output format for tcube is a FITS image.
-      It sort of makes sense but isn't very easy to reuse.
-      Provide a table output mode or something?
-      Should also add different aggregation types (cf. plot2.layer.Combiner).
-      I think I want a separate command ndhist or something.
-      Also multithread it.
-    </detail>
-    <request date="26 Oct 2017" person="Hans-Bernd Eggenstein"/>
-    <request date="12 Feb 2018" person="Miriam Cortes"/>
-    <request date="4 Jun 2018" person="Sergey Klioner"/>
-  </item>
-
   <item summary="Radian plots">
     <detail>
       Better option for plotting angular values specified in radians.
@@ -1419,14 +1401,6 @@
       people.
     </detail>
     <request person="Reinhard Prix, Heinz-Bernd Eggenstein" date="23 Nov 2018"/>
-  </item>
-
-  <item summary="Planetary Science">
-    <detail>
-      Placeholder item for planetary science items.
-      Some interesting background from Batiste Rousseau on 6 Feb 2019
-      about (GIS etc) software that people actually use.
-    </detail>
   </item>
 
   <item summary="Choose all-sky plot center">
@@ -1590,14 +1564,6 @@
       using different shading.
     </detail>
     <request person="Wouter Vanhoutte" date="26 Nov 2021"/>
-  </item>
-
-  <item summary="Array statistics">
-    <detail>
-      Want to calculate a per-element e.g. sum or mean of an array-valued
-      column.
-    </detail>
-    <request person="Mark Bentley" date="1 Dec 2021"/>
   </item>
 
   <item summary="Stilts plot point identification">
