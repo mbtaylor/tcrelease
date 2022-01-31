@@ -49,28 +49,28 @@
 
 <center>
   <h3>
-  <u><strong>Version 3.4-2 released 15 October 2021</strong></u>
+  <u><strong>Version 3.4-3 released 31 January 2022</strong></u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
     <dt><strong><em>New:</em>
-        Validator enhancements</strong></dt>
-    <dd>Several updates to <a href="sun256/taplint.html">taplint</a> and
-                           <a href="sun256/votlint.html">votlint</a>
-        include EPN-TAP validation and UCD/VOUnit checking,
-        as well as DIY UCD/VOUnit
-        <a href="sun256/uk.ac.starlink.ttools.func.VO.html"
-                >checking functions</a>.
+        <a href="sun256/inPds4.html">PDS4 support</a></strong></dt>
+    <dd>Tabular data stored in NASA's Planetary Data System v4 format
+        can now be read in.
         </dd>
     <dt><strong><em>New:</em>
-        Plot thick lines</strong></dt>
-    <dd>Line thickness is now configurable for
-        <a href="sun256/layer-xyvector.html">vectors</a>,
-        <a href="sun256/layer-xyerror.html">error bars</a>,
-        <a href="sun256/layer-area.html">area borders</a>,
-        <a href="sun256/layer-link2.html">pair links</a> etc.
+        <a href="sun256/tgridmap.html">tgridmap</a> command</strong></dt>
+    <dd>New command to calculate flexible N-dimensional
+        density maps/histograms and output results as tables.
+        </dd>
+    <dt><strong><em>New:</em>
+        Plot layers <a href="sun256/layer-statline.html">statline</a> and
+                    <a href="sun256/layer-statmark.html">statmark</a>
+        </strong></dt>
+    <dd>Plot mean (or maximum, or median, or quantile...) lines/points
+        for array-valued columns such as spectra.
         </dd>
     </dl>
   </div>
@@ -98,8 +98,8 @@ It deals with the processing of tabular data;
 the package has been designed for,
 but is not restricted to, astronomical tables such as source catalogues.
 Some of the tools are generic and can work with multiple formats
-(including FITS, VOTable, CDF, ECSV, Parquet, MRT, Feather,
-GBIN, CSV, SQL and ASCII),
+(including FITS, VOTable, CDF, ECSV, CSV, PDS4, Parquet, MRT, Feather,
+GBIN, SQL and ASCII),
 and others are specific to the VOTable format.
 STILTS is the command-line counterpart of
 the GUI table analysis tool
@@ -170,8 +170,12 @@ less restrictive licenses - see <a href="LICENSE.txt">LICENSE.txt</a>.
 <li><strong><code><a href="sun&docnum;/tjoin.html">tjoin</a></code></strong>
     - Trivial side-by-side multiple-table joiner</li>
 
+<li><strong><code><a href="sun&docnum;/tgridmap.html"
+                     >tgridmap</a></code></strong>
+    - N-dimensional histogram calculator with table output</li>
+
 <li><strong><code><a href="sun&docnum;/tcube.html">tcube</a></code></strong>
-    - N-dimensional histogram calculator</li>
+    - N-dimensional histogram calculator with FITS array output</li>
 
 <li><strong><code><a href="sun&docnum;/tcat.html">tcat</a></code></strong>,
     <strong><code><a href="sun&docnum;/tcatn.html">tcatn</a></code></strong>
@@ -391,7 +395,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v3.4-2, released 15 October 2021.
+<p>The current release of STILTS is v3.4-3, released 31 January 2022.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
