@@ -16,7 +16,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.103 2022/01/31 10:59:47 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.104 2022/03/02 10:18:31 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1365,14 +1365,18 @@ Alternatively, if you start topcat using
 </verbatim>
 rather than by clicking on the icon, it seems to work OK.
 </p>
+<p>Something else that might work is accessing
+System Preferences/Security &amp; Privacy/Privacy
+and giving topcat Full Disk Access.
+</p>
 <p>Apparently, if you use the System Browser to look at these folders
 once, then subsequent access with the Filestore Browser works as well,
 maybe even in different TOPCAT invocations; see
 <webref url="https://www.jiscmail.ac.uk/cgi-bin/wa-jisc.exe?A2=TOPCAT-USER;36177867.2006"
         >this report</webref>.
 </p>
-<p>Thanks to Davide Lena (SRON) and Marina Kounkel (U.Michigan)
-for help investigating this.
+<p>Thanks to Davide Lena (SRON) Marina Kounkel (U.Michigan),
+and Jarle Brinchmann (Leiden) for help investigating this.
 </p></a>
 </question>
 
