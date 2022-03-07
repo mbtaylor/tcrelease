@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.286 2022/01/28 17:13:16 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.287 2022/03/07 11:31:03 mbt Exp $</px></version></history>
 <docdate>31 January 2022</docdate>
 
 <contactlist>
@@ -6433,6 +6433,12 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Bugfix update of JCDF to v1.2-4.</li>
     <li>Fix failure when attempting to read unsigned 32-bit integer
         values from parquet files.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
     </ul>
     </p></dd>
 
