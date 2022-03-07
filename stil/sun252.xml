@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.287 2022/03/07 11:31:03 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.288 2022/03/07 11:38:56 mbt Exp $</px></version></history>
 <docdate>31 January 2022</docdate>
 
 <contactlist>
@@ -6439,6 +6439,7 @@ Additionally, there are the following minor improvements and bugfixes:
 <dt>Next version</dt>
 <dd><p>
     <ul>
+    <li>ECSV format now preserves table name.</li>
     </ul>
     </p></dd>
 
