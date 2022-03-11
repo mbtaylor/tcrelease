@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.288 2022/03/07 11:38:56 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.289 2022/03/11 09:31:43 mbt Exp $</px></version></history>
 <docdate>31 January 2022</docdate>
 
 <contactlist>
@@ -6440,6 +6440,8 @@ Additionally, there are the following minor improvements and bugfixes:
 <dd><p>
     <ul>
     <li>ECSV format now preserves table name.</li>
+    <li>FITS BINTABLE reader now copes with (illegal?) embedded spaces
+        in TDIMn headers.</li>
     </ul>
     </p></dd>
 
