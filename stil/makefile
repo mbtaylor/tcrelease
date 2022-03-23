@@ -237,6 +237,7 @@ stil.jar stil_jars.zip:
             $(STARJAVA_LIB)/gbin/gbin.jar \
             $(STARJAVA_LIB)/connect/connect.jar \
             $(STARJAVA_LIB)/mirage/mirage.jar \
+            -xent META-INF/maven/ \
             -xjar junit.jar \
             -xjar parquet-mr-stil.jar \
             -oj stil.jar \
