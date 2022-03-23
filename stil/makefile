@@ -215,11 +215,6 @@ stil_src:
 	find stil_src -type f \
                       -not \( -name '*.java' -o -name '*.html' \) \
                       -exec rm '{}' ';'
-	cd stil_src; rm -r uk/ac/starlink/fits/FitsArrayBuilder.java \
-                           uk/ac/starlink/fits/ReadableFitsArrayImpl.java \
-                           uk/ac/starlink/fits/WritableFitsArrayImpl.java \
-                           uk/ac/starlink/fits/FitsNdxHandler.java \
-                           uk/ac/starlink/util/TestCase*
 	find stil_src/uk/ac/starlink/util/gui/ \
              -type f \
              -not -name "DragListener.java" \
@@ -243,10 +238,6 @@ stil.jar stil_jars.zip:
             $(STARJAVA_LIB)/connect/connect.jar \
             $(STARJAVA_LIB)/mirage/mirage.jar \
             -xjar junit.jar \
-            -xjar hdx.jar \
-            -xjar ndx.jar \
-            -xjar jniast.jar \
-            -xjar array.jar \
             -xjar parquet-mr-stil.jar \
             -oj stil.jar \
             -oz stil_jars.zip
@@ -262,13 +253,14 @@ javadocs: stil.jar stil_src
                 -source 1.8 \
                 -Xdoclint:all,-missing \
                 -overview stil_overview.html \
-                -classpath stil.jar:$(STARJAVA)/lib/array/array.jar:$(STARJAVA)/lib/pal/pal.jar:$(STARJAVA)/lib/srb/srb.jar:$(STARJAVA)/lib/astrogrid/astrogrid.jar \
+                -classpath stil.jar:$(STARJAVA)/lib/pal/pal.jar:$(STARJAVA)/lib/srb/srb.jar:$(STARJAVA)/lib/astrogrid/astrogrid.jar \
                 -sourcepath stil_src \
                 uk.ac.starlink.cdf \
                 uk.ac.starlink.connect \
                 uk.ac.starlink.ecsv \
                 uk.ac.starlink.pds4 \
                 uk.ac.starlink.feather \
+                uk.ac.starlink.fits \
                 uk.ac.starlink.gbin \
                 uk.ac.starlink.mirage \
                 uk.ac.starlink.parquet \
@@ -281,7 +273,6 @@ javadocs: stil.jar stil_src
                 uk.ac.starlink.votable \
                 uk.ac.starlink.votable.datalink \
                 uk.ac.starlink.votable.dom \
-                `ls $(STARJAVA_SRC)/fits/src/main/uk/ac/starlink/fits/*.java | egrep -v 'FitsArray|FitsNdx'` \
                 $(STARJAVA_SRC)/util/src/main/uk/ac/starlink/util/gui/DragListener.java
 
 
@@ -327,13 +318,14 @@ $(ARTIFACT_PKG)-javadoc.jar: $(ARTIFACT_PKG)-sources.jar stil.jar
                 -source 1.8 \
                 -Xdoclint:all,-missing \
                 -overview stil_overview.html \
-                -classpath stil.jar:$(STARJAVA)/lib/array/array.jar:$(STARJAVA)/lib/pal/pal.jar:$(STARJAVA)/lib/srb/srb.jar:$(STARJAVA)/lib/astrogrid/astrogrid.jar \
+                -classpath stil.jar:$(STARJAVA)/lib/pal/pal.jar:$(STARJAVA)/lib/srb/srb.jar:$(STARJAVA)/lib/astrogrid/astrogrid.jar \
                 -sourcepath tmp/src \
                 uk.ac.starlink.cdf \
                 uk.ac.starlink.connect \
                 uk.ac.starlink.ecsv \
                 uk.ac.starlink.pds4 \
                 uk.ac.starlink.feather \
+                uk.ac.starlink.fits \
                 uk.ac.starlink.gbin \
                 uk.ac.starlink.mirage \
                 uk.ac.starlink.parquet \

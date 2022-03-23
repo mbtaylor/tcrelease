@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.290 2022/03/11 10:42:36 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.291 2022/03/23 14:08:56 mbt Exp $</px></version></history>
 <docdate>31 January 2022</docdate>
 
 <contactlist>
@@ -3959,7 +3959,7 @@ either
 <javadoc class="uk.ac.starlink.votable.VOSerializer"
          member="writeHrefDataElement(java.io.BufferedWriter,
                                       java.lang.String,
-                                      java.io.DataOutput)"/>.
+                                      java.io.OutputStream)"/>.
 For inline output, the output should be sent to the same stream 
 to which the XML itself is written.  In the latter case however, 
 you can decide where the streamed data go, allowing possibilities such
@@ -4449,15 +4449,17 @@ document and the STIL software, including:
 <p>STIL is written in <webref url="http://java.sun.com/">Java</webref>
 and contains code from the following non-Starlink libraries:
 <ul>
-<li><webref url="http://heasarc.gsfc.nasa.gov/docs/heasarc/fits/java/v0.9/"
-            >nom.tam.fits</webref>
-    is used for some parts of the FITS table handling.</li>
 <li><webref url="http://ant.apache.org/">Ant</webref>'s 
     Bzip2 compression/decompression code</li>
 <li><webref url="http://www.star.bristol.ac.uk/~mbt/jcdf">JCDF</webref>
     is used for reading CDF files</li>
 <li><webref url="https://github.com/mbtaylor/jarrow">JARROW</webref>
     is used for reading Feather files</li>
+<li><webref url="https://bitbucket.org/asomov/snakeyaml">Snakeyaml</webref>
+    is used for YAML parsing in the ECSV input handler</li>
+<li><webref url="https://github.com/douglascrockford/JSON-java"
+    >JSON-java</webref>
+    is used for JSON I/O in Feather and ECSV handlers</li>
 </ul>
 </p>
 </subsect>
@@ -4491,12 +4493,8 @@ functions:
 <dd><p>Core table processing.</p></dd>
 
 <dt><code>uk.ac.starlink.fits</code></dt>
-<dt><code>nom.tam.*</code></dt>
 <dd><p>FITS table processing.
-    The bundled version is based on an ancient nom.tam.fits distribution
-    (approx 0.96).  Replacing this with a more recent one (e.g. v1.15.2)
-    ought to work; behaviour is expected, but not guaranteed, to be
-    similar to the bundled version.</p></dd>
+    </p></dd>
 
 <dt><code>uk.ac.starlink.votable</code></dt>
 <dt><code>uk.ac.starlink.votable.dom</code></dt>
@@ -6444,6 +6442,20 @@ Additionally, there are the following minor improvements and bugfixes:
         in TDIMn headers.</li>
     <li>Adjust MRT null handling; "-" in a single-character field no
         longer interpreted as null.</li>
+    <li>Dependency on nom.tam.fits removed.</li>
+    <li>API changes: <code>java.io.DataOutput</code>
+        parameter replaced by <code>java.io.OutputStream</code> in
+        some methods (e.g.
+        <javadoc class="uk.ac.starlink.votable.VOSerializer"
+         member="writeHrefDataElement(java.io.BufferedWriter,
+                                      java.lang.String,
+                                      java.io.OutputStream)"/>).</li>
+    <li>API changes in <javadoc class="uk.ac.starlink.fits."/>:
+        nom.tam.fits usage replaced by internal header handling code.</li>
+    <li>Substantial I/O performance improvements, e.g.:
+        writing to FITS 2x, reading FITS from a stream 2x,
+        streaming VOTable with inline BINARY/BINARY2 4x,
+        caching VOTable with inline BINARY/BINARY2 4x.</li>
     </ul>
     </p></dd>
 
