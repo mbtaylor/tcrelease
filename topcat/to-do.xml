@@ -210,17 +210,6 @@
       </detail>
     </item>
 
-    <item summary="FITS header parsing overhaul">
-      <detail>
-        Would maybe be nice to be free of nom.tam.fits.
-        So it would be nice to rewrite FITS header parsing from scratch,
-        and either remove nom.tam.fits dependency or restrict it to
-        ASCII tables.  May not be a huge amount of work?
-        But there's all those dependencies on nom.tam.util.ArrayDataInput etc,
-        not sure how embedded that all is.  Hmm.
-      </detail>
-    </item>
-
     <item summary="GUI memory leaks">
       <detail>
         Most/all TOPCAT windows cannot be garbage collected.
