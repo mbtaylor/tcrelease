@@ -205,8 +205,6 @@
         I should maybe look at the implications of this for Gaia DR2
         (and subsequent) catalogue downloads.  It could compress
         the data by a lot.
-
-        I should also look at long-keyword (long string value?) convention(s).
       </detail>
     </item>
 
@@ -323,6 +321,7 @@
         but LSST are going to be using OAuth,
         ESO want it, maybe ESAC too (CAS), plus supporting CADC.
         Maybe others.  Keep an eye on this.
+        C9GACS-663.
       </detail>
     </item>
 
@@ -447,6 +446,7 @@
         some of the things I declared out of scope about java syntax.
         For instance: ternary conditional operator, single/double quotes.
       </detail>
+      <request person="John Murrell" date="1 Mar 2022"/>
     </item>
 
     <item summary="STILTS quoting">
@@ -1324,6 +1324,8 @@
             CONTAINS(POINT('', 5, 5), POLYGON('', 0,0, 0,10, 10,0))
       VOSI1.1 detail=min/max.
       Better queries.
+      Test tabledata/binary/binary2 output if provided - see
+      TAPRegExt 1.0 sec 2.4 (Tamara Civera email 23 Mar 2022).
     </detail>
   </item>
 
