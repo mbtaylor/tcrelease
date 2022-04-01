@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.292 2022/04/01 12:26:19 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.293 2022/04/01 13:27:17 mbt Exp $</px></version></history>
 <docdate>31 January 2022</docdate>
 
 <contactlist>
@@ -6455,7 +6455,9 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Substantial I/O performance improvements, e.g.:
         writing to FITS 2x, reading FITS from a stream 2x,
         streaming VOTable with inline BINARY/BINARY2 4x,
-        caching VOTable with inline BINARY/BINARY2 4x.</li>
+        caching VOTable with inline BINARY/BINARY2 4x
+        writing VOTable with TABLEDATA 25% faster,
+        writing VOTable with inline BINARY/BINARY2 2x.</li>
     <li>FITS header values of the form "(a, b, c)" are now interpreted
         where possible as numeric arrays; this works for long string
         values (CONTINUE records) as well.</li>
