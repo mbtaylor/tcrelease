@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.293 2022/04/01 13:27:17 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.294 2022/04/04 15:21:58 mbt Exp $</px></version></history>
 <docdate>31 January 2022</docdate>
 
 <contactlist>
@@ -4038,6 +4038,19 @@ Here is an example of that:
 ]]><hidden>}</hidden></blockcode>
 </p>
 
+<p>Note that since STIL v4.1, alongside 
+<javadoc class="uk.ac.starlink.votable.VOSerializer"
+         member="writeInlineDataElement(java.io.BufferedWriter)">
+                >writeInlineDataElement(BufferedWriter)</javadoc>
+VOSerializer has another method
+<javadoc class="uk.ac.starlink.votable.VOSerializer"
+         member="writeInlineDataElementUTF8(java.io.OutputStream)">
+                >writeInlineDataElementUTF8(OutputStream)</javadoc>.
+This does the same thing, but allows some optimisations,
+so can be used for better performance if you know that the UTF-8 XML
+encoding is in use.
+</p>
+
 </subsubsect>
 
 <subsubsect id="voOutVersion">
@@ -4058,7 +4071,7 @@ is given by the value of the
 <javadoc class="uk.ac.starlink.votable.VOTableVersion"
          member="DEFAULT_VERSION_STRING"
          codetext="VOTableVersion.DEFAULT_VERSION_STRING"/> constant,
-currently "<code>1.3</code>", but this can be overridden at runtime
+currently "<code>1.4</code>", but this can be overridden at runtime
 by setting the "<code>votable.version</code>" system property,
 e.g. to "1.2".
 </p>
