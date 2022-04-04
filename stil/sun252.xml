@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.294 2022/04/04 15:21:58 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.295 2022/04/04 15:24:40 mbt Exp $</px></version></history>
 <docdate>31 January 2022</docdate>
 
 <contactlist>
@@ -6474,6 +6474,12 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>FITS header values of the form "(a, b, c)" are now interpreted
         where possible as numeric arrays; this works for long string
         values (CONTINUE records) as well.</li>
+    <li>Add XML <code>encoding</code> configuration option for
+        <ref id="outVotable">VOTable output</ref>.</li>
+    <li>Add <code>compact</code> configuration option for
+        <ref id="outVotable">VOTable output</ref>.
+        By default thin TABLEDATA VOTables are now written with
+        reduced whitespace.</li>
     </ul>
     </p></dd>
 
