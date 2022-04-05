@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.296 2022/04/05 13:58:03 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.297 2022/04/05 14:54:14 mbt Exp $</px></version></history>
 <docdate>31 January 2022</docdate>
 
 <contactlist>
@@ -6485,7 +6485,7 @@ Additionally, there are the following minor improvements and bugfixes:
         writing VOTable with inline BINARY/BINARY2 2x,
         writing VOTable with TABLEDATA 1.5x.</li>
     <li>Add configuration options
-        <code>encoding</code> and <code>compact</code> to
+        <code>compact</code> and <code>encoding</code> to
         <ref id="outVotable">VOTable output handler</ref>.
         By default thin (&lt;=4 column) TABLEDATA VOTables
         are now written in "compact" mode, using reduced whitespace.</li>
