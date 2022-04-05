@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.295 2022/04/04 15:24:40 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.296 2022/04/05 13:58:03 mbt Exp $</px></version></history>
 <docdate>31 January 2022</docdate>
 
 <contactlist>
@@ -6447,39 +6447,53 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 4.1 (6 April 2022)</dt>
 <dd><p>
     <ul>
-    <li>ECSV format now preserves table name.</li>
-    <li>FITS BINTABLE reader now copes with (illegal?) embedded spaces
-        in TDIMn headers.</li>
-    <li>Adjust MRT null handling; "-" in a single-character field no
-        longer interpreted as null.</li>
-    <li>Dependency on nom.tam.fits removed.</li>
-    <li>API changes: <code>java.io.DataOutput</code>
-        parameter replaced by <code>java.io.OutputStream</code> in
-        some methods (e.g.
+    <li>Dependency on the nom.tam.fits library is removed
+        All FITS I/O is now implemented internally.</li>
+    <li>New classes are introduced in the
+        <javadoc class="uk.ac.starlink.fits."/> package,
+        to replace nom.tam.fits usage: see
+        <javadoc class="uk.ac.starlink.fits.CardImage"/>,
+        <javadoc class="uk.ac.starlink.fits.CardType"/>,
+        <javadoc class="uk.ac.starlink.fits.CardFactory"/>,
+        <javadoc class="uk.ac.starlink.fits.ParsedCard"/>,
+        <javadoc class="uk.ac.starlink.fits.FitsHeader"/>,
+        <javadoc class="uk.ac.starlink.fits.FitsUtil"/>,
+        <javadoc class="uk.ac.starlink.fits.AsciiTableStarTable"/>.</li>
+    <li>Other API changes: <code>java.io.DataOutput</code>
+        parameter is replaced by <code>java.io.OutputStream</code>
+        in some FITS and VOTable I/O methods (e.g.
         <javadoc class="uk.ac.starlink.votable.VOSerializer"
          member="writeHrefDataElement(java.io.BufferedWriter,
                                       java.lang.String,
                                       java.io.OutputStream)"/>).</li>
-    <li>API changes in <javadoc class="uk.ac.starlink.fits."/>:
-        nom.tam.fits usage replaced by internal header handling code.</li>
-    <li>Substantial I/O performance improvements, e.g.:
-        writing to FITS 2x, reading FITS from a stream 2x,
-        streaming VOTable with inline BINARY/BINARY2 4x,
-        caching VOTable with inline BINARY/BINARY2 4x
-        writing VOTable with TABLEDATA 25% faster,
-        writing VOTable with inline BINARY/BINARY2 2x.</li>
-    <li>FITS header values of the form "(a, b, c)" are now interpreted
-        where possible as numeric arrays; this works for long string
-        values (CONTINUE records) as well.</li>
-    <li>Add XML <code>encoding</code> configuration option for
-        <ref id="outVotable">VOTable output</ref>.</li>
-    <li>Add <code>compact</code> configuration option for
-        <ref id="outVotable">VOTable output</ref>.
-        By default thin TABLEDATA VOTables are now written with
-        reduced whitespace.</li>
+    <li>FITS header I/O now supports reading FITS 4.0 long-string headers
+        (CONTINUE records).</li>
+    <li>FITS header values of the form "(a,b,c,...)" used as BINTABLE table
+        parameters are now interpreted where possible as numeric arrays;
+        this works for long-string values (CONTINUE records) as well.</li>
+    <li>New classes introduced in package UTIL for fast buffered I/O:
+        <javadoc class="uk.ac.starlink.util.DataBufferedInputStream"/>,
+        <javadoc class="uk.ac.starlink.util.DataBufferedOutputStream"/>.</li>
+    <li>Substantial I/O performance improvements,
+        mainly for FITS and VOTable, e.g.:
+        writing to FITS 2x,
+        reading FITS from a stream 2x,
+        reading VOTable with inline BINARY/BINARY2 4x,
+        writing VOTable with inline BINARY/BINARY2 2x,
+        writing VOTable with TABLEDATA 1.5x.</li>
+    <li>Add configuration options
+        <code>encoding</code> and <code>compact</code> to
+        <ref id="outVotable">VOTable output handler</ref>.
+        By default thin (&lt;=4 column) TABLEDATA VOTables
+        are now written in "compact" mode, using reduced whitespace.</li>
+    <li>ECSV format now preserves table name.</li>
+    <li>FITS BINTABLE reader now copes with (illegal?) embedded spaces
+        in TDIMn headers.</li>
+    <li>Adjust MRT null handling; "-" in a single-character field is no
+        longer interpreted as null.</li>
     </ul>
     </p></dd>
 
