@@ -49,28 +49,24 @@
 
 <center>
   <h3>
-  <u><strong>Version 3.4-3 released 31 January 2022</strong></u>
+  <u><strong>Version 3.4-4 released 6 April 2022</strong></u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em>
-        <a href="sun256/inPds4.html">PDS4 support</a></strong></dt>
-    <dd>Tabular data stored in NASA's Planetary Data System v4 format
-        can now be read in.
+    <dt><strong><em>New:</em> I/O Performance Enhancements</strong></dt>
+    <dd>2-4 times speed improvements in many cases
+        when reading and writing FITS and VOTable files.
         </dd>
-    <dt><strong><em>New:</em>
-        <a href="sun256/tgridmap.html">tgridmap</a> command</strong></dt>
-    <dd>New command to calculate flexible N-dimensional
-        density maps/histograms and output results as tables.
+    <dt><strong><em>New:</em> Multithreaded Crossmatching</strong></dt>
+    <dd>Set parameter <code>runner=parallel</code> in crossmatch commands like
+        <a href="sun256/tmatch2.html">tmatch2</a> to get several times speed
+        improvements matching large tables on multi-core machines.
         </dd>
-    <dt><strong><em>New:</em>
-        Plot layers <a href="sun256/layer-statline.html">statline</a> and
-                    <a href="sun256/layer-statmark.html">statmark</a>
-        </strong></dt>
-    <dd>Plot mean (or maximum, or median, or quantile...) lines/points
-        for array-valued columns such as spectra.
+    <dt><strong><em>New:</em> XML Schema validation</strong></dt>
+    <dd>New command <a href="sun256/xsdvalidate.html">xsdvalidate</a>
+        validates XML against XSD files.
         </dd>
     </dl>
   </div>
@@ -120,7 +116,7 @@ large datasets.
 <li>sorting</li>
 <li>statistical calculations</li>
 <li>histogram calculation</li>
-<li>data validation</li>
+<li>data and service validation</li>
 <li>access to remote data services including Virtual Observatory</li>
 </ul>
 A powerful and extensible expression language is used for specifying
@@ -289,7 +285,7 @@ three SQL-specific commands:
     - Updates data in existing cells of an RDBMS table</li>
 </ul>
 
-and three miscellaneous items:
+and some miscellaneous items:
 <ul>
 
 <li><strong><code><a href="sun&docnum;/server.html">server</a></code></strong>
@@ -300,6 +296,10 @@ and three miscellaneous items:
 
 <li><strong><code><a href="sun&docnum;/funcs.html">funcs</a></code></strong>
     - Documentation browser for expression language functions</li>
+
+<li><strong><code><a href="sun&docnum;/xsdvalidate.html"
+                     >xsdvalidate</a></code></strong>
+    - Validates against XML schema</li>
 
 </ul>
 
@@ -343,7 +343,7 @@ See the
    >mailing list page</a> for more information.
 </p>
 
-<p>If you have queries or support enquiries you are encouraged to
+<p>If you have queries or support enquiries you can
 send them to <code>topcat-user</code>.  However, I'm still happy
 to answer mail directly to
 <a href="mailto:m.b.taylor@bristol.ac.uk">me</a> if you prefer that.
@@ -395,7 +395,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v3.4-3, released 31 January 2022.
+<p>The current release of STILTS is v3.4-4, released 6 April 2022.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
