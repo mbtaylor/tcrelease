@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.298 2022/04/12 18:05:26 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.299 2022/04/12 18:27:18 mbt Exp $</px></version></history>
 <docdate>31 January 2022</docdate>
 
 <contactlist>
@@ -6500,6 +6500,8 @@ Additionally, there are the following minor improvements and bugfixes:
 <dt>Next Version</dt>
 <dd><p>
     <ul>
+    <li>Fix FITS parsing issue that could result in StackOverflowError
+        for long array-valued headers.</li>
     </ul>
     </p></dd>
 
