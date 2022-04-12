@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.297 2022/04/05 14:54:14 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.298 2022/04/12 18:05:26 mbt Exp $</px></version></history>
 <docdate>31 January 2022</docdate>
 
 <contactlist>
@@ -6494,6 +6494,12 @@ Additionally, there are the following minor improvements and bugfixes:
         in TDIMn headers.</li>
     <li>Adjust MRT null handling; "-" in a single-character field is no
         longer interpreted as null.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next Version</dt>
+<dd><p>
+    <ul>
     </ul>
     </p></dd>
 
