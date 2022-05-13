@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.300 2022/05/13 11:06:16 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.301 2022/05/13 13:32:37 mbt Exp $</px></version></history>
 <docdate>31 January 2022</docdate>
 
 <contactlist>
@@ -6504,6 +6504,7 @@ Additionally, there are the following minor improvements and bugfixes:
         for long array-valued headers.</li>
     <li>Fix bug in multi-threaded read of string columns from
         colfits files.</li>
+    <li>Reduce number of file mapping calls by FITS readers.</li>
     </ul>
     </p></dd>
 
