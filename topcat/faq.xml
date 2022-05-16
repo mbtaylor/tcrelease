@@ -16,7 +16,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.104 2022/03/02 10:18:31 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.105 2022/05/16 09:02:17 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1523,11 +1523,14 @@ Here are some measures that might fix it:
     in non-Gnome environments help?)
     </li>
 <li>Use the system property <code>sun.java2d.uiScale</code>,
-    e.g. <code>java -Dsun.java2d.uiScale=2.5 -jar topcat-full.jar</code>
+    e.g. <code>java -Dsun.java2d.uiScale=2 -jar topcat-full.jar</code>
     (see <docxref doc="sun253" loc="jvmProperties">system properties</docxref>).
     <!-- Apparently works on Ubuntu 18, openjdk 10
          on Mac (Keith Sloan 22 Feb 2019)
          and, probably, not (Christian Knigge 26 Feb 2019) -->
+    In principle this might accept fractional values such as 1.5,
+    but at least in some (most?) cases it seems to be restricted to
+    integer values.
     </li>
 </ul>
 <!--
