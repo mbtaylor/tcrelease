@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.301 2022/05/13 13:32:37 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.302 2022/05/24 15:28:44 mbt Exp $</px></version></history>
 <docdate>31 January 2022</docdate>
 
 <contactlist>
@@ -347,6 +347,18 @@ Thus to store a 3x2 array of integers, a 6-element array of type
 <code>int[]</code> would be used, and the <code>ColumnInfo</code>'s
 <javadoc class="uk.ac.starlink.table.ValueInfo" member="getShape()"/> 
 method would return a two-element array <code>(3,2)</code>.
+</p>
+
+<p>In the case of floating point values
+(columns with class <code>Float</code> or <code>Double</code>),
+STIL implementation code treats <code>null</code> and NaN (Not-a-Number)
+values somewhat interchangeably. 
+Typically where STIL encounters a null floating point value,
+arising either from a file format that can represent blanks,
+or from processing that fails to provide a definite value,
+it will be represented internally as a NaN for reasons of efficiency.
+In general therefore, client code is advised not to rely on
+distinguishing these cases.
 </p>
 
 </subsect>
