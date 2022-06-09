@@ -54,8 +54,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.302 2022/05/24 15:28:44 mbt Exp $</px></version></history>
-<docdate>31 January 2022</docdate>
+<history><version><px>$Id: sun252.xml,v 1.303 2022/06/09 10:17:21 mbt Exp $</px></version></history>
+<docdate>10 June 2022</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -6509,7 +6509,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next Version</dt>
+<dt>Version 4.1-1 (10 June 2022)</dt>
 <dd><p>
     <ul>
     <li>Fix FITS parsing issue that could result in StackOverflowError
