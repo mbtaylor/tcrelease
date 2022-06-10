@@ -192,12 +192,11 @@ topcat_src.zip: topcat_src
 sun253.zip: sun253 figures images
 	jar cfM sun253.zip sun253 figures images
 
-version-string: starjava.tar.gz
+version-string: topcat-full.jar
 	( rm -rf tmp; \
 	  mkdir tmp; \
 	  cd tmp; \
-	  tar zxfO ../starjava.tar.gz starjava/lib/topcat/topcat.jar \
-              | jar x uk/ac/starlink/topcat/version-string; \
+          jar xf ../topcat-full.jar uk/ac/starlink/topcat/version-string; \
 	  cp uk/ac/starlink/topcat/version-string ../$@ )
 	rm -rf tmp
 
