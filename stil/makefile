@@ -3,7 +3,7 @@
 PKG_NAME = stil
 PKG_VERS = "4.1-1"
 PKG_VERS_ = 4.1.1
-PKG_DATE = "6 April 2022"
+PKG_DATE = "10 June 2022"
 
 ARTIFACT_PKG = stil-$(PKG_VERS_)
 ARTIFACTS = $(ARTIFACT_PKG).jar \
