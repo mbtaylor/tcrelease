@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.304 2022/06/17 12:37:03 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.305 2022/06/17 12:51:58 mbt Exp $</px></version></history>
 <docdate>10 June 2022</docdate>
 
 <contactlist>
@@ -6523,6 +6523,15 @@ Additionally, there are the following minor improvements and bugfixes:
 <dt>Next version</dt>
 <dd><p>
     <ul>
+    <li>The
+        <javadoc class="uk.ac.starlink.fits.CardFactory"
+                 />.<javadoc class="uk.ac.starlink.fits.CardFactory$Config"
+                             ><code>Config</code></javadoc>
+        class now has a pluggable option to control handling of
+        FITS header string/comment values that contain illegal
+        FITS header characters.  Previously such characters would
+        case FITS output to fail; now by default such characters
+        are replaced with a '<code>?</code>' character.</li>
     </ul>
     </p></dd>
 
