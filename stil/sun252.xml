@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.303 2022/06/09 10:17:21 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.304 2022/06/17 12:37:03 mbt Exp $</px></version></history>
 <docdate>10 June 2022</docdate>
 
 <contactlist>
@@ -6517,6 +6517,12 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Fix bug in multi-threaded read of string columns from
         colfits files.</li>
     <li>Reduce number of file mapping calls by FITS readers.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
     </ul>
     </p></dd>
 
