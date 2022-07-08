@@ -1,9 +1,9 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = "4.1-1+"
-PKG_VERS_ = 4.1.1+
-PKG_DATE = "10 June 2022"
+PKG_VERS = "4.1-2"
+PKG_VERS_ = 4.1.2
+PKG_DATE = "8 July 2022"
 
 ARTIFACT_PKG = stil-$(PKG_VERS_)
 ARTIFACTS = $(ARTIFACT_PKG).jar \
