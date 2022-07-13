@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.306 2022/07/08 09:14:40 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.307 2022/07/13 09:38:29 mbt Exp $</px></version></history>
 <docdate>8 July 2022</docdate>
 
 <contactlist>
@@ -6532,6 +6532,12 @@ Additionally, there are the following minor improvements and bugfixes:
         FITS header characters.  Previously such characters would
         case FITS output to fail; now by default such characters
         are replaced with a '<code>?</code>' character.</li>
+    </ul>
+    </p></dd>
+
+<dt>Next version</dt>
+<dd><p>
+    <ul>
     </ul>
     </p></dd>
 
