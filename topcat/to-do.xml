@@ -401,6 +401,8 @@
       <request person="Jon Zwart" date="1 Nov 2011"/>
       <request person="Hristo Stoev" date="8 Aug 2012"/>
       <request person="Bertrand Goldman" date="6 Jun 2019"/>
+      <request person="Juan Jose Downes" date="28 Apr 2022"
+               >not quite the same</request>
     </item>
 
     <item summary="Check xmatch column compatibility">
@@ -1357,14 +1359,13 @@
     </detail>
   </item>
 
-  <item summary="Multithread xmatch">
+  <item summary="Crossmatch improvements">
     <detail>
-      FX thinks it could be worthwhile.  Probably not hard (probably is hard).
-      At the same time, think about some more specific match optimisations:
-      Exact string matches, exact number matches, sky matches!
-      Pre-filter possible matches using MOC overlaps.
-      Etc.
-      Also some special casing, e.g. for exact matches, sky matches.
+      As of mid-2022 I've done quite a bit of work on this including
+      multithreading, but that's still turned off by default(?) and
+      there are some other possibilities too:
+      e.g. specific match optimisations for
+      exact string matches, exact number matches, sky matches.
     </detail>
     <request person="Istvan Dekany"
              date="Heidelberg Gaia DR1 workshop Nov 2016">
