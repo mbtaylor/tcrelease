@@ -1002,15 +1002,6 @@
     </detail>
   </item>
 
-  <item summary="Memory management issue for ASCII tables?">
-    <detail>
-      tycho2.fits is 200Mb.
-      Convert to tycho2.csv - 300Mb
-      AdaptiveByteStore - 200Mb scratch file.
-      With -memory - needs 1200Mb!
-    </detail>
-  </item>
-
   <item summary="Image pixel extraction">
     <detail>
       STILTS pixsample extracts nearest-point pixel values for HEALPix images.
