@@ -16,7 +16,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.105 2022/05/16 09:02:17 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.106 2022/08/15 10:27:21 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -262,7 +262,7 @@ and functionality:
     <em>(Conference paper, 4pp)</em>
     </p></dd>
 
-<dt><webref url="http://www.mdpi.com/2227-9709/4/3/18"
+<dt><webref url="https://www.mdpi.com/2227-9709/4/3/18"
                   ><code>10.3390/informatics4030018</code></webref>
     TOPCAT: Desktop Exploration of Tabular Data for Astronomy and Beyond</dt>
 <dd><p>Detailed discussion of TOPCAT as a tool for exploratory visualisation;
