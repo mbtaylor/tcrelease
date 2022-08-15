@@ -11,8 +11,8 @@ INSTALL_DIR = /home/mbt/public_html/$(PKG_NAME)
 IMAGES = stilts4.png stilts_mini.png starlinklogo3.png lionStilts.jpeg
 XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
-CHECK_LINKS = java9 -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
-                               uk.ac.starlink.xdoc.LinkChecker
+CHECK_LINKS = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
+                              uk.ac.starlink.xdoc.LinkChecker
 USER_DOC_XML = $(STARJAVA_SRC)/ttools/build/docs/$(USER_DOC).xml
 PLOT2DATA_SRC = /mbt/data/plot2data
 PLOT2DATA_DEST = /home/mbt/public_html/stilts/plot2data
