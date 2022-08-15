@@ -4,12 +4,12 @@ TOPCAT_SRC = $(STARJAVA)/source/topcat
 STARJAVA_EXPORT = /mbt/user/ftp/pub/star/starjava
 MBT_DIR = /home/mbt
 WWW_DIR = $(MBT_DIR)/public_html/topcat
-XSLTPROC = java9 -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
-                            uk.ac.starlink.xdoc.XalanProc
-CHECK_LINKS = java9 -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
-                               uk.ac.starlink.xdoc.LinkChecker
+XSLTPROC = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
+                           uk.ac.starlink.xdoc.XalanProc
+CHECK_LINKS = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
+                              uk.ac.starlink.xdoc.LinkChecker
 # Note 1.8.0_25 apparently failed to sign my jars, don't know why
-JARSIGNER = /mbt/local/java/jdk1.8.0_151/bin/jarsigner
+JARSIGNER = jarsigner
 # TSA = http://sha256timestamp.ws.symantec.com/sha256/timestamp
 # TSA = http://timestamp.comodoca.com
 TSA = http://timestamp.sectigo.com
