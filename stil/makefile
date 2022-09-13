@@ -25,12 +25,11 @@ XDOC_ETC = $(STARJAVA)/etc/xdoc
 INSTALL_DIR = /home/mbt/public_html/$(PKG_NAME)
 COVERIMAGE = stil_arch
 STYLESHEET = sun-style.css
-IMAGES = stil_large.png stil_small.png starlinklogo3.png $(COVERIMAGE).png
+IMAGES = stil_large.png stil_small.png starlinklogo3.png $(COVERIMAGE).svg
 XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
 CHECK_LINKS = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                               uk.ac.starlink.xdoc.LinkChecker
-SVG2PNG = java -jar /mbt/local/src/batik-1.6/batik-rasterizer.jar
 FOP = java -classpath \
       $(XDOC_LIB)/fop.jar:$(XDOC_LIB)/avalon-framework-cvs-20020806.jar \
       org.apache.fop.apps.Fop -q
@@ -55,17 +54,8 @@ $(TEST_JAR): $(TEST_JSRC) stil.jar
 	jar cf $@ -C tmp .
 	rm -rf tmp
 
-$(COVERIMAGE).png: $(COVERIMAGE).svg
-	$(SVG2PNG) -d $(COVERIMAGE).png -m image/png -indexed 8 \
-                   -bg 1.255.255.255 \
-                   $(COVERIMAGE).svg
-
-$(COVERIMAGE).pdf: $(COVERIMAGE).svg
-	inkscape $(COVERIMAGE).svg --export-pdf=$@
-
 BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_jars.zip \
               stil_src.zip sun252.html index.html sun252.pdf stil.version \
-              $(COVERIMAGE).png \
               $(ARTIFACTS) pom.xml
 
 XDOC_ETC_FILES = toHTML1.xslt toHTML.xslt toFo.xslt xhtml.xslt docs.dtd \
@@ -152,7 +142,7 @@ test_links: toHTML1.xslt xhtml.xslt $(TEST_JAR)
 	$(CHECK_LINKS) -param JAVADOCS javadocs/ toHTML1.xslt sun252.xml
 
 clean:
-	rm -rf javadocs sun252 stil_src tmp sun252.fo $(COVERIMAGE).png
+	rm -rf javadocs sun252 stil_src tmp sun252.fo
 	rm -f $(BUILT_FILES) $(HANDLER_DOCS) scheme-docs.xml
 	rm -f $(XDOC_ETC_FILES)
 	rm -f $(TEST_JAR)
@@ -170,24 +160,24 @@ index.html: stil.xhtml xhtml.xslt stil.version stil_src.zip stil.jar \
                     xhtml.xslt stil.xhtml >$@
 
 sun252.html: sun252.xml docs.dtd $(HANDLER_DOCS) scheme-docs.xml \
-             toHTML1.xslt $(COVERIMAGE).png $(STYLESHEET)
+             toHTML1.xslt $(COVERIMAGE).svg $(STYLESHEET)
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
                     -param JAVADOCS javadocs/ \
-                    -param COVERIMAGE $(COVERIMAGE).png \
+                    -param COVERIMAGE $(COVERIMAGE).svg \
                     -param CSS_HREF $(STYLESHEET) \
                     toHTML1.xslt sun252.xml >$@
 
 sun252: sun252.xml docs.dtd $(HANDLER_DOCS) scheme-docs.xml \
-        toHTML.xslt toHTML1.xslt $(COVERIMAGE).png $(STYLESHEET)
+        toHTML.xslt toHTML1.xslt $(COVERIMAGE).svg $(STYLESHEET)
 	rm -rf sun252
 	java -classpath $(EXT_CLASSPATH) uk.ac.starlink.xdoc.MultiXML \
              -style toHTML.xslt \
              -param JAVADOCS=../javadocs/ \
              -param VERSION=$(PKG_VERS) \
-             -param COVERIMAGE=$(COVERIMAGE).png \
+             -param COVERIMAGE=$(COVERIMAGE).svg \
              -param CSS_HREF=$(STYLESHEET) \
              sun252.xml sun252
-	cp $(COVERIMAGE).png $(STYLESHEET) sun252/
+	cp $(COVERIMAGE).svg $(STYLESHEET) sun252/
 
 sun252.fo: sun252.xml docs.dtd $(HANDLER_DOCS) scheme-docs.xml \
            toFo.xslt $(COVERIMAGE).svg
