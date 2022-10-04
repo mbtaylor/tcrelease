@@ -54,8 +54,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.309 2022/08/30 12:43:16 mbt Exp $</px></version></history>
-<docdate>8 July 2022</docdate>
+<history><version><px>$Id: sun252.xml,v 1.310 2022/10/04 13:13:18 mbt Exp $</px></version></history>
+<docdate>5 October 2022</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -6535,14 +6535,14 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt>Next version</dt>
+<dt>Version 4.1-3 (5 October 2022)</dt>
 <dd><p>
     <ul>
     <li>Fix PDS4 reader to accept columns of type
         <code>ASCII_Numeric_Base16</code>
         without the read operation failing.</li>
-   <li>Fix VOTable reader so BINARY/2 VOTables with no columns
-       don't read forever.</li>
+    <li>Fix VOTable reader so BINARY/2 VOTables with no columns
+        don't read forever.</li>
     </ul>
     </p></dd>
 
