@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.313 2022/11/08 10:41:01 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.314 2022/11/08 15:59:19 mbt Exp $</px></version></history>
 <docdate>5 October 2022</docdate>
 
 <contactlist>
@@ -6560,6 +6560,11 @@ Additionally, there are the following minor improvements and bugfixes:
         <code>String[]</code> or primitive array values where possible.
         Previously they showed up as <code>java.sql.Array</code> objects,
         which are generally not easy to deal with in STIL.</li>
+    <li>Add some configuration options to the
+        <ref id="inGbin">GBIN</ref> input handler.</li>
+    <li>Fail with an error rather than silently reading a broken table
+        when encountering GaiaTools/zStd-jni bug during
+        <ref id="inGbin">GBIN</ref> input.</li>
     </ul>
     </p></dd>
 
