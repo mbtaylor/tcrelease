@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.312 2022/10/26 08:17:32 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.313 2022/11/08 10:41:01 mbt Exp $</px></version></history>
 <docdate>5 October 2022</docdate>
 
 <contactlist>
@@ -6554,6 +6554,12 @@ Additionally, there are the following minor improvements and bugfixes:
         null <code>name</code> for <code>ValueInfo</code>
         now results in <code>title</code>-less <code>LINK</code>
         instead of no <code>LINK</code>.</li>
+    <li>The <ref id="jdbc">JDBC input handler</ref>
+        should now cope with columns that
+        are array-valued in the database, viewing their contents as
+        <code>String[]</code> or primitive array values where possible.
+        Previously they showed up as <code>java.sql.Array</code> objects,
+        which are generally not easy to deal with in STIL.</li>
     </ul>
     </p></dd>
 
