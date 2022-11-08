@@ -16,7 +16,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.106 2022/08/15 10:27:21 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.107 2022/11/08 09:38:41 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1550,6 +1550,38 @@ Here are some measures that might fix it:
 environments, please 
 <webref url="mailto:m.b.taylor@bristol.ac.uk">get in touch</webref>
 so I can improve the advice here.
+</p>
+</a>
+</question>
+
+<question id="macBlackScreen">
+<q>The TOPCAT window is unexpectedly dark/black on a my M1 Mac</q>
+<a>
+<p>Under some circumstances, the TOPCAT windows can apparently go
+black or enter some kind of dark mode and make it hard to see what's
+going on, when running on (new M1 architecture?) Macs.
+I don't know whether this is a single issue or several different ones,
+but here is some relevant information and things which have been found
+to fix it:
+<ul>
+<li>Try running with the
+    <docxref doc="sun253" loc="jvmProperties">System Property</docxref>
+    "<code>-Dsun.java2d.xrender=false</code>", e.g.
+    "<code>java -Dsun.java2d.xrender=false /path/to/topcat-full.jar</code>".
+    </li>
+<li>If it's when opening TOPCAT remotely from solva,
+    execute the following in a terminal <em>before</em> connecting to solva:
+    "<code>defaults write org.xquartz.X11 enable_render_extension 0</code>".
+    </li>
+<li>There is more discussion at
+    <webref url="https://github.com/XQuartz/XQuartz/issues/31"/>;
+    it's a Java-related issue rather than specific to TOPCAT.
+    </li>
+</ul>
+</p>
+<p>Thanks to Ben Maughan (Bristol) for this solution.
+If you have more/different/better information about what works,
+please get in touch.
 </p>
 </a>
 </question>
