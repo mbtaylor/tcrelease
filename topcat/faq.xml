@@ -16,7 +16,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.107 2022/11/08 09:38:41 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.108 2022/11/08 10:26:42 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1569,7 +1569,12 @@ to fix it:
     "<code>-Dsun.java2d.xrender=false</code>", e.g.
     "<code>java -Dsun.java2d.xrender=false /path/to/topcat-full.jar</code>".
     </li>
-<li>If it's when opening TOPCAT remotely from solva,
+<li>If it's when running TOPCAT on a remote machine to display on
+    a local XQuartz display, execute the following in a local terminal
+    <em>before</em> connecting to the remote machine:
+    "<code>defaults write org.xquartz.X11 enable_render_extension 0</code>".
+    </li>
+<li>If it's when opening TOPCAT remotely from a remote machine,
     execute the following in a terminal <em>before</em> connecting to solva:
     "<code>defaults write org.xquartz.X11 enable_render_extension 0</code>".
     </li>
