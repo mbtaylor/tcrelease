@@ -1025,6 +1025,7 @@
     <request person="Paul Harrison" date="15 Aug 2018"/>
     <request person="Guillaume Thomas" date="10 Mar 2020"
              >Feedback from CADC workshop</request>
+    <request person="Lorenzo Rimoldini" date="9 Nov 2022"/>
   </item>
 
   <item summary="type auto-widening for concatenation">
