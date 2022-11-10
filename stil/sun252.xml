@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.314 2022/11/08 15:59:19 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.315 2022/11/10 12:03:35 mbt Exp $</px></version></history>
 <docdate>5 October 2022</docdate>
 
 <contactlist>
@@ -6565,6 +6565,9 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Fail with an error rather than silently reading a broken table
         when encountering GaiaTools/zStd-jni bug during
         <ref id="inGbin">GBIN</ref> input.</li>
+    <li>Empty/invalid fields encountered by the
+        <ref id="inPds4">PDS4 reader</ref>
+        no longer cause the table read to fail.</li>
     </ul>
     </p></dd>
 
