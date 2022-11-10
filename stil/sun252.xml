@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.315 2022/11/10 12:03:35 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.316 2022/11/10 17:56:12 mbt Exp $</px></version></history>
 <docdate>5 October 2022</docdate>
 
 <contactlist>
@@ -6568,6 +6568,8 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Empty/invalid fields encountered by the
         <ref id="inPds4">PDS4 reader</ref>
         no longer cause the table read to fail.</li>
+    <li>Make FITS and VOTable output handlers robust against
+        input tables that declare incorrect row counts.</li>
     </ul>
     </p></dd>
 
