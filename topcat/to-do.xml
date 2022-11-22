@@ -511,14 +511,6 @@
         Also Naylor email 4 May 2016, arXiv:1206.5021 (Dobos et al).
         Better start with F-X's paper 2017A&amp;A...597A..89P
         (which claims Tamas is wrong anyway)
-
-        In fact, maybe the whole xmatch system needs an overhaul/rewrite.
-        If I was going to do that, I would:
-           - pluggablise HEALPix implementation dependency
-           - move it out of table into ttools or a new package tjoin
-           - make everything immutable; I wouldn't write it at all like that now
-           - think about multi-threading; java8 streams? or not
-           - talk to F-X about what I could do that might be better
       </detail>
     </item>
 
@@ -537,14 +529,6 @@
   <item summary="To-do display">
     <detail>
       Write display stylesheet for this to-do list.
-    </detail>
-  </item>
-
-  <item summary="Usage geolocation">
-    <detail>
-      Fix up the logging so that there is geographical tagging of the
-      tcstats hits.  It looks like the GeoIP/maxmind products are good
-      open source starting points for this.
     </detail>
   </item>
 
