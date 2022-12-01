@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.316 2022/11/10 17:56:12 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.317 2022/12/01 17:15:05 mbt Exp $</px></version></history>
 <docdate>5 October 2022</docdate>
 
 <contactlist>
@@ -6570,6 +6570,17 @@ Additionally, there are the following minor improvements and bugfixes:
         no longer cause the table read to fail.</li>
     <li>Make FITS and VOTable output handlers robust against
         input tables that declare incorrect row counts.</li>
+    <li>Modify column width determination in text-like output formats
+        (<ref id="outText"><code>text</code></ref>,
+         <ref id="outAscii"><code>ascii</code></ref>,
+         <ref id="outIpac"><code>ipac</code></ref>)
+        to avoid occasional unwanted truncation of formatted values.
+        Tables are now read in two passes, the first to establish
+        column widths and the second to write the data.
+        By default all rows are sampled, but the
+        <code>sampledRows</code> option can be configured so that
+        only some rows are sampled, which is more like
+        the old behaviour.</li>
     </ul>
     </p></dd>
 
