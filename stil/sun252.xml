@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.318 2023/01/06 10:47:51 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.319 2023/01/06 13:30:29 mbt Exp $</px></version></history>
 <docdate>5 October 2022</docdate>
 
 <contactlist>
@@ -6584,6 +6584,10 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>PDS4 reader now reads <code>Ascii_Numeric_Base16/8/2</code>
         fields as numeric not string 
         (updated pds4-jparser library code).</li>
+    <li>Slight change to RESOURCE structure of Primary HDU metadata 
+        in multi-table FITS-plus output.
+        This fixes a problem in which saved Service Descriptors
+        could end up associated with the wrong tables.</li>
     </ul>
     </p></dd>
 
