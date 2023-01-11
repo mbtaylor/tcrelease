@@ -16,7 +16,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.108 2022/11/08 10:26:42 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.109 2023/01/11 11:51:38 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -285,6 +285,31 @@ and functionality:
     for data from Gaia, especially DR2.
     <em>(Conference paper, 4pp)</em>
     </p></dd>
+
+<dt><webref url="&ADSURL;2022ASPC..532....3T"
+                  ><code>2022ASPC..532....3T</code></webref>
+    TOPCAT Visualisation Over the Web</dt>
+<dd><p>Explains how to provide server-side TOPCAT-like interactive graphics
+    over HTML
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2021arXiv211208003T"
+                  ><code>2021arXiv211208003T</code></webref>
+    Taplint, the TAP Service Validator</dt>
+<dd><p>Presents
+    <docxref doc="sun256" loc="taplint"><code>taplint</code></docxref>
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2022arXiv221116913T"
+                  ><code>2022arXiv221116913T</code></webref>
+    Improving Performance in Java: TOPCAT and STILTS</dt>
+<dd><p>Presents performance improvement work between TOPCAT
+    versions 4.6-3 and 4.8-7
+    <em>(Coference paper, 4pp)</em>
+    </p></dd>
+
 </dl>
 </p></a>
 </question>
