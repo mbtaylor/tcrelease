@@ -54,7 +54,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.319 2023/01/06 13:30:29 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.320 2023/01/13 13:33:09 mbt Exp $</px></version></history>
 <docdate>5 October 2022</docdate>
 
 <contactlist>
@@ -6588,6 +6588,11 @@ Additionally, there are the following minor improvements and bugfixes:
         in multi-table FITS-plus output.
         This fixes a problem in which saved Service Descriptors
         could end up associated with the wrong tables.</li>
+    <li>Write empty string not semi-standard "<code>nan</code>"
+        token for NaN in <ref id="outEcsv">ECSV writer</ref>.</li>
+    <li>Improve <ref id="inEcsv">ECSV reader</ref> performance,
+        especially for Gaia DR3 bulk download files
+        (which use semi-standard "<code>null</code>" token).</li>
     </ul>
     </p></dd>
 
