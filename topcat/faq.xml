@@ -16,7 +16,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.109 2023/01/11 11:51:38 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.110 2023/02/02 10:27:09 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1461,46 +1461,52 @@ applications.  Unfortunately, this results in it reporting java-based
 non-signed applications as "damaged".
 </p>
 
-<p>There are three? workarounds for this
+<p>There are several workarounds for this
 (though that may be MacOS-version dependent).
-Apparently, opening the file by using Ctrl-click rather than
-double-click will allow you to add a security exception to
-trust this file.  If you do this once, subsequent usage
-should work in the usual way.
-</p>
-
-<p>Another option is to eliminate the quarantine flag for the file
-from the command line.
-If TOPCAT is in the current path, you can type
-<blockcode>
-   xattr -d com.apple.quarantine TOPCAT.app
-</blockcode>
-</p>
-
-<p>Alternatively, you can (perhaps temporarily) change
-one of the security settings by going to the
-<strong>Apple menu
-      | "System Preferences..."
-      | "Personal" section
-      | "Security &amp; Privacy"
-      | "General" pane'</strong>
-and changing the setting
-<strong>Allow applications downloaded from:</strong>
-to <strong>Anywhere</strong>.
-You can run TOPCAT, and a dialog will be shown telling you the application
-is not signed. Once you accept it, you can revert, if you want, your
-security settings to the default setting, Allow applications downloaded
-from: Mac App Store and identified developers.
+Try one of the following:
+<ul>
+<li>Download the .dmg file outside the browser, e.g.
+    "<code>curl -OL http://www.starlink.ac.uk/topcat/topcat-full.dmg</code>",
+    then install TOPCAT with the downloaded .dmg file
+    (this works because using curl instead of the browser bypasses
+    the MacOS Gatekeeper quarantine).
+    </li>
+<li>Open the file by using Ctrl-click rather than
+    double-click; this will allow you to add a security exception to
+    trust this file.  If you do this once, subsequent usage
+    should work in the usual way.</li>
+<li>Eliminate the quarantine flag for the file
+    from the command line.
+    If TOPCAT is in the current path, you can type
+    "<code>xattr -d com.apple.quarantine TOPCAT.app</code>".
+    </li>
+<li>You can (perhaps temporarily) change
+    one of the security settings by going to the
+    <strong>Apple menu
+          | "System Preferences..."
+          | "Personal" section
+          | "Security &amp; Privacy"
+          | "General" pane'</strong>
+   and changing the setting
+   <strong>Allow applications downloaded from:</strong>
+   to <strong>Anywhere</strong>.
+   You can run TOPCAT, and a dialog will be shown telling you the application
+   is not signed. Once you accept it, you can revert, if you want, your
+   security settings to the default setting, Allow applications downloaded
+   from: Mac App Store and identified developers.
+   </li>
+</ul>
 </p>
 
 <p>I think the underlying problem is that I'm not a trusted Apple
 developer, because I don't want to pay the non-negligable amount of
-money that costs.  If anybody knows otherwise how to fix it, advice
+money that costs.  If anybody has other/better ways to fix it, advice
 is welcome.
 </p>
 
 <p><em>Thanks to various people who have helped with answering this question,
-including Juan de Dios Santander Vela, Jarle Brinchmann and Marina Kounkel.
+including Juan de Dios Santander Vela, Jarle Brinchmann, Marina Kounkel
+and Alexander Mayer.
 </em></p>
 </a>
 </question>
