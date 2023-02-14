@@ -16,7 +16,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.110 2023/02/02 10:27:09 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.111 2023/02/14 09:49:21 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1480,33 +1480,44 @@ Try one of the following:
     If TOPCAT is in the current path, you can type
     "<code>xattr -d com.apple.quarantine TOPCAT.app</code>".
     </li>
-<li>You can (perhaps temporarily) change
-    one of the security settings by going to the
-    <strong>Apple menu
+<li>Change (perhaps temporarily) the security settings in one of two ways:
+    <ul>
+    <li>From the command line: <code>sudo spctl --master-disable</code>
+        </li>
+    <li>From the GUI: go to
+        <strong>Apple menu
           | "System Preferences..."
           | "Personal" section
           | "Security &amp; Privacy"
           | "General" pane'</strong>
-   and changing the setting
-   <strong>Allow applications downloaded from:</strong>
-   to <strong>Anywhere</strong>.
-   You can run TOPCAT, and a dialog will be shown telling you the application
-   is not signed. Once you accept it, you can revert, if you want, your
-   security settings to the default setting, Allow applications downloaded
-   from: Mac App Store and identified developers.
+        and change the setting
+        <strong>Allow applications downloaded from:</strong>
+        to <strong>Anywhere</strong>
+        <em>Note: this may not be available in some MacOS versions
+            (Monterey and later?)</em>
+        </li>
+   </ul>
+   You can then run TOPCAT, and a dialog will be shown telling
+   you the application is not signed.
+   Once you accept it, you can revert, if you want, your security settings
+   to the default setting
+   (<code>sudo spctl --master-enable</code> on the command line, or
+    "Allow applications downloaded from:
+     Mac App Store and identified developers" in the GUI)
+   and the application should continue to run.
    </li>
 </ul>
 </p>
 
 <p>I think the underlying problem is that I'm not a trusted Apple
-developer, because I don't want to pay the non-negligable amount of
+developer, because I'm not keen to pay the non-negligable amount of
 money that costs.  If anybody has other/better ways to fix it, advice
 is welcome.
 </p>
 
 <p><em>Thanks to various people who have helped with answering this question,
-including Juan de Dios Santander Vela, Jarle Brinchmann, Marina Kounkel
-and Alexander Mayer.
+including Juan de Dios Santander Vela, Jarle Brinchmann, Marina Kounkel,
+Alexander Mayer and Andy Lawrence.
 </em></p>
 </a>
 </question>
