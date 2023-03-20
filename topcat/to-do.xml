@@ -1165,7 +1165,17 @@
 
   <item summary="Tidy starjava build">
     <detail>
-      At the same time:
+      Alexey Mints was trying to build starjava at java 11 and encountered
+      some issues.  Would be nice if it just builds out of the box on
+      any old (or new) java.  Should I extract dependencies on JAI?
+      And SPLAT, which has depends on removed packages like javax.binding?
+      Or provide a topcat-only build target?
+        - javadoc chokes on tt elements
+        - JAI
+        - stilts.jar not where expected?  Or something.  May be to do with
+            me checking out into starjava/source
+     
+      See also:
         - strip out 1.4isms/1.5isms (extclasspath??)
         - work out what's going on with the xslt-fo errors
         - simplify build system? (dist target in build.xml files?)
@@ -1433,6 +1443,12 @@
       plot type.  The phase is wrong, I think I have to sort it out.
       Also means it's hard to do for e.g. KDE line style plotting.
       Carlos Roman asked for this.
+
+      Try e.g.
+         stilts plot2plane xmin=0 ymin=-1 xmax=6 ymax=6 dash=8,8 thick=3 \
+                layer1=function fexpr1='sin(x)' color1=red \
+                layer2=line in2=:loop:1000 x2='0.01*$0' y2='.01*$0' color2=blue
+      output is fine when exported to PDF or PNG, bad on screen.
     </detail>
     <request person="Carlos Roman" date="16 Jul 2019"/>
   </item>
