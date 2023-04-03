@@ -3,7 +3,8 @@
   <!ENTITY sun253 "the manual">
   <!ENTITY sun252 "SUN/252">
   <!ENTITY ADSURL "http://adsabs.harvard.edu/abs/">
-  <!ENTITY tcarchive "http://andromeda.star.bristol.ac.uk/releases/topcat/">
+  <!ENTITY mbtwww "https://www.star.bris.ac.uk/mbt/">
+  <!ENTITY tcarchive "&mbtwww;releases/topcat/">
 ]>
 
 <faqdoc>
@@ -12,18 +13,18 @@
 <authorlist>
 <author id="mbt"
         email="m.b.taylor@bristol.ac.uk"
-        webpage="http://www.star.bristol.ac.uk/~mbt/"
+        webpage="&mbtwww;"
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.112 2023/03/10 15:42:23 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.113 2023/04/03 08:55:03 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
 <contact>TOPCAT manual:
          <webref url="sun253/index.html">SUN/253</webref></contact>
 <contact>TOPCAT mailing lists:
-         <webref url="http://www.star.bris.ac.uk/~mbt/topcat-lists.html"
+         <webref url="&mbtwww;topcat-lists.html"
                  >topcat-user@bristol.ac.uk,
                   topcat-announce@bristol.ac.uk</webref></contact>
 <contact>Author email:
@@ -320,8 +321,7 @@ and functionality:
 Previous versions can be found in the 
 <webref url="&tcarchive;">release archive</webref>.
 New releases are notified on both the
-<webref url="http://www.star.bris.ac.uk/~mbt/topcat-lists.html"
-        >mailing lists</webref>.
+<webref url="&mbtwww;topcat-lists.html">mailing lists</webref>.
 </p>
 <p>There will sometimes be a bleeding-edge version in the 
 <webref url="&tcarchive;pre/">pre-release directory</webref> - 
@@ -420,8 +420,7 @@ tables, and things which would require non-Java code to be introduced.
 <question>
 <q>How can I find out when new versions are released?</q>
 <a><p>Subscribe to the <code>topcat-announce</code> mailing list - see 
-<webref url="http://www.star.bris.ac.uk/~mbt/topcat-lists.html"
-        >list information here</webref>.
+<webref url="&mbtwww;topcat-lists.html">list information here</webref>.
 </p></a>
 </question>
 
@@ -431,7 +430,8 @@ tables, and things which would require non-Java code to be introduced.
 (<webref url="http://www.gnu.org/licenses/gpl.html">GPL</webref>).
 However, many of the underlying libraries are available under more
 permissive licenses such as the LGPL.  There is some more information
-in the STILTS <webref url="../stilts/LICENSE.txt">LICENSE.txt</webref> file.
+in the STILTS <webref url="&mbtwww;stilts/LICENSE.txt">LICENSE.txt</webref>
+file.
 </p></a>
 </question>
 
@@ -459,7 +459,7 @@ in the STILTS <webref url="../stilts/LICENSE.txt">LICENSE.txt</webref> file.
 <question>
 <q>Who has developed TOPCAT?</q>
 <a><p>Most of the code has been written by 
-<webref url="http://www.star.bristol.ac.uk/~mbt/">Mark Taylor</webref>.
+<webref url="&mbtwww;">Mark Taylor</webref>.
 Much help has been supplied by other members of various user and developer
 communities, and some external libraries are used.
 More details are available in the 
@@ -1807,8 +1807,7 @@ is also good for locating the right part of the documentation.
 <question>
 <q>It's not in/I'm too lazy to read the manual.</q>
 <a><p>The best thing is to subscribe to, then send a message to,
-the <webref url="http://www.star.bris.ac.uk/~mbt/topcat-lists.html"
-            >topcat-user</webref> mailing list
+the <webref url="&mbtwww;topcat-lists.html">topcat-user</webref> mailing list
 (if it's a question you think others might be interested in too)
 or to
 <webref url="mailto:m.b.taylor@bristol.ac.uk">m.b.taylor@bristol.ac.uk</webref>
