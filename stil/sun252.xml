@@ -1,7 +1,6 @@
 <?xml version='1.0'?>
 <!DOCTYPE sun SYSTEM "docs.dtd" [
   <!ENTITY coredocs       "https://docs.oracle.com/javase/8/docs/api/">
-  <!ENTITY starjavadocs   "http://andromeda.star.bris.ac.uk/starjavadocs/">
 
   <!-- I/O handler text. -->
   <!ENTITY in-ascii SYSTEM 'in-ascii.xml'>
@@ -40,6 +39,10 @@
   <!-- Import entity definitions from other packages including customisation -->
   <!ENTITY URL.HEALPIX_FITS
          "https://healpix.sourceforge.io/data/examples/healpix_fits_specs.pdf">
+
+  <!-- JCDF library URL -->
+  <!ENTITY mbtwww 'https://www.star.bris.ac.uk/mbt/'>
+  <!ENTITY jcdfurl '&mbtwww;jcdf/'>
 ]>
 
 <sun>
@@ -54,7 +57,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.320 2023/01/13 13:33:09 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.321 2023/04/03 09:51:50 mbt Exp $</px></version></history>
 <docdate>5 October 2022</docdate>
 
 <contactlist>
@@ -4476,7 +4479,7 @@ and contains code from the following non-Starlink libraries:
 <ul>
 <li><webref url="http://ant.apache.org/">Ant</webref>'s 
     Bzip2 compression/decompression code</li>
-<li><webref url="http://www.star.bristol.ac.uk/~mbt/jcdf">JCDF</webref>
+<li><webref url="&jcdfurl;">JCDF</webref>
     is used for reading CDF files</li>
 <li><webref url="https://github.com/mbtaylor/jarrow">JARROW</webref>
     is used for reading Feather files</li>
