@@ -3,7 +3,7 @@
   <!ENTITY sun253 "the manual">
   <!ENTITY sun252 "SUN/252">
   <!ENTITY ADSURL "http://adsabs.harvard.edu/abs/">
-  <!ENTITY mbtwww "https://www.star.bris.ac.uk/mbt/">
+  <!ENTITY mbtwww "https://www.star.bristol.ac.uk/mbt/">
   <!ENTITY tcarchive "&mbtwww;releases/topcat/">
 ]>
 
@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.113 2023/04/03 08:55:03 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.114 2023/04/12 10:30:22 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
