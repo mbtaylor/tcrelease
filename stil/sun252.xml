@@ -41,7 +41,7 @@
          "https://healpix.sourceforge.io/data/examples/healpix_fits_specs.pdf">
 
   <!-- JCDF library URL -->
-  <!ENTITY mbtwww 'https://www.star.bris.ac.uk/mbt/'>
+  <!ENTITY mbtwww 'https://www.star.bristol.ac.uk/mbt/'>
   <!ENTITY jcdfurl '&mbtwww;jcdf/'>
 ]>
 
@@ -57,7 +57,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.321 2023/04/03 09:51:50 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.322 2023/04/12 10:30:34 mbt Exp $</px></version></history>
 <docdate>5 October 2022</docdate>
 
 <contactlist>
