@@ -57,7 +57,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.322 2023/04/12 10:30:34 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.323 2023/04/18 15:37:27 mbt Exp $</px></version></history>
 <docdate>5 October 2022</docdate>
 
 <contactlist>
@@ -6596,6 +6596,11 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Improve <ref id="inEcsv">ECSV reader</ref> performance,
         especially for Gaia DR3 bulk download files
         (which use semi-standard "<code>null</code>" token).</li>
+    <li>The <javadoc
+             class="uk.ac.starlink.votable.datalink.ServiceDescriptor"/>
+        class now has access to <code>contentType</code> and
+        <code>exampleURL</code> parameters introduced in DataLink 1.1.
+        These are preserved by VOTable I/O.</li>
     </ul>
     </p></dd>
 
