@@ -57,7 +57,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.323 2023/04/18 15:37:27 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.324 2023/04/19 09:26:55 mbt Exp $</px></version></history>
 <docdate>5 October 2022</docdate>
 
 <contactlist>
@@ -6549,7 +6549,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt id="latest">Next version</dt>
+<dt id="latest">Version 4.1-4 (20 April 2023)</dt>
 <dd><p>
     <ul>
     <li>Modify behaviour when writing URL-valued aux metadata
