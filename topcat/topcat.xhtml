@@ -30,7 +30,7 @@
 <center>
   <h3>
     <font size="5">Latest</font>
-    <font size="3">(see <a href="sun253/versions.html#v4.8-7"
+    <font size="3">(see <a href="sun253/versions.html#v4.8-8"
                            >Version History</a> for details)</font>
   </h3>
 <!--
@@ -48,6 +48,48 @@
 <center>
   <font size="+1">
     <div>
+      <u><strong>Version 4.8-8 released 20 April 2023</strong></u>
+    </div>
+  </font>
+</center>
+<font size="+0">
+  <div>
+    <dl>
+
+    <dt><strong><em>New:</em> Axis drawing improvements</strong></dt>
+    <dd>Tick marks are now shown by default on all four sides of a plot,
+        optionally with different numeric labels using a
+        <a href="sun253/PlaneAxisControl.html#PlaneAxisControl_secondary"
+           >secondary axis</a>,
+        plus other cosmetic improvements -
+        see <a href="sun253/form-arrayquantile.html">example plot</a>.
+        </dd>
+
+    <dt><strong><em>New:</em> ADQL 2.1 support</strong></dt>
+    <dd>The <a href="sun253/TapTableLoadDialog_query.html">TAP window</a>
+        syntax highlighting now understands ADQL 2.0 or 2.1
+        depending on service capabilities.
+        </dd>
+
+    <dt><strong><em>New:</em> Sky ellipse selection</strong></dt>
+    <dd><a href="sun253/FigurePanel.html">Graphical point selection</a>
+        on a Sky plot can now use a rotatable ellipse, giving an
+        <a href="sun253/Sky.html#Sky-inSkyEllipse"><code>inSkyEllipse</code></a>
+        expression.
+        </dd>
+
+    <dt><strong><em>Note:</em> WebStart invocation deprecated</strong></dt>
+    <dd>WebStart support is being provisionally deprecated
+        - see <a href="faq.html#webstart">the FAQ</a>.
+        </dd>
+     
+    </dl>
+  </div>
+</font>
+
+<center>
+  <font size="+1">
+    <div>
       <u><strong>Version 4.8-7 released 5 October 2022</strong></u>
     </div>
   </font>
@@ -55,21 +97,14 @@
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em> Better ways to interact with array-valued plots
-                              </strong></dt>
-    <dd>For dealing with
-        <a href="sun253/GangLayerControl_xyarray.html">XYArray plots</a>,
-        e.g. spectra,
-        new <a href="sun253/subsets.html">Activation Subset</a>
-        and <a href="sun253/form-handles.html">Handles form</a>
-        help with highlighting and clicking on lines.
-        </dd>
     <dt><strong><em>New:</em> Crossmatching performance enhancements 
                               </strong></dt>
     <dd><a href="sun253/MatchWindow.html">Crossmatches</a>
         now run in parallel by default,
         plus various other measures to speed things up.
         </dd>
+    </dl>
+    <dl>
     <dt><strong><em>New:</em>
         Tutorials/examples for Gaia DR3 data in TOPCAT</strong></dt>
     <dd>1. <em>"TOPCAT and Gaia DR3":</em>
@@ -83,12 +118,6 @@
         and accompanying
         <a href="&mbtwww;talks/virtual2022b/tcxp.pdf">slides</a>
         (TOPCAT &gt;=v4.8-7)
-        </dd>
-    <dt><strong><em>Nuevo:</em> Tutorial en español</strong></dt>
-    <dd><em>"Tutorial para crear el diagrama H-R de las Pléyades
-            utilizando TOPCAT":</em>
-        <a href="https://www.youtube.com/watch?v=HU0IhrJeI1U">Youtube Video</a>
-        (21 mins)
         </dd>
     </dl>
   </div>
@@ -108,11 +137,12 @@
 <ul>
     <li><a href="#standalone">Jar File</a></li>
     <li><a href="#osx">MacOS X</a></li>
-    <li><a href="#webstart">WebStart</a></li>
     <li><a href="#starjava">Starjava</a></li>
+    <li><a href="#distributions">Other Distributions</a></li>
+    <li><a href="#webstart">WebStart</a> <em>(deprecated)</em></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.8-7 released 5 October 2022</i></li>
+    &#8212; <i>Version 4.8-8 released 20 April 2023</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -338,10 +368,10 @@ See the
 <a href="&mbtwww;topcat-lists.html">mailing list page</a> for more information.
 </p>
 
-<p>If you have queries or support enquiries you are encouraged to
-send them to <code>topcat-user</code>.  However, I can still
-answer mail directly to 
-<a href="mailto:m.b.taylor@bristol.ac.uk">me</a> if you prefer that.
+<p>If you have queries or support enquiries you can send them to
+<code>topcat-user</code>
+(especially if the answer might be of interest to other users),
+or email <a href="mailto:m.b.taylor@bristol.ac.uk">me</a> if you prefer that.
 </p>
 
 <hr/>
@@ -529,6 +559,7 @@ or invoke it in some other system-dependent way such as by clicking on it.
 
 <p>For many users, <code>topcat-lite</code> will provide all the features
 they need.  The optional extras provided by <code>topcat-full</code> include:
+</p>
 <ul compact="compact">
 <li>Treeview-like hierarchy browsing</li>
 <li>SoG image viewer (though you still need 
@@ -536,7 +567,7 @@ they need.  The optional extras provided by <code>topcat-full</code> include:
     for it to work)</li>
 <li>MySpace and SRB remote file browsing for table load/save</li>
 </ul>
-Even <code>topcat-full</code> lacks a few of the niche features 
+<p>Even <code>topcat-full</code> lacks a few of the niche features 
 (proper coordinate handling in SoG, NDF viewing in hierarchy view,
 parquet support),
 since these require native libraries; for these you will need the
@@ -545,9 +576,7 @@ or <code>topcat-extra</code> if you just want parquet.
 </p>
 </dd>
 
-
 <dt><a name="osx"/><b><u>MacOS X</u></b></dt>
-
 <dd><p>If you have an Apple Mac, you can pick up the following for 
     easy installation:
     <blockquote><a href="topcat-full.dmg"
@@ -559,63 +588,18 @@ or <code>topcat-extra</code> if you just want parquet.
        >problem with "damaged" dmg file</a>.
     </p></dd>
 
-
-<dt><a name="webstart"/><b><u>WebStart</u></b></dt>
-<dd>
-
-<p><a href="http://java.sun.com/products/javawebstart/">WebStart</a> 
-is a Java technology which enables one-click download,
-installation, updating and invocation of Java applications over the web. 
-It's quite convenient, but somewhat deprecated or completely missing
-in more recent versions of Java, and sometimes doesn't work properly.
-If you have Java's WebStart installed, you can install and invoke
-TOPCAT in one click from one of the following links:
-<ul>
-<li>Webstart invocation:
-    <a href="topcat-full.jnlp"
-       >topcat-full</a> <a href="topcat-full.jar" reportfilesize="true"/>,
-    <a href="topcat-lite.jnlp"
-       >topcat-lite</a> <a href="topcat-lite.jar" reportfilesize="true"/>
-    </li>
-<!--
-<li>Webstart demo:
-    <a href="topcat-demo.jnlp"
-       >topcat-lite-demo</a> <a href="topcat-lite.jar" reportfilesize="true"/>
-    </li>
--->
-</ul>
-<!--
-The first of these can be used for your own data, but will prompt for
-confirmation with a dire warning that you are running untrusted code
-(it's OK - trust me!).
-The second is just a demo with some example tables to play with 
-that will run in a restricted environment, so it can't load or save tables.
-It also does not permit use of user-defined algebraic expressions to
-create synthetic columns or subsets; there may be other restrictions too.
--->
-See the comments in the previous item for the difference between
-<code>topcat-lite</code> and <code>topcat-full</code>.
-</p>
-<p>When it works well, WebStart can make download and running very easy.
-Sometimes however it seems to cause trouble that is difficult to diagnose,
-and it's also being phased out in later Java versions,
-so the <a href="#standalone">standalone jar file</a> is generally
-recommended instead.
-</p>
-</dd>
-
 <dt><a name="starjava"/><b><u>Full Starjava Installation</u></b></dt>
-
 <dd>
 <p>If you want the most comprehensive installation then download and
 unpack the full starjava tree in one of the following forms:
+</p>
 <ul>
 <li><a href="starjava.tar.gz" reportfilesize="true"
        >starjava compressed tar archive</a></li>
 <li><a href="starjava.zip" reportfilesize="true"
        >starjava zip archive</a></li>
 </ul>
-These archives include related applications such as
+<p>These archives include related applications such as
 <a href="http://www.starlink.ac.uk/splat/">SPLAT</a>,
 <a href="http://www.starlink.ac.uk/sog/">SoG</a> and
 <a href="&mbtwww;treeview/">Treeview</a>.
@@ -624,12 +608,38 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 </p>
 </dd>
 
-</dl>
-
-<p>Note that TOPCAT is also packaged as part of
-the <a href="https://wiki.debian.org/DebianAstro">Debian Astro</a> bundle
-- see <a href="faq.html#debianAstro">the FAQ</a>.
+<dt><a name="distributions"/><b><u>From other distributions</u></b></dt>
+<dd><p>TOPCAT is also packaged as part of some other larger software
+distributions:
 </p>
+<ul compact="compact">
+<li>The <a href="https://wiki.debian.org/DebianAstro">Debian Astro</a> bundle
+    (see <a href="faq.html#debianAstro">the FAQ</a>)</li>
+<li>The <a href="http://www.starlink.ac.uk/">Starlink Software Collection</a>
+    </li>
+<li>others?</li>
+</ul>
+<p>Note however these may not provide the most up to date version.
+</p>
+</dd>
+
+<dt><a name="webstart"/><b><u>WebStart</u></b> <em>(deprecated)</em></dt>
+<dd>
+
+<p><em><strong>Note:</strong>
+the WebStart version of TOPCAT is being provisionally
+deprecated from TOPCAT v4.8-8.
+The jar file is no longer signed, which means various things may not work,
+see the <a href="faq.html#webstart">FAQ</a>.
+WebStart is therefore no longer recommended.
+But if you really want, you can try it at
+<a href="topcat-full.jnlp">topcat-full.jnlp</a> or
+<a href="topcat-lite.jnlp">topcat-lite.jnlp</a>.
+</em>
+</p>
+</dd>
+
+</dl>
 
 
 <hr/>

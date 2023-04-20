@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.114 2023/04/12 10:30:22 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.115 2023/04/20 15:06:32 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -519,7 +519,7 @@ in Cambridge and
 the last decade or two to hop from one funding source to another
 without falling between the cracks.
 At time of writing things are looking positive for the near future: 
-funding is secured until mid 2024 by grants from STFC,
+funding is secured until mid 2025 by grants from STFC,
 the UK's main funding body for astronomical research.
 </p>
 
@@ -562,24 +562,10 @@ be installed already, and if not should be available, for any but
 the most ancient platforms.
 </p>
 
-<p>If you need to update Java on OS X, for instance if your java installation
-is Java 6, then apparently updating
-the JDK rather than the JRE is a good idea, since otherwise the version
-that runs when invoked using <code>/usr/bin/java</code> is not updated.
-Thanks to Jon Loveday for this information.
-</p>
-
-<p>On other platforms, Oracle's JRE is recommended.
-If you do not already have this, you can obtain it from
-<webref url="http://java.sun.com/javase/downloads/index.jsp"
-        >Oracle's Java SE page</webref> "Java Runtime Environment"
-is what you want.
-</p>
-
-<p>Recent versions of OpenJDK have been reported to work tolerably well,
-though some people have also experienced problems with them.
-For the present I will continue to develop using Oracle's Java,
-so it remains the recommended platform.
+<p>Development and testing is done using
+<webref url="https://www.oracle.com/java/">Oracle Java</webref>,
+but OpenJDK or whatever else is easy to install on your system is
+probably OK, as long as it's Java 8 or later.
 </p>
 
 <p>If you are unable or unwilling to upgrade your Java installation,
@@ -648,7 +634,7 @@ In such distributions, you should be able to just do
   # apt install topcat stilts
 </verbatim>
 to get both packages.
-These should appear in Ubuntu 17.10 and Debian 10.
+These should appear from Ubuntu 17.10 and Debian 10.
 This is not however guaranteed to give you the most recent versions.
 </p>
 <p><strong>Note</strong> however that these versions
@@ -851,21 +837,46 @@ topcat-full.jar is really there and that Vista hasn't deleted it!)
 </a>
 </question>
 
+<question id="webstart">
+<q>Can I run it using Java WebStart?</q>
+<a><p><webref url="http://java.sun.com/products/javawebstart/">WebStart</webref>
+is a Java technology which enables one-click download,
+installation, updating and invocation of Java applications over the web.
+It can be quite convenient, but it sometimes doesn't work properly
+and in more recent versions of Java it is
+deprecated (Java 9+) or no longer provided (Java 11+).
+</p>
+<p>Since early versions of TOPCAT, it has been possible to run it using
+WebStart, if you have WebStart installed, from a URL like
+<code>http://www.starlink.ac.uk/topcat/topcat-full.jnlp</code>.
+But newer Java installations don't support WebStart
+and enabling some functionality requires signing the topcat jar files,
+which is complicated and expensive.
+</p>
+<p>Therefore from TOPCAT 4.8-8 (April 2023)
+WebStart invocation is provisionally deprecated;
+the jar file is no longer signed, so although you may still be able
+to run it from WebStart some (maybe many) things won't work.
+You are therefore strongly advised to avoid WebStart and
+run TOPCAT in one of the other ways;
+that's probably the Standalone Jar file
+ <webref url="topcat-full.jar">topcat-full.jar</webref> if you don't have
+ a Mac, or the DMG file
+ <webref url="topcat-full.dmg">topcat-full.dmg</webref> if you do.
+</p>
+<p>If people complain I may reinstate this for a while, but WebStart
+is on the way out, so it's likely to disappear eventually.
+</p>
+</a>
+</question>
+
 <question>
 <q>Can TOPCAT be run as an applet?</q>
 <a><p>No.  It is possible that with some changes to the code it could be
-done, but I don't have any plans to do that.  Applets are a bit out of
-fashion now, and in general TOPCAT seems a bit heavyweight to run inside
+done, but I don't have any plans to do that.  Applets were once popular
+but have long been out of fashion,
+and TOPCAT anyway seems a bit heavyweight to run inside
 a web browser (for instance it tends to need a lot of windows at once).
-</p>
-<p>It can be run using Java 
-<webref url="http://java.sun.com/j2se/1.5.0/docs/guide/javaws/"
-        >WebStart</webref>,
- which is a technology that allows
-you to make one click on a web page and start the application
-(downloading it automatically first if necessary).  
-You can see an example at
-<webref url="topcat-lite.jnlp"/>.
 </p></a>
 </question>
 
