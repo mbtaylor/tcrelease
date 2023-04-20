@@ -32,7 +32,7 @@
 <center>
   <h2>
     <font size="5">Latest</font>
-    <font size="3">(see <a href="sun256/versions.html#v3.4-7"
+    <font size="3">(see <a href="sun256/versions.html#v3.4-8"
                            >Version History</a>)</font>
   </h2>
 <!--
@@ -49,6 +49,40 @@
 
 <center>
   <h3>
+  <u><strong>Version 3.4-8 released 20 April 2023</strong></u>
+  </h3>
+</center>
+<font size="+0">
+  <div>
+    <dl>
+
+    <dt><strong><em>New:</em> Axis drawing improvements</strong></dt>
+    <dd>Tick marks are now shown by default on all four sides of a plot,
+        optionally with different numeric labels using a
+        <a href="sun256/plot2plane-usage.html#plot2plane-x2func"
+           >secondary axis</a>,
+        plus other cosmetic improvements -
+        see <a href="sun256/layer-arrayquantile.html">example plot</a>
+        </dd>
+
+    <dt><strong><em>New:</em> Aggregate functions</strong></dt>
+    <dd>New command <a href="sun256/tgroup.html"><code>tgroup</code></a>
+        and filter <a href="sun256/group.html"><code>group</code></a>
+        act like SQL/ADQL <code>GROUP BY</code>.
+        </dd>
+
+    <dt><strong><em>New:</em> Remove constant-value columns</strong></dt>
+    <dd>New filter <a href="sun256/constcol.html"><code>constcol</code></a>
+        identifies table columns with non-varying values and turns them into
+        table parameters.
+        </dd>
+
+    </dl>
+  </div>
+</font>
+
+<center>
+  <h3>
   <u><strong>Version 3.4-7 released 5 October 2022</strong></u>
   </h3>
 </center>
@@ -59,24 +93,6 @@
                               </strong></dt>
     <dd>Crossmatches now run in parallel by default,
         plus various other measures to speed things up.
-        </dd>
-    </dl>
-  </div>
-</font>
-
-<center>
-  <h3>
-  <u><strong>Version 3.4-6 released 8 July 2022</strong></u>
-  </h3>
-</center>
-<font size="+0">
-  <div>
-    <dl>
-    <dt><strong><em>New:</em> <a href="sun256/arrayjoin.html">arrayjoin</a>
-                              command</strong></dt>
-    <dd>Adds table-per-row data as array-valued columns,
-        for instance to insert Gaia DR3 DataLink spectral data into tables,
-        e.g. for <a href="sun256/layer-lines.html">lines</a> plotting.
         </dd>
     </dl>
   </div>
@@ -125,7 +141,7 @@ large datasets.
 <li>data and metadata manipulation and display</li>
 <li>sorting</li>
 <li>statistical calculations</li>
-<li>histogram calculation</li>
+<li>histogram calculation and aggregate functions</li>
 <li>data and service validation</li>
 <li>access to remote data services including Virtual Observatory</li>
 </ul>
@@ -153,7 +169,7 @@ less restrictive licenses - see <a href="LICENSE.txt">LICENSE.txt</a>.
 <hr/>
 <h2><a name="commands"/>&bullet;Commands</h2>
 
-<p>STILTS currently consists of twelve generic table processing commands:
+<p>STILTS currently consists of generic table processing commands:
 <ul>
 
 <li><strong><code><a href="sun&docnum;/tcopy.html">tcopy</a></code></strong>
@@ -187,6 +203,9 @@ less restrictive licenses - see <a href="LICENSE.txt">LICENSE.txt</a>.
 <li><strong><code><a href="sun&docnum;/tcube.html">tcube</a></code></strong>
     - N-dimensional histogram calculator with FITS array output</li>
 
+<li><strong><code><a href="sun&docnum;/tgroup.html">tgroup</a></code></strong>
+    - Grouped aggregate function calculator</li>
+
 <li><strong><code><a href="sun&docnum;/tcat.html">tcat</a></code></strong>,
     <strong><code><a href="sun&docnum;/tcatn.html">tcatn</a></code></strong>
     - Multiple-table concatenaters</li>
@@ -199,7 +218,7 @@ less restrictive licenses - see <a href="LICENSE.txt">LICENSE.txt</a>.
     - Test table creation utility</li>
 
 </ul>
-five plotting commands (as well as three deprecated ones):
+plotting commands (as well as three deprecated ones):
 <ul>
 
 <li><strong><code><a href="sun&docnum;/plot2plane.html">plot2plane</a></code></strong>
@@ -218,7 +237,7 @@ five plotting commands (as well as three deprecated ones):
     - Plots 2-d axes with Time horizontally</li>
 
 </ul>
-two VOTable-specific commands:
+VOTable-specific commands:
 <ul>
 
 <li><strong><code><a href="sun&docnum;/votcopy.html">votcopy</a></code></strong>
@@ -229,7 +248,7 @@ two VOTable-specific commands:
 
 </ul>
 
-nine Virtual Observatory/external data service access commands:
+Virtual Observatory/external data service access commands:
 <ul>
 
 <li><strong><code><a href="sun&docnum;/cone.html"
@@ -267,7 +286,7 @@ nine Virtual Observatory/external data service access commands:
 
 </ul>
 
-three sky pixel-related commands:
+sky pixel-related commands:
 <ul>
 
 <li><strong><code><a href="sun&docnum;/tskymap.html"
@@ -284,7 +303,7 @@ three sky pixel-related commands:
 
 </ul>
 
-three SQL-specific commands:
+SQL-specific commands:
 <ul>
 
 <li><strong><code><a href="sun&docnum;/sqlskymatch.html"
@@ -408,7 +427,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v3.4-7, released 5 October 2022.
+<p>The current release of STILTS is v3.4-8, released 20 April 2023.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
