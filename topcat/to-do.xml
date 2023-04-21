@@ -123,23 +123,11 @@
       </detail>
     </item>
 
-    <item summary="TAP language handling">
-      <detail>
-        The TAP window displays non-ADQL-like langages (e.g. PQL) and allows
-        them to be selected, but does not make sensible queries using them.
-        Do something about it?   HEASARC and CADC apparently both offer PQL.
-      </detail>
-    </item>
-
     <item summary="TAP 1.1/ADQL 2.1 updates">
       <detail>
         Several things following from 2016+ TAP protocol stack upgrade:
           - use column_index/table_index hints
           - take note of table column restrictions for uploaded tables
-          - transmit PHASE=RUN at UWS job creation time (make Walter happy)
-          - use preferred xmatch syntax if we get it
-          - additional reserved words in ADQL 2.1
-          - avoid coordsys argument in examples
       </detail>
     </item>
 
@@ -341,31 +329,6 @@
       </detail>
       <request person="JJ Kavelaars" date="8 Dec 2011"/>
       <request person="Christophe Arviset" date="Oct 2016"/>
-    </item>
-
-    <item summary="Aggregate function capability">
-      <detail>
-        Aggregate functions like from SQL (average of column values from
-        rows grouped by, e.g., object type) would be nice.
-        Markus pointed out to me this could be done by providing an
-        alternative match type (Match1Type) for internal matches that
-        gives you a table with one row per group, and each cell has an
-        array of all the values from the input table rows that correspond
-        to that group.  The Array functions can then be used to gather stats.
-        There are a couple of difficulties: array-valued input columns with
-        indeterminate shapes need to be shaped in an initial pass before the
-        output table can be written; and null values in integer columns
-        can't be coped with well.  Started to write code for this
-        (~/archive/aggregate), but stopped when I hit the array-valued column
-        thing.  Not insurmountable though.
-      </detail>
-      <request person="Markus" date="10 May 2012">
-        Markus suggested this at the VO-ICE tech forum in Strasbourg.
-        Mike Watson also asked for aggregate functions years and years ago.
-      </request>
-      <request person="Ben Maughan" date="27 May 2016"/>
-      <request person="Cameron Bell" date="13 Jul 2017"/>
-      <request person="Carlos Hoyos" date="22 Aug 2017"/>
     </item>
 
     <item summary="Stats functions in expression language">
@@ -667,7 +630,6 @@
       - "By Subset" shape option - not necessarily exactly like colours.
       - Brushing/live subsets.  It's really lame not to have them.
         See Henrik 27 May 2017 (Mondrian).
-      - Ought to have smooth motion for right-click re-center.
       - Non-numeric (ordinal/cardinal) axes
       - Draw/annotate axes at X/Y/Z=0 rather than edges of window in
            2d (not too hard) and 3d (hard) plots - Evanthia (27/02/2014)
@@ -677,7 +639,6 @@
       - Histogram layers side by side (Phil Evans 10 Mar 2014,
            Vaccari 29 Oct 2014, Frank Primini 13 Apr 2015,
            Wouter Vanhoutte 20 Apr 2016)
-      - Why on earth is CAR projection so slow??
       - Error bars in histograms (Andrii Elyiv 1 May 2014)
       - Reinstate fog (Kristin Riebe 14 Aug 2014)
       - Fix LayerTypeDoc plottype groupings per commit 340b658.
@@ -724,20 +685,6 @@
       everywhere either
       (Jan Rybizki, 19 Nov 2018).
     </detail>
-  </item>
-
-  <item summary="double ticks">
-    <detail>
-      Plane plots at least, maybe others too, should have tickmarks on
-      all box edges (top and right as well as bottom and left).
-
-      I've hacked this for Plane and Time plots on branch doubletick (1b7830d).
-      Should do it properly.  Maybe add axes at zero at the same time.
-    </detail>
-    <request person="Beatriz Mingo Fernandez" date="31 Mar 2016"/>
-    <request person="Florian Glass" date="9 Nov 2016"/>
-    <request person="Gustavo Bruzual" date="24 Jan 2019"/>
-    <request person="Nigel Metcalfe" date="6 Jun 2022"/>
   </item>
 
   <item summary="Improve plot documentation">
@@ -1001,22 +948,6 @@
     <request person="Mattia Vaccari" date="13 Apr 2015"/>
   </item>
 
-  <item summary="double Y axis">
-    <detail>
-      Add option to annotate the same graph with two Y axes on the left and
-      right hand side, e.g. magnitude and flux, parsec and angular,
-      Fahrenheit and Centigrade?
-    </detail>
-    <request person="Marcus Hauser" date="20 Jan 2014"/>
-    <request person="Pierre Didelon" date="20 Jan 2014"/>
-    <request person="Carlos Roman" date="20 Jan 2014"/>
-    <request person="Cesar Briceno" date="20 Jan 2014"/>
-    <request person="Paul Harrison" date="15 Aug 2018"/>
-    <request person="Guillaume Thomas" date="10 Mar 2020"
-             >Feedback from CADC workshop</request>
-    <request person="Lorenzo Rimoldini" date="9 Nov 2022"/>
-  </item>
-
   <item summary="type auto-widening for concatenation">
     <detail>
       In stilts tcat (etc) and topcat Concatenate Tables, it fails if
@@ -1237,7 +1168,6 @@
         - ObsCore link invocation
         - Error reporting for RA/Dec expressions is overzealous
         - Download action required: UrlInvoker?
-        - Display spectrum internally using embedded splat?
         - SODA invocation option
         - UrlPanel should have its own top-level border in LinkRowPanel
              (LinkRowPanel.placeUrlPanel)
@@ -1324,6 +1254,14 @@
     </detail>
   </item>
 
+  <item summary="votlint service descriptor validation">
+    <detail>
+      Datalinklint currently tests constraints on Service Descriptors
+      from DataLink 1.0 and 1.1, but votlint doesn't.  It should do.
+      Preferably without code repetition.
+    </detail>
+  </item>
+
   <item summary="JIDE PLAF issues">
     <detail>
       -Dswing.defaultlaf=com.sun.java.swing.plaf.nimbus.NimbusLookAndFeel
@@ -1352,10 +1290,8 @@
 
   <item summary="Crossmatch improvements">
     <detail>
-      As of mid-2022 I've done quite a bit of work on this including
-      multithreading, but that's still turned off by default(?) and
-      there are some other possibilities too:
-      e.g. specific match optimisations for
+      Possibilities:
+      specific match optimisations for
       exact string matches, exact number matches, sky matches.
     </detail>
     <request person="Istvan Dekany"
@@ -1435,22 +1371,6 @@
       confuse users too.
     </detail>
     <request person="Mischa Schirma" date="16 Jul 2019"/>
-  </item>
-
-  <item summary="Dashed lines">
-    <detail>
-      Dotted/dashed lines don't always work well - e.g. for the function
-      plot type.  The phase is wrong, I think I have to sort it out.
-      Also means it's hard to do for e.g. KDE line style plotting.
-      Carlos Roman asked for this.
-
-      Try e.g.
-         stilts plot2plane xmin=0 ymin=-1 xmax=6 ymax=6 dash=8,8 thick=3 \
-                layer1=function fexpr1='sin(x)' color1=red \
-                layer2=line in2=:loop:1000 x2='0.01*$0' y2='.01*$0' color2=blue
-      output is fine when exported to PDF or PNG, bad on screen.
-    </detail>
-    <request person="Carlos Roman" date="16 Jul 2019"/>
   </item>
 
   <item summary="projections">
