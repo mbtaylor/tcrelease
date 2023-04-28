@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<jnlp spec="1.0+" codebase="http://www.starlink.ac.uk/topcat" 
+<jnlp spec="1.0+" codebase="https://www.star.bristol.ac.uk/mbt/topcat" 
                   href="topcat-lite.jnlp">
   <information>
     <title>TOPCAT</title>
