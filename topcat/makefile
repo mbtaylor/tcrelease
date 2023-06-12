@@ -20,7 +20,8 @@ LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
             aux_cube5.png v3_banner.png v3.1_banner.png v35_banner.png \
             derriere_err.png gavo_cube2.png dr5plot.png errs_voids.png \
             plot2_banner.png plot2menu.png topcat-full.dmg tc_sok_16.ico \
-            colormap_banner.png weight_banner.png
+            colormap_banner.png weight_banner.png \
+            topcat-full-b.dmg
             
 BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
               v4_graphics.html \
