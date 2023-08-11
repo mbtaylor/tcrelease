@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.116 2023/08/09 16:17:30 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.117 2023/08/11 15:08:34 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1178,6 +1178,27 @@ in recent years:
     failures, so it looks like this did not affect match results,
     but it's hard to say for sure that it could not have happened.
     This bug is fixed in any case at TOPCAT v4.5 and STILTS v3.1-1.
+    </li>
+
+<li>In March 2023 Georgios Vasilopoulos identified instabilities
+    when using the (symmetric) Best pair matching mode;
+    it was not actually symmetric in the input tables,
+    so that STILTS v3.4-6/TOPCAT v4.8-6 and STILTS v3.4-7/TOPCAT v4.8-7
+    might have given different answers in crowded fields.
+    Using Best in crowded fields is a bad idea anyway, and it's not
+    obvious that either of the results it could give was better or
+    worse than the other, but this behaviour has been fixed
+    so that versions starting from STILTS v3.4-8/TOPCAT v4.8-8
+    will act in a more predictable way.
+    </li>
+
+<li>In August 2023, Claire Greenwell reported that the <code>match</code>
+    subset created in some matching modes by TOPCAT's Pair Match window
+    (the same issue affected the <code>match&lt;N&gt;</code> subsets
+    created by the Multiple Match window) contained completely the wrong rows.
+    This affected TOPCAT v4.8-4 to v4.8-8, but is fixed in later versions.
+    The rest of the matching was unaffected (the output tables contained
+    the right row and column content) and it did not affect STILTS.
     </li>
 
 </ol>
