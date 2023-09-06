@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.117 2023/08/11 15:08:34 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.118 2023/09/06 09:48:14 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1648,6 +1648,9 @@ to fix it:
     a local XQuartz display, execute the following in a local terminal
     <em>before</em> connecting to the remote machine:
     "<code>defaults write org.xquartz.X11 enable_render_extension 0</code>".
+    It may be necessary to uninstall XQuartz,
+    then issue this <code>defaults</code> command,
+    then reinstall XQuartz (e.g. v2.8.5) for this to take effect.
     </li>
 <li>There is more discussion at
     <webref url="https://github.com/XQuartz/XQuartz/issues/31"/>;
@@ -1655,7 +1658,8 @@ to fix it:
     </li>
 </ul>
 </p>
-<p>Thanks to Ben Maughan (Bristol) for this solution.
+<p>Thanks to Ben Maughan (Bristol) and Ariane Lan&#xe7;on (Strasbourg)
+for investigating this.
 If you have more/different/better information about what works,
 please get in touch.
 </p>
