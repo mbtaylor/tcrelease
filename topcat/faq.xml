@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.118 2023/09/06 09:48:14 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.119 2023/09/06 14:12:48 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1650,7 +1650,8 @@ to fix it:
     "<code>defaults write org.xquartz.X11 enable_render_extension 0</code>".
     It may be necessary to uninstall XQuartz,
     then issue this <code>defaults</code> command,
-    then reinstall XQuartz (e.g. v2.8.5) for this to take effect.
+    then reinstall XQuartz (e.g. v2.8.5) for this to take effect;
+    or maybe you just need to restart it, reports differ.
     </li>
 <li>There is more discussion at
     <webref url="https://github.com/XQuartz/XQuartz/issues/31"/>;
