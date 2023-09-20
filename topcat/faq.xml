@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.121 2023/09/20 13:31:35 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.122 2023/09/20 13:42:13 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -687,6 +687,12 @@ In particular if you want to
 you can add an entry like
 <code>&lt;string&gt;-Xmx8192M&lt;/string&gt;</code>
 to the <code>&lt;JVMOptions&gt;</code> array section.
+Because Mac OS X caches the Info.plist content you have do a little trick to
+make it reload the Info.plist content change. Go to Applications in Finder
+and select TOPCAT. Type CMD+C, then CMD+V and you'll get a copy called
+"TOPCAT copy". Delete the original TOPCAT, then rename "TOPCAT copy" to
+TOPCAT. This seems fishy, but it is apparently the standard suggestion
+for plist changes.
 There are reports however that in some cases changing the Info.plist
 file can cause the OS to consider the application as "damaged" and
 refuse to open it.
@@ -728,16 +734,11 @@ Add
    <key>NSHighResolutionCapable</key>
    <true/>
 ]]></verbatim>
-toward the end of the <code>/Applications/TOPCAT.app/Contents/Info.plist</code>
-file with the text editor of
+toward the end of TOPCAT's <code>Info.plist</code> file with the text editor of
 your choice, right before the closing <code><![CDATA[</dict></plist>]]></code>
-lines (see also <ref id="macFlags">the previous question</ref>).
-Because Mac OS X caches the Info.plist content you have do a little trick to
-make it reload the Info.plist content change. Go to Applications in Finder
-and select TOPCAT. Type CMD+C, then CMD+V and you'll get a copy called
-"TOPCAT copy". Delete the original TOPCAT, then rename "TOPCAT copy" to
-TOPCAT. This seems fishy, but it is the standard suggestion for plist
-changes.
+lines.
+See <ref id="macFlags">the previous question</ref> more information
+about finding and editing the Info.plist.
 </p>
 
 <p>Finally you can check by right-clicking on TOPCAT and selecting "Get Info"
