@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.119 2023/09/06 14:12:48 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.120 2023/09/20 13:26:18 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -655,7 +655,7 @@ but not expected to be significant.
 web page and installed it on your Mac, you will be able to run it in a
 Mac-like way by pointing and clicking.  However, this does not permit
 you to specify important command-line flags such as
-<code>-Xmx512M</code>, not to mention specifying tables on the
+<code>-Xmx8192M</code>, not to mention specifying tables on the
 command line to load at startup etc
 (see <docxref doc="sun253" loc="topcatArgs">&sun253;</docxref> for
 more information on command-line arguments).
@@ -664,42 +664,41 @@ more information on command-line arguments).
 Depending where you have installed the <code>.dmg</code> file,
 the <code>topcat</code> script should be present at a location like:
 <verbatim>
-   /Applications/TOPCAT.app/bin/topcat
-</verbatim>
-or maybe
-<verbatim>
-   /Volumes/topcat/bin/topcat
+   /Volumes/topcat/TOPCAT.app/Contents/Resources/bin/topcat
 </verbatim>
 so invoking the script at that location or putting that directory
 on your path and invoking <code>topcat</code> with the relevant
 flags should do the trick.
-</p>
-<p><em><strong>Note:</strong> as at 2018
-the <code>Applications/TOPCAT.app</code>
-location doesn't seem to contain the <code>bin</code> directory,
-though I think it used to.  This must be to do with MacOS application
-installation, which I don't understand and can't easily experiment with.
-If you do and you think you can help me fix it up, please get in touch...</em>
+You can run STILTS in a similar way.
 </p>
 <p>Failing that, you should be able to find the <code>topcat-full.jar</code>
 file somewhere.  In that case, something like this ought to work:
 <verbatim>
-   java -Xmx512M -jar /Applications/TOPCAT.app/Contents/Resources/Java/topcat-full.jar
+   java -Xmx8192M -jar /Volumes/TOPCAT.app/Contents/Resources/Java/topcat-full.jar
 </verbatim>
 </p>
 
 <p>Another possibility if there are command-line flags that you want
 to use on a regular basis is to edit the <code>Info.plist</code>
 file associated with the application bundle.  You should find this
-file at <code>TOPCAT.app/Contents/Info.plist</code>;
-Apple provides documentation on the
-<webref url="http://developer.apple.com/library/mac/documentation/Java/Reference/Java_InfoplistRef/Articles/JavaDictionaryInfo.plistKeys.html"
-   >Info.plist file format</webref>.
+file at <code>/Volumes/topcat/TOPCAT.app/Contents/Info.plist</code>.
 In particular if you want to 
 <webref url="sun253/jvmMemory.html">increase the heap memory</webref>
-you can fill in the
-<code>&lt;string&gt;</code> value of the <code>VMOptions</code> key
-in the <code>Java</code> section with a value like "<code>-Xmx512M</code>".
+you can add an entry like
+<code>&lt;string&gt;-Xmx8192M&lt;/string&gt;</code>
+to the <code>&lt;JVMOptions&gt;</code> array section.
+There are reports however that in some cases changing the Info.plist
+file can cause the OS to consider the application as "damaged" and
+refuse to open it.
+In that case item <ref id="damaged-dmg-yeah-right"/> might help.
+</p>
+<p>You don't have to use the DMG file of course;
+you can just download the
+<webref url="topcat-full.jar">topcat-full.jar</webref> file
+and optionally the <webref url="topcat">topcat</webref> script directly
+and use them in <docxref doc="sun253" loc="invoke">the same way</docxref>
+that other Un*x users do.
+This may be a good idea if you have trouble getting the DMG file working.
 </p>
 <p><em>Thanks to Frank Primini, Juan de Dios Santander Vela,
 Klaus R&#xFC;bke and Nicholas Seymour for help with this question.</em>
@@ -1630,7 +1629,7 @@ so I can improve the advice here.
 </question>
 
 <question id="macBlackScreen">
-<q>The TOPCAT window is unexpectedly dark/black on a my M1 Mac</q>
+<q>The TOPCAT window is unexpectedly dark/black on my M1 Mac</q>
 <a>
 <p>Under some circumstances, the TOPCAT windows can apparently go
 black or enter some kind of dark mode and make it hard to see what's
