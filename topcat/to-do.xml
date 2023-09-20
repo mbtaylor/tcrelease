@@ -196,6 +196,21 @@
       </detail>
     </item>
 
+    <item summary="Proper motion propagation window">
+      <detail>
+        There should be a proper window propagation window
+        alongside or instead of the New Sky Coordinate Columns window
+        in the TOPCAT Columns window.
+        You can do it using Gaia epochProp functions, but it requires
+        some expert knowledge.
+        The epochProp functions also don't cope well with blank input
+        values (e.g. blank PM gives blank propagated position).
+        You might want that, but sometimes it's a pain.
+        Maybe I should do something about that as well.
+      </detail>
+      <request person="Boris Gaensicke" date="20 Sep 2023"/>
+    </item>
+
     <item summary="GUI memory leaks">
       <detail>
         Most/all TOPCAT windows cannot be garbage collected.
