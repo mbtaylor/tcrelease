@@ -203,6 +203,7 @@
         in the TOPCAT Columns window.
         You can do it using Gaia epochProp functions, but it requires
         some expert knowledge.
+        See also COOSYS changes in VOTable 1.5.
         The epochProp functions also don't cope well with blank input
         values (e.g. blank PM gives blank propagated position).
         You might want that, but sometimes it's a pain.
