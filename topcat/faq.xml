@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.120 2023/09/20 13:26:18 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.121 2023/09/20 13:31:35 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -701,7 +701,8 @@ that other Un*x users do.
 This may be a good idea if you have trouble getting the DMG file working.
 </p>
 <p><em>Thanks to Frank Primini, Juan de Dios Santander Vela,
-Klaus R&#xFC;bke and Nicholas Seymour for help with this question.</em>
+Klaus R&#xFC;bke, Nicholas Seymour and Ming Yang
+for help with this question.</em>
 </p></a>
 </question>
 
