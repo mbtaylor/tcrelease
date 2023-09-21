@@ -1517,6 +1517,29 @@
     </detail>
   </item>
 
+  <item summary="Download URLs in Datalink files">
+    <detail>
+      There is an activation action for downloading URLs in topcat tables
+      with a programmatically assigned filename.
+      There is also an option (UrlOptions.createDownloadInvoker)
+      for downloading URLs in datalink files linked from topcat tables,
+      but in this case you have to manually enter a filename each time.
+      Which is a pain.  It would be nice to automate this.
+      Not so straightforward since the UrlInvokers mostly just post a
+      window, there's not an obvious place to configure parameters.
+      But the window could contain a field for entering a filename
+      expression and an auto-download switch or something.
+
+      Another way to approach the same thing would be a stilts command
+      that lets you join each row of an input file to an external table.
+      Like arrayjoin, but it gives you multiple output rows for each
+      input row.  Then you can construct a table which has all the
+      datalink files for a given input file and filter rows to get
+      the download URL you want.
+    </detail>
+    <request person="Chloe Azria" date="21 Sep 2023"/>
+  </item>
+
   <item summary="Tutorials">
     <detail>
       Many more video tutorials?
