@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.124 2023/09/21 08:55:27 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.125 2023/10/11 12:29:36 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1201,6 +1201,20 @@ in recent years:
     The rest of the matching was unaffected (the output tables contained
     the right row and column content) and it did not affect STILTS.
     </li>
+
+<!--
+<li>In September 2023, Bo Milvang-Jensen pointed out that
+    in STILTS versions between v3.2-1 and v3.4-3,
+    and TOPCAT versions v4.7-1 and v4.8-3,
+    the output table row sequence does not follow the sequence of the
+    input rows,
+    which it does in versions before and after that interval.
+    This is <em>not</em> a correctness bug, since output row sequence
+    is not a documented aspect of the matching behaviour,
+    but it may be worth being aware of if you are comparing results
+    from different versions.
+    </li>
+ !-->
 
 </ol>
 </p>
