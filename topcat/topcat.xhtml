@@ -30,7 +30,7 @@
 <center>
   <h3>
     <font size="5">Latest</font>
-    <font size="3">(see <a href="sun253/versions.html#v4.8-8"
+    <font size="3">(see <a href="sun253/versions.html#v4.9"
                            >Version History</a> for details)</font>
   </h3>
 <!--
@@ -48,7 +48,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.8-8 released 20 April 2023</strong></u>
+      <u><strong>Version 4.9 released 1 November 2023</strong></u>
     </div>
   </font>
 </center>
@@ -56,73 +56,26 @@
   <div>
     <dl>
 
-    <dt><strong><em>New:</em> Axis drawing improvements</strong></dt>
-    <dd>Tick marks are now shown by default on all four sides of a plot,
-        optionally with different numeric labels using a
-        <a href="sun253/PlaneAxisControl.html#PlaneAxisControl_secondary"
-           >secondary axis</a>,
-        plus other cosmetic improvements -
-        see <a href="sun253/form-arrayquantile.html">example plot</a>.
+    <dt><strong><em>New:</em>
+                <a href="sun253/MatrixPlotWindow.html">Corner Plot Window</a>
+                </strong></dt>
+    <dd>Draws a Corner Plot (a.k.a. SPLOM, Pairs Plot),
+        a grid of scatter-plot-like and histogram-like plots
+        for all pair combinations of a set of coordinates.
         </dd>
 
-    <dt><strong><em>New:</em> ADQL 2.1 support</strong></dt>
-    <dd>The <a href="sun253/TapTableLoadDialog_query.html">TAP window</a>
-        syntax highlighting now understands ADQL 2.0 or 2.1
-        depending on service capabilities.
-        </dd>
-
-    <dt><strong><em>New:</em> Sky ellipse selection</strong></dt>
-    <dd><a href="sun253/FigurePanel.html">Graphical point selection</a>
-        on a Sky plot can now use a rotatable ellipse, giving an
-        <a href="sun253/Sky.html#Sky-inSkyEllipse"><code>inSkyEllipse</code></a>
-        expression.
-        </dd>
-
-    <dt><strong><em>Note:</em> WebStart invocation deprecated</strong></dt>
-    <dd>WebStart support is being provisionally deprecated
-        - see <a href="faq.html#webstart">the FAQ</a>.
+    <dt><strong><em>New:</em>
+                <a href="sun253/AuthManager.html"
+                   >VO authentication management</a></strong></dt>
+    <dd>Single Sign On to services offering VO-compliant authentication,
+        including required/optional
+        <a href="sun253/TapTableLoadDialog_query.html#TapTableLoadDialog_query_auth"
+           >TAP service login</a> for TAP services that support it.
         </dd>
      
     </dl>
   </div>
 </font>
-
-<center>
-  <font size="+1">
-    <div>
-      <u><strong>Version 4.8-7 released 5 October 2022</strong></u>
-    </div>
-  </font>
-</center>
-<font size="+0">
-  <div>
-    <dl>
-    <dt><strong><em>New:</em> Crossmatching performance enhancements 
-                              </strong></dt>
-    <dd><a href="sun253/MatchWindow.html">Crossmatches</a>
-        now run in parallel by default,
-        plus various other measures to speed things up.
-        </dd>
-    </dl>
-    <dl>
-    <dt><strong><em>New:</em>
-        Tutorials/examples for Gaia DR3 data in TOPCAT</strong></dt>
-    <dd>1. <em>"TOPCAT and Gaia DR3":</em>
-           <a href="&mbtwww;video/tcgaia2022.mp4">Video</a> (52mins, 155Mb)
-        and accompanying
-        <a href="&mbtwww;talks/gaia2022/tcgaia.pdf">slides</a>
-        (TOPCAT &gt;=v4.8-6)
-        <br />
-        2. <em>"TOPCAT and Gaia XP Spectra":</em>
-           <a href="&mbtwww;video/tcxp.mp4">Video</a> (16mins, 72Mb)
-        and accompanying
-        <a href="&mbtwww;talks/virtual2022b/tcxp.pdf">slides</a>
-        (TOPCAT &gt;=v4.8-7)
-        </dd>
-    </dl>
-  </div>
-</font>
-
 
 <hr/>
 <ul>
@@ -142,7 +95,7 @@
     <li><a href="#webstart">WebStart</a> <em>(deprecated)</em></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.8-8 released 20 April 2023</i></li>
+    &#8212; <i>Version 4.9 released 1 November 2023</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -263,7 +216,10 @@ The hyperlinks are to the relevant parts of the user document.
     <a href="sun253/FilestoreTableLoadDialog.html">file</a>,
     URL, or
     <a href="sun253/SQLTableLoadDialog.html">SQL query</a></li>
-<li>Communicate with external VO and non-VO data services, including
+<li>Communicate with external VO and non-VO data services,
+    possibly with
+    <a href="sun253/AuthManager.html">single-sign on</a>,
+    including
     <a href="sun253/TapTableLoadDialog.html">TAP</a>,
     <a href="sun253/ConeSearchDialog.html">cone search</a>,
     <a href="sun253/VizierTableLoadDialog.html">VizieR</a>,
@@ -585,21 +541,9 @@ or <code>topcat-extra</code> if you just want parquet.
     <a href="faq.html#damaged-dmg-yeah-right"
        >problem with "damaged" dmg file</a>.
     </p>
-    <p>Some (Apple Silicon?) users have reported trouble with the
-    above DMG file;
-    Christopher Carroll (WSU) has kindly generated this alternative one which
-    you may have more luck with:
-    <blockquote><a href="topcat-full-b.dmg"
-                   reportfilesize="true">topcat-full-b.dmg</a></blockquote>
-    Investigations about what works best here are underway;
-    here's one that I <i>think</i> might work on both Intel and Apple Silicon:
-    <blockquote><a href="topcat-full-c.dmg"
-                   reportfilesize="true">topcat-full-c.dmg</a></blockquote>
-    I would be interested in reports about what does and doesn't work
-    on different OSX variants.
-    </p>
-    <p><strong>Note:</strong> if none of these DMG files works for you,
-    you should still be able to run from the command line using the
+    <p>Note this DMG file may only work for Intel and not Apple Silicon users.
+    Work is ongoing to try to provide an Apple Silicon compliant one.
+    Otherwise you should still be able to run from the command line using the
     <strong>Standalone Jar File</strong> as above.
     </p></dd>
 
@@ -660,8 +604,8 @@ But if you really want, you can try it at
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.8-8</strong>, 
-released 20 April 2023.
+<p>The most recent public release of TOPCAT is <strong>version 4.9</strong>, 
+released 1 November 2023.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
