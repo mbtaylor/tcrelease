@@ -32,7 +32,7 @@
 <center>
   <h2>
     <font size="5">Latest</font>
-    <font size="3">(see <a href="sun256/versions.html#v3.4-8"
+    <font size="3">(see <a href="sun256/versions.html#v3.4-9"
                            >Version History</a>)</font>
   </h2>
 <!--
@@ -49,51 +49,28 @@
 
 <center>
   <h3>
-  <u><strong>Version 3.4-8 released 20 April 2023</strong></u>
+  <u><strong>Version 3.4-9 released 1 November 2023</strong></u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
 
-    <dt><strong><em>New:</em> Axis drawing improvements</strong></dt>
-    <dd>Tick marks are now shown by default on all four sides of a plot,
-        optionally with different numeric labels using a
-        <a href="sun256/plot2plane-usage.html#plot2plane-x2func"
-           >secondary axis</a>,
-        plus other cosmetic improvements -
-        see <a href="sun256/layer-arrayquantile.html">example plot</a>
+    <dt><strong><em>New:</em>
+                <a href="sun256/plot2corner.html">plot2corner</a>
+                command</strong></dt>
+    <dd>Plots a Corner Plot (a.k.a. SPLOM, Pairs Plot),
+        a grid of scatter-plot-like and histogram-like plots
+        for all pair combinations of a set of coordinates.
         </dd>
 
-    <dt><strong><em>New:</em> Aggregate functions</strong></dt>
-    <dd>New command <a href="sun256/tgroup.html"><code>tgroup</code></a>
-        and filter <a href="sun256/group.html"><code>group</code></a>
-        act like SQL/ADQL <code>GROUP BY</code>.
+    <dt><strong><em>New:</em>
+                <a href="sun256/AuthManager.html"
+                   >VO authentication management</a></strong></dt>
+    <dd>Transparent negotiation of username/password submission
+        for VO-compliant services.
         </dd>
 
-    <dt><strong><em>New:</em> Remove constant-value columns</strong></dt>
-    <dd>New filter <a href="sun256/constcol.html"><code>constcol</code></a>
-        identifies table columns with non-varying values and turns them into
-        table parameters.
-        </dd>
-
-    </dl>
-  </div>
-</font>
-
-<center>
-  <h3>
-  <u><strong>Version 3.4-7 released 5 October 2022</strong></u>
-  </h3>
-</center>
-<font size="+0">
-  <div>
-    <dl>
-    <dt><strong><em>New:</em> Crossmatching performance enhancements 
-                              </strong></dt>
-    <dd>Crossmatches now run in parallel by default,
-        plus various other measures to speed things up.
-        </dd>
     </dl>
   </div>
 </font>
@@ -232,6 +209,9 @@ plotting commands (as well as three deprecated ones):
 
 <li><strong><code><a href="sun&docnum;/plot2sphere.html">plot2sphere</a></code></strong>
     - Plots in spherical polar space</li>
+
+<li><strong><code><a href="sun&docnum;/plot2corner.html">plot2corner</a></code></strong>
+    - Plots a Corner Plot, a grid of scatter plots and histograms</li>
 
 <li><strong><code><a href="sun&docnum;/plot2time.html">plot2time</a></code></strong>
     - Plots 2-d axes with Time horizontally</li>
@@ -427,7 +407,7 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 
-<p>The current release of STILTS is v3.4-8, released 20 April 2023.
+<p>The current release of STILTS is v3.4-9, released 1 November 2023.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
