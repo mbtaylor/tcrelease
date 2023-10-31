@@ -57,7 +57,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.325 2023/04/19 12:27:17 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.326 2023/10/31 15:46:44 mbt Exp $</px></version></history>
 <docdate>20 April 2023</docdate>
 
 <contactlist>
@@ -98,6 +98,8 @@ import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 import org.xml.sax.XMLReader;
+import uk.ac.starlink.auth.AuthManager;
+import uk.ac.starlink.auth.UserInterface;
 import uk.ac.starlink.fits.BintableStarTable;
 import uk.ac.starlink.fits.FitsTableBuilder;
 import uk.ac.starlink.table.AbstractStarTable;
@@ -2134,6 +2136,69 @@ which would write a new table called "newtab" in the MySQL database
 </p>
 
 </subsubsect>
+
+</subsect>
+
+<subsect id="auth">
+<subhead><title>Authentication</title></subhead>
+
+<p>Where STIL is given an HTTP/HTTPS URL to read,
+typically for table input,
+in most cases it reads the resource via methods of the
+<javadoc class="uk.ac.starlink.auth.AuthManager"/> class
+rather than with a direct <code>URL.openStream()</code> or similar.
+This has the effect of managing authentication in cases where
+authentication requirements are specified in VO-compliant
+ways by the remote service.
+The default behaviour in this case is simply to deny access to
+resources for which authentication is required, but if a non-trivial
+<javadoc class="uk.ac.starlink.auth.UserInterface"/> object is
+installed on the
+<javadoc class="uk.ac.starlink.auth.AuthManager" member="getInstance()"
+         >default <code>AuthManager</code> instance</javadoc>,
+the user will be queried for credentials when a recognised
+authentication challenge is encountered, and subsequent
+access will be granted if authentication and authorization
+are successful.
+</p>
+
+<p>This user interaction and negotiation of authentication is
+invisible to STIL client code and requires no action
+other than an initial setup of the preferred user interface.
+This is typically done as follows:
+<blockcode>
+<hidden>void initAuth() {</hidden>
+    AuthManager.getInstance().setUserInterface( UserInterface.CLI );
+<hidden>}</hidden>
+</blockcode>
+This invocation would install a command-line user interface,
+so that the user would be queried on the console for username and
+password when required.
+Other <code>UserInterface</code> implementations
+(e.g. <javadoc class="uk.ac.starlink.auth.UserInterface" member="GUI"/>,
+      <javadoc class="uk.ac.starlink.auth.UserInterface"
+               member="createFixed(java.lang.String,java.lang.String)"/>)
+can be used instead.
+If no such setup is done
+(or equivalently following <code>setUserInterface(null)</code>)
+STIL should behave just as if URLs are dereferenced in the usual way.
+However, the access is still being handled by the <code>AuthManager</code>
+in this case, so unforseen differences in behaviour are not impossible.
+</p>
+
+<p><strong>Note:</strong>
+These authentication arrangements in STIL are new at version 4.2,
+and rely on VO standards that are still under discussion.
+The API and behaviour may change in future releases,
+and at time of writing not all data services that provide authentication
+advertise it in a way that STIL can work with.
+It is hoped that authentication interoperability
+will improve in future versions of STIL and of server-side software.
+The authentication management is currently handled by the
+<javadoc class="uk.ac.starlink.auth."/> package bundled with STIL,
+but the AUTH package may be split off into a standalone product at some
+point in the future.
+</p>
 
 </subsect>
 
@@ -6549,7 +6614,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt id="latest">Version 4.1-4 (20 April 2023)</dt>
+<dt>Version 4.1-4 (20 April 2023)</dt>
 <dd><p>
     <ul>
     <li>Modify behaviour when writing URL-valued aux metadata
@@ -6602,6 +6667,17 @@ Additionally, there are the following minor improvements and bugfixes:
         <code>exampleURL</code> parameters introduced in DataLink 1.1.
         These are preserved by VOTable I/O.</li>
     </ul>
+    </p></dd>
+
+<dt id="latest">Version 4.2 (1 November 2023)</dt>
+<dd><p>From this version the access to HTTP(S) URLs is by default done
+    using the <javadoc class="uk.ac.starlink.auth.">AUTH</javadoc> package,
+    which provides transparent authenticated access to resources
+    protected by authentication declared according to the (currently draft)
+    VO authentication standards.
+    This ought not to affect STIL behaviour unless steps are taken to
+    initialise authentication, but unforseen changes are possible.
+    See <ref id="auth"/>.
     </p></dd>
 
 </dl>

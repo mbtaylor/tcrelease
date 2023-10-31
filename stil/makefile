@@ -1,9 +1,10 @@
 #  Makefile for building the STIL web page
 
 PKG_NAME = stil
-PKG_VERS = "4.1-4"
-PKG_VERS_ = 4.1.4
-PKG_DATE = "20 April 2023"
+# PKG_VERS has form N.N[-N], PKG_VERS_ has form N.N[.N]
+PKG_VERS = "4.2"
+PKG_VERS_ = "4.2"
+PKG_DATE = "1 November 2023"
 
 ARTIFACT_PKG = stil-$(PKG_VERS_)
 ARTIFACTS = $(ARTIFACT_PKG).jar \
@@ -196,8 +197,8 @@ stil_src:
 	rm -rf stil_src
 	mkdir stil_src
 	cd stil_src; \
-        for package in cdf connect ecsv pds gbin feather fits mirage parquet \
-                       table util votable; do \
+        for package in auth cdf connect ecsv pds gbin feather fits \
+                       mirage parquet table util votable; do \
            tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
 	find stil_src -name .svn -type d -prune \
@@ -246,6 +247,7 @@ javadocs: stil.jar stil_src
                 -overview stil_overview.html \
                 -classpath stil.jar:$(STARJAVA)/lib/pal/pal.jar:$(STARJAVA)/lib/srb/srb.jar:$(STARJAVA)/lib/astrogrid/astrogrid.jar \
                 -sourcepath stil_src \
+                uk.ac.starlink.auth \
                 uk.ac.starlink.cdf \
                 uk.ac.starlink.connect \
                 uk.ac.starlink.ecsv \
@@ -311,6 +313,7 @@ $(ARTIFACT_PKG)-javadoc.jar: $(ARTIFACT_PKG)-sources.jar stil.jar
                 -overview stil_overview.html \
                 -classpath stil.jar:$(STARJAVA)/lib/pal/pal.jar:$(STARJAVA)/lib/srb/srb.jar:$(STARJAVA)/lib/astrogrid/astrogrid.jar \
                 -sourcepath tmp/src \
+                uk.ac.starlink.auth \
                 uk.ac.starlink.cdf \
                 uk.ac.starlink.connect \
                 uk.ac.starlink.ecsv \
