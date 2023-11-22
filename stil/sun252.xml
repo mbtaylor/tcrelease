@@ -57,7 +57,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.327 2023/11/22 15:13:58 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.328 2023/11/22 15:14:28 mbt Exp $</px></version></history>
 <docdate>20 April 2023</docdate>
 
 <contactlist>
@@ -6683,6 +6683,10 @@ Additionally, there are the following minor improvements and bugfixes:
 <dt>Next version</dt>
 <dd><p>
     <ul>
+    <li>Upgrade snakeyaml library (used for ECSV headers)
+        from 1.25 to 2.2.
+        No change in behaviour (or security) expected,
+        but prevents vulnerability warnings in some circumstances.</li>
     </ul>
     </p></dd>
 
