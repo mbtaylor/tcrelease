@@ -109,6 +109,7 @@ clean:
                $(BUILT_ARCHIVES) $(COPIED_XDOC)
 	rm -f $(BUILT_FILES)
 	rm -rf tmp topcat_src version-string
+	rm -rf output.txt updates.xml
 
 $(COPIED_DOCS):
 	cp -r $(TOPCAT_SRC)/build/docs/$@ .
