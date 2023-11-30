@@ -19,12 +19,13 @@ LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
             errs_sphere1.png aux_sphere2.png errs_2d3.png dens4.png \
             aux_cube5.png v3_banner.png v3.1_banner.png v35_banner.png \
             derriere_err.png gavo_cube2.png dr5plot.png errs_voids.png \
-            plot2_banner.png plot2menu.png topcat-full.dmg tc_sok_16.ico \
-            colormap_banner.png weight_banner.png
+            plot2_banner.png plot2menu.png topcat.dmg topcat-lite.dmg \
+            tc_sok_16.ico colormap_banner.png weight_banner.png
 
 BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
               v4_graphics.html \
-              topcat_src.zip sun253.zip topcat-status topcat
+              topcat_src.zip sun253.zip topcat-status topcat \
+              topcat.dmg topcat-lite.dmg
 
 # Some of these files copied from starjava must be built using special
 # ant targets - a standard ant build install will not generate them.
@@ -32,10 +33,6 @@ BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
 #    export-full (top level) - builds starjava.tar.gz
 #    build-standalone (topcat) - builds topcat-{full,lite,extra}.jar
 #    docs-pdf (topcat) - builds sun253.pdf
-#    build-osxapp (topcat) - builds dmg file
-# The build-osxapp target doesn't actually build the DMG file,
-# since some of the work needs to be done on a Mac,
-# but it instructs how to go about it.
 
 
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.png
@@ -160,6 +157,9 @@ topcat: topcat-lite.jar
 	jar xf topcat-lite.jar topcat
 	chmod 755 topcat
 	touch topcat
+
+topcat.dmg topcat-lite.dmg: topcat.install4j
+	install4jc topcat.install4j
 
 topcat-status: version-string
 	rm -f $@
