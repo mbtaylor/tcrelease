@@ -19,13 +19,13 @@ LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
             errs_sphere1.png aux_sphere2.png errs_2d3.png dens4.png \
             aux_cube5.png v3_banner.png v3.1_banner.png v35_banner.png \
             derriere_err.png gavo_cube2.png dr5plot.png errs_voids.png \
-            plot2_banner.png plot2menu.png topcat.dmg topcat-lite.dmg \
+            plot2_banner.png plot2menu.png topcat-all.dmg topcat-lite.dmg \
             tc_sok_16.ico colormap_banner.png weight_banner.png
 
 BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
               v4_graphics.html \
               topcat_src.zip sun253.zip topcat-status topcat \
-              topcat.dmg topcat-lite.dmg
+              topcat-all.dmg topcat-lite.dmg
 
 # Some of these files copied from starjava must be built using special
 # ant targets - a standard ant build install will not generate them.
@@ -159,7 +159,9 @@ topcat: topcat-lite.jar
 	chmod 755 topcat
 	touch topcat
 
-topcat.dmg topcat-lite.dmg: topcat.install4j
+topcat-all.dmg topcat-lite.dmg: dmg
+
+dmg: topcat.install4j
 	install4jc topcat.install4j
 
 topcat-status: version-string

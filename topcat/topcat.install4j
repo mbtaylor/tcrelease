@@ -1,15 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <install4j version="10.0.6" transformSequenceNumber="10">
-  <directoryPresets config="./localdocs.html" />
+  <directoryPresets config="${compiler:starjava}/lib/topcat/topcat-extra.jar" />
   <application name="TOPCAT" applicationId="5652-3466-7516-4810" mediaDir="." mediaFilePattern="${compiler:sys.shortName}${compiler:topcatPackageVariant}" createChecksums="false" shortName="topcat" publisher="Mark Taylor, University of Bristol" publisherWeb="http://www.starlink.ac.uk/topcat/" version="4.9${compiler:topcatVersion}" convertDotsToUnderscores="false" macVolumeId="ce55e5ac410fea4d" javaMinVersion="1.8">
     <languages skipLanguageSelection="true">
       <additionalLanguages>
         <language id="zh_CN" />
         <language id="fr" />
+        <language id="de" />
         <language id="it" />
+        <language id="ja" />
         <language id="es" />
       </additionalLanguages>
     </languages>
+    <searchSequence>
+      <registry />
+      <envVar name="JAVA_HOME" />
+      <envVar name="JDK_HOME" />
+      <directory location="/usr" />
+    </searchSequence>
     <variables>
       <variable name="topcatVersion" value="4.9" />
       <variable name="starjava" value="/mbt/starjava" />
@@ -19,31 +27,51 @@
   <files missingFilesStrategy="error">
     <filesets>
       <fileset name="docs" id="53" />
+      <fileset name="topcat-extra" id="63" />
+      <fileset name="topcat-lite" id="65" />
     </filesets>
     <roots>
       <root id="54" fileset="53" />
+      <root id="64" fileset="63" />
+      <root id="66" fileset="65" />
     </roots>
     <mountPoints>
       <mountPoint id="24" />
       <mountPoint id="55" root="54" />
+      <mountPoint id="67" root="64" />
+      <mountPoint id="68" root="66" />
     </mountPoints>
     <entries>
       <fileEntry mountPoint="24" file="${compiler:starjava}/bin/topcat" fileMode="755" overrideFileMode="true" />
       <fileEntry mountPoint="24" file="${compiler:starjava}/bin/stilts" fileMode="755" overrideFileMode="true" />
-      <fileEntry mountPoint="24" file="${compiler:starjava}/lib/topcat/topcat-full.jar" />
       <fileEntry mountPoint="55" file="./localdocs.html" />
       <dirEntry mountPoint="55" file="${compiler:starjava}/docs/topcat/sun253" entryMode="subdir" subDirectory="sun253" />
       <dirEntry mountPoint="55" file="${compiler:starjava}/docs/ttools/sun256" entryMode="subdir" subDirectory="sun256" />
       <dirEntry mountPoint="55" file="${compiler:starjava}/docs/topcat/images" entryMode="subdir" subDirectory="images" />
       <dirEntry mountPoint="55" file="${compiler:starjava}/docs/topcat/figures" entryMode="subdir" subDirectory="figures" />
+      <fileEntry mountPoint="67" file="${compiler:starjava}/lib/topcat/topcat-extra.jar" />
+      <fileEntry mountPoint="68" file="${compiler:starjava}/lib/topcat/topcat-lite.jar" />
     </entries>
   </files>
   <launchers>
-    <launcher name="topcat" id="38" icnsFile="${compiler:starjava}/source/topcat/src/lib/MacOS/Topcat.icns" addMacApplicationCategory="true" macApplicationCategory="public.app-category.education">
-      <executable name="topcat" iconSet="true" executableMode="gui" />
+    <launcher name="topcat-all" id="70" icnsFile="${compiler:starjava}/source/topcat/src/lib/MacOS/Topcat.icns" addMacApplicationCategory="true" macApplicationCategory="public.app-category.education">
+      <executable name="topcat" iconSet="true" stderrFile="topcat.log" executableMode="gui" />
       <java mainClass="uk.ac.starlink.topcat.Driver" vmParameters="-Duk.ac.starlink.topcat.cmdname=topcat -Dapple.laf.useScreenMenuBar=true">
         <classPath>
-          <archive location="topcat-full.jar" />
+          <archive location="topcat-extra.jar" />
+        </classPath>
+      </java>
+      <infoPlist>&lt;key&gt;CFAppleHelpAnchor&lt;/key&gt;
+&lt;string&gt;app/localdocs&lt;/string&gt;</infoPlist>
+      <iconImageFiles>
+        <file path="${compiler:starjava}/source/topcat/src/docs/tclogo.svg" />
+      </iconImageFiles>
+    </launcher>
+    <launcher name="topcat-lite" id="38" icnsFile="${compiler:starjava}/source/topcat/src/lib/MacOS/Topcat.icns" addMacApplicationCategory="true" macApplicationCategory="public.app-category.education">
+      <executable name="topcat" iconSet="true" stderrFile="topcat.log" executableMode="gui" />
+      <java mainClass="uk.ac.starlink.topcat.Driver" vmParameters="-Duk.ac.starlink.topcat.cmdname=topcat -Dapple.laf.useScreenMenuBar=true">
+        <classPath>
+          <archive location="topcat-lite.jar" />
         </classPath>
       </java>
       <iconImageFiles>
@@ -492,10 +520,15 @@ return console.askYesNo(message, true);
     </styles>
   </installerGui>
   <mediaSets>
-    <macosArchive name="topcat-full" id="52" mediaFileName="${compiler:sys.shortName}" architecture="universal" launcherId="38" />
+    <macosArchive name="topcat-all" id="52" mediaFileName="${compiler:sys.shortName}-all" architecture="universal" launcherId="70">
+      <exclude>
+        <entry filesetId="65" />
+      </exclude>
+    </macosArchive>
     <macosArchive name="topcat-lite" id="58" mediaFileName="topcat-lite" architecture="universal" launcherId="38">
       <exclude>
         <entry filesetId="53" />
+        <entry filesetId="63" />
       </exclude>
       <jreBundle jreBundleSource="none" />
     </macosArchive>
