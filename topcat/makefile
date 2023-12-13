@@ -6,8 +6,8 @@ MBT_DIR = /home/mbt
 WWW_DIR = $(MBT_DIR)/public_html/topcat
 XSLTPROC = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
-CHECK_LINKS = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
-                              uk.ac.starlink.xdoc.LinkChecker
+CHECK_LINKS = java17 -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
+                                uk.ac.starlink.xdoc.LinkChecker
 # Note 1.8.0_25 apparently failed to sign my jars, don't know why
 JARSIGNER = jarsigner
 # TSA = http://sha256timestamp.ws.symantec.com/sha256/timestamp
