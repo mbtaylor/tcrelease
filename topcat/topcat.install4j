@@ -12,17 +12,15 @@
         <language id="es" />
       </additionalLanguages>
     </languages>
-    <searchSequence>
-      <registry />
-      <envVar name="JAVA_HOME" />
-      <envVar name="JDK_HOME" />
-      <directory location="/usr" />
-    </searchSequence>
     <variables>
       <variable name="topcatVersion" value="4.9" />
       <variable name="starjava" value="/mbt/starjava" />
     </variables>
-    <jreBundles jdkProviderId="Corretto" release="8/latest" />
+    <jreBundles jdkProviderId="Corretto" release="8/latest">
+      <modules>
+        <defaultModules set="all" />
+      </modules>
+    </jreBundles>
   </application>
   <files missingFilesStrategy="error">
     <filesets>
@@ -63,17 +61,6 @@
       </java>
       <infoPlist>&lt;key&gt;CFAppleHelpAnchor&lt;/key&gt;
 &lt;string&gt;app/localdocs&lt;/string&gt;</infoPlist>
-      <iconImageFiles>
-        <file path="${compiler:starjava}/source/topcat/src/docs/tclogo.svg" />
-      </iconImageFiles>
-    </launcher>
-    <launcher name="topcat-lite" id="38" icnsFile="${compiler:starjava}/source/topcat/src/lib/MacOS/Topcat.icns" addMacApplicationCategory="true" macApplicationCategory="public.app-category.education">
-      <executable name="topcat" iconSet="true" stderrFile="topcat.log" executableMode="gui" />
-      <java mainClass="uk.ac.starlink.topcat.Driver" vmParameters="-Duk.ac.starlink.topcat.cmdname=topcat -Dapple.laf.useScreenMenuBar=true">
-        <classPath>
-          <archive location="topcat-lite.jar" />
-        </classPath>
-      </java>
       <iconImageFiles>
         <file path="${compiler:starjava}/source/topcat/src/docs/tclogo.svg" />
       </iconImageFiles>
@@ -525,16 +512,8 @@ return console.askYesNo(message, true);
         <entry filesetId="65" />
       </exclude>
     </macosArchive>
-    <macosArchive name="topcat-lite" id="58" mediaFileName="topcat-lite" architecture="universal" launcherId="38">
-      <exclude>
-        <entry filesetId="53" />
-        <entry filesetId="63" />
-      </exclude>
-      <jreBundle jreBundleSource="none" />
-    </macosArchive>
   </mediaSets>
   <buildIds>
     <mediaSet refId="52" />
-    <mediaSet refId="58" />
   </buildIds>
 </install4j>

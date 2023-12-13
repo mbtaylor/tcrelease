@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.126 2023/11/15 10:31:34 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.127 2023/12/13 15:40:07 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -609,9 +609,10 @@ or "<code>java -jar topcat-full.jar</code>" and you're off.
 instead - it is missing only a few less important facilities.
 </p>
 <p>If you have a Mac instead, you may prefer to get the 
-<webref url="http://www.starlink.ac.uk/topcat/topcat-full.dmg"
-                                             >topcat-full.dmg</webref>
-file instead,
+<webref url="http://www.starlink.ac.uk/topcat/topcat-all.dmg"
+                                             >topcat-all.dmg</webref>
+file instead
+(which bundles Java so does not need an existing Java installation),
 but note items <ref id="damaged-dmg-yeah-right"/> and <ref id="macFlags"/>
 in this case.
 </p>
@@ -864,7 +865,7 @@ run TOPCAT in one of the other ways;
 that's probably the Standalone Jar file
  <webref url="topcat-full.jar">topcat-full.jar</webref> if you don't have
  a Mac, or the DMG file
- <webref url="topcat-full.dmg">topcat-full.dmg</webref> if you do.
+ <webref url="topcat-all.dmg">topcat-all.dmg</webref> if you do.
 </p>
 <p>If people complain I may reinstate this for a while, but WebStart
 is on the way out, so it's likely to disappear eventually.
@@ -1489,7 +1490,7 @@ this.
    "can't be opened"</q>
 <a><p>On the Mountain Lion release (and later?) of Mac OS X,
 attempting to install
-the topcat-full.dmg file apparently can result in the message:
+the topcat-all.dmg file apparently can result in the message:
 <blockquote>
    "TOPCAT is damaged and can't be opened, you should eject the disk image"
 </blockquote>
@@ -1515,7 +1516,7 @@ non-signed applications as "damaged".
 Try one of the following:
 <ul>
 <li>Download the .dmg file outside the browser, e.g.
-    "<code>curl -OL http://www.starlink.ac.uk/topcat/topcat-full.dmg</code>",
+    "<code>curl -OL http://www.starlink.ac.uk/topcat/topcat-all.dmg</code>",
     then install TOPCAT with the downloaded .dmg file
     (this works because using curl instead of the browser bypasses
     the MacOS Gatekeeper quarantine).

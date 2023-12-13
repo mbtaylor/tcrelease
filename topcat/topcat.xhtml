@@ -532,25 +532,25 @@ or <code>topcat-extra</code> if you just want parquet.
 
 <dt><a name="osx"/><b><u>MacOS X</u></b></dt>
 <dd><p>If you have an Apple Mac, you can pick up the following for 
-    easy installation:
-    <blockquote><a href="topcat-full.dmg"
-                   reportfilesize="true">topcat-full.dmg</a></blockquote>
+    easy installation (no pre-existing Java required):
+    <blockquote><a href="topcat-all.dmg"
+                   reportfilesize="true">topcat-all.dmg</a></blockquote>
     A couple of FAQ entries are relevant:
-    <a href="faq.html#macFlags"
-       >how to set flags for memory usage etc</a> and
     <a href="faq.html#damaged-dmg-yeah-right"
-       >problem with "damaged" dmg file</a>.
+       >problem with "damaged" dmg file</a> and
+    <a href="faq.html#macFlags"
+       >how to set flags for memory usage etc</a>.
     </p>
-    <p>This DMG file is known to work in some cases
-    for both Intel and Apple Silicon,
-    but some users have had problems (java crash on startup for Apple Silicon).
-    Work is ongoing to try to understand what's wrong -
-    see discussion at
-    <a href="https://github.com/Starlink/starjava/issues/65"
-            >https://github.com/Starlink/starjava/issues/65</a>.
-    If this can't be made to work,
-    you should still be able to run from the command line using the
-    <strong>Standalone Jar File</strong> as above.
+    <p>This DMG file contains a bundled Java Runtime Environment,
+    user manuals for TOPCAT and STILTS, and the
+    <a href="topcat-extra.jar">topcat-extra.jar</a> file (see above).
+    It ought to work for both Intel and Apple Silicon hardware,
+    and does not require an external Java installation.
+    It is therefore quite large; if you want something more compact,
+    you can use an existing java installation with one of the
+    <code>topcat-*</code> <strong>Standalone Jar Files</strong>
+    listed in the previous section.  The main disadvantage is that
+    you don't get to click on a yellow cat to start it.
     </p></dd>
 
 <dt><a name="starjava"/><b><u>Full Starjava Installation</u></b></dt>
