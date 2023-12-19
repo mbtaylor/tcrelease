@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.127 2023/12/13 15:40:07 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.128 2023/12/19 14:38:13 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -662,47 +662,35 @@ command line to load at startup etc
 (see <docxref doc="sun253" loc="topcatArgs">&sun253;</docxref> for
 more information on command-line arguments).
 </p>
-<p>To do that, you will have to run it from the command line.
+<p>To set command-line flags for use with the DMG file, since TOPCAT v4.9,
+you can edit the file
+<verbatim>
+    /Volumes/topcat/TOPCAT.app/Contents/vmoptions.txt
+</verbatim>
+Note that in earlier versions the advice was different
+(also more complicated and less reliable).
+</p>
+<p>Alternatively, run the program from the command line.
 Depending where you have installed the <code>.dmg</code> file,
 the <code>topcat</code> script should be present at a location like:
 <verbatim>
-   /Volumes/topcat/TOPCAT.app/Contents/Resources/bin/topcat
+   /Volumes/topcat/TOPCAT.app/Contents/Resources/app/topcat
 </verbatim>
 so invoking the script at that location or putting that directory
 on your path and invoking <code>topcat</code> with the relevant
 flags should do the trick.
 You can run STILTS in a similar way.
 </p>
-<p>Failing that, you should be able to find the <code>topcat-full.jar</code>
+<p>Failing that, you should be able to find the <code>topcat-extra.jar</code>
 file somewhere.  In that case, something like this ought to work:
 <verbatim>
-   java -Xmx8192M -jar /Volumes/TOPCAT.app/Contents/Resources/Java/topcat-full.jar
+   java -Xmx8192M -jar /Volumes/topcat/TOPCAT.app/Contents/Resources/app/topcat-extra.jar
 </verbatim>
-</p>
-
-<p>Another possibility if there are command-line flags that you want
-to use on a regular basis is to edit the <code>Info.plist</code>
-file associated with the application bundle.  You should find this
-file at <code>/Volumes/topcat/TOPCAT.app/Contents/Info.plist</code>.
-In particular if you want to 
-<webref url="sun253/jvmMemory.html">increase the heap memory</webref>
-you can add an entry like
-<code>&lt;string&gt;-Xmx8192M&lt;/string&gt;</code>
-to the <code>&lt;JVMOptions&gt;</code> array section.
-Because Mac OS X caches the Info.plist content you have do a little trick to
-make it reload the Info.plist content change. Go to Applications in Finder
-and select TOPCAT. Type CMD+C, then CMD+V and you'll get a copy called
-"TOPCAT copy". Delete the original TOPCAT, then rename "TOPCAT copy" to
-TOPCAT. This seems fishy, but it is apparently the standard suggestion
-for plist changes.
-There are reports however that in some cases changing the Info.plist
-file can cause the OS to consider the application as "damaged" and
-refuse to open it.
-In that case item <ref id="damaged-dmg-yeah-right"/> might help.
 </p>
 <p>You don't have to use the DMG file of course;
 you can just download the
-<webref url="topcat-full.jar">topcat-full.jar</webref> file
+<webref url="topcat-full.jar">topcat-full.jar</webref>
+(or <webref url="topcat-extra.jar">topcat-extra.jar</webref>) jar file
 and optionally the <webref url="topcat">topcat</webref> script directly
 and use them in <docxref doc="sun253" loc="invoke">the same way</docxref>
 that other Un*x users do.
