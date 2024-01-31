@@ -10,6 +10,7 @@
   <!ENTITY in-ecsv SYSTEM 'in-ecsv.xml'>
   <!ENTITY in-pds4 SYSTEM 'in-pds4.xml'>
   <!ENTITY in-parquet SYSTEM 'in-parquet.xml'>
+  <!ENTITY in-hapi SYSTEM 'in-hapi.xml'>
   <!ENTITY in-mrt SYSTEM 'in-mrt.xml'>
   <!ENTITY in-feather SYSTEM 'in-feather.xml'>
   <!ENTITY in-fits SYSTEM 'in-fits.xml'>
@@ -57,7 +58,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.328 2023/11/22 15:14:28 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.329 2024/01/31 10:08:57 mbt Exp $</px></version></history>
 <docdate>20 April 2023</docdate>
 
 <contactlist>
@@ -1273,6 +1274,16 @@ this section, is given in <ref id="votable"/>.
 
 <p>The handler class for files of this format is
 <javadoc class="uk.ac.starlink.parquet.ParquetTableBuilder"/>.
+</p>
+
+</subsubsect>
+
+<subsubsect id="inHapi">
+<subhead><title>HAPI</title></subhead>
+&in-hapi;
+
+<p>The handler class for files of this format is
+<javadoc class="uk.ac.starlink.hapi.HapiTableBuilder"/>.
 </p>
 
 </subsubsect>
@@ -6687,6 +6698,16 @@ Additionally, there are the following minor improvements and bugfixes:
         from 1.25 to 2.2.
         No change in behaviour (or security) expected,
         but prevents vulnerability warnings in some circumstances.</li>
+    <li>Fix bug that could generate spurious EOFExceptions when reading
+        multi-table basic FITS files.</li>
+    <li>VOTable <code>COOSYS/@refposition</code> attribute
+        is now available from column aux metadata as
+        <javadoc class="uk.ac.starlink.votable.VOStarTable"
+                               member="COOSYS_REFPOSITION_INFO"
+                 codetext="VOStarTable.COOSYS_REFPOSITION_INFO"/>.
+        STIL now fully(?) supports WD-VOTable-1.5-20231120.</li>
+    <li>Implement HAPI <ref id="inHapi">input handler</ref>
+        and <ref id="scheme-hapi">scheme</ref> support.</li>
     </ul>
     </p></dd>
 

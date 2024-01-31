@@ -69,6 +69,7 @@ HANDLER_DOCS = in-ascii.xml \
                in-ecsv.xml \
                in-pds4.xml \
                in-parquet.xml \
+               in-hapi.xml \
                in-feather.xml \
                in-fits.xml \
                in-mrt.xml \
@@ -197,8 +198,8 @@ stil_src:
 	rm -rf stil_src
 	mkdir stil_src
 	cd stil_src; \
-        for package in auth cdf connect ecsv pds gbin feather fits \
-                       mirage parquet table util votable; do \
+        for package in auth cdf connect ecsv feather fits gbin hapi \
+                       mirage parquet pds table util votable; do \
            tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
         done
 	find stil_src -name .svn -type d -prune \
@@ -225,6 +226,7 @@ stil.jar stil_jars.zip:
             $(STARJAVA_LIB)/pds/pds.jar \
             $(STARJAVA_LIB)/cdf/cdf.jar \
             $(STARJAVA_LIB)/parquet/parquet.jar \
+            $(STARJAVA_LIB)/hapi/hapi.jar \
             $(STARJAVA_LIB)/gbin/gbin.jar \
             $(STARJAVA_LIB)/connect/connect.jar \
             $(STARJAVA_LIB)/mirage/mirage.jar \
@@ -255,6 +257,7 @@ javadocs: stil.jar stil_src
                 uk.ac.starlink.feather \
                 uk.ac.starlink.fits \
                 uk.ac.starlink.gbin \
+                uk.ac.starlink.hapi \
                 uk.ac.starlink.mirage \
                 uk.ac.starlink.parquet \
                 uk.ac.starlink.table \
@@ -321,6 +324,7 @@ $(ARTIFACT_PKG)-javadoc.jar: $(ARTIFACT_PKG)-sources.jar stil.jar
                 uk.ac.starlink.feather \
                 uk.ac.starlink.fits \
                 uk.ac.starlink.gbin \
+                uk.ac.starlink.hapi \
                 uk.ac.starlink.mirage \
                 uk.ac.starlink.parquet \
                 uk.ac.starlink.table \
