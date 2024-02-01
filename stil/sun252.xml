@@ -58,7 +58,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.329 2024/01/31 10:08:57 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.330 2024/02/01 11:56:10 mbt Exp $</px></version></history>
 <docdate>20 April 2023</docdate>
 
 <contactlist>
@@ -6708,6 +6708,7 @@ Additionally, there are the following minor improvements and bugfixes:
         STIL now fully(?) supports WD-VOTable-1.5-20231120.</li>
     <li>Implement HAPI <ref id="inHapi">input handler</ref>
         and <ref id="scheme-hapi">scheme</ref> support.</li>
+    <li>Improve error reporting for corrupted/truncated FITS files.</li>
     </ul>
     </p></dd>
 
