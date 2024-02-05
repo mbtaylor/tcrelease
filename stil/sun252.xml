@@ -58,7 +58,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.330 2024/02/01 11:56:10 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.331 2024/02/05 15:36:30 mbt Exp $</px></version></history>
 <docdate>20 April 2023</docdate>
 
 <contactlist>
@@ -6709,6 +6709,8 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Implement HAPI <ref id="inHapi">input handler</ref>
         and <ref id="scheme-hapi">scheme</ref> support.</li>
     <li>Improve error reporting for corrupted/truncated FITS files.</li>
+    <li>Use authentication and HTTP-level compression for
+        external (href-referenced) VOTable STREAM data.</li>
     </ul>
     </p></dd>
 
