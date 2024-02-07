@@ -126,7 +126,6 @@
     <item summary="TAP 1.1/ADQL 2.1 updates">
       <detail>
         Several things following from 2016+ TAP protocol stack upgrade:
-          - use column_index/table_index hints
           - take note of table column restrictions for uploaded tables
       </detail>
     </item>
@@ -318,16 +317,6 @@
       <request person="Jon Zwart" date="11 Jul 2014"/>
       <request person="Alex Mayer" date="21 Jan 2016"/>
       <request person="Benjamin Steltner" date="5 Mar 2020"/>
-    </item>
-
-    <item summary="Authentication">
-      <detail>
-        Not clear yet what has to be done,
-        but LSST are going to be using OAuth,
-        ESO want it, maybe ESAC too (CAS), plus supporting CADC.
-        Maybe others.  Keep an eye on this.
-        C9GACS-663.
-      </detail>
     </item>
 
     <item summary="VOSpace">
@@ -616,26 +605,6 @@
     <request person="Aaron Robotham" date="11 Jun 2013"/>
     <request person="Maria Suveges" date="2 Jul 2013"/>
     <request person="Ben Maughan" date="Oct 2017"/>
-  </item>
-
-  <item summary="Scatter plot matrix">
-    <detail>
-      Like R splom etc.
-      See here for some variations:
-      http://www.r-bloggers.com/five-ways-to-visualize-your-pairwise-comparisons
-      See also "Mutual Information" - this is a metric mentioned by Maarten
-      Breddels in his presentation at the WP980 splinter in the Sep 2015
-      DPAC CU9 Plenary WP980 Splinter to identify pairs of coordinates that
-      make interesting plots.   Hmm.
-
-      Note also you could easily set up a set of coordinate pairs if
-      you have a short-ish list of magnitude or flux columns.  One click
-      would give you all colour-magnitude diagrams, N x N(N-1)/2 cells
-      (e.g. 5*10 grid for ugriz).  Nice to eyeball and find interesting
-      features (especially for dummies like me).
-    </detail>
-    <request person="Ben Maughan" date="12 Jun 2013"/>
-    <request person="Kai Polsterer" date="2011?? in person I think"/>
   </item>
 
   <item summary="GGO bugs and miscellanea">
