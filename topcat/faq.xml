@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.128 2023/12/19 14:38:13 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.129 2024/02/21 08:23:27 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1648,6 +1648,7 @@ to fix it:
     <docxref doc="sun253" loc="jvmProperties">System Property</docxref>
     "<code>-Dsun.java2d.xrender=false</code>", e.g.
     "<code>java -Dsun.java2d.xrender=false /path/to/topcat-full.jar</code>".
+    Possibly "<code>-Dsun.java2d.pmoffscreen=false</code>" might help too?
     </li>
 <li>If it's when running TOPCAT on a remote machine to display on
     a local XQuartz display, execute the following in a local terminal
