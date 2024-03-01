@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.129 2024/02/21 08:23:27 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.130 2024/03/01 14:54:33 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -551,7 +551,10 @@ Since Java is available for almost all modern machines, TOPCAT will
 run on almost any computer with a screen, for instance Linux, Solaris,
 Mac OSX and MS Windows.
 </p>
-<p>It will not run on a phone or iPad, or within a web browser.
+<p>If you are using the MacOS DMG file you don't need anything else,
+since that bundles its own Java runtime.
+</p>
+<p>TOPCAT will not run on a phone or iPad, or within a web browser.
 </p></a>
 </question>
 
