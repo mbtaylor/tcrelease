@@ -58,8 +58,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.331 2024/02/05 15:36:30 mbt Exp $</px></version></history>
-<docdate>20 April 2023</docdate>
+<history><version><px>$Id: sun252.xml,v 1.332 2024/03/01 12:22:14 mbt Exp $</px></version></history>
+<docdate>29 February 2024</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -6680,7 +6680,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt id="latest">Version 4.2 (1 November 2023)</dt>
+<dt>Version 4.2 (1 November 2023)</dt>
 <dd><p>From this version the access to HTTP(S) URLs is by default done
     using the <javadoc class="uk.ac.starlink.auth.">AUTH</javadoc> package,
     which provides transparent authenticated access to resources
@@ -6691,26 +6691,26 @@ Additionally, there are the following minor improvements and bugfixes:
     See <ref id="auth"/>.
     </p></dd>
 
-<dt>Next version</dt>
+<dt id="latest">Version 4.2-1 (29 February 2024)</dt>
 <dd><p>
     <ul>
-    <li>Upgrade snakeyaml library (used for ECSV headers)
-        from 1.25 to 2.2.
-        No change in behaviour (or security) expected,
-        but prevents vulnerability warnings in some circumstances.</li>
-    <li>Fix bug that could generate spurious EOFExceptions when reading
-        multi-table basic FITS files.</li>
+    <li>Implement HAPI <ref id="inHapi">input handler</ref>
+        and <ref id="scheme-hapi">scheme</ref> support.</li>
     <li>VOTable <code>COOSYS/@refposition</code> attribute
         is now available from column aux metadata as
         <javadoc class="uk.ac.starlink.votable.VOStarTable"
                                member="COOSYS_REFPOSITION_INFO"
                  codetext="VOStarTable.COOSYS_REFPOSITION_INFO"/>.
         STIL now fully(?) supports WD-VOTable-1.5-20231120.</li>
-    <li>Implement HAPI <ref id="inHapi">input handler</ref>
-        and <ref id="scheme-hapi">scheme</ref> support.</li>
     <li>Improve error reporting for corrupted/truncated FITS files.</li>
     <li>Use authentication and HTTP-level compression for
         external (href-referenced) VOTable STREAM data.</li>
+    <li>Upgrade snakeyaml library (used for ECSV headers)
+        from 1.25 to 2.2.
+        No change in behaviour (or security) expected,
+        but prevents vulnerability warnings in some circumstances.</li>
+    <li>Fix bug that could generate spurious EOFExceptions when reading
+        multi-table basic FITS files.</li>
     </ul>
     </p></dd>
 
