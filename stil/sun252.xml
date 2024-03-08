@@ -58,7 +58,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.332 2024/03/01 12:22:14 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.333 2024/03/08 10:17:08 mbt Exp $</px></version></history>
 <docdate>29 February 2024</docdate>
 
 <contactlist>
@@ -6691,7 +6691,7 @@ Additionally, there are the following minor improvements and bugfixes:
     See <ref id="auth"/>.
     </p></dd>
 
-<dt id="latest">Version 4.2-1 (29 February 2024)</dt>
+<dt>Version 4.2-1 (29 February 2024)</dt>
 <dd><p>
     <ul>
     <li>Implement HAPI <ref id="inHapi">input handler</ref>
@@ -6711,6 +6711,12 @@ Additionally, there are the following minor improvements and bugfixes:
         but prevents vulnerability warnings in some circumstances.</li>
     <li>Fix bug that could generate spurious EOFExceptions when reading
         multi-table basic FITS files.</li>
+    </ul>
+    </p></dd>
+
+<dt id="latest">Next version</dt>
+<dd><p>
+    <ul>
     </ul>
     </p></dd>
 
