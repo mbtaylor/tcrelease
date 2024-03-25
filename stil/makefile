@@ -80,11 +80,10 @@ HANDLER_DOCS = in-ascii.xml \
                in-wdc.xml \
                out-ascii.xml \
                out-csv.xml \
-               out-colfits-plus.xml \
+               out-fits.xml \
                out-ecsv.xml \
                out-parquet.xml \
                out-feather.xml \
-               out-fits-plus.xml \
                out-html.xml \
                out-ipac.xml \
                out-latex.xml \
@@ -92,6 +91,7 @@ HANDLER_DOCS = in-ascii.xml \
                out-text.xml \
                out-tst.xml \
                out-votable.xml \
+               out-colfits.xml
 
 $(HANDLER_DOCS): $(STILTS_JAR)
 	java -Djava.awt.headless=true \

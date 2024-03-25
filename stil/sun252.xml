@@ -21,11 +21,10 @@
   <!ENTITY in-wdc SYSTEM 'in-wdc.xml'>
   <!ENTITY out-ascii SYSTEM 'out-ascii.xml'>
   <!ENTITY out-csv SYSTEM 'out-csv.xml'>
-  <!ENTITY out-colfits SYSTEM 'out-colfits-plus.xml'>
   <!ENTITY out-ecsv SYSTEM 'out-ecsv.xml'>
   <!ENTITY out-parquet SYSTEM 'out-parquet.xml'>
   <!ENTITY out-feather SYSTEM 'out-feather.xml'>
-  <!ENTITY out-fits SYSTEM 'out-fits-plus.xml'>
+  <!ENTITY out-fits SYSTEM 'out-fits.xml'>
   <!ENTITY out-html SYSTEM 'out-html.xml'>
   <!ENTITY out-ipac SYSTEM 'out-ipac.xml'>
   <!ENTITY out-latex SYSTEM 'out-latex.xml'>
@@ -58,7 +57,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.334 2024/03/08 10:51:04 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.335 2024/03/25 16:41:08 mbt Exp $</px></version></history>
 <docdate>29 February 2024</docdate>
 
 <contactlist>
@@ -1039,7 +1038,8 @@ got using the
 If, as in this example, you know what format you want to write the table in,
 you could equally use the relevant 
 <javadoc class="uk.ac.starlink.table.StarTableWriter"/> object directly
-(in this case a <javadoc class="uk.ac.starlink.fits.FitsTableWriter"/>).
+(in this case a
+<javadoc class="uk.ac.starlink.votable.UnifiedFitsTableWriter"/>).
 </p>
 
 <p>As implied in the above, the location string is usually a filename.
@@ -1410,11 +1410,19 @@ especially if this is being done by the user at runtime.
 <subhead><title>FITS</title></subhead>
 &out-fits;
 
-<p>The handler classes for these formats are
-<javadoc class="uk.ac.starlink.fits.FitsTableWriter"/>,
-<javadoc class="uk.ac.starlink.votable.FitsPlusTableWriter"/>,
-<javadoc class="uk.ac.starlink.fits.HealpixFitsTableWriter"/> and
-<javadoc class="uk.ac.starlink.fits.VariableFitsTableWriter"/>.
+<p>The handler class you should usually use for the various variants of
+the FITS format is
+<javadoc class="uk.ac.starlink.votable.UnifiedFitsTableWriter"/>,
+though
+<javadoc class="uk.ac.starlink.fits.FitsTableWriter"/> may be used
+instead if fits-plus is not required,
+and
+<javadoc class="uk.ac.starlink.fits.HealpixFitsTableWriter"/>
+is used for the HEALPix variant.
+In earlier versions of STIL other <code>*FitsTableWriter</code>
+classes were recommended, but these are now deprecated in favour
+of the above (which have configuration methods to replicate the
+behaviour of those legacy classes).
 </p>
 
 <p>To write the FITS header for the table extension, certain things
@@ -1498,23 +1506,6 @@ which tries harder to write tables using the HEALPix convention.
 This will fail unless the required <code>HPX_*_INFO</code> metadata
 items mentioned above are present, and will reorder and rename
 columns as required for maximum compatibility.
-</p>
-
-<p>For column-oriented FITS output, see <ref id="outColfits"/>.
-</p>
-
-</subsubsect>
-
-<subsubsect id="outColfits">
-<subhead><title>Column-oriented FITS</title></subhead>
-&out-colfits;
-
-<p>The handler classes for these formats are
-<javadoc class="uk.ac.starlink.fits.ColFitsTableWriter"/> and
-<javadoc class="uk.ac.starlink.votable.ColFitsPlusTableWriter"/>.
-</p>
-
-<p>For row-oriented FITS output, see <ref id="outFits"/>.
 </p>
 
 </subsubsect>
@@ -5186,7 +5177,7 @@ Additionally, there are the following minor improvements and bugfixes:
 <dd><p>
     <ul>
     <li>Support for new column-oriented FITS file format
-        (<ref id="inColfits"/>, <ref id="outColfits"/>).</li>
+        (<ref id="inColfits"/>, <code>outColfits</code>).</li>
     <li>New StoragePolicy SIDEWAYS storage (<ref id="policyList"/>).</li>
     <li>FITS-PLUS files now only recognised if VOTMETA header card has the
         value "T", not just if it is present.</li>
@@ -6725,6 +6716,13 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Fits-plus output handlers now honour <code>date</code> 
         config option for VOTable metadata 
         as well as DATE-HDU header card.</li>
+    <li>FITS output handling improved and reorganised to provide
+        more flexible configuration options.
+        Most FITS output handlers are now deprecated in favour of
+        <javadoc class="uk.ac.starlink.votable.UnifiedFitsTableWriter"/>.
+        This is all now documented under the <ref id="outFits">FITS</ref>
+        heading, there is no longer a separate <code>colfits</code>
+        section in the documentation.</li>
     </ul>
     </p></dd>
 
