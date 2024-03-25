@@ -57,7 +57,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.335 2024/03/25 16:41:08 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.336 2024/03/25 17:01:31 mbt Exp $</px></version></history>
 <docdate>29 February 2024</docdate>
 
 <contactlist>
@@ -6723,6 +6723,9 @@ Additionally, there are the following minor improvements and bugfixes:
         This is all now documented under the <ref id="outFits">FITS</ref>
         heading, there is no longer a separate <code>colfits</code>
         section in the documentation.</li>
+    <li>Report default values for most configuration options in
+        <ref id="tableBuilders">input</ref> and
+        <ref id="starTableWriters">output</ref> handler documentation.</li>
     </ul>
     </p></dd>
 
