@@ -62,6 +62,8 @@ BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_jars.zip \
 XDOC_ETC_FILES = toHTML1.xslt toHTML.xslt toFo.xslt xhtml.xslt docs.dtd \
                  $(STYLESHEET)
 
+TABLE_DOCS = fits-plus.xml fits-wide.xml
+
 HANDLER_DOCS = in-ascii.xml \
                in-cdf.xml \
                in-colfits-basic.xml \
@@ -104,6 +106,10 @@ scheme-docs.xml: $(STILTS_JAR)
              uk.ac.starlink.ttools.build.SchemeDoc -stil -nostilts \
              >$@
 
+$(TABLE_DOCS):
+	cp $(STARJAVA)/source/votable/src/docs/fits-plus.xml .
+	cp $(STARJAVA)/source/fits/src/docs/fits-wide.xml .
+
 $(XDOC_ETC_FILES): $(XDOC_ETC)/$@
 	cp $(XDOC_ETC)/$@ .
 
@@ -145,7 +151,7 @@ test_links: toHTML1.xslt xhtml.xslt $(TEST_JAR)
 
 clean:
 	rm -rf javadocs sun252 stil_src tmp sun252.fo
-	rm -f $(BUILT_FILES) $(HANDLER_DOCS) scheme-docs.xml
+	rm -f $(BUILT_FILES) $(HANDLER_DOCS) $(TABLE_DOCS) scheme-docs.xml
 	rm -f $(XDOC_ETC_FILES)
 	rm -f $(TEST_JAR)
 	rm -f $(CODE_TEST).java
@@ -161,7 +167,7 @@ index.html: stil.xhtml xhtml.xslt stil.version stil_src.zip stil.jar \
                     -param DATE $(PKG_DATE) \
                     xhtml.xslt stil.xhtml >$@
 
-sun252.html: sun252.xml docs.dtd $(HANDLER_DOCS) scheme-docs.xml \
+sun252.html: sun252.xml docs.dtd $(HANDLER_DOCS) $(TABLE_DOCS) scheme-docs.xml \
              toHTML1.xslt $(COVERIMAGE).svg $(STYLESHEET)
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
                     -param JAVADOCS javadocs/ \
@@ -169,7 +175,7 @@ sun252.html: sun252.xml docs.dtd $(HANDLER_DOCS) scheme-docs.xml \
                     -param CSS_HREF $(STYLESHEET) \
                     toHTML1.xslt sun252.xml >$@
 
-sun252: sun252.xml docs.dtd $(HANDLER_DOCS) scheme-docs.xml \
+sun252: sun252.xml docs.dtd $(HANDLER_DOCS) $(TABLE_DOCS) scheme-docs.xml \
         toHTML.xslt toHTML1.xslt $(COVERIMAGE).svg $(STYLESHEET)
 	rm -rf sun252
 	java -classpath $(EXT_CLASSPATH) uk.ac.starlink.xdoc.MultiXML \
@@ -181,7 +187,7 @@ sun252: sun252.xml docs.dtd $(HANDLER_DOCS) scheme-docs.xml \
              sun252.xml sun252
 	cp $(COVERIMAGE).svg $(STYLESHEET) sun252/
 
-sun252.fo: sun252.xml docs.dtd $(HANDLER_DOCS) scheme-docs.xml \
+sun252.fo: sun252.xml docs.dtd $(HANDLER_DOCS) $(TABLE_DOCS) scheme-docs.xml \
            toFo.xslt $(COVERIMAGE).svg
 	$(XSLTPROC) -param VERSION $(PKG_VERS) \
                     -param JAVADOCS javadocs/ \
