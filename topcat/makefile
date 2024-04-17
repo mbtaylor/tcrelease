@@ -162,6 +162,9 @@ topcat: topcat-lite.jar
 dmg: topcat-all.dmg
 
 topcat-all.dmg: topcat.install4j
+	# may need a github token for frequent use, -Dinstall4j.githubToken=...
+	# Try install4jc -J-Dtopcat.githubToken=...
+	# install4jc_dir/install4j.vmoptions works too ... till it expires
 	install4jc topcat.install4j
 
 topcat-status: version-string
