@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.337 2024/04/10 11:32:08 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.338 2024/04/17 12:12:00 mbt Exp $</px></version></history>
 <docdate>29 February 2024</docdate>
 
 <contactlist>
@@ -6452,6 +6452,14 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Report default values for most configuration options in
         <ref id="tableBuilders">input</ref> and
         <ref id="starTableWriters">output</ref> handler documentation.</li>
+    <li>Parquet reader now copes with some other variants of
+        array-valued columns.</li>
+    <li>Upgrade parquet support libraries to parquet-mr 1.13.1.
+        This means that snappy compression is now supported for
+        MacOS ARM, as well as other, architectures.</li>
+    <li>Add support for LZ4_RAW compression to Parquet I/O handlers.</li>
+    <li>Add compression type configuration option to
+        <ref id="outParquet">Parquet output handler</ref>.</li>
     </ul>
     </p></dd>
 
