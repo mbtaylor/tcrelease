@@ -554,19 +554,28 @@ or <code>topcat-extra</code> if you just want parquet.
 </dd>
 
 <dt><a name="osx"/><b><u>MacOS</u></b></dt>
-<dd><p>If you have an Apple Mac, you can pick up the following for 
-    easy installation (no pre-existing Java required):
+<dd><p>If you have an Apple Mac with homebrew installed
+    you can just do
+    <pre>
+   brew install --cask topcat --no-quarantine
+    </pre>
+    which will install the TOPCAT application and the <code>stilts</code>
+    and <code>topcat</code> scripts, along with all dependencies.
+    Without homebrew, you can pick up the DMG file manually:
     <blockquote><a href="topcat-all.dmg"
                    reportfilesize="true">topcat-all.dmg</a></blockquote>
-    A couple of FAQ entries are relevant:
+    You are advised to download it using <code>curl</code>
+    (<code>curl -OL http://www.starlink.ac.uk/topcat/topcat-all.dmg</code>)
+    rather than the browser otherwise it will need to be unquarantined &#8212;
+    see the FAQ entry
     <a href="faq.html#damaged-dmg-yeah-right"
-       >problem with "damaged" dmg file</a> and
-    <a href="faq.html#macFlags"
-       >how to set flags for memory usage etc</a>.
+       >problem with "damaged" dmg file</a>.
     </p>
-    <p>This DMG file contains a bundled Java Runtime Environment,
+    <p>The application DMG file contains a bundled Java Runtime Environment,
     user manuals for TOPCAT and STILTS, and the
     <a href="topcat-extra.jar">topcat-extra.jar</a> file (see above).
+    The FAQ contains advice on
+    <a href="faq.html#macFlags">how to set flags for memory usage etc</a>.
     It ought to work for both Intel and Apple Silicon hardware,
     and does not require an external Java installation.
     It is therefore quite large; if you want something more compact,

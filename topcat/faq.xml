@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.130 2024/03/01 14:54:33 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.131 2024/04/24 09:09:42 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -632,14 +632,14 @@ included in the
 suite
 (thanks to the hard work of
 <webref url="http://www.aip.de/Members/ostreicher">Ole Streicher</webref>).
-That means that in due course those packages will be made available
-in Debian-derived Linux distributions such as Ubuntu.
+That means that those packages are available
+in Debian-derived Linux distributions such as Ubuntu
+(since Debian 10 and Ubuntu 17.10).
 In such distributions, you should be able to just do
 <verbatim>
   # apt install topcat stilts
 </verbatim>
 to get both packages.
-These should appear from Ubuntu 17.10 and Debian 10.
 This is not however guaranteed to give you the most recent versions.
 </p>
 <p><strong>Note</strong> however that these versions
@@ -656,8 +656,9 @@ but not expected to be significant.
 
 <question id="macFlags">
 <q>How do I set command-line flags from Mac OS X?</q>
-<a><p>If you have downloaded the <code>topcat.dmg</code> file from the
-web page and installed it on your Mac, you will be able to run it in a
+<a><p>If you have installed the <code>topcat-all.dmg</code> file
+using homebrew or from the web page,
+you will be able to run it in a
 Mac-like way by pointing and clicking.  However, this does not permit
 you to specify important command-line flags such as
 <code>-Xmx8192M</code>, not to mention specifying tables on the
@@ -674,7 +675,9 @@ Note that in earlier versions the advice was different
 (also more complicated and less reliable).
 </p>
 <p>Alternatively, run the program from the command line.
-Depending where you have installed the <code>.dmg</code> file,
+If you have installed via homebrew, the <code>topcat</code>
+and <code>stilts</code> scripts should be on your path.
+If not, depending where you have installed the <code>.dmg</code> file,
 the <code>topcat</code> script should be present at a location like:
 <verbatim>
    /Volumes/topcat/TOPCAT.app/Contents/Resources/app/topcat
