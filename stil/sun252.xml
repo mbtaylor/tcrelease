@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.338 2024/04/17 12:12:00 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.339 2024/05/07 12:43:03 mbt Exp $</px></version></history>
 <docdate>29 February 2024</docdate>
 
 <contactlist>
@@ -6460,6 +6460,7 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Add support for LZ4_RAW compression to Parquet I/O handlers.</li>
     <li>Add compression type configuration option to
         <ref id="outParquet">Parquet output handler</ref>.</li>
+    <li>Fix parquet input handler bug related to compression.</li>
     </ul>
     </p></dd>
 
