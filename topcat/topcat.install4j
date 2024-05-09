@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<install4j version="10.0.6" transformSequenceNumber="10">
+<install4j version="10.0.7" transformSequenceNumber="10">
   <directoryPresets config="${compiler:starjava}/lib/topcat/topcat-extra.jar" />
-  <application name="TOPCAT" applicationId="5652-3466-7516-4810" mediaDir="." mediaFilePattern="${compiler:sys.shortName}${compiler:topcatPackageVariant}" createChecksums="false" shortName="topcat" publisher="Mark Taylor, University of Bristol" publisherWeb="http://www.starlink.ac.uk/topcat/" version="4.9${compiler:topcatVersion}" convertDotsToUnderscores="false" macVolumeId="ce55e5ac410fea4d" javaMinVersion="1.8">
+  <application name="TOPCAT" applicationId="5652-3466-7516-4810" mediaDir="." mediaFilePattern="${compiler:sys.shortName}${compiler:topcatPackageVariant}" createChecksums="false" shortName="topcat" publisher="Mark Taylor, University of Bristol" publisherWeb="http://www.starlink.ac.uk/topcat/" version="${compiler:topcatVersion}" convertDotsToUnderscores="false" macVolumeId="ce55e5ac410fea4d" javaMinVersion="1.8">
     <languages skipLanguageSelection="true">
       <additionalLanguages>
         <language id="zh_CN" />
@@ -13,8 +13,8 @@
       </additionalLanguages>
     </languages>
     <variables>
-      <variable name="topcatVersion" value="4.9" />
       <variable name="starjava" value="/mbt/starjava" />
+      <variable name="topcatVersion" value="X.X" />
     </variables>
     <jreBundles jdkProviderId="Corretto" release="11/latest" />
   </application>
