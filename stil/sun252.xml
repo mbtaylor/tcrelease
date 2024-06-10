@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.339 2024/05/07 12:43:03 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.340 2024/06/10 14:10:01 mbt Exp $</px></version></history>
 <docdate>29 February 2024</docdate>
 
 <contactlist>
@@ -6461,6 +6461,9 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Add compression type configuration option to
         <ref id="outParquet">Parquet output handler</ref>.</li>
     <li>Fix parquet input handler bug related to compression.</li>
+    <li>Fix VOTable output bug that wrote infinite floating point 
+        array elements to TABLEDATA as "<code>+/-Infinity</code>"
+        rather than "<code>+/-Inf"</code>.</li>
     </ul>
     </p></dd>
 
