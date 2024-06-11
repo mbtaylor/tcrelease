@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.341 2024/06/11 13:44:56 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.342 2024/06/11 14:27:22 mbt Exp $</px></version></history>
 <docdate>29 February 2024</docdate>
 
 <contactlist>
@@ -6466,6 +6466,9 @@ Additionally, there are the following minor improvements and bugfixes:
         rather than "<code>+/-Inf"</code>.</li>
     <li>Xtypes are now written into FITS headers using the
         non-standard header card <code>TXTYPnnn</code>.</li>
+    <li>Non-standard FITS headers
+        <code>TUCDnnn</code> and <code>TUTYPnnn</code>
+        are now written with comment parts, space permitting.</li>
     </ul>
     </p></dd>
 
