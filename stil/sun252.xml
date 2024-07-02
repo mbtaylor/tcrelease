@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.342 2024/06/11 14:27:22 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.343 2024/07/02 08:57:11 mbt Exp $</px></version></history>
 <docdate>29 February 2024</docdate>
 
 <contactlist>
@@ -6469,6 +6469,10 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Non-standard FITS headers
         <code>TUCDnnn</code> and <code>TUTYPnnn</code>
         are now written with comment parts, space permitting.</li>
+    <li>Widespread changes to the build system to make it easier to
+        build STIL sub-packages from source.
+        Most people do not need to do this.
+        Should result in few or no user-visible changes.</li>
     </ul>
     </p></dd>
 
