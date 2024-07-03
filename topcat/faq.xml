@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.132 2024/07/03 09:45:33 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.133 2024/07/03 10:04:06 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -70,7 +70,7 @@ are not tables - TOPCAT will not be able to help you with these.
     <docxref doc="sun253" loc="largeTables">fairly large datasets</docxref>,
     even on modestly-specified machines.
     It can usually cope well with Gigabyte-scale tables
-    (millions of rows and/or a hundreds of columns).
+    (millions of rows and/or hundreds of columns).
     </p></dd>
 <dt>Ease of Use</dt>
 <dd><p>Although full documentation is provided, it is hoped that users can
@@ -353,10 +353,11 @@ Third party library code is not included.
 
 <question id="compileFromSource">
 <q>How can I compile TOPCAT from source code?</q>
-<a><p>TOPCAT can be built from the sources at the
-<webref url="https://github.com/Starlink/starjava/"
-        >starjava git repository</webref>.
-The README.md file there explains how to go about it.
+<a><p>TOPCAT can be built from the sources at
+<webref url="https://github.com/Starlink/starjava/"/>.
+The <webref url="https://github.com/Starlink/starjava/blob/master/README.md"
+            >README.md</webref>
+file there explains how to go about it.
 The only requirement is a JDK &gt;=8 (currently tested for JDKs 7, 11 and 21).
 Note that considerable tidying up of the sources and build system
 were done in June 2024; prior to that there were various other requirements
@@ -596,7 +597,7 @@ or "<code>java -jar topcat-full.jar</code>" and you're off.
 <p>If you are tight for space, you can use <code>topcat-lite.jar</code>
 instead - it is missing only a few less important facilities.
 </p>
-<p>If you have a Mac instead, you may prefer to get the 
+<p>If you have a Mac, you may prefer to get the 
 <webref url="http://www.starlink.ac.uk/topcat/topcat-all.dmg"
                                              >topcat-all.dmg</webref>
 file instead
@@ -1687,7 +1688,7 @@ I believe it has been fixed at OpenJDK 8u421, 11.0.24, 17.0.12 and 21.0.4
                                                        >JDK-8318854</webref>).
 At time of writing (3 July 2024) these versions are not available
 in the Corretto OpenJDK distribution which is bundled in the MacOS DMG file.
-When it is, I will build a new DMG file that should avoid this problem.
+When they are, I will build a new DMG file that should avoid this problem.
 Looking at Corretto's release timetable,
 my guess is that will be some time later in July 2024.
 </p>
