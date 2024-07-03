@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.131 2024/04/24 09:09:42 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.132 2024/07/03 09:45:33 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -69,8 +69,8 @@ are not tables - TOPCAT will not be able to help you with these.
 <dd><p>Considerable effort has been put into allowing TOPCAT to work with 
     <docxref doc="sun253" loc="largeTables">fairly large datasets</docxref>,
     even on modestly-specified machines.
-    It can usually cope well with files tens or hundreds of megabytes in size
-    (a few million rows and/or a few hundred columns).
+    It can usually cope well with Gigabyte-scale tables
+    (millions of rows and/or a hundreds of columns).
     </p></dd>
 <dt>Ease of Use</dt>
 <dd><p>Although full documentation is provided, it is hoped that users can
@@ -79,8 +79,8 @@ are not tables - TOPCAT will not be able to help you with these.
     what happens.
     </p></dd>
 <dt>Crossmatching</dt>
-<dd><p>The crossmatching facilities are very flexible and pretty fast.
-    They work well up to around between a million and ten million rows,
+<dd><p>The crossmatching facilities are flexible and fairly fast.
+    They work well up to a few million rows,
     depending on the details.
     </p></dd>
 <dt>Interactive Graphics</dt>
@@ -109,7 +109,7 @@ are not tables - TOPCAT will not be able to help you with these.
 <li>It is not a programming language (unlike python, IDL, R)</li>
 <li>It does not provide sophisticated statistical functions (unlike R)</li>
 <li>It does not attempt to work with image data (unlike GAIA, Aladin, DS9)</li>
-<li>It will not cope well with <em>extremely</em> large (many-Gbyte)
+<li>It will not cope well with <em>extremely</em> large (billion-row)
     tables (unlike RDBMS)</li>
 </ul>
 </p>
@@ -170,10 +170,14 @@ The best thing you can do is to help publicise its use by telling
 your colleagues how you've found it useful.
 <ref id="acknowledgement">Acknowledging</ref> its use in published papers
 and talks is also very helpful.
-Telling me what you've used it for can
+</p>
+<p>Feedback is also great.
+Telling me about your positive experiences with it can
 <em>(a)</em> give me a warm fuzzy feeling inside and 
 <em>(b)</em> come in useful when it comes to justifying development effort,
 e.g. to funding agencies.
+Telling me about your negative experiences with it
+can help me to make improvements.
 </p></a>
 </question>
 
@@ -349,38 +353,14 @@ Third party library code is not included.
 
 <question id="compileFromSource">
 <q>How can I compile TOPCAT from source code?</q>
-<a><p>The proper way to build the application from scratch is to
-check out the starjava build system from the
+<a><p>TOPCAT can be built from the sources at the
 <webref url="https://github.com/Starlink/starjava/"
         >starjava git repository</webref>.
-No password is required for read access.
-Do something like:
-<verbatim>
-   % git clone git://github.com/Starlink/starjava.git starjava/source
-</verbatim>
-You can then read the file <code>starjava/source/README</code> for instructions
-on what to do next.
-Your mileage may vary somewhat, but the sequence will be along these lines:
-<verbatim>
-   % cd starjava/source
-   % setenv STAR_JAVA /usr/java/jdk1.8.0/bin/java <em>.. or wherever</em>
-   % cd ant
-   % bin/ant build install
-   % cd ..
-   % ../bin/ant build
-   % ../bin/ant install
-</verbatim>
-To build the standalone TOPCAT jar files <code>topcat-full.jar</code> and
-<code>topcat-lite.jar</code> you can do:
-<verbatim>
-   % cd topcat
-   % ../../bin/ant build-standalone install
-</verbatim>
-Your JDK may be any version &gt;=1.6, and must have 
-<webref url="http://java.sun.com/products/java-media/jai/downloads/download-1_1_1_01.html"
-        >JAI</webref> (Java Advanced Imaging) installed.
-Note that this process builds the whole starjava suite of software,
-which includes more than just TOPCAT.
+The README.md file there explains how to go about it.
+The only requirement is a JDK &gt;=8 (currently tested for JDKs 7, 11 and 21).
+Note that considerable tidying up of the sources and build system
+were done in June 2024; prior to that there were various other requirements
+and pitfalls when attempting to build it.
 </p>
 <p>Since the standalone jar file
 <webref url="topcat-full.jar">topcat-full.jar</webref>
@@ -389,8 +369,12 @@ is to compile from the sources in the
 <webref url="topcat_src.zip">topcat_src.zip</webref> file from the web page
 by putting <code>topcat-full.jar</code> on your classpath at compile time.
 </p>
-
-
+<p>Note that most users will not need to do any compilation;
+the standalone jar files
+(<webref url="topcat-full.jar">topcat-full.jar</webref> etc)
+are platform-neutral and can be used with any compatible
+Java Runtime Environment (&gt;= version 8)
+</p>
 </a>
 </question>
 
@@ -492,7 +476,7 @@ organisations.  In chronological order:
 <li>2019/04 - 2021/03: (50%) STFC grant ST/R000700/1</li>
 <li>2019/04 - 2021/12: (50%) STFC Gaia-CU9 grant ST/S001980/1</li>
 <li>2021/04 - 2021/06: (33%) EuroPlanet 2024 RI (H2020 grant 871149)</li>
-<li>2021/04 - 2024/03: (87%) STFC consolidated grant ST/V000454/1</li>
+<li>2021/04 - 2024/09: (82%) STFC consolidated grant ST/V000454/1</li>
 <li>2024/04 - 2026/03: (50%) STFC Gaia-CU9 grant ST/X002969/1</li>
 <li>2024/04 - 2027/03: (66%) STFC small award grant ST/Y002032/1</li>
 </ul>
@@ -520,7 +504,7 @@ in Cambridge and
 the last decade or two to hop from one funding source to another
 without falling between the cracks.
 At time of writing things are looking positive for the near future: 
-funding is secured until mid 2025 by grants from STFC,
+funding is secured until mid 2027 by grants from STFC,
 the UK's main funding body for astronomical research.
 </p>
 
@@ -544,15 +528,16 @@ Feel free to <ref id="sourceCode">take a look</ref> to see whether you agree.
 <a><p>You need a Java SE (Java 2 Standard Edition) runtime environment 
 version 8 or above
 (see <ref id="jreVersion"/>) and, usually, one of the TOPCAT jar files
-(<webref url="topcat-lite.jar">topcat-lite.jar</webref> or
- <webref url="topcat-full.jar">topcat-full.jar</webref>,
+(<webref url="topcat-full.jar">topcat-full.jar</webref>,
+ <webref url="topcat-extra.jar">topcat-extra.jar</webref> or
+ <webref url="topcat-lite.jar">topcat-lite.jar</webref>,
 though it's available in other forms too).
 Since Java is available for almost all modern machines, TOPCAT will
 run on almost any computer with a screen, for instance Linux, Solaris,
 Mac OSX and MS Windows.
 </p>
-<p>If you are using the MacOS DMG file you don't need anything else,
-since that bundles its own Java runtime.
+<p>If you are using the MacOS <webref url="topcat-all.dmg">DMG</webref> file
+you don't need anything else, since that bundles its own Java runtime.
 </p>
 <p>TOPCAT will not run on a phone or iPad, or within a web browser.
 </p></a>
@@ -618,6 +603,10 @@ file instead
 (which bundles Java so does not need an existing Java installation),
 but note items <ref id="damaged-dmg-yeah-right"/> and <ref id="macFlags"/>
 in this case.
+With homebrew on a Mac, the following should do the trick:
+<verbatim>
+   brew install --cask topcat --no-quarantine
+</verbatim>
 </p>
 <p>If you are running an Ubuntu-derived Linux distribution,
 see the <ref id="debianAstro">question about Debian Astro</ref>.
@@ -865,16 +854,6 @@ that's probably the Standalone Jar file
 is on the way out, so it's likely to disappear eventually.
 </p>
 </a>
-</question>
-
-<question>
-<q>Can TOPCAT be run as an applet?</q>
-<a><p>No.  It is possible that with some changes to the code it could be
-done, but I don't have any plans to do that.  Applets were once popular
-but have long been out of fashion,
-and TOPCAT anyway seems a bit heavyweight to run inside
-a web browser (for instance it tends to need a lot of windows at once).
-</p></a>
 </question>
 
 <question>
@@ -1679,6 +1658,42 @@ please get in touch.
 </a>
 </question>
 
+<question id="applicationSupportsSecureRestorableState">
+<q>MacOS v14 reports a WARNING about Secure coding</q>
+<a><p>MacOS v14 (Sonoma), and possibly later versions,
+may issue the following warning when TOPCAT is started:
+<blockquote>
+<code>
+WARNING: Secure coding is not enabled for restorable state!
+Enable secure coding by implementing
+NSApplicationDelegate.applicationSupportsSecureRestorableState:
+and returning YES.
+</code>
+</blockquote>
+This is related to a potential security vulnerability in
+application code related to save/restore of windows;
+<webref url="https://sector7.computest.nl/post/2022-08-process-injection-breaking-all-macos-security-layers-with-a-single-vulnerability/"
+>see here for more detail</webref>.
+It doesn't look to me like this is going to cause actual security
+problems to TOPCAT users, but I have to admit I don't understand the
+issue very well.  I believe that avoiding save/restore of TOPCAT windows
+(which I don't think will really work anyway) ought to avoid any
+potential vulnerability.
+</p>
+<p>The fix to this has to be done in the Java Runtime that TOPCAT
+executes in.
+I believe it has been fixed at OpenJDK 8u421, 11.0.24, 17.0.12 and 21.0.4
+(see issue <webref url="https://bugs.openjdk.org/browse/JDK-8318854"
+                                                       >JDK-8318854</webref>).
+At time of writing (3 July 2024) these versions are not available
+in the Corretto OpenJDK distribution which is bundled in the MacOS DMG file.
+When it is, I will build a new DMG file that should avoid this problem.
+Looking at Corretto's release timetable,
+my guess is that will be some time later in July 2024.
+</p>
+</a>
+</question>
+
 
 </sect>
 
@@ -1851,14 +1866,13 @@ is also good for locating the right part of the documentation.
 
 <question>
 <q>It's not in/I'm too lazy to read the manual.</q>
-<a><p>The best thing is to subscribe to, then send a message to,
-the <webref url="&mbtwww;topcat-lists.html">topcat-user</webref> mailing list
-(if it's a question you think others might be interested in too)
-or to
-<webref url="mailto:m.b.taylor@bristol.ac.uk">m.b.taylor@bristol.ac.uk</webref>
-(if it's quite specific).
-I am usually monitoring the mailing list,
-and you will probably get a reply quite soon.
+<a><p>You can subscribe to, then send a message to,
+the <webref url="&mbtwww;topcat-lists.html">topcat-user</webref> mailing list,
+if it's a question you think others might be interested in too.
+Otherwise, or if you prefer not to use the mailing list for any reason,
+you can email the author at
+<webref url="mailto:m.b.taylor@bristol.ac.uk">m.b.taylor@bristol.ac.uk</webref>.
+Either way, you can usually expect a reply quite soon.
 </p>
 </a>
 </question>
