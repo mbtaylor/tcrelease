@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.344 2024/07/02 09:39:56 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.345 2024/07/10 11:34:25 mbt Exp $</px></version></history>
 <docdate>29 February 2024</docdate>
 
 <contactlist>
@@ -6477,6 +6477,8 @@ Additionally, there are the following minor improvements and bugfixes:
         in <code>FIELD</code>/<code>PARAM</code> elements
         of VOTables with version &gt;=1.3,
         in accordance with VOTable 1.3 Erratum #3.</li>
+    <li>Decrease size of parquet output files in most cases 
+        when writing NaNs and empty strings/arrays.</li>
     </ul>
     </p></dd>
 
