@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.133 2024/07/03 10:04:06 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.134 2024/07/18 08:30:14 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1671,7 +1671,7 @@ NSApplicationDelegate.applicationSupportsSecureRestorableState:
 and returning YES.
 </code>
 </blockquote>
-This is related to a potential security vulnerability in
+This has to do with a potential security vulnerability in
 application code related to save/restore of windows;
 <webref url="https://sector7.computest.nl/post/2022-08-process-injection-breaking-all-macos-security-layers-with-a-single-vulnerability/"
 >see here for more detail</webref>.
@@ -1686,11 +1686,11 @@ executes in.
 I believe it has been fixed at OpenJDK 8u421, 11.0.24, 17.0.12 and 21.0.4
 (see issue <webref url="https://bugs.openjdk.org/browse/JDK-8318854"
                                                        >JDK-8318854</webref>).
-At time of writing (3 July 2024) these versions are not available
-in the Corretto OpenJDK distribution which is bundled in the MacOS DMG file.
-When they are, I will build a new DMG file that should avoid this problem.
-Looking at Corretto's release timetable,
-my guess is that will be some time later in July 2024.
+If you are using a <code>topcat-all.dmg</code> file
+downloaded before 17 July 2024 you may see this message,
+but for downloads (including homebrew installs or re-installs)
+since 18 July 2024 it should go away,
+since the DMG file now bundles Corretto OpenJDK &gt;=11.0.24.
 </p>
 </a>
 </question>
