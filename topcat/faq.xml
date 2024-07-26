@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.134 2024/07/18 08:30:14 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.135 2024/07/26 10:25:16 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1688,8 +1688,9 @@ I believe it has been fixed at OpenJDK 8u421, 11.0.24, 17.0.12 and 21.0.4
                                                        >JDK-8318854</webref>).
 If you are using a <code>topcat-all.dmg</code> file
 downloaded before 17 July 2024 you may see this message,
-but for downloads (including homebrew installs or re-installs)
-since 18 July 2024 it should go away,
+but for downloads from
+<webref url="http://www.starlink.ac.uk/topcat/topcat-all.dmg"/>
+since 18 July 2024 (? or possibly 27 July 2024) it should go away,
 since the DMG file now bundles Corretto OpenJDK &gt;=11.0.24.
 </p>
 </a>
