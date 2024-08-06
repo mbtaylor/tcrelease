@@ -30,7 +30,7 @@
 <center>
   <h3>
     <font size="5">Latest</font>
-    <font size="3">(see <a href="sun253/versions.html#v4.9-1"
+    <font size="3">(see <a href="sun253/versions.html#v4.10"
                            >Version History</a> for details)</font>
   </h3>
 <!--
@@ -44,6 +44,23 @@
  !<br />
  !-->
 </center>
+
+<center>
+  <font size="+1">
+    <div>
+      <u><strong>Version 4.10 released 7 August 2024</strong></u>
+    </div>
+  </font>
+</center>
+<font size="+0">
+  <div>
+    <dl>
+    <dt><strong>Bugfixes,
+                I/O handler enhancements,
+                build system and packaging improved</strong></dt>
+    </dl>
+  </div>
+</font>
 
 <center>
   <font size="+1">
@@ -104,7 +121,7 @@
     <li><a href="#webstart">WebStart</a> <em>(deprecated)</em></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.9-1 released 29 February 2024</i></li>
+    &#8212; <i>Version 4.10 released 7 August 2024</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -144,6 +161,9 @@ in the VO world and beyond.
 <p>The program is written in pure Java and available under the
 GNU <a href="http://www.gnu.org/copyleft/gpl.html">General Public Licence</a>,
 though some of the library code is LGPL.
+Source code is available at
+<a href="https://github.com/Starlink/starjava"
+        >https://github.com/Starlink/starjava</a>.
 It has been developed mostly in the UK within various UK and Euro-VO
 projects (Starlink, AstroGrid, VOTech, AIDA, GAVO, GENIUS, DPAC) and under
 PPARC and STFC grants.
@@ -396,7 +416,7 @@ or email <a href="mailto:m.b.taylor@bristol.ac.uk">me</a> if you prefer that.
 <li>TOPCAT HAPI client
     <a href="&mbtwww;video/tchapi2024.mp4">MP4 Video</a> (20 mins, 47Mb)
     and accompanying <a href="&mbtwww;talks/hapi2024/tchapi.pdf">slides</a>
-    (2024, TOPCAT &gt;=v4.9-1)</li>
+    (2024, TOPCAT &gt;=v4.10)</li>
 </ul>
 
 
@@ -513,8 +533,6 @@ the required classes:
 <ul>
 <li><a href="topcat-full.jar" reportfilesize="true">topcat-full.jar</a>
     - standard version</li>
-<li><a href="topcat-lite.jar" reportfilesize="true">topcat-lite.jar</a>
-    - slightly slimmed down version missing a few rarely-used features</li>
 <li><a href="topcat-extra.jar" reportfilesize="true">topcat-extra.jar</a>
     - bloated version including Parquet file format support</li>
 </ul>
@@ -532,24 +550,6 @@ On non-Unix systems the script won't work, and you can use a command like:
    java -jar topcat-*.jar
 </pre>
 or invoke it in some other system-dependent way such as by clicking on it.
-</p>
-
-<p>For many users, <code>topcat-lite</code> will provide all the features
-they need.  The optional extras provided by <code>topcat-full</code> include:
-</p>
-<ul compact="compact">
-<li>Treeview-like hierarchy browsing</li>
-<li>SoG image viewer (though you still need 
-    <a href="http://java.sun.com/products/java-media/jai/">JAI</a>
-    for it to work)</li>
-<li>MySpace and SRB remote file browsing for table load/save</li>
-</ul>
-<p>Even <code>topcat-full</code> lacks a few of the niche features 
-(proper coordinate handling in SoG, NDF viewing in hierarchy view,
-parquet support),
-since these require native libraries; for these you will need the
-Full Starjava installation described below,
-or <code>topcat-extra</code> if you just want parquet.
 </p>
 </dd>
 
@@ -650,8 +650,8 @@ But if you really want, you can try it at
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.9-1</strong>, 
-released 29 February 2024.
+<p>The most recent public release of TOPCAT is <strong>version 4.10</strong>, 
+released 7 August 2024.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
