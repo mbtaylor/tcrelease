@@ -61,8 +61,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.348 2024/08/06 08:58:24 mbt Exp $</px></version></history>
-<docdate>29 February 2024</docdate>
+<history><version><px>$Id: sun252.xml,v 1.349 2024/08/06 16:05:24 mbt Exp $</px></version></history>
+<docdate>7 August 2024</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -6431,17 +6431,24 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt id="latest">Next version</dt>
+<dt id="latest">Version 4.3 (7 August 2024)</dt>
 <dd><p>
     <ul>
-    <li>Add new <ref id="scheme-test">Test scheme</ref> options
-        "<code>g</code>" and "<code>w</code>".</li>
-    <li>Add new <ref id="outVotable">VOTable output handler</ref>
-        configuration option "<code>date</code>"
-        to control whether a datestamp comment is written.</li>
-    <li>Fits-plus output handlers now honour <code>date</code> 
-        config option for VOTable metadata 
-        as well as DATE-HDU header card.</li>
+    <li>At this version the source code and build system have been
+        substantially tidied up so that the packages can be built
+        straightforwardly using modern versions of Java (8, 11, 17, 21)
+        with a minimum of warnings.
+        These changes should be mostly invisible to users,
+        but some behaviour changes are possible.</li>
+    <li>Some changes have been made to URL handling.
+        Syntactically invalid URIs are now mostly rejected.
+        This should not be noticeable in most cases,
+        but questionable usages like embedded spaces in URLs may need
+        to be replaced by their <code>%</code>-encoded equivalents.</li>
+    <li>Documentation for
+        <ref id="tableBuilders">input</ref> and
+        <ref id="starTableWriters">output</ref> handler config options
+        now mostly reports their default values.</li>
     <li>FITS output handling improved and reorganised to provide
         more flexible configuration options.
         Most FITS output handlers are now deprecated in favour of
@@ -6449,17 +6456,30 @@ Additionally, there are the following minor improvements and bugfixes:
         This is all now documented under the <ref id="outFits">FITS</ref>
         heading, there is no longer a separate <code>colfits</code>
         section in the documentation.</li>
-    <li>Report default values for most configuration options in
-        <ref id="tableBuilders">input</ref> and
-        <ref id="starTableWriters">output</ref> handler documentation.</li>
-    <li>Parquet reader now copes with some other variants of
-        array-valued columns.</li>
+    <li>New <ref id="scheme-test"><code>test</code> scheme</ref> options
+        "<code>g</code>" and "<code>w</code>".</li>
+    <li>New config option <code>date</code> for
+        <ref id="outVotable">VOTable output handler</ref>
+        to control whether a datestamp comment is written.</li>
+    <li>Fits-plus output handlers now honour <code>date</code> 
+        config option for VOTable metadata 
+        as well as the <code>DATE-HDU</code> header card.</li>
     <li>Upgrade parquet support libraries to parquet-mr 1.13.1.
         This means that snappy compression is now supported for
         MacOS ARM, as well as other, architectures.</li>
     <li>Add support for LZ4_RAW compression to Parquet I/O handlers.</li>
-    <li>Add compression type configuration option to
+    <li>Parquet reader now copes with some other variants of
+        array-valued columns.</li>
+    <li>New config option <code>tryUrl</code>
+        in <ref id="inParquet">parquet input handler</ref>,
+        set false by default to avoid cryptic error messsages
+        when trying to open remote parquet files.</li>
+    <li>New config option <code>compression</code> in
         <ref id="outParquet">Parquet output handler</ref>.</li>
+    <li>New config option <code>usedict</code> in
+        <ref id="outParquet">Parquet output handler</ref>.</li>
+    <li>Decrease size of parquet output files in most cases 
+        when writing NaNs and empty strings/arrays.</li>
     <li>Fix parquet input handler bug related to compression.</li>
     <li>Fix VOTable output bug that wrote infinite floating point 
         array elements to TABLEDATA as "<code>+/-Infinity</code>"
@@ -6469,31 +6489,14 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Non-standard FITS headers
         <code>TUCDnnn</code> and <code>TUTYPnnn</code>
         are now written with comment parts, space permitting.</li>
-    <li>Widespread changes to the build system to make it easier to
-        build STIL sub-packages from source.
-        Most people do not need to do this.
-        Should result in few or no user-visible changes.</li>
     <li>Avoid writing <code>arraysize="1"</code>
         in <code>FIELD</code>/<code>PARAM</code> elements
         of VOTables with version &gt;=1.3,
         in accordance with VOTable 1.3 Erratum #3.</li>
-    <li>Decrease size of parquet output files in most cases 
-        when writing NaNs and empty strings/arrays.</li>
-    <li>Add dictionary use configuration option to
-        <ref id="outParquet">Parquet output handler</ref>.</li>
     <li>New config option <code>useFloat</code>
         in <ref id="inMrt">MRT input handler</ref>;
         this is set false by default to avoid a rare bug
         that read large values as infinite.</li>
-    <li>New config option <code>tryUrl</code>
-        in <ref id="inParquet">parquet input handler</ref>;
-        this is set false by default to avoid cryptic error messsages
-        when trying to open remote parquet files.</li>
-    <li>Some changes have been made to URL handling.
-        Syntactically invalid URIs are now mostly rejected.
-        These changes will not be noticeable in most cases,
-        but questionable usages like embedded spaces in URLs may need
-        to be replaced by their <code>%</code>-encoded equivalents.</li>
     </ul>
     </p></dd>
 
