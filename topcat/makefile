@@ -14,12 +14,11 @@ JARSIGNER = jarsigner
 # TSA = http://timestamp.comodoca.com
 TSA = http://timestamp.sectigo.com
 
-LOCAL_WWW = topcat-lite.jnlp topcat-full.jnlp topcat-demo.jnlp \
-            starlinklogo3.png TopCat2.png tc3.png activshot.png plotshot.png \
+LOCAL_WWW = starlinklogo3.png TopCat2.png tc3.png activshot.png plotshot.png \
             errs_sphere1.png aux_sphere2.png errs_2d3.png dens4.png \
             aux_cube5.png v3_banner.png v3.1_banner.png v35_banner.png \
             derriere_err.png gavo_cube2.png dr5plot.png errs_voids.png \
-            plot2_banner.png plot2menu.png topcat-all.dmg \
+            plot2_banner.png plot2menu.png \
             tc_sok_16.ico colormap_banner.png weight_banner.png
 
 BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
@@ -36,7 +35,7 @@ BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
 
 
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.png
-COPIED_LIBS = topcat-full.jar topcat-lite.jar topcat-extra.jar
+COPIED_LIBS = topcat-full.jar topcat-extra.jar
 COPIED_ARCHIVES = starjava.tar.gz
 BUILT_ARCHIVES = starjava.zip
 COPIED_XDOC = xhtml.xslt faqdoc.dtd faqToHTML.xslt
@@ -61,15 +60,7 @@ update: build
 # Note they need to be unsigned to start with, so do ant build-standalone
 # in /mbt/starjava/source/topcat, but *not* a subsequent ant install.
 signed-jars: $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
-             $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar \
              $(TOPCAT_SRC)/lib/topcat/topcat-extra.jar
-	$(JARSIGNER) \
-            -keystore $(MBT_DIR)/certs/sectigo-uob.p12 \
-            -storetype pkcs12 \
-            -tsa $(TSA) \
-            -signedjar topcat-lite.jar \
-            $(TOPCAT_SRC)/lib/topcat/topcat-lite.jar \
-            uob
 	$(JARSIGNER) \
             -keystore $(MBT_DIR)/certs/sectigo-uob.p12 \
             -storetype pkcs12 \
@@ -84,7 +75,6 @@ signed-jars: $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
             -signedjar topcat-extra.jar \
             $(TOPCAT_SRC)/lib/topcat/topcat-extra.jar \
             uob
-	$(JARSIGNER) -verify topcat-lite.jar
 	$(JARSIGNER) -verify topcat-full.jar
 	$(JARSIGNER) -verify topcat-extra.jar
 
@@ -95,9 +85,6 @@ test: build
 	xmllint -noout -valid to-do.xml
 	xmllint -noout screenshots_v3.xhtml
 	xmllint -noout v4_graphics.xhtml
-	xmllint -noout topcat-lite.jnlp
-	xmllint -noout topcat-full.jnlp
-	xmllint -noout topcat-demo.jnlp
 	$(CHECK_LINKS) xhtml.xslt topcat.xhtml
 	$(CHECK_LINKS) xhtml.xslt screenshots.xhtml
 	$(CHECK_LINKS) xhtml.xslt screenshots_v3.xhtml
@@ -131,7 +118,7 @@ starjava.zip: starjava.tar.gz
 $(COPIED_XDOC): $(STARJAVA)/etc/xdoc/$@
 	cp $(STARJAVA)/etc/xdoc/$@ .
 
-index.html: topcat.xhtml xhtml.xslt \
+index.html: topcat.xhtml xhtml.xslt topcat-all.dmg \
             $(COPIED_DOCS) $(COPIED_LIBS) $(PROC_JAR) \
             $(COPIED_ARCHIVES) $(BUILT_ARCHIVES) sun253.zip
 	xmllint -noout topcat.xhtml
@@ -154,8 +141,8 @@ v4_graphics.html: v4_graphics.xhtml xhtml.xslt $(COPIED_DOCS)
 	xmllint -noout v4_graphics.xhtml
 	$(XSLTPROC) xhtml.xslt v4_graphics.xhtml >$@
 
-topcat: topcat-lite.jar
-	jar xf topcat-lite.jar topcat
+topcat: topcat-full.jar
+	jar xf topcat-full.jar topcat
 	chmod 755 topcat
 	touch topcat
 

@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.135 2024/07/26 10:25:16 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.136 2024/08/07 11:29:01 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -529,9 +529,8 @@ Feel free to <ref id="sourceCode">take a look</ref> to see whether you agree.
 <a><p>You need a Java SE (Java 2 Standard Edition) runtime environment 
 version 8 or above
 (see <ref id="jreVersion"/>) and, usually, one of the TOPCAT jar files
-(<webref url="topcat-full.jar">topcat-full.jar</webref>,
- <webref url="topcat-extra.jar">topcat-extra.jar</webref> or
- <webref url="topcat-lite.jar">topcat-lite.jar</webref>,
+(<webref url="topcat-full.jar">topcat-full.jar</webref> or
+ <webref url="topcat-extra.jar">topcat-extra.jar</webref>,
 though it's available in other forms too).
 Since Java is available for almost all modern machines, TOPCAT will
 run on almost any computer with a screen, for instance Linux, Solaris,
@@ -584,18 +583,19 @@ and try again.
 
 <question>
 <q>What's the best way to download and run TOPCAT?</q>
-<a><p>The recommended method is to grab
-<webref url="http://www.starlink.ac.uk/topcat/topcat-full.jar"/>
+<a><p>The recommended method is to grab one of the jar files
 from the 
-TOPCAT <webref url="http://www.starlink.ac.uk/topcat/">web page</webref>.
-On a Un*x system you can also get (and chmod +x) the 
+TOPCAT <webref url="http://www.starlink.ac.uk/topcat/">web page</webref>:
+if you may want to read/write parquet files then get
+<webref url="http://www.starlink.ac.uk/topcat/topcat-extra.jar"/>,
+otherwise the smaller
+<webref url="http://www.starlink.ac.uk/topcat/topcat-full.jar"/>
+will do.
+On a Un*x system you can also get (and <code>chmod +x</code>) the 
 <webref url="http://www.starlink.ac.uk/topcat/topcat"/>
 shell script and put it in the same directory.
 Then just invoke "<code>topcat</code>" (if you have the shell script)"
 or "<code>java -jar topcat-full.jar</code>" and you're off.
-</p>
-<p>If you are tight for space, you can use <code>topcat-lite.jar</code>
-instead - it is missing only a few less important facilities.
 </p>
 <p>If you have a Mac, you may prefer to get the 
 <webref url="http://www.starlink.ac.uk/topcat/topcat-all.dmg"
@@ -757,7 +757,7 @@ for use with Windows XP:
     this is not the case.
     </li>
 <li>Download either 
-    <webref url="topcat-lite.jar"><code>topcat-lite.jar</code></webref> or
+    <webref url="topcat-extra.jar"><code>topcat-extra.jar</code></webref> or
     <webref url="topcat-full.jar"><code>topcat-full.jar</code></webref>
     to a suitable location; 
     the following instructions assume <code>topcat-full.jar</code> 
@@ -833,7 +833,7 @@ It can be quite convenient, but it sometimes doesn't work properly
 and in more recent versions of Java it is
 deprecated (Java 9+) or no longer provided (Java 11+).
 </p>
-<p>Since early versions of TOPCAT, it has been possible to run it using
+<p>From early versions of TOPCAT, it was possible to run it using
 WebStart, if you have WebStart installed, from a URL like
 <code>http://www.starlink.ac.uk/topcat/topcat-full.jnlp</code>.
 But newer Java installations don't support WebStart
@@ -841,15 +841,8 @@ and enabling some functionality requires signing the topcat jar files,
 which is complicated and expensive.
 </p>
 <p>Therefore from TOPCAT 4.8-8 (April 2023)
-WebStart invocation is provisionally deprecated;
-the jar file is no longer signed, so although you may still be able
-to run it from WebStart some (maybe many) things won't work.
-You are therefore strongly advised to avoid WebStart and
-run TOPCAT in one of the other ways;
-that's probably the Standalone Jar file
- <webref url="topcat-full.jar">topcat-full.jar</webref> if you don't have
- a Mac, or the DMG file
- <webref url="topcat-all.dmg">topcat-all.dmg</webref> if you do.
+WebStart invocation was provisionally deprecated,
+and the JNLP files removed at v4.10 (August 2024).
 </p>
 <p>If people complain I may reinstate this for a while, but WebStart
 is on the way out, so it's likely to disappear eventually.
