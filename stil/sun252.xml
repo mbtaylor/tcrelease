@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.349 2024/08/06 16:05:24 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.350 2024/08/27 17:47:54 mbt Exp $</px></version></history>
 <docdate>7 August 2024</docdate>
 
 <contactlist>
@@ -6431,7 +6431,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt id="latest">Version 4.3 (7 August 2024)</dt>
+<dt>Version 4.3 (7 August 2024)</dt>
 <dd><p>
     <ul>
     <li>At this version the source code and build system have been
@@ -6497,6 +6497,15 @@ Additionally, there are the following minor improvements and bugfixes:
         in <ref id="inMrt">MRT input handler</ref>;
         this is set false by default to avoid a rare bug
         that read large values as infinite.</li>
+    </ul>
+    </p></dd>
+
+<dt id="latest">Next version</dt>
+<dd><p>
+    <ul>
+    <li>Update JSON-java library to 20240303.
+        Behaviour is not expected to change in interesting ways,
+        but some vulnerabilities are addressed.</li>
     </ul>
     </p></dd>
 
