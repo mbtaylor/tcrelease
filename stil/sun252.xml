@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.350 2024/08/27 17:47:54 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.351 2024/08/29 08:13:02 mbt Exp $</px></version></history>
 <docdate>7 August 2024</docdate>
 
 <contactlist>
@@ -6506,6 +6506,10 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Update JSON-java library to 20240303.
         Behaviour is not expected to change in interesting ways,
         but some vulnerabilities are addressed.</li>
+    <li>More units (seconds with SI prefixes) are now properly handled
+        when assigning
+        Time <javadoc class="uk.ac.starlink.table.DomainMapper"/>
+        for VOTable <code>TIMESYS</code>-referencing fields.</li>
     </ul>
     </p></dd>
 
