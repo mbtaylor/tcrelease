@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.137 2024/09/05 10:59:17 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.138 2024/09/05 11:01:26 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -299,8 +299,8 @@ and functionality:
     <em>(Conference paper, 4pp)</em>
     </p></dd>
 
-<dt><webref url="&ADSURL;2021arXiv211208003T"
-                  ><code>2021arXiv211208003T</code></webref>
+<dt><webref url="&ADSURL;2024ASPC..535..389T"
+                  ><code>2024ASPC..535..389T</code></webref>
     Taplint, the TAP Service Validator</dt>
 <dd><p>Presents
     <docxref doc="sun256" loc="taplint"><code>taplint</code></docxref>
