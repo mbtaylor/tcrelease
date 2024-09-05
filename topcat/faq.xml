@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.136 2024/08/07 11:29:01 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.137 2024/09/05 10:59:17 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -312,7 +312,7 @@ and functionality:
     Improving Performance in Java: TOPCAT and STILTS</dt>
 <dd><p>Presents performance improvement work between TOPCAT
     versions 4.6-3 and 4.8-7
-    <em>(Coference paper, 4pp)</em>
+    <em>(Conference paper, 4pp)</em>
     </p></dd>
 
 </dl>
