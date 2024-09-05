@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.138 2024/09/05 11:01:26 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.139 2024/09/05 11:24:04 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -312,6 +312,13 @@ and functionality:
     Improving Performance in Java: TOPCAT and STILTS</dt>
 <dd><p>Presents performance improvement work between TOPCAT
     versions 4.6-3 and 4.8-7
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2024arXiv240101156T"
+                  ><code>2024arXiv240101156T</code></webref>
+    TOPCAT Corner Plot</dt>
+<dd><p>Describes new Corner Plot functionality
     <em>(Conference paper, 4pp)</em>
     </p></dd>
 
