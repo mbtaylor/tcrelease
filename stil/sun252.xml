@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.351 2024/08/29 08:13:02 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.352 2024/09/16 09:42:55 mbt Exp $</px></version></history>
 <docdate>7 August 2024</docdate>
 
 <contactlist>
@@ -6510,6 +6510,8 @@ Additionally, there are the following minor improvements and bugfixes:
         when assigning
         Time <javadoc class="uk.ac.starlink.table.DomainMapper"/>
         for VOTable <code>TIMESYS</code>-referencing fields.</li>
+    <li>Fix regression bug (since v4.2) in HTTP 3xx redirect handling  
+        that failed to cope with relative Location field values.</li>
     </ul>
     </p></dd>
 
