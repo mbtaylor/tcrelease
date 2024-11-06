@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.140 2024/11/06 11:53:10 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.141 2024/11/06 11:57:51 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1308,13 +1308,17 @@ This may be improved in a future release.
 
 <question>
 <q>Can I see a log of the actions TOPCAT has performed during a session?</q>
-<a><p>No, I'm afraid not.
+<a><p>Not really.
+The <docxref doc="sun253" loc="LogWindow">Log Window</docxref>
+does give you some information about what's been done,
+in particular the details of contact to external services,
+but it's not a straightforward list of table operations.
 </p></a>
 </question>
 
 <question>
 <q>Can TOPCAT talk to other tools/processes?</q>
-<a><p>Yes, by using SAMP or PLASTIC.
+<a><p>Yes, by using SAMP (or PLASTIC).
 </p></a>
 </question>
 
