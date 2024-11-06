@@ -61,8 +61,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.352 2024/09/16 09:42:55 mbt Exp $</px></version></history>
-<docdate>7 August 2024</docdate>
+<history><version><px>$Id: sun252.xml,v 1.353 2024/11/06 11:45:16 mbt Exp $</px></version></history>
+<docdate>6 November 2024</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -6500,7 +6500,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt id="latest">Next version</dt>
+<dt id="latest">Version 4.3-1 (6 November 2024)</dt>
 <dd><p>
     <ul>
     <li>Update JSON-java library to 20240303.
