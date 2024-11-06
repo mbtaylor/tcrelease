@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.139 2024/09/05 11:24:04 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.140 2024/11/06 11:53:10 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1287,7 +1287,9 @@ applications if you want to automate the kind of table processing
 that TOPCAT can do.
 For generating STILTS plots corresponding to TOPCAT plots,
 the <docxref doc="sun253" loc="StiltsControl">Stilts Control</docxref>
-in TOPCAT's plot windows may be useful.
+in TOPCAT's plot windows
+or the <docxref doc="sun253" loc="StiltsDialog">Stilts Window</docxref>
+available from some other windows may be useful.
 </p></a>
 </question>
 
