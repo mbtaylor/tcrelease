@@ -2,8 +2,8 @@
 
 PKG_NAME = stil
 # PKG_VERS has form N.N[-N], PKG_VERS_ has form N.N[.N]
-PKG_VERS = 4.3-1
-PKG_VERS_ = 4.3.1
+PKG_VERS = 4.3-1+
+PKG_VERS_ = 4.3.1+
 PKG_DATE = "6 November 2024"
 
 ARTIFACT_PKG = stil-$(PKG_VERS_)
