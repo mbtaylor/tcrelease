@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.354 2024/11/21 14:14:50 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.355 2024/11/21 14:23:31 mbt Exp $</px></version></history>
 <docdate>6 November 2024</docdate>
 
 <contactlist>
@@ -6518,6 +6518,9 @@ Additionally, there are the following minor improvements and bugfixes:
 <dt>Next version</dt>
 <dd><p>
     <ul>
+    <li>The parquet reader can now read data with the un-annotated
+        BINARY (BYTE_ARRAY) type;
+        it is interpreted as a byte array.</li>
     </ul>
     </p></dd>
 
