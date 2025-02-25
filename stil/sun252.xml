@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.357 2024/12/13 11:27:42 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.358 2025/02/25 10:36:36 mbt Exp $</px></version></history>
 <docdate>6 November 2024</docdate>
 
 <contactlist>
@@ -6525,6 +6525,14 @@ Additionally, there are the following minor improvements and bugfixes:
         array-valued columns.</li>
     <li>Fix NullPointerException when writing TABLEDATA VOTable output
         for null entries in <code>String[]</code>-valued columns.</li>
+    <li>Parquet <ref id="inParquet">input</ref> and
+        <ref id="outParquet">output</ref> handlers now support the
+        <webref url="https://www.ivoa.net/documents/Notes/VOParquet/"
+                >VOParquet convention</webref>
+        for embedded metadata.</li>
+    <li>Table scheme row counts can now contain embedded underscores.</li>
+    <li>The <ref id="inCdf">CDF input handler</ref> can now extract
+        multiple tables from a single CDF file.</li>
     </ul>
     </p></dd>
 
