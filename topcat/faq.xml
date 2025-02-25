@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.141 2024/11/06 11:57:51 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.142 2025/02/25 14:33:54 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -319,6 +319,14 @@ and functionality:
                   ><code>2024arXiv240101156T</code></webref>
     TOPCAT Corner Plot</dt>
 <dd><p>Describes new Corner Plot functionality
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2025arXiv250103299T"
+                  ><code>2025arXiv250103299T</code></webref>
+    TOPCAT/STILTS Integration</dt>
+<dd><p>Describes TOPCAT features that make it easier to transition to
+    use of the STILTS command-line package
     <em>(Conference paper, 4pp)</em>
     </p></dd>
 
