@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.358 2025/02/25 10:36:36 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.359 2025/02/27 11:53:48 mbt Exp $</px></version></history>
 <docdate>6 November 2024</docdate>
 
 <contactlist>
@@ -6533,6 +6533,7 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Table scheme row counts can now contain embedded underscores.</li>
     <li>The <ref id="inCdf">CDF input handler</ref> can now extract
         multiple tables from a single CDF file.</li>
+    <li>Upgrade JCDF to version 1.2.5.</li>
     </ul>
     </p></dd>
 
