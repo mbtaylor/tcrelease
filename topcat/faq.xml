@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.142 2025/02/25 14:33:54 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.143 2025/02/28 13:30:39 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1637,12 +1637,28 @@ so I can improve the advice here.
 <question id="macBlackScreen">
 <q>The TOPCAT window is unexpectedly dark/black on my M1 Mac</q>
 <a>
-<p>Under some circumstances, the TOPCAT windows can apparently go
-black or enter some kind of dark mode and make it hard to see what's
-going on, when running on (new M1 architecture?) Macs.
-I don't know whether this is a single issue or several different ones,
-but here is some relevant information and things which have been found
-to fix it:
+<p>Under some circumstances, the TOPCAT windows can go black or
+enter some kind of dark mode and make it hard to see what's
+going on, when running on a remote machine and displaying to a
+(Apple Silicon only?) Mac using the Xquartz X11 server software.
+</p>
+<p>My experience is:
+<ul>
+<li><em>Either</em> running TOPCAT with
+    "<code>-Dsun.java2d.xrender=false</code>"
+    on the remote host
+    <em>or</em> setting
+    "<code>defaults write org.xquartz.X11 enable_render_extension 0</code>"
+    on the Mac fixes the problem with the black display.
+    However it makes some things (including drawing plots) cripplingly slow.
+    </li>
+<li>To fix that performance problem, run TOPCAT with
+    <code>-Dsun.java2.pmoffscreen=false</code> on the remote host.
+    </li>
+</ul>
+</p>
+<p>Some earlier similar advice predating my tests may help if the above
+does not:
 <ul>
 <li>Try running with the
     <docxref doc="sun253" loc="jvmProperties">System Property</docxref>
