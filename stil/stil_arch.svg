@@ -92,8 +92,8 @@
       <text y="-160">FITS</text>
       <text y="-80">CDF</text>
       <text y="0">SQL query</text>
-      <text y="80">ASCII</text>
-      <text y="160">CSV</text>
+      <text y="80">CSV</text>
+      <text y="160">Parquet</text>
       <text y="240">...</text>
 
       <g transform="translate(20,-10)" marker-end="url(#arrowHead)">
@@ -115,7 +115,7 @@
       <text y="-80">SQL table</text>
       <text y="0">ASCII</text>
       <text y="80">CSV</text>
-      <text y="160">HTML</text>
+      <text y="160">Parquet</text>
       <text y="240">...</text>
 
       <g transform="translate(-20,-10)" marker-end="url(#arrowHead)">
