@@ -32,7 +32,7 @@
 <center>
   <h2>
     <font size="5">Latest</font>
-    <font size="3">(see <a href="sun256/versions.html#v3.5-1"
+    <font size="3">(see <a href="sun256/versions.html#v3.5-2"
                            >Version History</a>)</font>
   </h2>
 <!--
@@ -49,38 +49,33 @@
 
 <center>
   <h3>
-  <u><strong>Version 3.5-1 released 6 November 2024</strong></u>
-  </h3>
-</center>
-<font size="+0">
-  <div>
-    <dl>
-    <dt><strong>Bugfixes, minor enhancements</strong></dt>
-    </dl>
-  </div>
-</font>
-
-<center>
-  <h3>
-  <u><strong>Version 3.5 released 7 August 2024</strong></u>
+  <u><strong>Version 3.5-2 released 7 March 2025</strong></u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
     <dt><strong><em>New:</em> 
-                TAP service authentication</strong></dt>
-    <dd>Commands
-        <a href="sun256/tapquery.html"><code>tapquery</code></a>,
-        <a href="sun256/tapskymatch.html"><code>tapskymatch</code></a>,
-        <a href="sun256/taplint.html"><code>taplint</code></a> and
-        <a href="sun256/tapresume.html"><code>tapresume</code></a>
-        now allow login to TAP services with optional authentication
-        (<code>auth=true</code>)
+                Improved Parquet/VOParquet support</strong></dt>
+    <dd>Parquet I/O handlers now support the
+        <a href="https://www.ivoa.net/documents/Notes/VOParquet/">VOParquet</a>
+        convention for extended metadata<br/>
+        New diagnostic commands
+        <a href="sun256/parqlint.html"><code>parqlint</code></a> and
+        <a href="sun256/parqlook.html"><code>parqlook</code></a>
         </dd>
-    <dt><strong>I/O handler enhancements,
-                bugfixes,
-                build/source modernisation</strong></dt>
+    <dt><strong><em>New:</em> MOC improvements</strong></dt>
+    <dd>New command <a href="sun256/mocshape.html"><code>mocshape</code></a>
+        creates FITS/ASCII MOCs from shapes or points<br/>
+        MOC 2.0 FITS and ASCII files can now be read<br/>
+        New MOC handling functions in class
+        <a href="sun256/Coverage.html"><code>Coverage</code></a>
+        </dd>
+    <dt><strong><em>New:</em> Improved CDF I/O</strong></dt>
+    <dd>CDF <a href="sun256/inCdf.html">input handler</a>
+        can now extract multiple tables from CDF file<br/>
+        Substantial read performance improvements
+        </dd>
     </dl>
   </div>
 </font>
@@ -238,6 +233,14 @@ VOTable-specific commands:
 
 </ul>
 
+Parquet-specific commands:
+<ul>
+<li><strong><code><a href="sun&docnum;/parqlint.html">parqlint</a></code></strong>
+    - Checks parquet file compliance with VOParquet convention</li>
+<li><strong><code><a href="sun&docnum;/parqlook.html">parqlook</a></code></strong>
+    - Presents information about a parquet file</li>
+</ul>
+
 Virtual Observatory/external data service access commands:
 <ul>
 
@@ -285,7 +288,11 @@ sky pixel-related commands:
 
 <li><strong><code><a href="sun&docnum;/pixfoot.html"
                      >pixfoot</a></code></strong>
-    - Generate Multi-Order Coverage (MOC) maps</li>
+    - Generate Multi-Order Coverage (MOC) maps from positions</li>
+
+<li><strong><code><a href="sun&docnum;/mocshape.html"
+                     >mocshape</a></code></strong>
+    - Generate Multi-Order Coverage (MOC) maps from shapes</li>
 
 <li><strong><code><a href="sun&docnum;/pixsample.html"
                      >pixsample</a></code></strong>
@@ -422,8 +429,18 @@ since the relevant classes are present in each case.
 will install the <code>stilts</code> script along with the
 TOPCAT application.
 </p>
+<p><strong>Note on Parquet:</strong>
+The <code>stilts.jar</code> file currently does not contain the
+classes required to work with parquet files (since they would triple the
+size of the jar file).  To use stilts with parquet, use the
+<a href="http://www.starlink.ac.uk/topcat/topcat-extra.jar"
+                                   ><code>topcat-extra.jar</code></a> file
+("<code>java -jar topcat-extra.jar -stilts</code>",
+ or put the <a href="stilts"><code>stilts</code></a> script in
+ the same directory).
+</p>
 
-<p>The current release of STILTS is v3.5-1, released 6 November 2024.
+<p>The current release of STILTS is v3.5-2, released 7 March 2025.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
