@@ -30,7 +30,7 @@
 <center>
   <h3>
     <font size="5">Latest</font>
-    <font size="3">(see <a href="sun253/versions.html#v4.10-2"
+    <font size="3">(see <a href="sun253/versions.html#v4.10-3"
                            >Version History</a> for details)</font>
   </h3>
 <!--
@@ -48,10 +48,41 @@
 <center>
   <font size="+1">
     <div>
+      <u><strong>Version 4.10-3 released 7 March 2025</strong></u>
+    </div>
+  </font>
+</center>
+<font size="+0">
+  <div>
+    <dl>
+    <dt><strong><em>New:</em> VOParquet support</strong></dt>
+    <dd>Parquet I/O handlers now support the
+        <a href="https://www.ivoa.net/documents/Notes/VOParquet/">VOParquet</a>
+        convention for extended metadata
+        </dd>
+    <dt><strong><em>New:</em> Multi-key row sort</strong></dt>
+    <dd>You can now <a href="sun253/order.html">sort rows</a>
+        on multiple columns/expressions, not just one column
+        </dd>
+    <dt><strong><em>New:</em> Private colourmap shading modes</strong></dt>
+    <dd>New shading modes
+        <a href="sun253/mode-paux.html">PAux</a> and
+        <a href="sun253/mode-pweighted.html">PWeighted</a>
+        allow multiple colour maps per plot
+        </dd>
+    <dt><strong><em>New:</em> MOC improvements</strong></dt>
+    <dd>MOC 2.0 FITS/ASCII formats now supported;
+        new MOC handling functions in class
+        <a href="sun253/Coverage.html">Coverage</a>
+        </dd>
+    </dl>
+  </div>
+</font>
+
+<center>
+  <font size="+1">
+    <div>
       <u><strong>Version 4.10-2 released 8 November 2024</strong></u>
-      <br/>
-      <em>(Note: v4.10-2 is a bugfix release - there was a problem in
-           v4.10-1 with the STILTS button and Match window)</em>
     </div>
   </font>
 </center>
@@ -94,7 +125,7 @@
     <li><a href="#distributions">Other Distributions</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.10-2 released 8 November 2024</i></li>
+    &#8212; <i>Version 4.10-3 released 7 March 2025</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -105,8 +136,10 @@
 Its aim is to provide most of the facilities that astronomers need
 for analysis and manipulation of source catalogues and other tables,
 though it can be used for non-astronomical data as well.
-It understands a number of different astronomically important formats
-(including FITS, VOTable and CDF) and more formats can be added.
+It understands a number of different formats,
+both astronomically important (FITS, VOTable, CDF)
+and general purpose (CSV, ASCII, Parquet),
+and more formats can be added.
 It is especially good at <em>interactive exploration of large
 (multi-million row, lots of columns) tables</em>.
 </p>
@@ -131,7 +164,9 @@ it can cooperate smoothly with other tools, services and datasets
 in the VO world and beyond.
 </p>
 
-<p>The program is written in pure Java and available under the
+<p>The program is written in pure Java
+(except for optional Parquet I/O libraries)
+and available under the
 GNU <a href="http://www.gnu.org/copyleft/gpl.html">General Public Licence</a>,
 though some of the library code is LGPL.
 Source code is available at
@@ -163,7 +198,7 @@ The hyperlinks are to the relevant parts of the user document.
 <li>Insert '<a href="sun253/SyntheticColumnQueryWindow.html">synthetic</a>' 
     columns defined by <a href="sun253/jel.html">algebraic expression</a></li>
 <li><a href="sun253/order.html">Sort rows</a> 
-    on the values in a given column</li>
+    based on given columns or expressions</li>
 <li>Define <a href="sun253/subsets.html">row subsets</a> in 
     <a href="sun253/subsetDef.html">various ways</a></li>
 <li>View interactive and configurable
@@ -258,14 +293,14 @@ The hyperlinks are to the relevant parts of the user document.
     or versions</li>
 <li>ASCII tables in a number of variations</li>
 <li>CDF files</li>
-<li>Feather files</li>
 <li>Comma-Separated Values (CSV)</li>
 <li>Enhanced Character-Separated Values (ECSV)</li>
 <li>Results of SQL queries on relational databases</li>
+<li>Parquet files</li>
 <li>IPAC format</li>
 <li>AAS Machine-Readable Tables</li>
-<li>Apache Parquet</li>
 <li>HAPI streams</li>
+<li>Feather files</li>
 <li>GBIN files</li>
 </ul>
 and supported <a href="sun253/outFormats.html">output formats</a> include:
@@ -277,8 +312,8 @@ and supported <a href="sun253/outFormats.html">output formats</a> include:
 <li>Comma-Separated Values (CSV)</li>
 <li>Enhanced Character-Separated Values (ECSV)</li>
 <li>New table exported to an SQL-compatible relational database</li>
+<li>Parquet</li>
 <li>IPAC format</li>
-<li>Apache Parquet</li>
 <li>HTML TABLE element</li>
 <li>LaTeX <code>tabular</code> environment</li>
 </ul>
@@ -607,8 +642,8 @@ distributions:
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.10-2</strong>, 
-released 8 November 2024.
+<p>The most recent public release of TOPCAT is <strong>version 4.10-3</strong>, 
+released 7 March 2025.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
@@ -663,7 +698,7 @@ section of SUN/253.
 </dl>
 </p>
 
-<p>TOPCAT is currently (2024) under active development, 
+<p>TOPCAT is currently (2025) under active development, 
 and I'm very open to user feedback.  
 Any comments, questions, requests, bugs etc, 
 please either post to the <a href="#lists">topcat-user</a> list
