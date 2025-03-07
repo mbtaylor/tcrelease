@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.360 2025/03/06 11:27:42 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.361 2025/03/07 09:28:17 mbt Exp $</px></version></history>
 <docdate>6 November 2024</docdate>
 
 <contactlist>
@@ -6532,7 +6532,10 @@ Additionally, there are the following minor improvements and bugfixes:
         multiple tables from a single CDF file.</li>
     <li>Upgrade JCDF to version 1.2.5.
         Significant improvements to CDF read performance.</li>
-    <li>Table scheme row counts can now contain embedded underscores.</li>
+    <li>Embedded underscores may be used in numeric literals
+        when specifying table schemes
+        <ref id="scheme-loop"><code>loop</code></ref> and
+        <ref id="scheme-test"><code>test</code></ref>.</li>
     <li>Fix NullPointerException when writing TABLEDATA VOTable output
         for null entries in <code>String[]</code>-valued columns.</li>
     </ul>
