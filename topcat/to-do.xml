@@ -173,13 +173,6 @@
       <request person="Baptiste Cecconi" date="27 Jan 2022"/>
     </item>
 
-    <item summary="TOPCAT/STILTS interoperability">
-      <detail>
-        I have a stilts panel in the topcat plot windows, but there should
-        be some others, especially: crossmatch, CDS Upload, TAP.
-      </detail>
-    </item>
-
     <item summary="FITS compression">
       <detail>
         Since 10 Jun 2016, tile-compressed tables are agreed to be part
@@ -432,17 +425,6 @@
       </detail>
     </item>
 
-    <item summary="Fix unprivileged demo JNLP file">
-      <detail>
-        The topcat-lite-demo.jnlp file on the web page simply doesn't work,
-        it fails with a security exception on startup
-        (setProperty for apple.laf.useScreenMenuBar).
-        This may be a java 1.7 issue.
-        For now I've just removed this from the web page.
-      </detail>
-      <request person="Christophe Deil" date="29 Aug 2012"/>
-    </item>
-
     <item summary="STILTS add column consistency">
       <detail>
         Since refactoring in Dec 2011 some STILTS filters
@@ -546,11 +528,12 @@
     <request person="Ole Streicher" date="22 May 2017"/>
   </item>
 
-  <item summary="Honour HTTP 503s">
+  <item summary="Honour HTTP 503s and 429s">
     <detail>
       TOPCAT/STILTS should back off from making repeated HTTP requests
       (essentially multi-cone etc) if they receive
-      HTTP 503 (Service Unavailable with Retry-After header) responses.
+      HTTP 503 (Service Unavailable with Retry-After header) or
+      HTTP 429 (Too Many Requests).
       This was in the context of abusive users.
       I did say I'd do this, but I have already put in place a lot of
       improvements to stop multi-cone running amok, so it's probably
@@ -586,6 +569,7 @@
         - sketch and progress bar options in plot windows
            ... lots of stuff
       (go through version history to find some)
+      Advent of TOPCAT?
     </detail>
   </item>
 
@@ -778,6 +762,8 @@
       ellipses etc.  Even more so for proper motions + errors propagated
       in time (Gaia DR2).  This may relate to VO-DML too - had a discussion
       with Gregory Dubois-Felsmann in Victoria 2018.
+
+      MANGO!
     </detail>
   </item>
 
@@ -1080,45 +1066,14 @@
     </detail>
   </item>
 
-  <item summary="Tidy starjava build">
-    <detail>
-      Alexey Mints was trying to build starjava at java 11 and encountered
-      some issues.  Would be nice if it just builds out of the box on
-      any old (or new) java.  Should I extract dependencies on JAI?
-      And SPLAT, which has depends on removed packages like javax.binding?
-      Or provide a topcat-only build target?
-        - javadoc chokes on tt elements
-        - JAI
-        - stilts.jar not where expected?  Or something.  May be to do with
-            me checking out into starjava/source
-     
-      See also:
-        - strip out 1.4isms/1.5isms (extclasspath??)
-        - work out what's going on with the xslt-fo errors
-        - simplify build system? (dist target in build.xml files?)
-      Eliminate build warnings.
-    </detail>
-  </item>
-
   <item summary="HDF5">
     <detail>
       Should I look at HDF5 support?
-      There's a library called JHDF5 which comes with in "batteries-included"
-      variant, bundling all the required native files.
-      If I don't have to worry about the builds, I might consider it.
-      I don't think it has explicit table support, but I could probably
-      build it on top of what is there (compound objects).  Maybe.
-      I suspect not very efficiently though, because of the nature of
-      the basic HDF5 read call (expensive for small reads, by the look of it,
-      though presumably efficient for big ones).
-
-      Feb 2019: while looking at NetCDF support, I came across NetCDF-Java,
-      which seems to include, amongst a lot of other stuff, a pure Java HDF5
-      reader.  There's a monolithic jar file (with main-class) netcdfAll-4.6
-      which can apparently read the HDF5 files I have lying around.
-      It's 32Mb, but it's carrying a lot of other stuff too.
-      Not sure where this is done: maybe visad.data.hdf5 or
-      ucar.nc2.iosp.hdf5.  I think that ncsa.hdf.hdf5lib is the JNI code.
+      Although there didn't used to be, there is now a pure-Java HDF library
+      JHDF (https://github.com/jamesmudd/jhdf).
+      It doesn't look too hard to build an input handler on top of this;
+      the main thing is knowing what a table looks like.
+      I need somebody who has some HDF5 tables they want to use with topcat.
     </detail>
     <request person="Batiste Rousseau" date="7 Feb 2019"
              >for netCDF .. though I don't think the I/O he wants
@@ -1227,7 +1182,6 @@
   <item summary="taplint enhancements">
     <detail>
       RegTAP stage.
-      Declared/standard UDFs, geometry functions, joins
       ADQL standard functions.
         (include polygon winding test (maybe)
          see http://wiki.ivoa.net/internal/IVOA/InterOpMayy2018DAL/
