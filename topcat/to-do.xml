@@ -891,6 +891,7 @@
     <request person="Stephane Erard" date="12 Dec 2022"/>
     <request person="Carlo ?" date="30 Jan 2023"/>
     <request person="Juan Miro" date="30 Jan 2023"/>
+    <request person="Boris Gaensicke (again)" date="30 Jan 2023"/>
   </item>
 
   <item summary="Coverage functions">
@@ -1055,6 +1056,7 @@
        - recent TAP async jobs
        - er, more?
     </detail>
+    <request person="Mark Bentley" date="22 Sep 2022"/>
   </item>
 
   <item summary="Multi-match">
@@ -1279,6 +1281,7 @@
       How about allowing a preferred colour to be assigned to each RowSubset?
       Then any time there is per-subset colour selection, it can default
       to that.  Think it would be fairly easy and intuitive.
+      Improved colour sequences, colourblind-friendly.
     </detail>
     <request person="Markina Kounkel" date="21 Mar 2019"/>
   </item>
