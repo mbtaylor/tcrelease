@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.143 2025/02/28 13:30:39 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.144 2025/03/11 12:29:00 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1476,8 +1476,7 @@ this.
 <question id="damaged-dmg-yeah-right">
 <q>On MacOS the .dmg file is reported "damaged" or
    "can't be opened"</q>
-<a><p>On the Mountain Lion release (and later?) of Mac OS X,
-attempting to install
+<a><p>On Mac OS X, attempting to install
 the topcat-all.dmg file apparently can result in the message:
 <blockquote>
    "TOPCAT is damaged and can't be opened, you should eject the disk image"
@@ -1492,8 +1491,8 @@ or
 </blockquote>
 </p>
 
-<p>It seems that in Mountain Lion and later,
-security settings (a.k.a. GateKeeper) default to not letting you run
+<p>It seems that the security settings (a.k.a. GateKeeper)
+default to not letting you run
 anything from anywhere other than the Mac App Store or from signed
 applications.  Unfortunately, this results in it reporting java-based
 non-signed applications as "damaged".
@@ -1514,9 +1513,10 @@ Try one of the following:
     trust this file.  If you do this once, subsequent usage
     should work in the usual way.</li>
 <li>Eliminate the quarantine flag for the file
-    from the command line.
-    If TOPCAT is in the current path, you can type
-    "<code>xattr -d com.apple.quarantine TOPCAT.app</code>".
+    from the command line by doing
+    "<code>xattr -d com.apple.quarantine /Applications/TOPCAT.app</code>"
+    and possibly
+    "<code>xattr -cr /Applications/TOPCAT.app</code>".
     </li>
 <li>Change (perhaps temporarily) the security settings in one of two ways:
     <ul>
@@ -1555,7 +1555,7 @@ is welcome.
 
 <p><em>Thanks to various people who have helped with answering this question,
 including Juan de Dios Santander Vela, Jarle Brinchmann, Marina Kounkel,
-Alexander Mayer and Andy Lawrence.
+Alexander Mayer, Andy Lawrence and St&#xE9;phane Erard.
 </em></p>
 </a>
 </question>
