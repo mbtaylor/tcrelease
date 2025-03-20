@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.144 2025/03/11 12:29:00 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.145 2025/03/20 08:48:39 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1660,6 +1660,9 @@ going on, when running on a remote machine and displaying to a
 <p>Some earlier similar advice predating my tests may help if the above
 does not:
 <ul>
+<li>Zooming the screen a small amount may do it:
+    <code>Apple Menu -> System Settings -> Accessibility -> Zoom</code>
+    </li>
 <li>Try running with the
     <docxref doc="sun253" loc="jvmProperties">System Property</docxref>
     "<code>-Dsun.java2d.xrender=false</code>", e.g.
