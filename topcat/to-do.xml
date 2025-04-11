@@ -167,10 +167,13 @@
         using stilts commands.
         And maybe related plot-state serialization stuff: duplicate a
         plot window or panel.  Etc.
+        Alexey and Sergei asked about duplicating a window.
       </detail>
       <request person="Zhiyuan Ma" date="22 Jan 2019"/>
       <request person="Gabriel Bihain" date="1 Dec 2021"/>
       <request person="Baptiste Cecconi" date="27 Jan 2022"/>
+      <request person="Alexey Mints" date="April 2025 DPAC8"/>
+      <request person="Sergei Klioner" date="April 2025 DPAC8"/>
     </item>
 
     <item summary="FITS compression">
@@ -892,6 +895,7 @@
     <request person="Carlo ?" date="30 Jan 2023"/>
     <request person="Juan Miro" date="30 Jan 2023"/>
     <request person="Boris Gaensicke (again)" date="30 Jan 2023"/>
+    <request person="Ming Yang" date="28 Mar 2025"/>
   </item>
 
   <item summary="Coverage functions">
@@ -1464,6 +1468,33 @@
       the download URL you want.
     </detail>
     <request person="Chloe Azria" date="21 Sep 2023"/>
+  </item>
+
+  <item summary="Gaia DR4 examples">
+    <detail>
+      I should have some good examples to show off DR4.
+      Lennart says that goodness_of_fit_al(?) is a better stat than RUWE.
+      Try plotting plot_corrected_flux_excess vs. colour.
+      Do something with epoch data, which is the big new thing.
+        - what's the timestamp look like in DR4 epoch files?
+      See the review/overview of DR4 contents.
+      Fousenau at DPAC8 had some nice examples from DPACP203 (Mag. clouds)
+      (https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Tue_CU9-WP970-Code-to-data-platforms/Distances.ipynb)
+       - pmra vs pmdec near LMC: you can see the QSOs peeping out.
+       - BP-RP vs G of LMC and SMC is good
+      Try to find the Jao gap (PVP211,
+https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_AM/Sarro-PVP211-Plenary.pdf
+      NGC 2567 radius vs. V_E rotation, PVP 212
+https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_AM/fanders_pvp212_cambridge2025.pdf
+    </detail>
+  </item>
+
+  <item summary="Python integration">
+    <detail>
+      Can it be done?  Maybe Py4J.  This is how PySpark works, apparently.
+      I think there's an example in 
+      https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Tue_CU9-WP970-Code-to-data-platforms/Distances.ipynb
+    </detail>
   </item>
 
   <item summary="Tutorials">
