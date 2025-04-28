@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.362 2025/03/07 09:29:28 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.363 2025/04/28 15:43:31 mbt Exp $</px></version></history>
 <docdate>7 March 2025</docdate>
 
 <contactlist>
@@ -6538,6 +6538,8 @@ Additionally, there are the following minor improvements and bugfixes:
         <ref id="scheme-test"><code>test</code></ref>.</li>
     <li>Fix NullPointerException when writing TABLEDATA VOTable output
         for null entries in <code>String[]</code>-valued columns.</li>
+    <li>Add <code>kvmap</code> config option to
+        <ref id="outParquet">parquet output handler</ref>.</li>
     </ul>
     </p></dd>
 
