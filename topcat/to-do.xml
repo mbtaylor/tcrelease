@@ -1501,6 +1501,15 @@ https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_
     </detail>
   </item>
 
+  <item summary="Help Browser">
+    <detail>
+      The help browser doesn't work very well.
+        - the Back button loses scroll bar position
+        - the current URL should be listed in the field at the bottom
+        - the horizontal scroll bar in the TOC panel should stay left
+    </detail>
+  </item>
+
   <item summary="Tutorials">
     <detail>
       Many more video tutorials?
