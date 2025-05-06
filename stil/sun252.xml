@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.363 2025/04/28 15:43:31 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.364 2025/05/06 09:27:50 mbt Exp $</px></version></history>
 <docdate>7 March 2025</docdate>
 
 <contactlist>
@@ -6540,6 +6540,8 @@ Additionally, there are the following minor improvements and bugfixes:
         for null entries in <code>String[]</code>-valued columns.</li>
     <li>Add <code>kvmap</code> config option to
         <ref id="outParquet">parquet output handler</ref>.</li>
+    <li>Fix <code>ivoa_cookie</code> authentication handling 
+        to work in presence of multiple cookies.</li>
     </ul>
     </p></dd>
 
