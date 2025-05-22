@@ -5,18 +5,15 @@ PKG_NAME = stil
 PKG_VERS = 4.3-2
 PKG_VERS_ = 4.3.2
 PKG_DATE = "7 March 2025"
+SETTINGS = /home/mbt/.m2/settings.xml
 
+SONATYPE_NAMESPACE = uk/ac/starlink
 ARTIFACT_PKG = stil-$(PKG_VERS_)
-ARTIFACTS = $(ARTIFACT_PKG).jar \
+ARTIFACT_PATH = $(SONATYPE_NAMESPACE)/$(PKG_NAME)/$(PKG_VERS_)
+ARTIFACTS = $(ARTIFACT_PKG).pom \
+            $(ARTIFACT_PKG).jar \
             $(ARTIFACT_PKG)-sources.jar \
             $(ARTIFACT_PKG)-javadoc.jar
-
-# See https://central.sonatype.org/publish/publish-manual/
-# Uses gpg and ~/.m2/settings.xml
-SIGN_AND_DEPLOY = \
-    mvn gpg:sign-and-deploy-file \
-       -Durl=https://s01.oss.sonatype.org/service/local/staging/deploy/maven2/ \
-       -DrepositoryId=ossrh -DpomFile=pom.xml
 
 STARJAVA = /mbt/starjava
 STARJAVA_SRC = $(STARJAVA)/source
@@ -57,7 +54,7 @@ $(TEST_JAR): $(TEST_JSRC) stil.jar
 
 BUILT_FILES = sun252.zip javadocs.zip stil_doc.zip stil.jar stil_jars.zip \
               stil_src.zip sun252.html index.html sun252.pdf stil.version \
-              $(ARTIFACTS) pom.xml
+              $(ARTIFACTS)
 
 XDOC_ETC_FILES = toHTML1.xslt toHTML.xslt toFo.xslt xhtml.xslt docs.dtd \
                  $(STYLESHEET)
@@ -121,20 +118,50 @@ install: build
            $(INSTALL_DIR)
 	cd $(INSTALL_DIR); jar xf stil_doc.zip
 
-pom.xml: pom.xml.in
-	sed 's/PKG_VERSION/$(PKG_VERS_)/g' <$< >$@
 
+# Uploads a bundle of artifacts to the Sonatype central repository ready
+# for publication.  
 # First you will be asked for GPG password (it's the same as andromeda login)
 # Sonatype username is mbtaylor.
-uploadmaven: $(ARTIFACTS) pom.xml
-	$(SIGN_AND_DEPLOY) -Dfile=$(ARTIFACT_PKG).jar
-	$(SIGN_AND_DEPLOY) -Dfile=$(ARTIFACT_PKG)-sources.jar \
-                           -Dclassifier=sources
-	$(SIGN_AND_DEPLOY) -Dfile=$(ARTIFACT_PKG)-javadoc.jar \
-                           -Dclassifier=javadoc
+# See https://central.sonatype.org/publish/publish-portal-api/
+uploadmaven: central-bundle.zip central-token
+	curl --header "Authorization: Bearer `cat central-token`" \
+             --form bundle=@central-bundle.zip \
+             https://central.sonatype.com/api/v1/publisher/upload
 	@echo
-	@echo "Now close and release from staging repository https://s01.oss.sonatype.org/"
-	@echo "see https://central.sonatype.org/publish/release/"
+	@echo "Now go to https://central.sonatype.com/publishing/deployments"
+
+# Construct a bearer token from the relevant username/password in the
+# maven settings file.  It's a base64-encoded username:password string.
+central-token: $(SETTINGS)
+	touch $@
+	chmod 600 $@
+	( xmllint -xpath '//server[id="central"]/username/text()' $(SETTINGS); \
+	  echo :; \
+	  xmllint -xpath '//server[id="central"]/password/text()' $(SETTINGS) )\
+        | tr -d '\n' \
+        | base64 \
+        > $@
+ 
+# Construct an artifact bundle ready for upload to the Sonatype central
+# repository.  It has to be in a constrained format.
+# See https://central.sonatype.org/publish/publish-portal-upload/
+central-bundle.zip: $(ARTIFACT_PKG).pom $(ARTIFACT_PKG).jar \
+                    $(ARTIFACT_PKG)-sources.jar $(ARTIFACT_PKG)-javadoc.jar
+	rm -rf tmp
+	mkdir -p tmp/$(ARTIFACT_PATH)
+	cd tmp
+	cp $(ARTIFACT_PKG).pom $(ARTIFACT_PKG).jar \
+           $(ARTIFACT_PKG)-sources.jar $(ARTIFACT_PKG)-javadoc.jar \
+           tmp/$(ARTIFACT_PATH)/
+	cd tmp/$(ARTIFACT_PATH); \
+        for f in *.pom *.jar; do \
+           gpg -ab $$f; \
+           md5sum $$f | sed 's/ .*//' > $$f.md5; \
+           sha1sum $$f | sed 's/ .*//' > $$f.sha1; \
+        done
+	jar cMf $@ -C tmp uk
+	jar tf $@ | sort
 
 test: build toHTML.xslt toHTML1.xslt xhtml.xslt docs.dtd $(TEST_JAR)
 	xmllint -noout toHTML.xslt
@@ -155,7 +182,7 @@ clean:
 	rm -f $(XDOC_ETC_FILES)
 	rm -f $(TEST_JAR)
 	rm -f $(CODE_TEST).java
-	rm -f $(ARTIFACTS) $(ARTIFACTS:=.asc) pom.xml pom.xml.asc
+	rm -f central-bundle.zip central-token
 
 stil.version: makefile
 	echo $(PKG_VERS) > $@
@@ -290,6 +317,9 @@ $(CODE_TEST).java: toJava.xslt docs.dtd sun252.xml
 	$(XSLTPROC) -param CLASSNAME $(CODE_TEST) \
                     toJava.xslt sun252.xml >$@
 
+$(ARTIFACT_PKG).pom: pom.xml.in
+	sed 's/PKG_VERSION/$(PKG_VERS_)/g' <$< >$@
+
 $(ARTIFACT_PKG).jar: stil.jar
 	rm -rf tmp
 	mkdir tmp
@@ -297,7 +327,6 @@ $(ARTIFACT_PKG).jar: stil.jar
 	jar xf ../stil.jar uk/ac/starlink/ && \
 	jar cf ../$@ uk
 	rm -rf tmp
-
 
 $(ARTIFACT_PKG)-sources.jar: stil_src.zip
 	rm -rf tmp
