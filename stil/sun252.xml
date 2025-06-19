@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.364 2025/05/06 09:27:50 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.365 2025/06/19 13:14:20 mbt Exp $</px></version></history>
 <docdate>7 March 2025</docdate>
 
 <contactlist>
@@ -6515,7 +6515,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt id="latest">Version 4.3-2 (7 March 2025)</dt>
+<dt>Version 4.3-2 (7 March 2025)</dt>
 <dd><p>
     <ul>
     <li>Parquet <ref id="inParquet">input</ref> and
@@ -6542,6 +6542,24 @@ Additionally, there are the following minor improvements and bugfixes:
         <ref id="outParquet">parquet output handler</ref>.</li>
     <li>Fix <code>ivoa_cookie</code> authentication handling 
         to work in presence of multiple cookies.</li>
+    </ul>
+    </p></dd>
+
+<dt id="latest">Next version</dt>
+<dd><p>
+    <ul>
+    <li>VOTable and associated output handlers can now write
+        <code>String[]</code>-valued columns without known
+        element lengths -
+        see <javadoc class="uk.ac.starlink.votable.StringElementSizer"/>
+        configured via new class
+        <javadoc class="uk.ac.starlink.votable.VOSerializerConfig"/>.
+        Related: earlier <code>VOSerializer.makeSerializer</code>
+        methods are now deprecated in favour of
+        <javadoc class="uk.ac.starlink.votable.VOSerializer"
+         member="makeSerializer(uk.ac.starlink.votable.VOSerializerConfig,
+                                uk.ac.starlink.table.StarTable)"
+           >makeSerializer(VOSerializerConfig,StarTable)</javadoc>.</li>
     </ul>
     </p></dd>
 
