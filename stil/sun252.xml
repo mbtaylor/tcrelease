@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.365 2025/06/19 13:14:20 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.366 2025/06/20 13:43:57 mbt Exp $</px></version></history>
 <docdate>7 March 2025</docdate>
 
 <contactlist>
@@ -6560,6 +6560,8 @@ Additionally, there are the following minor improvements and bugfixes:
          member="makeSerializer(uk.ac.starlink.votable.VOSerializerConfig,
                                 uk.ac.starlink.table.StarTable)"
            >makeSerializer(VOSerializerConfig,StarTable)</javadoc>.</li>
+    <li>Fix bug when writing long HIERARCH FITS headers
+        that could cause output failure.</li>
     </ul>
     </p></dd>
 
