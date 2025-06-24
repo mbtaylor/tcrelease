@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.366 2025/06/20 13:43:57 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.367 2025/06/24 10:30:40 mbt Exp $</px></version></history>
 <docdate>7 March 2025</docdate>
 
 <contactlist>
@@ -1322,7 +1322,7 @@ this section, is given in <ref id="votable"/>.
 
 </subsubsect>
 
-<subsubsect id="inCSV">
+<subsubsect id="inCsv">
 <subhead><title>Comma-Separated Values</title></subhead>
 &in-csv;
 
@@ -1567,7 +1567,7 @@ columns as required for maximum compatibility.
 
 </subsubsect>
 
-<subsubsect id="outCSV">
+<subsubsect id="outCsv">
 <subhead><title>Comma-Separated Values</title></subhead>
 &out-csv;
 
@@ -4532,8 +4532,8 @@ functions:
       </p></dd>
 
   <dt>Comma-Separated Value format supported</dt>
-  <dd><p>There are now CSV <ref id="inCSV">input</ref> and 
-      <ref id="outCSV">output</ref> handlers.
+  <dd><p>There are now CSV <ref id="inCsv">input</ref> and 
+      <ref id="outCsv">output</ref> handlers.
       The input handler is not by default installed in the 
       <code>StarTableFactory</code>'s list for automatic format detection,
       but CSV-format tables can be loaded using named format mode.
@@ -6129,10 +6129,10 @@ Additionally, there are the following minor improvements and bugfixes:
         (<code>P</code>/<code>Q</code> descriptors)
         can now be read even in compressed or streamed input.</li>
     <li>Add configuration option <code>header</code> for
-        <ref id="inCSV">CSV input handler</ref>,
+        <ref id="inCsv">CSV input handler</ref>,
         to indicate whether header line is present.</li>
     <li>Add configuration option <code>maxSample</code> for
-        <ref id="inCSV">CSV</ref> and <ref id="inAscii">ASCII</ref>
+        <ref id="inCsv">CSV</ref> and <ref id="inAscii">ASCII</ref>
         input handlers to reduce 2-pass read time.</li>
     <li>The <ref id="outFits">fits-var</ref> output handler now avoids
         use of the THEAP keyword (no pre-heap gap is written).
@@ -6562,6 +6562,9 @@ Additionally, there are the following minor improvements and bugfixes:
            >makeSerializer(VOSerializerConfig,StarTable)</javadoc>.</li>
     <li>Fix bug when writing long HIERARCH FITS headers
         that could cause output failure.</li>
+    <li>Add new <code>delimiter</code> config option to
+        <ref id="inCsv">CSV input</ref> and
+        <ref id="outCsv">CSV output</ref> handlers.</li>
     </ul>
     </p></dd>
 
