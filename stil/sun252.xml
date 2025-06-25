@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.367 2025/06/24 10:30:40 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.368 2025/06/25 10:11:34 mbt Exp $</px></version></history>
 <docdate>7 March 2025</docdate>
 
 <contactlist>
@@ -6565,6 +6565,16 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Add new <code>delimiter</code> config option to
         <ref id="inCsv">CSV input</ref> and
         <ref id="outCsv">CSV output</ref> handlers.</li>
+    <li><javadoc class="uk.ac.starlink.table.formats.CsvTableBuilder"
+                 >CSV</javadoc> and
+        <javadoc class="uk.ac.starlink.table.formats.AsciiTableBuilder"
+                 >ASCII</javadoc> input handlers
+        now have a
+        <javadoc
+        class="uk.ac.starlink.table.formats.RowEvaluatorTableBuilder"
+        member="setDecoders(
+                uk.ac.starlink.table.formats.RowEvaluator.Decoder[])"/>
+        method to control what column types are inferred.</li>
     </ul>
     </p></dd>
 
