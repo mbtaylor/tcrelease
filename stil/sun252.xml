@@ -61,8 +61,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.368 2025/06/25 10:11:34 mbt Exp $</px></version></history>
-<docdate>7 March 2025</docdate>
+<history><version><px>$Id: sun252.xml,v 1.369 2025/07/29 11:37:06 mbt Exp $</px></version></history>
+<docdate>30 July 2025</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -6545,7 +6545,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt id="latest">Next version</dt>
+<dt id="latest">Version 4.3-3 (30 July 2025)</dt>
 <dd><p>
     <ul>
     <li>VOTable and associated output handlers can now write
