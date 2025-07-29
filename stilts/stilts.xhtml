@@ -32,7 +32,7 @@
 <center>
   <h2>
     <font size="5">Latest</font>
-    <font size="3">(see <a href="sun256/versions.html#v3.5-2"
+    <font size="3">(see <a href="sun256/versions.html#v3.5-3"
                            >Version History</a>)</font>
   </h2>
 <!--
@@ -49,32 +49,28 @@
 
 <center>
   <h3>
-  <u><strong>Version 3.5-2 released 7 March 2025</strong></u>
+  <u><strong>Version 3.5-3 released 30 July 2025</strong></u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em> 
-                Improved Parquet/VOParquet support</strong></dt>
-    <dd>Parquet I/O handlers now support the
-        <a href="https://www.ivoa.net/documents/Notes/VOParquet/">VOParquet</a>
-        convention for extended metadata<br/>
-        New diagnostic commands
-        <a href="sun256/parqlint.html"><code>parqlint</code></a> and
-        <a href="sun256/parqlook.html"><code>parqlook</code></a>
+    <dt><strong><em>New:</em>
+                More plot axis scaling options</strong></dt>
+    <dd>New <a href="sun256/plot2plane-usage.html#plot2plane-xscale"
+               >scaling options</a>
+        <code>asinh</code> and <code>symlog</code>
+        alongside existing <code>linear</code> and <code>log</code>
+        allow plot axes with a wide dynamic range in both positive and
+        negative directions
         </dd>
-    <dt><strong><em>New:</em> MOC improvements</strong></dt>
-    <dd>New command <a href="sun256/mocshape.html"><code>mocshape</code></a>
-        creates FITS/ASCII MOCs from shapes or points<br/>
-        MOC 2.0 FITS and ASCII files can now be read<br/>
-        New MOC handling functions in class
-        <a href="sun256/Coverage.html"><code>Coverage</code></a>
-        </dd>
-    <dt><strong><em>New:</em> Improved CDF I/O</strong></dt>
-    <dd>CDF <a href="sun256/inCdf.html">input handler</a>
-        can now extract multiple tables from CDF file<br/>
-        Substantial read performance improvements
+    <dt><strong><em>New:</em>
+                More CSV/ASCII I/O format flexibility</strong></dt>
+    <dd><a href="sun256/inCsv.html">CSV I/O</a> supports non-comma delimiters
+        via new <code>delimiter</code> config option;
+        <a href="sun256/inAscii.html">ASCII</a> and CSV input handlers
+        can control inferred column data types via
+        new <code>notypes</code> config option
         </dd>
     </dl>
   </div>
@@ -440,7 +436,7 @@ size of the jar file).  To use stilts with parquet, use the
  the same directory).
 </p>
 
-<p>The current release of STILTS is v3.5-2, released 7 March 2025.
+<p>The current release of STILTS is v3.5-3, released 30 July 2025.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
