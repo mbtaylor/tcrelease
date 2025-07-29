@@ -30,7 +30,7 @@
 <center>
   <h3>
     <font size="5">Latest</font>
-    <font size="3">(see <a href="sun253/versions.html#v4.10-3"
+    <font size="3">(see <a href="sun253/versions.html#v4.10-4"
                            >Version History</a> for details)</font>
   </h3>
 <!--
@@ -48,65 +48,40 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.10-3 released 7 March 2025</strong></u>
+      <u><strong>Version 4.10-4 released 30 July 2025</strong></u>
     </div>
   </font>
 </center>
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em> VOParquet support</strong></dt>
-    <dd>Parquet I/O handlers now support the
-        <a href="https://www.ivoa.net/documents/Notes/VOParquet/">VOParquet</a>
-        convention for extended metadata
+    <dt><strong><em>New:</em>
+                Global variables with interactive adjustment</strong></dt>
+    <dd>Define columns, subsets or plotted quantities using
+        <a href="sun253/UserConstant.html">global variables</a>
+        and adjust with a slider in the
+        <a href="sun253/VariableWindow.html">Variables Window</a>
+        to see instant effects on plots as you change the value
         </dd>
-    <dt><strong><em>New:</em> Multi-key row sort</strong></dt>
-    <dd>You can now <a href="sun253/order.html">sort rows</a>
-        on multiple columns/expressions, not just one column
+    <dt><strong><em>New:</em>
+                More plot axis scaling options</strong></dt>
+    <dd>New <a href="sun253/ScaleType.html">axis scaling options</a>
+        <strong>asinh</strong> and <strong>symlog</strong>
+        alongside existing <strong>linear</strong> and <strong>log</strong>
+        allow plot axes with a wide dynamic range in both positive and
+        negative directions
         </dd>
-    <dt><strong><em>New:</em> Private colourmap shading modes</strong></dt>
-    <dd>New shading modes
-        <a href="sun253/mode-paux.html">PAux</a> and
-        <a href="sun253/mode-pweighted.html">PWeighted</a>
-        allow multiple colour maps per plot
-        </dd>
-    <dt><strong><em>New:</em> MOC improvements</strong></dt>
-    <dd>MOC 2.0 FITS/ASCII formats now supported;
-        new MOC handling functions in class
-        <a href="sun253/Coverage.html">Coverage</a>
-        </dd>
-    </dl>
-  </div>
-</font>
-
-<center>
-  <font size="+1">
-    <div>
-      <u><strong>Version 4.10-2 released 8 November 2024</strong></u>
-    </div>
-  </font>
-</center>
-<font size="+0">
-  <div>
-    <dl>
-    <dt><strong><em>New:</em> TOPCAT/STILTS Integration</strong></dt>
-    <dd>Several windows now have a <strong>STILTS button</strong>
-        that pops up a <a href="sun253/StiltsDialog.html">STILTS Window</a>
-        showing the STILTS command equivalent to the current operation.
-        Applies to
-        <a href="sun253/match-windows.html">Match</a>,
-        <a href="sun253/TapTableLoadDialog.html">TAP</a>,
-        <a href="sun253/CdsUploadMatchWindow.html">CDS X-Match</a>,
-        and single/multi
-        <a href="sun253/ConeSearchDialog.html">cone</a>,
-        <a href="sun253/SiapTableLoadDialog.html">SIA</a>,
-        <a href="sun253/SsapTableLoadDialog.html">SSA</a>
-        windows.
+    <dt><strong><em>New:</em>
+                More CSV/ASCII I/O format flexibility</strong></dt>
+    <dd><a href="sun253/inCsv.html">CSV I/O</a> supports non-comma delimiters
+        via new <strong><code>delimiter</code></strong> config option;<br/>
+        <a href="sun253/inAscii.html">ASCII</a> and CSV input handlers
+        can control inferred column data types via
+        new <strong><code>notypes</code></strong> config option
         </dd>
     </dl>
   </div>
 </font>
-
 
 <hr/>
 <ul>
@@ -125,7 +100,7 @@
     <li><a href="#distributions">Other Distributions</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.10-3 released 7 March 2025</i></li>
+    &#8212; <i>Version 4.10-4 released 30 July 2025</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -642,8 +617,8 @@ distributions:
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.10-3</strong>, 
-released 7 March 2025.
+<p>The most recent public release of TOPCAT is <strong>version 4.10-4</strong>, 
+released 30 July 2025.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
