@@ -408,8 +408,6 @@
         few years, it's possible I could improve matters with just a
         few changes to the parsing code, either with or without
         backwardly-incompatible changes to the current behaviour.
-        If not, at the very least, add an item to the FAQ.
-        It is pretty much the most F.A. of the Q.s I get.
       </detail>
     </item>
 
@@ -512,6 +510,7 @@
       Seems like the java system tray doesn't work properly in Gnome,
       which means you can't configure the JSAMP hub properly.
       Add some command-line flag to run it out of the systray??
+      Looks different but not much better at Ubuntu 24.04.
     </detail>
     <request person="Ole Streicher" date="22 May 2017"/>
   </item>
@@ -608,9 +607,6 @@
            compatible columns is filled in (Glass 24 Nov 2016)
       - Auto-populate some items by UCD, e.g. pmra, pmdec for vectors,
            errors for error bars
-      - Improve auto-population by layer type: for a sky plot with shapes
-        but no sky coords, post an Area layer not a Mark one, like Healpix
-        (see GroupControlManager)
     </detail>
   </item>
 
@@ -1084,6 +1080,7 @@
       It doesn't look too hard to build an input handler on top of this;
       the main thing is knowing what a table looks like.
       I need somebody who has some HDF5 tables they want to use with topcat.
+      Andy Casey said it's probably not worth it (email 30 Jul 2025).
     </detail>
     <request person="Batiste Rousseau" date="7 Feb 2019"
              >for netCDF .. though I don't think the I/O he wants
@@ -1294,16 +1291,6 @@
     <request person="Markina Kounkel" date="21 Mar 2019"/>
   </item>
 
-  <item summary="Slider variable">
-    <detail>
-      Provide the option of a JEL variable (table parameter) that can be
-      set explicitly in the GUI; either type in a value or move a slider.
-      If the plots knew about it, they could update instantly for better
-      data exploration, e.g. phase folding.
-    </detail>
-    <request person="John Murrell" date="21 Mar 2019"/>
-  </item>
-
   <item summary="More space for columns">
     <detail>
       Editing expressions etc in columns window can be fiddly if they are long.
@@ -1419,15 +1406,6 @@
     </request>
   </item>
 
-  <item summary="Multiple Aux axes">
-    <detail>
-      Reinstate the multiple aux axis capability from Topcat v3-style plots.
-      Wouter seems to want to have different parts of the plot shaded
-      using different shading.
-    </detail>
-    <request person="Wouter Vanhoutte" date="26 Nov 2021"/>
-  </item>
-
   <item summary="Stilts plot point identification">
     <detail>
       Could stilts report the identity of a point that you click on in an
@@ -1513,6 +1491,8 @@ https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_
   <item summary="Tutorials">
     <detail>
       Many more video tutorials?
+      There are quite a view on youtube by the look of it,
+      just search for "topcat astronomy" or something.
     </detail>
   </item>
 
