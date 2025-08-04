@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.369 2025/07/29 11:37:06 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.370 2025/08/04 16:52:52 mbt Exp $</px></version></history>
 <docdate>30 July 2025</docdate>
 
 <contactlist>
@@ -6545,7 +6545,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt id="latest">Version 4.3-3 (30 July 2025)</dt>
+<dt>Version 4.3-3 (30 July 2025)</dt>
 <dd><p>
     <ul>
     <li>VOTable and associated output handlers can now write
@@ -6575,6 +6575,15 @@ Additionally, there are the following minor improvements and bugfixes:
         member="setDecoders(
                 uk.ac.starlink.table.formats.RowEvaluator.Decoder[])"/>
         method to control what column types are inferred.</li>
+    </ul>
+    </p></dd>
+
+<dt id="latest">Next version</dt>
+<dd><p>
+    <ul>
+    <li>Fix regression issue (v4.3-3)
+        that caused output trouble for tables read from ASCII/CSV files
+        including completely blank columns.</li>
     </ul>
     </p></dd>
 

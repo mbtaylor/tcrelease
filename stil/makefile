@@ -2,8 +2,8 @@
 
 PKG_NAME = stil
 # PKG_VERS has form N.N[-N], PKG_VERS_ has form N.N[.N]
-PKG_VERS = 4.3-3
-PKG_VERS_ = 4.3.3
+PKG_VERS = 4.3-3+
+PKG_VERS_ = 4.3.3+
 PKG_DATE = "30 July 2025"
 SETTINGS = /home/mbt/.m2/settings.xml
 
