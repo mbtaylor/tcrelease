@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.145 2025/03/20 08:48:39 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.146 2025/09/19 10:59:53 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1725,6 +1725,25 @@ but for downloads from
 <webref url="http://www.starlink.ac.uk/topcat/topcat-all.dmg"/>
 since 18 July 2024 (? or possibly 27 July 2024) it should go away,
 since the DMG file now bundles Corretto OpenJDK &gt;=11.0.24.
+</p>
+</a>
+</question>
+
+<question id="parquet25">
+<q>I get "java.lang.UnsupportedOperationException: getSubject is not supported"
+   when trying to do Parquet I/O</q>
+<a>
+<p>The Hadoop libraries underlying the Parquet I/O libraries use some
+code which has been removed in later versions of Java
+(Java 25 certainly; I think since Java 23) -
+see <webref url="https://issues.apache.org/jira/browse/HADOOP-19212"
+            >Hadoop bugtracking information</webref>.
+If you want to read or write Parquet files you'll have to make sure you're
+using an earlier version of Java, like Java 21 or Java 11.
+You can tell what Java version you're using by looking at the "JVM" entry
+in the <strong>Help-&gt;About TOPCAT</strong> menu item in TOPCAT,
+or with the <code>topcat</code>/<code>stilts</code>
+"<code>-version</code>" flag on the command line.
 </p>
 </a>
 </question>
