@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.371 2025/09/12 07:59:48 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.372 2025/10/10 08:22:24 mbt Exp $</px></version></history>
 <docdate>12 September 2025</docdate>
 
 <contactlist>
@@ -6578,12 +6578,20 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt id="latest">Version 4.3-4 (12 September 2025)</dt>
+<dt>Version 4.3-4 (12 September 2025)</dt>
 <dd><p>
     <ul>
     <li>Fix regression issue (v4.3-3)
         that caused output trouble for tables read from ASCII/CSV files
         including completely blank columns.</li>
+    </ul>
+    </p></dd>
+
+<dt id="latest">Next version</dt>
+<dd><p>
+    <ul>
+    <li>Trust VOTable data not metadata for row count in case of
+        discrepancy (e.g. FITS-plus data/metadata mismatch).</li>
     </ul>
     </p></dd>
 
