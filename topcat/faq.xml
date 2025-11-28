@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.146 2025/09/19 10:59:53 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.147 2025/11/28 09:38:41 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -625,13 +625,19 @@ With homebrew on a Mac, the following should do the trick:
 </verbatim>
 </p>
 <p>If you are running an Ubuntu-derived Linux distribution,
-see the <ref id="debianAstro">question about Debian Astro</ref>.
+you can see the <ref id="debianAstro">question about Debian Astro</ref>
+for a packaged version.
+Another option, especially if you're having trouble with display
+configuration, is the
+<webref url="https://github.com/RedChaosWolf92/TOPCAT_RESOURCES"
+        >TOPCAT_RESOURCES</webref>
+page kindly provided by Gregory Oxley.
 </p></a>
 </question>
 
 <question id="debianAstro">
 <q>What about Debian Astro?</q>
-<a><p>Since early 2017, the TOPCAT and STILTS packages have been
+<a><p>Since 2017, the TOPCAT and STILTS packages have been
 included in the
 <webref url="https://wiki.debian.org/DebianAstro">Debian Astro</webref>
 suite
@@ -642,7 +648,7 @@ in Debian-derived Linux distributions such as Ubuntu
 (since Debian 10 and Ubuntu 17.10).
 In such distributions, you should be able to just do
 <verbatim>
-  # apt install topcat stilts
+  % sudo apt install topcat stilts
 </verbatim>
 to get both packages.
 This is not however guaranteed to give you the most recent versions.
@@ -654,7 +660,9 @@ are not identical to the "official" releases available from
 They should work OK, but the version may lag behind the official release,
 some of the external library versions are a bit different,
 a few of the more obscure features may be missing, etc.
-Version skew apart, differences in behaviour between the two are possible,
+At time of writing, the Debian version does not support Parquet I/O.
+Version skew apart,
+other differences in behaviour between the two are possible,
 but not expected to be significant.
 </p></a>
 </question>
