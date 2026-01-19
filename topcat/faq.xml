@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.147 2025/11/28 09:38:41 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.148 2026/01/19 11:45:31 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1752,6 +1752,26 @@ You can tell what Java version you're using by looking at the "JVM" entry
 in the <strong>Help-&gt;About TOPCAT</strong> menu item in TOPCAT,
 or with the <code>topcat</code>/<code>stilts</code>
 "<code>-version</code>" flag on the command line.
+</p>
+</a>
+</question>
+
+<question id="tilingwms">
+<q>Problems with tiling window managers</q>
+<a><p>Try setting the environment variable:
+<verbatim>
+   _JAVA_AWT_WM_NONREPARENTING=1
+</verbatim>
+This has been found to fix a problem where topcat menu windows
+appear in the wrong place when using the Sway window manager
+under native Wayland.
+A <webref url="https://discourse.ubuntu.com/t/environment-variables-for-wayland-hackers/12750"
+          >description online</webref>
+suggests it might also help with unexpectedly blank windows
+under XWayland under some circumstances.
+This hasn't had a much testing with topcat ... but it can't hurt to try.
+</p>
+<p>Thanks to Fergus Baker (Newcastle) for pointing this out.
 </p>
 </a>
 </question>
