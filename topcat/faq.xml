@@ -2,7 +2,7 @@
 <!DOCTYPE faqdoc SYSTEM "faqdoc.dtd" [
   <!ENTITY sun253 "the manual">
   <!ENTITY sun252 "SUN/252">
-  <!ENTITY ADSURL "http://adsabs.harvard.edu/abs/">
+  <!ENTITY ADSURL "https://ui.adsabs.harvard.edu/abs/">
   <!ENTITY mbtwww "https://www.star.bristol.ac.uk/mbt/">
   <!ENTITY tcarchive "&mbtwww;releases/topcat/">
 ]>
@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.148 2026/01/19 11:45:31 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.149 2026/01/20 09:29:47 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1762,16 +1762,17 @@ or with the <code>topcat</code>/<code>stilts</code>
 <verbatim>
    _JAVA_AWT_WM_NONREPARENTING=1
 </verbatim>
-This has been found to fix a problem where topcat menu windows
-appear in the wrong place when using the Sway window manager
-under native Wayland.
+This has been found to fix a problem where topcat menus
+appear in the wrong place when using the Sway compositor under Wayland.
 A <webref url="https://discourse.ubuntu.com/t/environment-variables-for-wayland-hackers/12750"
           >description online</webref>
 suggests it might also help with unexpectedly blank windows
-under XWayland under some circumstances.
-This hasn't had a much testing with topcat ... but it can't hurt to try.
+with XWayland under some other circumstances
+related to non-reparenting WMs.
+I haven't tested this claim ... but if it sounds like it might apply
+to you it can't hurt to try.
 </p>
-<p>Thanks to Fergus Baker (Newcastle) for pointing this out.
+<p>Thanks to Fergus Baker (Newcastle) for finding this.
 </p>
 </a>
 </question>
