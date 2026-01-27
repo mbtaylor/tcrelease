@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.372 2025/10/10 08:22:24 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.373 2026/01/27 12:16:47 mbt Exp $</px></version></history>
 <docdate>12 September 2025</docdate>
 
 <contactlist>
@@ -6592,6 +6592,26 @@ Additionally, there are the following minor improvements and bugfixes:
     <ul>
     <li>Trust VOTable data not metadata for row count in case of
         discrepancy (e.g. FITS-plus data/metadata mismatch).</li>
+    <li>New <ref id="scheme-test"><code>test</code> scheme</ref> option
+        "<code>u</code>" for diverse Unicode strings.</li>
+    <li>Fix some miscellaneous issues to do with Unicode I/O.</li>
+    <li>The <ref id="outCsv">CSV</ref> output handler
+        can now write non-ASCII Unicode characters;
+        encoding is UTF-8 by default, but can be configured
+        with the new <code>encoding</code> option.</li>
+    <li>The <ref id="outAscii">ascii</ref>,
+            <ref id="outText">text</ref> and
+            <ref id="outIpac">ipac</ref> output handlers
+        can now write non-ASCII characters as UTF-8.
+        The <code>text</code> handler does this by default,
+        the others have a new <code>encoding</code> option
+        that can be set.</li>
+    <li>The <ref id="inCsv">CSV</ref> and <ref id="inAscii">ASCII</ref> 
+        input handlers now cope with Unicode input.
+        Text encoding is UTF-8 by default, but can be configured
+        with the new <code>encoding</code> option.</li>
+    <li>Substantial performance improvements (typically &gt;2x)
+        when reading text-like input files (ASCII, CSV etc).</li>
     </ul>
     </p></dd>
 
