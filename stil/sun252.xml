@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.373 2026/01/27 12:16:47 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.374 2026/01/27 12:31:55 mbt Exp $</px></version></history>
 <docdate>12 September 2025</docdate>
 
 <contactlist>
@@ -6612,6 +6612,9 @@ Additionally, there are the following minor improvements and bugfixes:
         with the new <code>encoding</code> option.</li>
     <li>Substantial performance improvements (typically &gt;2x)
         when reading text-like input files (ASCII, CSV etc).</li>
+    <li>Fix VOTable output bug that sometimes wrote
+        <code>INFO</code> and <code>PARAM</code> elements 
+        in an illegal order.</li>
     </ul>
     </p></dd>
 
