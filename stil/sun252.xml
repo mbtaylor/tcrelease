@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.374 2026/01/27 12:31:55 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.375 2026/02/02 11:44:23 mbt Exp $</px></version></history>
 <docdate>12 September 2025</docdate>
 
 <contactlist>
@@ -6596,16 +6596,14 @@ Additionally, there are the following minor improvements and bugfixes:
         "<code>u</code>" for diverse Unicode strings.</li>
     <li>Fix some miscellaneous issues to do with Unicode I/O.</li>
     <li>The <ref id="outCsv">CSV</ref> output handler
-        can now write non-ASCII Unicode characters;
-        encoding is UTF-8 by default, but can be configured
-        with the new <code>encoding</code> option.</li>
-    <li>The <ref id="outAscii">ascii</ref>,
+            <ref id="outAscii">ascii</ref>,
             <ref id="outText">text</ref> and
             <ref id="outIpac">ipac</ref> output handlers
-        can now write non-ASCII characters as UTF-8.
-        The <code>text</code> handler does this by default,
-        the others have a new <code>encoding</code> option
-        that can be set.</li>
+        can now write non-ASCII Unicode characters.  Default encoding
+        is UTF-8 (<code>CSV</code> and <code>text</code>)
+        or ASCII (<code>ascii</code> and <code>ipac</code>) 
+        but can be configured
+        with the new <code>encoding</code> option.</li>
     <li>The <ref id="inCsv">CSV</ref> and <ref id="inAscii">ASCII</ref> 
         input handlers now cope with Unicode input.
         Text encoding is UTF-8 by default, but can be configured
@@ -6615,6 +6613,8 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Fix VOTable output bug that sometimes wrote
         <code>INFO</code> and <code>PARAM</code> elements 
         in an illegal order.</li>
+    <li>Substantial performance improvements (a few tens of percent)
+        when writing ASCII and CSV files.</li>
     </ul>
     </p></dd>
 
