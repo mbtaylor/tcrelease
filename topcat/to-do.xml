@@ -1496,4 +1496,24 @@ https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_
     </detail>
   </item>
 
+  <item summary="Questionnaire">
+    <detail>
+      I should get a bit of customer feedback.
+        What do you like most about topcat?
+        What's the most annoying thing(s) about topcat?
+        Missing features?
+        Do you ever use stilts?
+        What proportion of the features of topcat do you know about?
+           Know how to use?
+        Is the documentation complete?  Adequate?
+        Should topcat have LLM-related features?
+           What would these look like?
+        What do you do if you can't figure out how to do something?
+        Questions about use of other software (esp. astropy)
+        Do you use topcat/stilts for publication plots?
+        For these features (include fake ones?) have you heard of them?
+            Used them?  Would use them if you could figure out how?
+            (I could include links)
+    </detail>
+  </item>
 </list>
