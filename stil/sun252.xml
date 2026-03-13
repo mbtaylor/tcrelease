@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.375 2026/02/02 11:44:23 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.376 2026/03/13 10:26:59 mbt Exp $</px></version></history>
 <docdate>12 September 2025</docdate>
 
 <contactlist>
@@ -6615,6 +6615,8 @@ Additionally, there are the following minor improvements and bugfixes:
         in an illegal order.</li>
     <li>Substantial performance improvements (a few tens of percent)
         when writing ASCII and CSV files.</li>
+    <li>Fix FITS header string truncation corner case bug
+        relating to single quotes.</li>
     </ul>
     </p></dd>
 
