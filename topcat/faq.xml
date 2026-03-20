@@ -17,7 +17,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.149 2026/01/20 09:29:47 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.150 2026/03/20 12:58:57 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1661,7 +1661,7 @@ going on, when running on a remote machine and displaying to a
     However it makes some things (including drawing plots) cripplingly slow.
     </li>
 <li>To fix that performance problem, run TOPCAT with
-    <code>-Dsun.java2.pmoffscreen=false</code> on the remote host.
+    <code>-Dsun.java2d.pmoffscreen=false</code> on the remote host.
     </li>
 </ul>
 </p>
