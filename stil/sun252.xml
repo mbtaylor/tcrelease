@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.376 2026/03/13 10:26:59 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.377 2026/03/26 10:16:34 mbt Exp $</px></version></history>
 <docdate>12 September 2025</docdate>
 
 <contactlist>
@@ -6617,6 +6617,9 @@ Additionally, there are the following minor improvements and bugfixes:
         when writing ASCII and CSV files.</li>
     <li>Fix FITS header string truncation corner case bug
         relating to single quotes.</li>
+    <li>Fix FITS output handler to write legal FITS character content
+        even for non-ASCII input; non-ASCII code points are now
+        mapped to the '<code>?</code>' character.</li>
     </ul>
     </p></dd>
 
