@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.377 2026/03/26 10:16:34 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.378 2026/04/02 11:31:02 mbt Exp $</px></version></history>
 <docdate>12 September 2025</docdate>
 
 <contactlist>
@@ -6620,6 +6620,9 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Fix FITS output handler to write legal FITS character content
         even for non-ASCII input; non-ASCII code points are now
         mapped to the '<code>?</code>' character.</li>
+    <li>Make handling of unquoted strings in ECSV array cells
+        more consistent.</li>
+    <li>Fix bug in colfits string array output.</li>
     </ul>
     </p></dd>
 
