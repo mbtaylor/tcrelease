@@ -5,6 +5,7 @@
   <!ENTITY ADSURL "https://ui.adsabs.harvard.edu/abs/">
   <!ENTITY mbtwww "https://www.star.bristol.ac.uk/mbt/">
   <!ENTITY tcarchive "&mbtwww;releases/topcat/">
+  <!ENTITY javadocs "&mbtwww;stil/javadocs/">
 ]>
 
 <faqdoc>
@@ -17,7 +18,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.150 2026/03/20 12:58:57 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.151 2026/04/14 09:29:05 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1773,6 +1774,72 @@ I haven't tested this claim ... but if it sounds like it might apply
 to you it can't hurt to try.
 </p>
 <p>Thanks to Fergus Baker (Newcastle) for finding this.
+</p>
+</a>
+</question>
+
+<question id="sun.misc.Unsafe">
+<q>WARNING:
+   A terminally deprecated method in sun.misc.Unsafe has been called</q>
+<a><p>When reading large FITS files with STILTS, or occasionally TOPCAT,
+using Java 24 or later, the following message may be written to the console:
+<verbatim>
+   WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+   WARNING: sun.misc.Unsafe::invokeCleaner has been called by uk.ac.starlink.fits.Unmapper$UnsafeUnmapper (file:/usr/local/bin/stilts.jar)
+   WARNING: Please consider reporting this to the maintainers of class uk.ac.starlink.fits.Unmapper$UnsafeUnmapper
+   WARNING: sun.misc.Unsafe::invokeCleaner will be removed in a future release
+</verbatim>
+</p>
+<p>The short story is:
+<ol>
+<li>It is quite safe to ignore this warning.</li>
+<li>If you want to just suppress the warning, you can run java with the flag
+    <code>--sun-misc-unsafe-memory-access=allow</code>
+    (or equivalently the <code>stilts</code> or <code>topcat</code>
+    invocation script with
+    <code>-J--sun-misc-unsafe-memory-access=allow</code>).
+    Or run with a Java version &lt;24.</li>
+<li>If you want STILTS/TOPCAT to avoid the behaviour that provokes
+    this warning, you can run with the system property
+    <code>startable.unmap</code> set to "<code>none</code>",
+    i.e. use the flag <code>-Dstartable.unmap=none</code> on
+    the <code>java</code> command or
+    the <code>stilts</code> or <code>topcat</code> script.
+    You may or may not notice degraded performance in this case.</li>
+</ol>
+</p>
+<p>A more detailed explanation is as follows.
+When reading very large FITS files, STIL
+<webref url="https://en.wikipedia.org/wiki/Memory-mapped_file"
+        >memory maps</webref> them
+into multiple buffers, which is good for performance.
+However, since this mapped memory
+is outside of the Java heap, it may not be garbage collected in
+the same way as normal Java objects, and streaming through a FITS
+file that is larger than physical memory can result in large amounts of
+unused but unreclaimed memory which can lead to
+cache thrashing, system performance degradation, and even system crashes.
+The only(?) way to avoid this is to use an "Unsafe" Java class,
+which however is not guaranteed to be available at runtime.
+When working with large FITS files, by default STIL looks for
+this <code>sun.misc.Unsafe</code> class; if it finds it and it's
+allowed to use it, it does so with care.  If the class is not
+present, or if Java runtime configuration indicates that its
+use is blocked, STIL just doesn't do the unmapping, with possible
+consequences for system performance.
+So the WARNING above is saying: don't rely on these classes since
+they will go away in future Java versions, but STIL already has
+safe workarounds in place for the case in which they do go away.
+</p>
+<p>For more background and detail see
+<webref url="&javadocs;uk/ac/starlink/fits/Unmapper.html"
+                      >uk.ac.starlink.fits.Unmapper</webref>,
+<webref url="https://openjdk.org/jeps/498">JEP 498</webref>,
+<webref url="https://bugs.java.com/bugdatabase/JDK-4724038"
+                                        >Java Bug #4724038</webref>.
+</p>
+<p>This advice is believed correct up to Java 25; it may be updated for
+Java 26 and later versions.
 </p>
 </a>
 </question>
