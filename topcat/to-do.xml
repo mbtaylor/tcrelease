@@ -1516,4 +1516,15 @@ https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_
             (I could include links)
     </detail>
   </item>
+
+  <item summary="Breaking changes">
+    <detail>
+    There are a few things that have niggled me for a long time but
+    I'm reluctant to change because they are potentially unexpected
+    changes to behaviour.  I should do these all at once with at
+    least a minor version update.
+     - Make All the default match mode
+     - Fix the build system so you don't need to cd source before ant build
+    </detail>
+  </item>
 </list>
