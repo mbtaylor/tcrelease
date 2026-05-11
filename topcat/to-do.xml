@@ -1526,6 +1526,7 @@ https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_
      - Make All the default match mode
      - Fix the build system so you don't need to cd source before ant build
      - Include parquet in all versions
+     - Don't throw exceptions in JEL functions
     </detail>
   </item>
 </list>
