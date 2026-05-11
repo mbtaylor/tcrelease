@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.378 2026/04/02 11:31:02 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.379 2026/05/11 10:32:37 mbt Exp $</px></version></history>
 <docdate>12 September 2025</docdate>
 
 <contactlist>
@@ -6623,6 +6623,18 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Make handling of unquoted strings in ECSV array cells
         more consistent.</li>
     <li>Fix bug in colfits string array output.</li>
+    <li>Support for the Unicode-friendly character handling
+        defined by VOTable 1.6 is added.
+        Content with <code>datatype="char"</code>
+        in VOTables declared as Version 1.6 is treated as UTF-8,
+        and the VOTable
+        <javadoc class="uk.ac.starlink.votable.VOTableWriter"
+                 >output handler</code></javadoc>
+        can be configured to write <code>char</code> data in this way
+        by setting the version to 1.6.
+        This support corresponds to the draft VOTable version
+        <webref url="https://www.ivoa.net/Documents/VOTable/20260413/"
+                >WD-VOTable-1.6-20260413</webref>.
     </ul>
     </p></dd>
 
