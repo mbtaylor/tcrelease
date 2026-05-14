@@ -11,7 +11,7 @@ INSTALL_DIR = /home/mbt/public_html/$(PKG_NAME)
 IMAGES = stilts4.png stilts_mini.png starlinklogo3.png lionStilts.jpeg
 XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
-CHECK_LINKS = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
+CHECK_LINKS = java8 -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                               uk.ac.starlink.xdoc.LinkChecker
 USER_DOC_XML = $(STARJAVA_SRC)/ttools/build/docs/$(USER_DOC).xml
 PLOT2DATA_SRC = /mbt/data/plot2data
@@ -112,11 +112,17 @@ install: build
            $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip $(LICENSE) \
            $(PKG_NAME) $(INSTALL_DIR)/
 	cd $(INSTALL_DIR); jar xf $(PKG_NAME)_doc.zip
+	mkdir -p $(PLOT2DATA_DEST)
+	java -classpath stilts.jar uk.ac.starlink.ttools.build.Plot2Example \
+             -mode copydata \
+             -dataUrl file://localhost$(PLOT2DATA_SRC)/ \
+             -dataDir $(PLOT2DATA_DEST)
 
 update: build
 	cp index.html $(INSTALL_DIR)
 
 plot2data: build
+	mkdir -p $(PLOT2DATA_DEST)
 	java -classpath stilts.jar uk.ac.starlink.ttools.build.Plot2Example \
              -mode copydata \
              -dataUrl file://localhost$(PLOT2DATA_SRC)/ \
