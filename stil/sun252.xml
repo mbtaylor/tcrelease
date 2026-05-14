@@ -61,8 +61,8 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.379 2026/05/11 10:32:37 mbt Exp $</px></version></history>
-<docdate>12 September 2025</docdate>
+<history><version><px>$Id: sun252.xml,v 1.380 2026/05/14 09:41:49 mbt Exp $</px></version></history>
+<docdate>14 May 2026</docdate>
 
 <contactlist>
 <contact>STIL web page:
@@ -6587,54 +6587,61 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt id="latest">Next version</dt>
+<dt id="latest">Version 4.3-5 (14 May 2026)</dt>
 <dd><p>
     <ul>
-    <li>Trust VOTable data not metadata for row count in case of
-        discrepancy (e.g. FITS-plus data/metadata mismatch).</li>
-    <li>New <ref id="scheme-test"><code>test</code> scheme</ref> option
-        "<code>u</code>" for diverse Unicode strings.</li>
-    <li>Fix some miscellaneous issues to do with Unicode I/O.</li>
-    <li>The <ref id="outCsv">CSV</ref> output handler
-            <ref id="outAscii">ascii</ref>,
-            <ref id="outText">text</ref> and
-            <ref id="outIpac">ipac</ref> output handlers
-        can now write non-ASCII Unicode characters.  Default encoding
-        is UTF-8 (<code>CSV</code> and <code>text</code>)
-        or ASCII (<code>ascii</code> and <code>ipac</code>) 
-        but can be configured
-        with the new <code>encoding</code> option.</li>
-    <li>The <ref id="inCsv">CSV</ref> and <ref id="inAscii">ASCII</ref> 
-        input handlers now cope with Unicode input.
-        Text encoding is UTF-8 by default, but can be configured
-        with the new <code>encoding</code> option.</li>
-    <li>Substantial performance improvements (typically &gt;2x)
-        when reading text-like input files (ASCII, CSV etc).</li>
-    <li>Fix VOTable output bug that sometimes wrote
-        <code>INFO</code> and <code>PARAM</code> elements 
-        in an illegal order.</li>
-    <li>Substantial performance improvements (a few tens of percent)
-        when writing ASCII and CSV files.</li>
-    <li>Fix FITS header string truncation corner case bug
-        relating to single quotes.</li>
-    <li>Fix FITS output handler to write legal FITS character content
-        even for non-ASCII input; non-ASCII code points are now
-        mapped to the '<code>?</code>' character.</li>
-    <li>Make handling of unquoted strings in ECSV array cells
-        more consistent.</li>
-    <li>Fix bug in colfits string array output.</li>
     <li>Support for the Unicode-friendly character handling
         defined by VOTable 1.6 is added.
         Content with <code>datatype="char"</code>
         in VOTables declared as Version 1.6 is treated as UTF-8,
         and the VOTable
         <javadoc class="uk.ac.starlink.votable.VOTableWriter"
-                 >output handler</code></javadoc>
-        can be configured to write <code>char</code> data in this way
-        by setting the version to 1.6.
+                 >output handler</javadoc>
+        can be configured to write <code>char</code> data in this way by
+        <javadoc
+           class="uk.ac.starlink.votable.VOTableWriter"
+           member="setVotableVersion(uk.ac.starlink.votable.VOTableVersion)"
+           >setting the version</javadoc> to 1.6.
         This support corresponds to the draft VOTable version
         <webref url="https://www.ivoa.net/Documents/VOTable/20260413/"
-                >WD-VOTable-1.6-20260413</webref>.
+                >WD-VOTable-1.6-20260413</webref>.</li>
+    <li>The <ref id="inCsv">CSV</ref> and <ref id="inAscii">ASCII</ref> 
+        input handlers now cope with Unicode input.
+        Text encoding is UTF-8 by default, but can be configured with the new
+        <javadoc class="uk.ac.starlink.table.formats.RowEvaluatorTableBuilder"
+                 member="setEncoding(java.nio.charset.Charset)"
+                 >encoding</javadoc> option.</li>
+    <li>The <ref id="outCsv">CSV</ref>,
+            <ref id="outAscii">ascii</ref>,
+            <ref id="outText">text</ref> and
+            <ref id="outIpac">ipac</ref> output handlers
+        can now write non-ASCII Unicode characters.  Default encoding
+        is UTF-8 (<code>CSV</code> and <code>text</code>)
+        or ASCII (<code>ascii</code> and <code>ipac</code>) 
+        but can be configured with the new
+        <javadoc class="uk.ac.starlink.table.formats.AbstractTextTableWriter"
+                 member="setEncoding(java.nio.charset.Charset)"
+                 >encoding</javadoc> option.</li>
+    <li>Substantial performance improvements (typically &gt;2x)
+        when reading text-like input files (ASCII, CSV etc).</li>
+    <li>Substantial performance improvements (a few tens of percent)
+        when writing ASCII and CSV files.</li>
+    <li>New <ref id="scheme-test"><code>test</code> scheme</ref> option
+        "<code>u</code>" for diverse Unicode strings.</li>
+    <li>Fix some miscellaneous issues to do with Unicode I/O.</li>
+    <li>Fix FITS output handler to write legal FITS character content
+        even for non-ASCII input; non-ASCII code points are now
+        mapped to the '<code>?</code>' character.</li>
+    <li>Trust VOTable data not metadata for row count in case of
+        discrepancy (e.g. FITS-plus data/metadata mismatch).</li>
+    <li>Fix VOTable output bug that sometimes wrote
+        <code>INFO</code> and <code>PARAM</code> elements 
+        in an illegal order.</li>
+    <li>Fix FITS header string truncation corner case bug
+        relating to single quotes.</li>
+    <li>Make handling of unquoted strings in ECSV array cells
+        more consistent.</li>
+    <li>Fix bug in colfits string array output.</li>
     </ul>
     </p></dd>
 
