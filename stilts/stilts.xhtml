@@ -32,7 +32,7 @@
 <center>
   <h2>
     <font size="5">Latest</font>
-    <font size="3">(see <a href="sun256/versions.html#v3.5-3"
+    <font size="3">(see <a href="sun256/versions.html#v3.5-5"
                            >Version History</a>)</font>
   </h2>
 <!--
@@ -47,45 +47,39 @@
  !-->
 </center>
 
-
 <center>
   <h3>
-  <u><strong>Version 3.5-4 released 12 September 2025</strong></u>
+  <u><strong>Version 3.5-5 released 14 May 2026</strong></u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
-    <dt><strong>Bugfixes</strong></dt>
-    </dl>
-  </div>
-</font>
-
-<center>
-  <h3>
-  <u><strong>Version 3.5-3 released 30 July 2025</strong></u>
-  </h3>
-</center>
-<font size="+0">
-  <div>
-    <dl>
-    <dt><strong><em>New:</em>
-                More plot axis scaling options</strong></dt>
-    <dd>New <a href="sun256/plot2plane-usage.html#plot2plane-xscale"
-               >scaling options</a>
-        <code>asinh</code> and <code>symlog</code>
-        alongside existing <code>linear</code> and <code>log</code>
-        allow plot axes with a wide dynamic range in both positive and
-        negative directions
+    <dt><strong><em>Improved:</em>
+                Unicode and character I/O</strong></dt>
+    <dd><a href="sun256/inCsv.html">CSV</a>,
+        <a href="sun256/inAscii.html">ASCII</a>,
+        <a href="sun256/outIpac.html">IPAC</a>,
+        <a href="sun256/outText.html">Text</a>
+        I/O handlers now read and write non-ASCII Unicode properly.<br />
+        VOTable I/O supports Unicode-friendly draft v1.6 version.<br />
+        Significant I/O performance improvements for CSV, ASCII etc.
         </dd>
     <dt><strong><em>New:</em>
-                More CSV and ASCII I/O format flexibility</strong></dt>
-    <dd><a href="sun256/inCsv.html">CSV I/O</a> supports non-comma delimiters
-        via new <code>delimiter</code> config option;
-        <a href="sun256/inAscii.html">ASCII</a> and
-        <a href="sun256/inCsv.html">CSV</a> input handlers
-        can control inferred column data types via
-        new <code>notypes</code> config option
+                Vector field plotting</strong></dt>
+    <dd><a href="sun256/layer-skyvecfield.html"><code>skyvecfield</code></a> and
+        <a href="sun256/layer-vecfield.html"><code>vecfield</code></a>
+        plot layers for 2d vector fields from averaged vector quantities.
+        </dd>
+    <dt><strong><em>New:</em>
+                Document viewer command</strong></dt>
+    <dd><a href="sun256/doc.html"><code>doc</code></a> command
+        displays HTML user document from command line.
+        </dd>
+    <dt><strong><em>New:</em>:
+                TMOC/STMOC output</strong></dt>
+    <dd><a href="sun256/mocshape.html"><code>mocshape</code></a>
+        can write time and space-time MOCs as well as space MOCs.
         </dd>
     </dl>
   </div>
@@ -329,14 +323,17 @@ SQL-specific commands:
 and some miscellaneous items:
 <ul>
 
-<li><strong><code><a href="sun&docnum;/server.html">server</a></code></strong>
-    - HTTP server which executes STILTS commands</li>
-
 <li><strong><code><a href="sun&docnum;/calc.html">calc</a></code></strong>
     - Quick expression evaluator</li>
 
+<li><strong><code><a href="sun&docnum;/doc.html">doc</a></code></strong>
+    - Displays STILTS documentation in a web browser</li>
+
 <li><strong><code><a href="sun&docnum;/funcs.html">funcs</a></code></strong>
     - Documentation browser for expression language functions</li>
+
+<li><strong><code><a href="sun&docnum;/server.html">server</a></code></strong>
+    - HTTP server which executes STILTS commands</li>
 
 <li><strong><code><a href="sun&docnum;/xsdvalidate.html"
                      >xsdvalidate</a></code></strong>
@@ -454,7 +451,7 @@ Java 21 -
 see <a href="http://www.starlink.ac.uk/topcat/faq.html#parquet25">here</a>.
 </p>
 
-<p>The current release of STILTS is v3.5-4, released 12 September 2025.
+<p>The current release of STILTS is v3.5-5, released 14 May 2026.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>
