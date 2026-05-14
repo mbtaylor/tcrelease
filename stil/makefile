@@ -26,8 +26,8 @@ STYLESHEET = sun-style.css
 IMAGES = stil_large.png stil_small.png starlinklogo3.png $(COVERIMAGE).svg
 XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
-CHECK_LINKS = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
-                              uk.ac.starlink.xdoc.LinkChecker
+CHECK_LINKS = java8 -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
+                               uk.ac.starlink.xdoc.LinkChecker
 FOP = java -classpath \
       $(XDOC_LIB)/fop.jar:$(XDOC_LIB)/avalon-framework-cvs-20020806.jar \
       org.apache.fop.apps.Fop -q
