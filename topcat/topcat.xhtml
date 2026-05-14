@@ -30,7 +30,7 @@
 <center>
   <h3>
     <font size="5">Latest</font>
-    <font size="3">(see <a href="sun253/versions.html#v4.10-5"
+    <font size="3">(see <a href="sun253/versions.html#v4.10-6"
                            >Version History</a> for details)</font>
   </h3>
 <!--
@@ -48,22 +48,7 @@
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.10-5 released 12 September 2025</strong></u>
-    </div>
-  </font>
-</center>
-<font size="+0">
-  <div>
-    <dl>
-    <dt><strong>Bugfixes</strong></dt>
-    </dl>
-  </div>
-</font>
-
-<center>
-  <font size="+1">
-    <div>
-      <u><strong>Version 4.10-4 released 30 July 2025</strong></u>
+      <u><strong>Version 4.10-6 released 14 May 2026</strong></u>
     </div>
   </font>
 </center>
@@ -71,29 +56,26 @@
   <div>
     <dl>
     <dt><strong><em>New:</em>
-                Global variables with interactive adjustment</strong></dt>
-    <dd>Define columns, subsets or plotted quantities using
-        <a href="sun253/UserConstant.html">global variables</a>
-        and adjust with a slider in the
-        <a href="sun253/VariableWindow.html">Variables Window</a>
-        to see instant effects on plots as you change the value
+                Autocomplete</strong></dt>
+    <dd>When typing column names into
+        <a href="sun253/columnSelector.html">column/expression selectors</a>
+        a drop-down list of matching column names now appears
         </dd>
     <dt><strong><em>New:</em>
-                More plot axis scaling options</strong></dt>
-    <dd>New <a href="sun253/ScaleType.html">axis scaling options</a>
-        <strong>asinh</strong> and <strong>symlog</strong>
-        alongside existing <strong>linear</strong> and <strong>log</strong>
-        allow plot axes with a wide dynamic range in both positive and
-        negative directions
+                Vector field plotting</strong></dt>
+    <dd><a href="sun253/form-skyvecfield.html">SkyVecField</a> and
+        <a href="sun253/form-vecfield.html">VecField</a>
+        plot types for 2d vector fields from averaged vector quantities.
         </dd>
-    <dt><strong><em>New:</em>
-                More CSV and ASCII I/O format flexibility</strong></dt>
-    <dd><a href="sun253/inCsv.html">CSV I/O</a> supports non-comma delimiters
-        via new <strong><code>delimiter</code></strong> config option;<br/>
-        <a href="sun253/inAscii.html">ASCII</a> and
-        <a href="sun253/inCsv.html">CSV</a> input handlers
-        can control inferred column data types via
-        new <strong><code>notypes</code></strong> config option
+    <dt><strong><em>Improved:</em>
+                Unicode and character I/O</strong></dt>
+    <dd><a href="sun253/inCsv.html">CSV</a>,
+        <a href="sun253/inAscii.html">ASCII</a>,
+        <a href="sun253/outIpac.html">IPAC</a>,
+        <a href="sun253/outText.html">Text</a>
+        I/O handlers now read and write non-ASCII Unicode properly.<br />
+        VOTable I/O supports Unicode-friendly draft v1.6 version.<br />
+        Significant I/O performance improvements for CSV, ASCII etc.
         </dd>
     </dl>
   </div>
@@ -116,7 +98,7 @@
     <li><a href="#starjava">Starjava</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.10-5 released 12 September 2025</i></li>
+    &#8212; <i>Version 4.10-6 released 14 May 2026</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -212,6 +194,7 @@ The hyperlinks are to the relevant parts of the user document.
         <a href="sun253/SkyAxisControl.html">all-sky plots</a>,
         <a href="sun253/ShapeMode.html">configurable density shading</a>,
         <a href="sun253/form-vector.html">vectors</a>,
+        <a href="sun253/form-vecfield.html">vector fields</a>,
         <a href="sun253/form-xyellipse.html">ellipses</a>,
         <a href="sun253/GangLayerControl_area.html">areas</a>,
         <a href="sun253/GangLayerControl_quad.html">polygons</a>,
@@ -292,6 +275,7 @@ The hyperlinks are to the relevant parts of the user document.
 <li>AAS Machine-Readable Tables</li>
 <li>HAPI streams</li>
 <li>Feather files</li>
+<li>Ver files</li>
 <li>GBIN files</li>
 </ul>
 and supported <a href="sun253/outFormats.html">output formats</a> include:
@@ -648,8 +632,8 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.10-5</strong>, 
-released 12 September 2025.
+<p>The most recent public release of TOPCAT is <strong>version 4.10-6</strong>, 
+released 14 May 2026.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
@@ -704,7 +688,7 @@ section of SUN/253.
 </dl>
 </p>
 
-<p>TOPCAT is currently (2025) under active development, 
+<p>TOPCAT is currently (2026) under active development, 
 and I'm very open to user feedback.  
 Any comments, questions, requests, bugs etc, 
 please either post to the <a href="#lists">topcat-user</a> list
