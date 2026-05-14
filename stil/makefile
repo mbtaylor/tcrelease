@@ -76,6 +76,7 @@ HANDLER_DOCS = in-ascii.xml \
                in-ipac.xml \
                in-tst.xml \
                in-votable.xml \
+               in-ver.xml \
                in-wdc.xml \
                out-ascii.xml \
                out-csv.xml \
