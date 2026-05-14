@@ -1527,6 +1527,8 @@ https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_
      - Fix the build system so you don't need to cd source before ant build
      - Include parquet in all versions
      - Don't throw exceptions in JEL functions
+     - Compress stilts error message (multiple entries per line)
+     - Sort out toggle buttons on MacOS
     </detail>
   </item>
 </list>
