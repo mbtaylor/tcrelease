@@ -16,12 +16,7 @@
       <variable name="starjava" value="/mbt/starjava" />
       <variable name="topcatVersion" value="X.X" />
     </variables>
-    <!--
-     ! Pinned to this specific version rather than 11/latest since there
-     ! is a very weird bug at 11.0.28 that makes the letter upper case Y
-     | disappear in the GUI.  Revert if that gets fixed one day.
-     !-->
-    <jreBundles jdkProviderId="Corretto" release="11/11.0.26.4.1" />
+    <jreBundles jdkProviderId="Corretto" release="11/latest" />
   </application>
   <files missingFilesStrategy="error">
     <filesets>
