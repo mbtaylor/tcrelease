@@ -1531,6 +1531,11 @@ https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_
      - Sort out toggle buttons on MacOS
      - Change name of main class to Topcat
      - Sort out ControlWindow stuff?
+     - Move to openjdk (temurin) - plot2-examples output differs
+     - Investigate/fix broken URLs in docs (make build_check)
+     - Remove SecurityException handling
+     - Review util.Loader.checkJ2seVendor
+     - Look at whether I should target a later JRE version
     </detail>
   </item>
 </list>
