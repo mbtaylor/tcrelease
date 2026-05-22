@@ -1536,6 +1536,7 @@ https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_
      - Remove SecurityException handling
      - Review util.Loader.checkJ2seVendor
      - Look at whether I should target a later JRE version
+     - Delete AXIS, PLASTIC, SOAP, ...
     </detail>
   </item>
 </list>
