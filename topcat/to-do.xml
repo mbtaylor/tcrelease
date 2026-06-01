@@ -1536,7 +1536,9 @@ https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_
      - Remove SecurityException handling
      - Review util.Loader.checkJ2seVendor
      - Look at whether I should target a later JRE version
-     - Delete AXIS, PLASTIC, SOAP, ...
+     - Delete AXIS, SOAP
+     - Delete PLASTIC, including updating generic interop docs
+     - Sort out MacOS bundled Java: Y rendering in plane plot and SVG export
     </detail>
   </item>
 </list>
