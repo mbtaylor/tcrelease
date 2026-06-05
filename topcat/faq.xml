@@ -18,7 +18,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.151 2026/04/14 09:29:05 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.152 2026/06/05 07:50:50 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -1830,6 +1830,7 @@ consequences for system performance.
 So the WARNING above is saying: don't rely on these classes since
 they will go away in future Java versions, but STIL already has
 safe workarounds in place for the case in which they do go away.
+Investigating whether some better solution is possible is on the to-do list.
 </p>
 <p>For more background and detail see
 <webref url="&javadocs;uk/ac/starlink/fits/Unmapper.html"
