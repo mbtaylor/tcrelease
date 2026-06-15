@@ -1526,6 +1526,7 @@ https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_
      - Make All the default match mode
      - Fix the build system so you don't need to cd source before ant build
      - Include parquet in all versions
+        - Or download parquet on demand?
      - Don't throw exceptions in JEL functions
      - Compress stilts error message (multiple entries per line)
      - Sort out toggle buttons on MacOS
@@ -1540,6 +1541,7 @@ https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_
      - Delete PLASTIC, including updating generic interop docs
      - Sort out MacOS bundled Java: Y rendering in plane plot and SVG export
      - Rename some functions, e.g. Arrays.arrayFunc to map or something
+     - Reword match GUI - criterion is not an algorithm
     </detail>
   </item>
 </list>
