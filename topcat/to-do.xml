@@ -1542,6 +1542,7 @@ https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_
      - Sort out MacOS bundled Java: Y rendering in plane plot and SVG export
      - Rename some functions, e.g. Arrays.arrayFunc to map or something
      - Reword match GUI - criterion is not an algorithm
+     - Categorise Activation Actions in manual. Other things in long lists too?
     </detail>
   </item>
 </list>
