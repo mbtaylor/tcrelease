@@ -1543,6 +1543,7 @@ https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_
      - Rename some functions, e.g. Arrays.arrayFunc to map or something
      - Reword match GUI - criterion is not an algorithm
      - Categorise Activation Actions in manual. Other things in long lists too?
+     - Rationalise downloads at build time (see 34abd751572f)
     </detail>
   </item>
 </list>
