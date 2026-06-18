@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.381 2026/06/18 09:13:37 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.382 2026/06/18 10:00:22 mbt Exp $</px></version></history>
 <docdate>14 May 2026</docdate>
 
 <contactlist>
@@ -6650,6 +6650,8 @@ Additionally, there are the following minor improvements and bugfixes:
     <ul>
     <li>Fix bug in parquet <code>boolean[]</code> array handling
         related to null values.</li>
+    <li>Stop parquet output handler writing annoying .x.parquet.crc
+        files every time it writes x.parquet.</li>
     </ul>
     </p></dd>
 
