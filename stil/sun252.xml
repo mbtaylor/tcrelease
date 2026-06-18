@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.380 2026/05/14 09:41:49 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.381 2026/06/18 09:13:37 mbt Exp $</px></version></history>
 <docdate>14 May 2026</docdate>
 
 <contactlist>
@@ -6587,7 +6587,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt id="latest">Version 4.3-5 (14 May 2026)</dt>
+<dt>Version 4.3-5 (14 May 2026)</dt>
 <dd><p>
     <ul>
     <li>Support for the Unicode-friendly character handling
@@ -6642,6 +6642,14 @@ Additionally, there are the following minor improvements and bugfixes:
     <li>Make handling of unquoted strings in ECSV array cells
         more consistent.</li>
     <li>Fix bug in colfits string array output.</li>
+    </ul>
+    </p></dd>
+
+<dt id="latest">Next version</dt>
+<dd><p>
+    <ul>
+    <li>Fix bug in parquet <code>boolean[]</code> array handling
+        related to null values.</li>
     </ul>
     </p></dd>
 
