@@ -18,7 +18,7 @@
         affiliation="University of Bristol"
         >Mark Taylor</author>
 </authorlist>
-<docversion>$Id: faq.xml,v 1.152 2026/06/05 07:50:50 mbt Exp $</docversion>
+<docversion>$Id: faq.xml,v 1.153 2026/06/29 15:57:54 mbt Exp $</docversion>
 <contactlist>
 <contact>TOPCAT web page:
          <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
@@ -561,16 +561,23 @@ you don't need anything else, since that bundles its own Java runtime.
 
 <question id="jreVersion">
 <q>What version of Java do I need?</q>
-<a><p>Current versions of TOPCAT/STILTS require Java SE 8 or later.
+
+<a><p>The short answer is, probably whatever version of Java you have
+installed is likely to be OK.
+</p>
+
+<p>Current versions of TOPCAT/STILTS require Java SE 8 or later.
 This Java version has been available since 2014, so it is likely to
 be installed already, and if not should be available, for any but
 the most ancient platforms.
 </p>
 
-<p>Development and testing is done using
-<webref url="https://www.oracle.com/java/">Oracle Java</webref>,
-but OpenJDK or whatever else is easy to install on your system is
-probably OK, as long as it's Java 8 or later.
+<p>At time of writing the LTS (Long Term Support) versions of Java
+that have been tested are Java 8, 11, 17, 21, and 25.
+These all work OK <strong>except</strong> that Parquet I/O doesn't
+work with Java 25 - see <ref id="parquet25"/>.
+Oracle Java and various OpenJDK flavours should be OK,
+maybe others too.
 </p>
 
 <p>If you are unable or unwilling to upgrade your Java installation,
