@@ -16,7 +16,7 @@
       <variable name="starjava" value="/mbt/starjava" />
       <variable name="topcatVersion" value="X.X" />
     </variables>
-    <jreBundles jdkProviderId="Corretto" release="11/latest" />
+    <jreBundles jdkProviderId="Corretto" release="21/latest" />
   </application>
   <files missingFilesStrategy="error">
     <filesets>
