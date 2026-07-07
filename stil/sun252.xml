@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.382 2026/06/18 10:00:22 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.383 2026/07/07 11:07:05 mbt Exp $</px></version></history>
 <docdate>14 May 2026</docdate>
 
 <contactlist>
@@ -6652,6 +6652,15 @@ Additionally, there are the following minor improvements and bugfixes:
         related to null values.</li>
     <li>Stop parquet output handler writing annoying .x.parquet.crc
         files every time it writes x.parquet.</li>
+    <li>Partial MAML 1.0 support for 
+        <ref id="inParquet">parquet input</ref> (not output).</li>
+    <li>The ECSV
+        <ref id="inEcsv">input</ref> and <ref id="outEcsv">output</ref>
+        handlers now have an <code>encoding</code> configuration option
+        so they can be configured to read/write Unicode (e.g. UTF-8).
+        This is in violation of the ECSV 1.0 standard which mandates
+        ASCII (still default for these reader/writers),
+        but it works anyway.</li>
     </ul>
     </p></dd>
 
