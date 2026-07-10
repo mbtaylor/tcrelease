@@ -152,7 +152,9 @@ topcat-all.dmg: topcat.install4j version-string
 	# may need a github token for frequent use, -Dinstall4j.githubToken=...
 	# Try install4jc -J-Dtopcat.githubToken=...
 	# install4jc_dir/install4j.vmoptions works too ... till it expires
-	install4jc -D topcatVersion=`cat version-string` topcat.install4j
+	install4jc -D topcatVersion=`cat version-string` \
+                   --mac-keystore-password=`cat keystore-password` \
+                   topcat.install4j
 
 topcat-status: version-string
 	rm -f $@
