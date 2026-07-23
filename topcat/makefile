@@ -155,6 +155,8 @@ topcat-all.dmg: topcat.install4j version-string
 	install4jc -D topcatVersion=`cat version-string` \
                    --mac-keystore-password=`cat keystore-password` \
                    topcat.install4j
+	echo "NOTE: this needs to be done on MacOS for successful notarization"
+	echo "As currently written, it works if I run the install4j GUI"
 
 topcat-status: version-string
 	rm -f $@
