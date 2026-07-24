@@ -61,7 +61,7 @@
 
 <docnumber>252</docnumber>
 
-<history><version><px>$Id: sun252.xml,v 1.383 2026/07/07 11:07:05 mbt Exp $</px></version></history>
+<history><version><px>$Id: sun252.xml,v 1.384 2026/07/24 14:57:58 mbt Exp $</px></version></history>
 <docdate>14 May 2026</docdate>
 
 <contactlist>
@@ -4091,18 +4091,25 @@ other purposes in future versions.
     </li>
 <li><code>unsafe</code>: Buffers are unmapped using non-J2SE classes including
     <code>sun.misc.Unsafe</code>, discovered by reflection.
-    Expected to work for java9 and possibly later versions.
+    Expected to work for java9 and later versions up to 22,
+    and perhaps later but with user-visible WARNING messages.
+    </li>
+<li><code>memseg</code>: Buffers are unmapped using methods from
+    <code>java.lang.foreign.MemorySegment</code>,
+    discovered by reflection.
+    Expected to work for Java 22 and later.
     </li>
 <li><code>none</code>: No attempt is made to unmap buffers explicitly.
     They will be unmapped only when garbage collected.
     </li>
+<li><code>default</code>: Attempts to choose the most suitable
+    implementation based on classes available at runtime:
+    <code>memseg</code>, then <code>sun</code>, then <code>none</code>.
+    </li>
 </ul>
 You can also use the classname of an <code>Unmapper</code> implementation
 that has a no-arg constructor.
-If no value is supplied, <code>sun</code>-like behaviour
-is used where possible,
-but it falls back to <code>none</code> if the relevant classes are
-not available.
+If no value is supplied, behaviour is as <code>default</code>.
 </p>
 
 <p>In general you are advised to leave this parameter alone.
