@@ -1081,6 +1081,11 @@
       the main thing is knowing what a table looks like.
       I need somebody who has some HDF5 tables they want to use with topcat.
       Andy Casey said it's probably not worth it (email 30 Jul 2025).
+      There's a paper on ARGOS (Paul Vauterin and Maarten Baes,
+      https://arxiv.org/abs/2607.29426, it claims it does better visual
+      analytics for topcat but it doesn't) which says GADGET and SWIFT
+      snapshot output is in HDF5, so I could take a look at some samples
+      of those.
     </detail>
     <request person="Batiste Rousseau" date="7 Feb 2019"
              >for netCDF .. though I don't think the I/O he wants
