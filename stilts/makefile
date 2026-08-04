@@ -2,7 +2,7 @@
 PKG_NAME = stilts
 USER_DOC = sun256
 
-STARJAVA = /mbt/starjava
+STARJAVA = ../starjava
 TTOOLS_DOC = $(STARJAVA)/docs/ttools
 STARJAVA_SRC = $(STARJAVA)/source
 STARJAVA_LIB = $(STARJAVA)/lib
@@ -11,7 +11,7 @@ INSTALL_DIR = /home/mbt/public_html/$(PKG_NAME)
 IMAGES = stilts4.png stilts_mini.png starlinklogo3.png lionStilts.jpeg
 XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
-CHECK_LINKS = java8 -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
+CHECK_LINKS = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                               uk.ac.starlink.xdoc.LinkChecker
 USER_DOC_XML = $(STARJAVA_SRC)/ttools/build/docs/$(USER_DOC).xml
 PLOT2DATA_SRC = /mbt/data/plot2data
@@ -38,22 +38,29 @@ $(STIL_COPIED): ../stil/$@
 $(XDOC_ETC_FILES): $(XDOC_ETC)/$@
 	cp $(XDOC_ETC)/$@ .
 
+xdoc.jar:
+	cp $(STARJAVA)/lib/xdoc/xdoc.jar ./
+
 $(PKG_NAME): $(PKG_NAME).jar
 	rm -f $(PKG_NAME)
 	unzip $(PKG_NAME).jar $(PKG_NAME)
 	touch $(PKG_NAME)
 	chmod +x $(PKG_NAME)
 
-$(PKG_NAME).jar $(PKG_NAME)_jars.zip:
+$(PKG_NAME).jar: $(STARJAVA_LIB)/ttools/$(PKG_NAME).jar
+	cp $(STARJAVA_LIB)/ttools/$@ .
+
+$(PKG_NAME)_jars.zip: $(STARJAVA_LIB)/ttools/$(PKG_NAME)_jars.zip
 	cp $(STARJAVA_LIB)/ttools/$@ .
 
 $(PKG_NAME)_src.zip:
 	rm -rf tmp
 	mkdir tmp
+	starjava_src=`realpath $(STARJAVA_SRC)`; \
 	cd tmp; \
 	for package in fits mirage pal plastic soapserver table task ttools \
                        util vo votable; do \
-            tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
+            tar c -C $$starjava_src/$$package/src/main . | tar x; \
         done
 	rm -rf `find . -type d -name .svn`
 	find tmp -type f \
@@ -82,7 +89,8 @@ jystilts.jar: $(PKG_NAME).jar
 	rm -rf tmp
 	mkdir tmp
 	cd tmp; jar xf ../$(PKG_NAME).jar
-	cd tmp; jar xf $(STARJAVA)/lib/ttools/jython-standalone-2.7.2.jar
+	starjava_lib=`realpath $(STARJAVA)/lib`; \
+        cd tmp; jar xf $$starjava_lib/ttools/jython-standalone-2.7.2.jar
 	cp tmp/stilts.py tmp/Lib/
 	cd tmp; jar cfm ../jystilts.jar META-INF/MANIFEST.MF .
 	rm -rf tmp
@@ -91,9 +99,13 @@ test: docs.dtd $(USER_DOC_XML)
 	xmllint -noout stilts.xhtml
 	xmllint -noout -valid $(USER_DOC_XML)
 
-test_links: toHTML1.xslt xhtml.xslt stilts.xhtml $(USER_DOC_XML)
-	$(CHECK_LINKS) xhtml.xslt stilts.xhtml
-	cd $(USER_DOC)/; $(CHECK_LINKS) ../toHTML1.xslt $(USER_DOC_XML)
+test_links: toHTML1.xslt xhtml.xslt stilts.xhtml xdoc.jar $(USER_DOC_XML)
+	java8 -classpath xdoc.jar uk.ac.starlink.xdoc.LinkChecker \
+             xhtml.xslt stilts.xhtml
+	user_doc_xml=`realpath $(USER_DOC_XML)`; \
+	cd $(USER_DOC)/; \
+        java8 -classpath ../xdoc.jar uk.ac.starlink.xdoc.LinkChecker \
+             ../toHTML1.xslt $$user_doc_xml
 
 test_examples:
 	rm -rf tmp
@@ -132,7 +144,7 @@ clean:
 	rm -rf tmp
 	rm -rf $(BUILT_FILES)
 	rm -f $(STIL_COPIED)
-	rm -f $(XDOC_ETC_FILES)
+	rm -f $(XDOC_ETC_FILES) xdoc.jar
 	rm -f $(SCRIPTS)
 	rm -f jystilts.jar
 
