@@ -2,8 +2,8 @@
 
 PKG_NAME = stil
 # PKG_VERS has form N.N[-N], PKG_VERS_ has form N.N[.N]
-PKG_VERS = 4.3-5+
-PKG_VERS_ = 4.3.5+
+PKG_VERS = 4.3-5
+PKG_VERS_ = 4.3.5
 PKG_DATE = "14 May 2026"
 SETTINGS = /home/mbt/.m2/settings.xml
 
@@ -15,7 +15,7 @@ ARTIFACTS = $(ARTIFACT_PKG).pom \
             $(ARTIFACT_PKG)-sources.jar \
             $(ARTIFACT_PKG)-javadoc.jar
 
-STARJAVA = /mbt/starjava
+STARJAVA = ../starjava
 STARJAVA_SRC = $(STARJAVA)/source
 STARJAVA_LIB = $(STARJAVA)/lib
 XDOC_LIB = $(STARJAVA)/lib/xdoc
@@ -231,10 +231,11 @@ sun252.zip: sun252
 stil_src:
 	rm -rf stil_src
 	mkdir stil_src
+	starjava_src=`realpath $(STARJAVA_SRC)`; \
 	cd stil_src; \
         for package in auth cdf connect ecsv feather fits gbin hapi \
                        mirage parquet pds table util votable; do \
-           tar c -C $(STARJAVA_SRC)/$$package/src/main . | tar x; \
+           tar c -C $${starjava_src}/$${package}/src/main . | tar x; \
         done
 	find stil_src -name .svn -type d -prune \
                       -exec rm -rf '{}' ';'
