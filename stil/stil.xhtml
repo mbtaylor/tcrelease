@@ -1,0 +1,269 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE html [
+  <!ENTITY nbsp " ">
+  <!ENTITY stil_bullet "<img src='stil_small.png'/>&nbsp;">
+  <!ENTITY mbtwww "https://www.star.bristol.ac.uk/mbt/">
+]>
+
+<html>
+<head>
+<title>STIL - Starlink Tables Infrastructure Library</title>
+<link rel="shortcut icon" href="stil_small.png" type="image/png"/>
+</head>
+
+<body bgcolor="white">
+<hr/>
+<h1 align="center"><img src="stil_large.png"/>&nbsp;&nbsp;STIL&nbsp;&nbsp;</h1>
+<h2 align="center"><u>S</u>tarlink <u>T</u>ables <u>I</u>nfrastructure <u>L</u>ibrary</h2>
+<h3 align="center">Generic Java Table Handling for Astronomy</h3>
+
+
+<strong>Latest:</strong>
+Version <version/> released <date/>;
+see <a href="sun252/history.html#latest">change log</a>.
+
+<hr/>
+
+<ul>
+<li><a href="#intro">What is STIL?</a></li>
+<li><a href="#features">Features</a></li>
+  <ul>
+  <li><a href="#generic-features">Generic</a></li>
+  <li><a href="#votable-features">VOTable</a></li>
+  </ul>
+<li><a href="#formats">Supported Formats</a></li>
+<li><a href="#docs">Documentation</a></li>
+<li><a href="#download">Downloads</a></li>
+<li><a href="#contact">Further Information</a></li>
+</ul>
+
+<hr/>
+<h2><a name="intro"/>&stil_bullet;What is STIL?</h2>
+
+<p>STIL is a pure Java library for
+generic input, output and processing of tabular data.
+It presents to the application programmer a view of a table which
+looks the same regardless of whether it came from a FITS file,
+a VOTable, an ASCII text file, a query on a relational database,
+or whatever.
+Thus the application doesn't have to worry about the storage format
+of tables either when reading or writing them, it can concentrate
+on doing processing.
+STIL's idea of a table is rich enough to include table and column
+metadata, and table cells which contain scalar or single- or multi-dimensional
+array data of numerical, string or other types.
+This is well suited to astronomical data, though it can be of use
+in other fields as well.
+</p>
+
+<p>STIL comes with a range of supported input and output formats
+(including <b>VOTable</b>, <b>FITS</b>, <b>ECSV</b>,
+<b>SQL</b>, <b>ASCII</b>, <b>CSV</b>, <b>CDF</b>, <b>PDS4</b>, <b>MRT</b>,
+<b>Parquet</b>, <b>Feather</b>, <b>HAPI</b>, <b>GBIN</b>)
+and can be extended to cope with others.
+</p>
+
+
+<hr/>
+<h2><a name="features"/>&stil_bullet;Features</h2>
+
+<h3><a name="generic-features"/>Generic Features</h3>
+<p>The generic table I/O has the following features:
+<ul>
+<li>Many table serialization formats supported</li>
+<li>Pluggable architecture allows addition of new formats</li>
+<li>Any-to-any format conversion is trivial</li>
+<li>Access to large tables is possible
+    (not constrained by memory, streaming supported where possible)</li>
+<li>Framework for parallel processing of large tables</li>
+<li>Multi-table read and write for appropriate formats</li>
+<li>Full javadocs and programmer's tutorial/overview documentation</li>
+<li>GUI components provided including table drag and drop support</li>
+</ul>
+</p>
+
+<h3><a name="votable-features"/>VOTable Features</h3>
+
+<p>STIL includes sophisticated facilities for 
+<a href="http://www.ivoa.net/Documents/latest/VOT.html">VOTable</a> I/O
+which can, if desired, be used largely independently 
+of the rest of the package.
+As well as the general features listed above this has the following features:
+<ul>
+<li>Reads and writes all VOTable serialization formats
+    (TABLEDATA, FITS, BINARY, BINARY2)</li>
+<li>Full DOM access to hierarchical document structure,
+    without heavy memory use</li>
+<li>Hybrid SAX/DOM parsing for efficient input</li>
+<li>Flexible table output (you can construct hierarchical documents)</li>
+<li>Parsing does not attempt network connections to retrieve VOTable DTD/schema</li>
+<li>Best-efforts parsing of non-conforming/invalid documents</li>
+<li>Full compatibility with VOTable 1.0, 1.1, 1.2, 1.3, 1.4, 1.5 and (draft) 1.6
+    standards</li>
+<li>Full ID/ref crossreferencing</li>
+</ul>
+One section of the user guide is dedicated to
+<a href="sun252/votable.html">STIL's VOTable-specific features</a>.
+</p>
+
+<hr/>
+<h2><a name="formats"/>&stil_bullet;Supported Formats</h2>
+
+<p>Formats including the following are currently supported for table input:
+<ul>
+<li>FITS</li>
+<li>VOTable</li>
+<li>CDF</li>
+<li>PDS4</li>
+<li>ECSV</li>
+<li>MRT</li>
+<li>Parquet</li>
+<li>Feather</li>
+<li>SQL</li>
+<li>ASCII</li>
+<li>Comma-Separated Value</li>
+<li>IPAC</li>
+<li>GBIN</li>
+</ul>
+and the following for table output:
+<ul>
+<li>FITS</li>
+<li>VOTable</li>
+<li>ECSV</li>
+<li>Parquet</li>
+<li>Feather</li>
+<li>SQL</li>
+<li>ASCII</li>
+<li>IPAC</li>
+<li>Comma-Separated Value</li>
+<li>Human-readable text</li>
+<li>HTML</li>
+<li>LaTeX</li>
+</ul>
+</p>
+
+<hr/>
+<h2><a name="docs"/>&stil_bullet;Documentation</h2>
+
+<p>There are two main sources of documentation for STIL:
+<ul>
+<li>The main programmer's overview document is <strong>SUN/252</strong>, 
+available as:</li>
+  <ul>
+  <li><a href="sun252/index.html">Multi-page HTML document</a></li>
+  <li><a href="sun252.html">Single HTML document</a></li>
+  <li><a href="sun252.pdf">PDF file</a></li>
+  <li><a href="sun252.xml">XML source</a></li>
+  </ul>
+<li>The definitive API documentation is also available:</li>
+  <ul>
+  <li><a href="javadocs/index.html">javadocs</a></li>
+  </ul>
+</ul>
+</p>
+
+<p>You can download the full documentation set (SUN/252 in various forms 
+plus javadocs) in the <a href="stil_doc.zip">documentation zip file</a>.
+</p>
+
+<hr/>
+<h2><a name="download"/>&stil_bullet;Downloads</h2>
+
+<p>The current version of STIL is <version/>, released <date/>.
+</p>
+
+<p>STIL is released under the
+<a href="http://www.gnu.org/copyleft/lgpl.html">LGPL</a>
+(other licenses may be available on request),
+and the source code is available at
+<a href="https://github.com/Starlink/starjava"
+        >https://github.com/Starlink/starjava</a>.
+The main components are available here:
+<ul>
+<li><a href="stil.jar" reportfilesize="true">Standalone jar file</a>
+    - compiled classes as monolithic jar file</li>
+<li><a href="stil_jars.zip" reportfilesize="true">Zip archive of jar files</a>
+    - compiled classes as individual jars</li>
+<li><a href="stil_doc.zip">Documentation zip file</a> 
+    - HTML/PDF user document and javadocs</li>
+<li><a href="stil_src.zip" reportfilesize="true">Source code zip file</a></li>
+</ul>
+Alternatively you can download
+<a href="http://www.starlink.ac.uk/stilts/">STILTS</a> or
+<a href="http://www.starlink.ac.uk/topcat/">TOPCAT</a>
+in one of their forms - both of these applications contain the whole
+of STIL.
+</p>
+
+<p>For maven fans, STIL is available,
+since STIL v4.0-2/June 2021, in the
+<a href="https://search.maven.org/search?q=g:uk.ac.starlink"
+   >Maven Central Repository</a>
+under the groupId <code>uk.ac.starlink</code>.
+</p>
+
+<p>Previous versions can be found at 
+<a href="&mbtwww;releases/stil/">&mbtwww;releases/stil/</a>.
+You can see the <a href="sun252/history.html">version history</a>
+in the user document.
+</p>
+
+<p>The current version of STIL has been developed using Oracle Java SE 8,
+but is expected to work with any Java 8 or later version of the J2SE.
+Build and run tests have been done for Java 8, 11, 17 and 21.
+STIL versions prior to v3.3-3 work with Java 6 or later.
+</p>
+
+<hr/>
+<h2><a name="contact"/>&stil_bullet;Further Information</h2>
+
+<p>If you like STIL, you'll love 
+<dl>
+
+<dt><a href="http://www.starlink.ac.uk/stilts/">STILTS</a></dt>
+<dd>the STIL Tool Set, a set of command-line tools for table manipulation.
+    </dd>
+
+<dt><a href="http://www.starlink.ac.uk/topcat/">TOPCAT</a></dt>
+<dd>a graphical tool for table browsing/plotting/analysis/editing
+    which benefits from all STIL's features.
+    </dd>
+
+</dl>
+</p>
+
+<p>The following mailing lists exist for topics related to STIL and friends:
+<ul>
+<li><a href="https://www.jiscmail.ac.uk/topcat-user"
+       >topcat-user@jiscmail.ac.uk</a>:
+    Public list for questions, answers, discussions, bugs, comments, ...
+    </li>
+<li><a href="https://www.jiscmail.ac.uk/topcat-announce"
+       >topcat-announce@jiscmail.ac.uk</a>:
+    Low-volume read-only list for release announcements and news items.
+    </li>
+</ul>
+</p>
+
+<p>If you have any comments, questions, requests, bugs etc, please
+either use the 
+<a href="https://www.jiscmail.ac.uk/topcat-user">topcat-user</a>
+mailing list, or contact me direct:
+<ul>
+<li>Author: <a href="&mbtwww;">Mark Taylor</a>,
+            <a href="http://www.bristol.ac.uk/physics/research/astrophysics/"
+               >Astrophysics Group</a>,
+            <a href="http://www.bristol.ac.uk/physics/">School of Physics</a>,
+            <a href="http://www.bristol.ac.uk/">University of Bristol</a></li>
+
+<li>Email: <a href="mailto:m.b.taylor@bristol.ac.uk">m.b.taylor@bristol.ac.uk</a></li>
+
+<li>STIL WWW page: <a href="http://www.starlink.ac.uk/stil/"
+                      >http://www.starlink.ac.uk/stil/</a></li>
+</ul>
+</p>
+
+
+</body>
+</html>

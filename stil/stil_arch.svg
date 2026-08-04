@@ -1,0 +1,133 @@
+<?xml version="1.0"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20000303 Stylable//EN" "svg11-flat.dtd" [
+  <!-- The standard system identifier for the SVG DTD is
+   !   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" - this sometimes
+   !   seems to be unavailable however so we use a local copy. -->
+  <!ENTITY out.colour "rgb(0,185,255)">
+  <!ENTITY mid.colour "rgb(230,230,230)">
+  <!ENTITY in.colour "rgb(255,255,156)">
+  <!ENTITY mid.weight "lighter">
+]>
+
+<svg version="1.1" width="18cm" height="11cm"
+     viewBox="-20 0 500 310"
+     xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink">
+
+<defs>
+  <marker id="arrowHead"
+          viewBox="0 0 50 50" refX="20" refY="25" 
+          markerUnits="strokeWidth"
+          markerWidth="20" markerHeight="15"
+          orient="auto">
+    <path d="M 0 0 L 50 25 L 0 50 z" />
+  </marker>
+</defs>
+
+
+<g transform="scale(0.4)"
+   stroke="black"
+   font-family="sans-serif" 
+   font-size="32">
+
+  <g transform="translate(320,50)">
+    <g fill="&out.colour;">
+      <rect x="0" y="0" width="520" height="660"/>
+    </g>
+
+    <text font-size="46" x="20" y="56">
+      <tspan font-family="monospace">StarTable</tspan>
+      <tspan dx="12">interface</tspan>
+    </text>
+
+    <g transform="translate(20,80)">
+      <rect x="0" y="0" width="480" height="120" fill="&mid.colour;"/>
+      <text x="20" y="40" font-weight="&mid.weight;">Table metadata</text>
+      <rect x="20" y="60" height="40" width="280" fill="&in.colour;"/>
+      <g font-size="15" transform="translate(320,25)">
+        <text y="0">Name</text>
+        <text y="20">URL</text>
+        <text y="40">Description</text>
+        <text y="60">PARAMs/INFOs</text>
+        <text y="70">...</text>
+      </g>
+    </g>
+
+    <g transform="translate(20,220)">
+      <rect x="0" y="0" width="480" height="120" fill="&mid.colour;"/>
+      <text x="20" y="40" font-weight="&mid.weight;">Column metadata</text>
+      <g id="row">
+        <rect id="cell"
+              x="20" y="60" height="40" width="80" fill="&in.colour;"/>
+        <use xlink:href="#cell" x="100"/>
+        <use xlink:href="#cell" x="200"/>
+      </g>
+      <g transform="translate(320,25)" font-size="15">
+        <text y="0">Names</text>
+        <text y="20">Descriptions</text>
+        <text y="40">UCDs</text>
+        <text y="60">Units</text>
+        <text y="80">Types</text>
+        <text y="90">...</text>
+      </g>
+    </g>
+
+    <g transform="translate(20,360)">
+      <rect x="0" y="0" width="480" height="280" fill="&mid.colour;"/>
+      <text x="20" y="40" font-weight="&mid.weight;">Cell data</text>
+      <use xlink:href="#row" y="0"/>
+      <use xlink:href="#row" y="40"/>
+      <use xlink:href="#row" y="80"/>
+      <use xlink:href="#row" y="120"/>
+      <use xlink:href="#row" y="160"/>
+      <g transform="translate(320,25)" font-size="15">
+        <text y="0">Cell values</text>
+      </g>
+    </g>
+  </g>
+
+  <g font-size="40" transform="translate(0,400)">
+    <g text-anchor="end" transform="translate(200,0)">
+      <text y="-240">VOTable</text>
+      <text y="-160">FITS</text>
+      <text y="-80">CDF</text>
+      <text y="0">SQL query</text>
+      <text y="80">CSV</text>
+      <text y="160">Parquet</text>
+      <text y="240">...</text>
+
+      <g transform="translate(20,-10)" marker-end="url(#arrowHead)">
+        <line x1="0" x2="80" y1="-240" y2="-180"/>
+        <line x1="0" x2="80" y1="-160" y2="-120"/>
+        <line x1="0" x2="80" y1="-80"  y2="-60"/>
+        <line x1="0" x2="80" y1="0"    y2="0"/>
+        <line x1="0" x2="80" y1="80"   y2="60"/>
+        <line x1="0" x2="80" y1="160"  y2="120"/>
+        <line x1="0" x2="80" y1="240"  y2="180"/>
+      </g>
+    </g>
+  </g>
+
+  <g font-size="40" transform="translate(0,400)">
+    <g text-anchor="start" transform="translate(960,0)">
+      <text y="-240">VOTable</text>
+      <text y="-160">FITS</text>
+      <text y="-80">SQL table</text>
+      <text y="0">ASCII</text>
+      <text y="80">CSV</text>
+      <text y="160">Parquet</text>
+      <text y="240">...</text>
+
+      <g transform="translate(-20,-10)" marker-end="url(#arrowHead)">
+        <line x2="0" x1="-80" y2="-240" y1="-180"/>
+        <line x2="0" x1="-80" y2="-160" y1="-120"/>
+        <line x2="0" x1="-80" y2="-80"  y1="-60"/>
+        <line x2="0" x1="-80" y2="0"    y1="0"/>
+        <line x2="0" x1="-80" y2="80"   y1="60"/>
+        <line x2="0" x1="-80" y2="160"  y1="120"/>
+        <line x2="0" x1="-80" y2="240"  y1="180"/>
+      </g>
+    </g>
+  </g>
+</g>
+</svg>
