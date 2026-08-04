@@ -1,0 +1,3 @@
+[submodule "starjava/source"]
+	path = starjava/source
+	url = git@github.com:Starlink/starjava.git
