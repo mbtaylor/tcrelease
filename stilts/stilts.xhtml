@@ -1,0 +1,511 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE html [
+   <!ENTITY nbsp ' '>
+   <!ENTITY bullet '<img src="stilts_mini.png" alt="* " align="middle"/>&nbsp;'>
+   <!ENTITY docnum '256'>
+   <!ENTITY stilts.version SYSTEM 'stilts.version'>
+   <!ENTITY mbtwww 'https://www.star.bristol.ac.uk/mbt/'>
+   <!ENTITY stiltsarchive '&mbtwww;releases/stilts/'>
+]>
+
+<html>
+<head>
+<title>STILTS</title>
+</head>
+
+<body bgcolor="white">
+<h1 align="center">
+<img src="stilts4.png"
+     align="middle"
+     />&nbsp;&nbsp;STILTS
+      </h1>
+<h2 align="center"><u>S</u>tarlink
+                   <u>T</u>ables
+                   <u>I</u>nfrastructure
+                   <u>L</u>ibrary
+                   <u>T</u>ool
+                   <u>S</u>et</h2>
+
+<hr />
+
+<center>
+  <h2>
+    <font size="5">Latest</font>
+    <font size="3">(see <a href="sun256/versions.html#v3.5-5"
+                           >Version History</a>)</font>
+  </h2>
+<!--
+ !<div style="background-color: #cfc; border: 2px solid #0d0">
+ !  <font size="6">
+ !    <strong>
+ !      <a href="../future.html">Funding: Good news!</a>
+ !    </strong>
+ !  </font>
+ !</div>
+ !<br />
+ !-->
+</center>
+
+<center>
+  <h3>
+  <u><strong>Version 3.5-5 released 14 May 2026</strong></u>
+  </h3>
+</center>
+<font size="+0">
+  <div>
+    <dl>
+    <dt><strong><em>Improved:</em>
+                Unicode and character I/O</strong></dt>
+    <dd><a href="sun256/inCsv.html">CSV</a>,
+        <a href="sun256/inAscii.html">ASCII</a>,
+        <a href="sun256/outIpac.html">IPAC</a>,
+        <a href="sun256/outText.html">Text</a>
+        I/O handlers now read and write non-ASCII Unicode properly.<br />
+        VOTable I/O supports Unicode-friendly draft v1.6 version.<br />
+        Significant I/O performance improvements for CSV, ASCII etc.
+        </dd>
+    <dt><strong><em>New:</em>
+                Vector field plotting</strong></dt>
+    <dd><a href="sun256/layer-skyvecfield.html"><code>skyvecfield</code></a> and
+        <a href="sun256/layer-vecfield.html"><code>vecfield</code></a>
+        plot layers for 2d vector fields from averaged vector quantities.
+        </dd>
+    <dt><strong><em>New:</em>
+                Document viewer command</strong></dt>
+    <dd><a href="sun256/doc.html"><code>doc</code></a> command
+        displays HTML user document from command line.
+        </dd>
+    <dt><strong><em>New:</em>
+                TMOC/STMOC output</strong></dt>
+    <dd><a href="sun256/mocshape.html"><code>mocshape</code></a>
+        can write time and space-time MOCs as well as space MOCs.
+        </dd>
+    </dl>
+  </div>
+</font>
+
+<hr/>
+
+<ul>
+<li><a href="#intro">What is STILTS?</a></li>
+<li><a href="#commands">Commands</a></li>
+<li><a href="#docs">Documentation</a></li>
+<li><a href="#lists">Mailing Lists</a></li>
+<li><a href="#install">Downloads</a></li>
+<li><a href="#further">Further Information</a></li>
+</ul>
+
+<hr/>
+<h2><a name="intro"/>&bullet;What is STILTS?</h2>
+
+<p>The <strong>STIL</strong> <strong>T</strong>ool <strong>S</strong>et 
+is a set of command-line tools based on 
+<a href="http://www.starlink.ac.uk/stil/">STIL</a>,
+the Starlink Tables Infrastructure Library.
+It deals with the processing of tabular data; 
+the package has been designed for,
+but is not restricted to, astronomical tables such as source catalogues.
+Some of the tools are generic and can work with multiple formats
+(including FITS, VOTable, CDF, ECSV, CSV, PDS4, Parquet, MRT, Feather,
+GBIN, SQL and ASCII),
+and others are specific to the VOTable format.
+STILTS is the command-line counterpart of
+the GUI table analysis tool
+<a href="http://www.starlink.ac.uk/topcat/">TOPCAT</a>.
+The package is robust, fully documented, and 
+designed for efficiency, especially with very 
+large datasets.
+</p>
+
+<p>Facilities offered include:
+<ul>
+<li>format conversion</li>
+<li>crossmatching</li>
+<li>plotting</li>
+<li>column calculation and rearrangement</li>
+<li>row selections</li>
+<li>data and metadata manipulation and display</li>
+<li>sorting</li>
+<li>statistical calculations</li>
+<li>histogram calculation and aggregate functions</li>
+<li>data and service validation</li>
+<li>access to remote data services including Virtual Observatory</li>
+</ul>
+A powerful and extensible expression language is used for specifying
+data calculations.
+These facilities can be put together in very flexible and efficient ways.
+</p>
+
+<p>For tasks in which the data can be streamed, the size of table STILTS
+can process is effectively unlimited.  For other tasks, tables of a
+few million rows and a few hundred columns usually do not present a problem.
+</p>
+
+<p>STILTS is written in pure Java
+(Java SE 8 or later; versions prior to STILTS 3.2 were Java SE 6),
+and can be run from the command line or from Jython,
+or embedded into java applications.
+The STILTS application is released under the GNU
+<a href="http://www.gnu.org/licenses/gpl.html">GPL</a>,
+though much of the library code is licensed under the LGPL or other
+less restrictive licenses - see <a href="LICENSE.txt">LICENSE.txt</a>.
+</p>
+
+
+<hr/>
+<h2><a name="commands"/>&bullet;Commands</h2>
+
+<p>STILTS currently consists of generic table processing commands:
+<ul>
+
+<li><strong><code><a href="sun&docnum;/tcopy.html">tcopy</a></code></strong>
+    - Table format converter</li>
+
+<li><strong><code><a href="sun&docnum;/tpipe.html">tpipe</a></code></strong>
+    - Generic table pipeline processing utility</li>
+
+<li><strong><code><a href="sun&docnum;/tmatch2.html">tmatch2</a></code>,
+            <code><a href="sun&docnum;/tskymatch2.html">tskymatch2</a></code
+   ></strong>
+    - Two-table crossmatchers</li>
+
+<li><strong><code><a href="sun&docnum;/tmatch1.html">tmatch1</a></code></strong>
+    - Intra-table crossmatcher</li>
+
+<li><strong><code><a href="sun&docnum;/tmatchn.html">tmatchn</a></code></strong>
+    - Multi-table crossmatcher</li>
+
+<li><strong><code><a href="sun&docnum;/tjoin.html">tjoin</a></code></strong>
+    - Trivial side-by-side multiple-table joiner</li>
+
+<li><strong><code><a href="sun&docnum;/arrayjoin.html"
+                     >arrayjoin</a></code></strong>
+    - Adds table-per-row data as array-valued columns</li>
+
+<li><strong><code><a href="sun&docnum;/tgridmap.html"
+                     >tgridmap</a></code></strong>
+    - N-dimensional histogram calculator with table output</li>
+
+<li><strong><code><a href="sun&docnum;/tcube.html">tcube</a></code></strong>
+    - N-dimensional histogram calculator with FITS array output</li>
+
+<li><strong><code><a href="sun&docnum;/tgroup.html">tgroup</a></code></strong>
+    - Grouped aggregate function calculator</li>
+
+<li><strong><code><a href="sun&docnum;/tcat.html">tcat</a></code></strong>,
+    <strong><code><a href="sun&docnum;/tcatn.html">tcatn</a></code></strong>
+    - Multiple-table concatenaters</li>
+
+<li><strong><code><a href="sun&docnum;/tmulti.html">tmulti</a></code></strong>,
+    <strong><code><a href="sun&docnum;/tmultin.html">tmultin</a></code></strong>
+    - Multiple-table container writers</li>
+
+<li><strong><code><a href="sun&docnum;/tloop.html">tloop</a></code></strong>
+    - Test table creation utility</li>
+
+</ul>
+plotting commands (as well as three deprecated ones):
+<ul>
+
+<li><strong><code><a href="sun&docnum;/plot2plane.html">plot2plane</a></code></strong>
+    - Plots on 2d Cartesian axes</li>
+
+<li><strong><code><a href="sun&docnum;/plot2sky.html">plot2sky</a></code></strong>
+    - Plots on celestial axes</li>
+
+<li><strong><code><a href="sun&docnum;/plot2cube.html">plot2cube</a></code></strong>
+    - Plots on 3d Cartesian axes</li>
+
+<li><strong><code><a href="sun&docnum;/plot2sphere.html">plot2sphere</a></code></strong>
+    - Plots in spherical polar space</li>
+
+<li><strong><code><a href="sun&docnum;/plot2corner.html">plot2corner</a></code></strong>
+    - Plots a Corner Plot, a grid of scatter plots and histograms</li>
+
+<li><strong><code><a href="sun&docnum;/plot2time.html">plot2time</a></code></strong>
+    - Plots 2-d axes with Time horizontally</li>
+
+</ul>
+VOTable-specific commands:
+<ul>
+
+<li><strong><code><a href="sun&docnum;/votcopy.html">votcopy</a></code></strong>
+    - VOTable encoding translator</li>
+
+<li><strong><code><a href="sun&docnum;/votlint.html">votlint</a></code></strong>
+    - VOTable validity checker</li>
+
+</ul>
+
+Parquet-specific commands:
+<ul>
+<li><strong><code><a href="sun&docnum;/parqlint.html">parqlint</a></code></strong>
+    - Checks parquet file compliance with VOParquet convention</li>
+<li><strong><code><a href="sun&docnum;/parqlook.html">parqlook</a></code></strong>
+    - Presents information about a parquet file</li>
+</ul>
+
+Virtual Observatory/external data service access commands:
+<ul>
+
+<li><strong><code><a href="sun&docnum;/cone.html"
+                     >cone</a></code></strong>
+    - Cone-search like queries (including SIA and SSA)</li>
+
+<li><strong><code><a href="sun&docnum;/tapquery.html"
+                     >tapquery</a></code></strong>,
+    <strong><code><a href="sun&docnum;/tapresume.html"
+                     >tapresume</a></code></strong>,
+    <strong><code><a href="sun&docnum;/tapskymatch.html"
+                     >tapskymatch</a></code></strong>
+    - TAP service clients</li>
+
+<li><strong><code><a href="sun&docnum;/cdsskymatch.html"
+                     >cdsskymatch</a></code></strong>
+    - match local table against VizieR/SIMBAD using CDS X-Match service</li>
+
+<li><strong><code><a href="sun&docnum;/taplint.html"
+                     >taplint</a></code></strong>
+    - TAP service test suite</li>
+
+<li><strong><code><a href="sun&docnum;/datalinklint.html"
+                     >datalinklint</a></code></strong>
+    - DataLink validator</li>
+
+<li><strong><code><a href="sun&docnum;/regquery.html"
+                     >regquery</a></code></strong>
+    - Registry Query</li>
+
+<li><strong><code><a href="sun&docnum;/coneskymatch.html"
+                     >coneskymatch</a></code></strong>
+    (formerly <code>multicone</code>, now somewhat deprecated)
+    - Match local table with one behind a Cone Search/SIA/SSA service</li>
+
+</ul>
+
+sky pixel-related commands:
+<ul>
+
+<li><strong><code><a href="sun&docnum;/tskymap.html"
+                     >tskymap</a></code></strong>
+    - Generate HEALPix sky density maps</li>
+
+<li><strong><code><a href="sun&docnum;/pixfoot.html"
+                     >pixfoot</a></code></strong>
+    - Generate Multi-Order Coverage (MOC) maps from positions</li>
+
+<li><strong><code><a href="sun&docnum;/mocshape.html"
+                     >mocshape</a></code></strong>
+    - Generate Multi-Order Coverage (MOC) maps from shapes</li>
+
+<li><strong><code><a href="sun&docnum;/pixsample.html"
+                     >pixsample</a></code></strong>
+    - Sample from a HEALPix pixel data file</li>
+
+</ul>
+
+SQL-specific commands:
+<ul>
+
+<li><strong><code><a href="sun&docnum;/sqlskymatch.html"
+                     >sqlskymatch</a></code></strong>
+    (formerly <code>sqlcone</code>)
+    - Match local table with one in an SQL database</li>
+<li><strong><code><a href="sun&docnum;/sqlclient.html"
+                     >sqlclient</a></code></strong>
+    - JDBC-based SQL command-line client</li>
+<li><strong><code><a href="sun&docnum;/sqlupdate.html"
+                     >sqlupdate</a></code></strong>
+    - Updates data in existing cells of an RDBMS table</li>
+</ul>
+
+and some miscellaneous items:
+<ul>
+
+<li><strong><code><a href="sun&docnum;/calc.html">calc</a></code></strong>
+    - Quick expression evaluator</li>
+
+<li><strong><code><a href="sun&docnum;/doc.html">doc</a></code></strong>
+    - Displays STILTS documentation in a web browser</li>
+
+<li><strong><code><a href="sun&docnum;/funcs.html">funcs</a></code></strong>
+    - Documentation browser for expression language functions</li>
+
+<li><strong><code><a href="sun&docnum;/server.html">server</a></code></strong>
+    - HTTP server which executes STILTS commands</li>
+
+<li><strong><code><a href="sun&docnum;/xsdvalidate.html"
+                     >xsdvalidate</a></code></strong>
+    - Validates against XML schema</li>
+
+</ul>
+
+</p>
+<p>See also the <a href="sun&docnum;/classified.html">Commands by Category</a>
+section of the manual.
+</p>
+
+<p>More commands and facilities may be added in the future.
+</p>
+
+<hr/>
+<h2><a name="docs"/>&bullet;Documentation</h2>
+
+<p>The STILTS documentatation is provided in the user document, 
+<strong>SUN/&docnum;</strong>. 
+This is available in the following formats:
+<ul>
+<li><a href="sun&docnum;/index.html">Multi-page HTML document</a></li>
+<li><a href="sun&docnum;/sun&docnum;.html"
+       reportfilesize="true">Single-page HTML document</a></li>
+<li><a href="sun&docnum;.pdf"
+       reportfilesize="true">PDF document</a></li>
+</ul>
+</p>
+
+<hr/>
+<h2><a name="lists"/>&bullet;Mailing Lists</h2>
+
+<p>Two mailing lists exist for STILTS, TOPCAT and related software:
+<ul>
+<li><code>topcat-user@jiscmail.ac.uk</code>:
+    Public list for questions, answers, discussions, bugs, comments, ...
+    </li>
+<li><code>topcat-announce@bristol.ac.uk</code>:
+    Low-volume read-only list for release announcements and news items.
+    </li>
+</ul>
+See the
+<a href="&mbtwww;topcat-lists.html">mailing list page</a> for more information.
+</p>
+
+<p>If you have queries or support enquiries you can
+send them to <code>topcat-user</code>.  However, I'm still happy
+to answer mail directly to
+<a href="mailto:m.b.taylor@bristol.ac.uk">me</a> if you prefer that.
+</p>
+
+<hr/>
+<h2><a name="install"/>&bullet;Downloads</h2>
+
+<p>You can download STILTS from one
+of the following links:
+<ul>
+<li><strong>Main jar file</strong>
+    <a href="stilts.jar" reportfilesize="true">stilts.jar</a>
+    </li>
+<li>Invocation script <a href="stilts">stilts</a></li>
+<li>Standalone JyStilts jar file <a href="jystilts.jar"
+                                    reportfilesize="true">jystilts.jar</a>
+    to run <a href="sun256/jystilts.html">JyStilts</a>
+    without an independent Jython installation</li>
+<li><a href="stilts_doc.zip"
+       reportfilesize="true">Documentation zip file</a></li>
+<li>Full source code repository at
+       <a href="http://github.com/Starlink/starjava/"
+               >http://github.com/Starlink/starjava/</a>
+       (see <code>ttools</code> subdirectory)</li>
+<li><a href="stilts_src.zip"
+       reportfilesize="true">Source code zip file</a></li>
+<li>Zip archive of individual jar files
+    <a href="stilts_jars.zip" reportfilesize="true">stilts_jars.zip</a>
+    (may be useful for those using STILTS classes as a library)</li>
+<li><a href="LICENSE.txt">LICENSE.txt</a> file discussing licensing</li>
+<li><a href="&stiltsarchive;">Archive</a> of previous, and perhaps
+    <a href="&stiltsarchive;pre/">pre-release</a> versions</li>
+</ul>
+The <a href="stilts.jar"><code>stilts.jar</code></a> file contains
+all the classes required to run STILTS.
+If you run "<code>java -jar stilts.jar</code>" you will see a help message;
+on Unix you also have the choice of downloading the 
+<a href="stilts"><code>stilts</code></a>
+script into the same directory and using that for convenience.
+For more details on invoking the tools, read 
+<a href="sun&docnum;/invoke.html">SUN/&docnum;</a>.
+</p>
+
+<p>It is also possible to run STILTS commands against an installation
+of the full Starjava set or of 
+<a href="http://www.starlink.ac.uk/topcat/">TOPCAT</a>
+(run "<code>topcat -stilts ...</code>
+  or "<code>java -jar topcat-full.jar -stilts ...</code>")
+since the relevant classes are present in each case.
+</p>
+<p>If you have MacOS and homebrew, then installing TOPCAT with
+"<code>brew install --cask topcat --no-quarantine</code>"
+will install the <code>stilts</code> script along with the
+TOPCAT application.
+</p>
+<p><strong>Note on Parquet:</strong>
+The <code>stilts.jar</code> file currently does not contain the
+classes required to work with parquet files (since they would triple the
+size of the jar file).  To use stilts with parquet, use the
+<a href="http://www.starlink.ac.uk/topcat/topcat-extra.jar"
+                                   ><code>topcat-extra.jar</code></a> file
+("<code>java -jar topcat-extra.jar -stilts</code>",
+ or put the <a href="stilts"><code>stilts</code></a> script in
+ the same directory).
+Note also that Parquet I/O may not work with Java versions later than
+Java 21 -
+see <a href="http://www.starlink.ac.uk/topcat/faq.html#parquet25">here</a>.
+</p>
+
+<p>The current release of STILTS is v3.5-5, released 14 May 2026.
+The full <a href="sun256/versions.html">Version History</a> is 
+available in the user document.
+</p>
+
+
+<hr/>
+<h2><a name="further"/>&bullet;Further Information</h2>
+
+<p>Products related to STILTS are:
+<dl>
+
+<dt><a href="http://www.starlink.ac.uk/stil/">STIL</a></dt>
+<dd>Public API underlying the functions of STILTS</dd>
+
+<dt><a href="http://www.starlink.ac.uk/topcat/">TOPCAT</a></dt>
+<dd>Graphical user tool for interactive table manipulation</dd>
+
+</dl>
+</p>
+
+<p>If you have any comments, questions, requests, bugs etc,
+please either post to the <a href="#lists">topcat-user</a> list
+or contact me direct:
+<ul>
+<li>Author: <a href="&mbtwww;">Mark Taylor</a>,
+            <a href="http://www.bristol.ac.uk/physics/research/astrophysics/"
+               >Astrophysics Group</a>,
+            <a href="http://www.bristol.ac.uk/physics/">School of Physics</a>,
+            <a href="http://www.bristol.ac.uk/">University of Bristol</a></li>
+
+<li>Email: <a href="mailto:m.b.taylor@bristol.ac.uk"
+                          >m.b.taylor@bristol.ac.uk</a></li>
+
+<li>STILTS WWW page: <a href="http://www.starlink.ac.uk/stilts/"
+                        >http://www.starlink.ac.uk/stilts/</a></li>
+</ul>
+</p>
+
+<p>If you use this software in published work, then citing paper
+<a href="https://ui.adsabs.harvard.edu/abs/2006ASPC..351..666T"
+                                          >2006ASPC..351..666T</a>
+would be appreciated.
+</p>
+
+<p><strong>And finally...</strong>
+<blockquote>
+<strong>Q:</strong>
+   What do you get if you combine all the Starlink Java table handling
+   applications?<br/>
+<strong>A:</strong> <a href="lionStilts.jpeg">TOPCAT STILTS</a>.
+<br/>
+Thanks to Proporta and Malcolm Currie for that.
+</blockquote>
+</p>
+
+</body>
+</html>
