@@ -1,0 +1,242 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE html [
+  <!ENTITY nbsp ' '>
+  <!ENTITY bullet '<img src="images/tc_sok_24.png" alt="* "/>&nbsp;'>
+]>
+
+<html>
+<head>
+<title>TOPCAT V3 new feature screenshots</title>
+<link rel="shortcut icon" href="tc_sok_16.ico"/>
+</head>
+
+<body bgcolor="white">
+<hr/>
+<h1 align="center">
+<img src="images/tc_sok.png" />&nbsp;&nbsp;TOPCAT Screenshots
+</h1>
+<h2 align="center">New features in version 3</h2>
+<p>This page shows some screenshots displaying some of the new
+visualisation features in TOPCAT Version 3 (released July 2007).
+The main things on show here are:
+<dl>
+<dt><strong>Error Bars</strong></dt>
+<dd>Flexible representation of errors in 1, 2 and 3 dimensions.</dd>
+<dt><strong>Auxiliary Axes</strong></dt>
+<dd>You can now designate one or more columns (or calculated quantities)
+    which can modify the colouration of plotted points, to act as an
+    aid to higher-dimensional visualisation.</dd>
+<dt><strong>Histogram Weighting</strong></dt>
+<dd>The counts plotted by histograms in 1 and 2 dimensions can now be
+    weighted by a given value, so that the bin counts are the sum over
+    that quantity rather than just a row count.</dd>
+</dl>
+Version 3.1 (released 29 August 2007) further adds:
+<dl>
+<dt><strong>Point Labels</strong></dt>
+<dd>You can designate a column to provide text which will be drawn adjacent
+    to each point in the 2d and 3d scatter plots.</dd>
+</dl>
+</p>
+
+<hr/>
+<h2>&bullet;Scatter plot with errors</h2>
+<p>This shows a simple 2D scatter plot with error bars in X and Y.
+The X axis error bars are symmetric, while the Y error bars have different
+values for lower and upper bounds.  Two sets of data are plotted, 
+comparing colour-colour diagrams for galaxy samples in two regions of the sky.
+</p>
+<div align="center">
+<img src="figures/PlotWindow_err.png"/>
+</div>
+
+<hr/>
+<h2>&bullet;Scatter plot with auxiliary axis</h2>
+<p>This shows a nice colour-colour plot (G-R vs. U-G), colour-coded by
+redshift, for a catalogue of SDSS QSOs.  The form of the plot is
+determined by the QSO emission peak around 1000 Angstrom moving into
+the g band near z=2.3, and then into the u band near z=4.
+</p>
+<p>Thanks to Evanthia Hatziminaoglou for this figure.
+</p>
+<!--
+ ! Date: Tue, 14 Apr 2009 11:47:56 +0200
+ ! From: Evanthia Hatziminaoglou <ehatzimi@eso.org>
+ ! To: Mark Taylor <m.b.taylor@bristol.ac.uk>
+ ! Subject: Re: colour-colour
+ ! 
+ ! Hi Mark,
+ ! 
+ ! so here's the story: quasar spectra have a very characteristic "big blue
+ ! bump" at around 1000 angstroem (something of a high temperature black body,
+ ! indicating the presence of an accretion disk) - 1st attachment, composite
+ ! quasar SDSS spectrum. This bump shifts from one filter to the next as the
+ ! redshift increases. Up to z~2.3 the break is outside any filter so the
+ ! colours (u-g, g-r) only reflect the existence of the slope in the spectrum
+ ! (and since the slope is constant, the objects gather in this big lump at the
+ ! lower left part of the diagram) . At ~2.3, the break of the big blue bump
+ ! shifts into the g-band creating the sudden rise in u-g (2nd attachment); it
+ ! then shifts in the r-band at z~4 creating thus the larger g-r colours etc
+ ! Something irrelevant for your case but very cute (or so I think) is that you
+ ! can actually "see" the presence of the emission lines in the filters, if you
+ ! plot any colour versus redshift (3rd attachment).
+ ! 
+ !-->
+<div align="center">
+<img src="dr5plot.png"/>
+</div>
+
+<hr/>
+<h2>&bullet;3D plot with auxililary axis</h2>
+<p>Simulation results are plotted here on 3D Cartesian axes, where the
+coordinates are the spatial coordinates of particles in the simulation.
+Each plotted point is colour-coded to indicate the redshift (which corresponds
+to a simulation timestep) at which the particle was observed.
+This effectively visualises the fourth dimension.  When running the
+program, you can rotate the plot interactively in the spatial
+dimensions which gives an even better idea of the three-dimensional structure.
+</p>
+<div align="center">
+<img src="figures/Cartesian3DWindow_aux.png"/>
+</div>
+
+<p>The following figure is similar, but in this case the spatially
+displayed dimensions are X, Y and timestep, and the galaxy colour is
+displayed on an auxiliary axis (redder points are redder galaxies).
+The data was obtained using the following query on the GAVO Millennium
+database:
+<pre>
+   SELECT p.snapnum, p.x, p.y, p.z, p.mag_b, p.mag_v
+     FROM millimil..delucia2006a d, millimil..delucia2006a p
+    WHERE d.galaxyid = 0
+      AND p.galaxyid BETWEEN d.galaxyid AND d.lastprogenitorid
+</pre>
+The data selector panel has been hidden to facilitate display on a
+smaller screen.
+</p>
+<div align="center">
+<img src="gavo_cube2.png"/>
+</div>
+
+<hr/>
+<h2>&bullet;Spherical plot with errors</h2>
+<p>Points with a sky position and a radial coordinate (this may represent
+either spatial position from the centre or some notional non-spatial
+coordinate) are plotted within a spherical grid.
+Each point has additionally a tangential error (size or error on the plane
+of the sky) and a radial error.  In this case the region corresponding
+to each point is marked out by a wire-frame cuboid, though a wide range
+of other representations is possible.
+Two different datasets are represented, in colours which are basically
+red or blue.  However, and additional parameter (R-B colour) scales the
+green component of each point, so that objects whose detected colour
+are blue are more green in the plot (so bluer grp1 objects look more cyan 
+and bluer grp2 objects look more yellow).
+</p>
+<p>The point selector panel at the bottom of the plot has been collapsed
+out of view in this case to economise on screen space.
+</p>
+<div align="center">
+<img src="errs_sphere1.png"/>
+</div>
+
+<hr/>
+<h2>&bullet;2D Scatter plot with errors and auxiliary axis</h2>
+<p>This shows a 2D scatter plot with X and Y errors.
+The error "bars" here are represented as partially transparent 
+ellipses.  An auxiliary axis is also used to display bluer objects
+(ones with a higher BMAG-RMAG value) as bluer on screen and
+redder objects as redder on screen.
+</p>
+<div align="center">
+<img src="errs_2d3.png"/>
+</div>
+
+<hr/>
+<h2>&bullet;Sky plot with points and error ellipses</h2>
+<p>This is a spherical plot in which the red points are positions of stars,
+and the pale blue circles are maximal circular regions known to contain
+no stars.  The circles (and their outlines, which are provided by a
+separate dataset using the same data) are actually "error bar" representations.
+Since the void regions are plotted using a fairly high transparency value,
+it's easy to see where some or many overlap.
+</p>
+<div align="center">
+<img src="errs_voids.png"/>
+</div>
+
+<hr/>
+<h2>&bullet;Error ellipses used for higher-dimensional visualisation</h2>
+<p>This plot uses the area of "error ellipses" to represent the
+significance of points &#x2014; here each point represents a paper published
+in <i>Astronomy &amp; Astrophysics</i> 
+and the size of the point represents the number of
+astronomical objects referenced in that paper.
+This use of "error bars" for purposes other than representing errors is
+a good way to display higher-dimensional aspects of the data.
+The graphic here is the result of exporting from plot window to an image 
+rather than a screenshot of TOPCAT at work, so the figure is presented 
+on its own without the surrounding window.
+</p>
+<p>Thanks to S&#xE9;bastien Derriere for this figure.
+</p>
+<div align="center">
+<img src="derriere_err.png"/>
+</div>
+
+<hr/>
+<h2>&bullet;Spherical plot with auxiliary axis</h2>
+<p>This shows the entire IRAS point source catalogue plotted on a sphere,
+with an auxiliary axis colouring points according to their flux at
+100 microns.  It's clear that objects in the galactic plane tend to be 
+much brighter at this wavelength than those near the poles.
+</p>
+<p>The Messier objects are also overplotted in black, with sizes
+corresponding to their size on the sky.
+</p>
+<div align="center">
+<img src="aux_sphere2.png"/>
+</div>
+
+<hr/>
+<h2>&bullet;3D plot with auxiliary axis</h2>
+<p>Particle positions from a single snapshot of a simulation are shown.
+They are colour coded by absolute velocity.
+</p>
+<div align="center">
+<img src="aux_cube5.png"/>
+</div>
+
+<hr/>
+<h2>&bullet;Density map with weighting</h2>
+<p>A density map of the entire 2MASS extended source catalogue is shown.
+Since the quantity <code>abToJansky(j_m_k20fe)</code> 
+is used as a weighting parameter, the colour of each pixel corresponds 
+to the total flux emitted in the J band by 2MASS extended sources
+in the area of that pixel.
+The "Heat" colour map has been selected to give improved contrast in
+the resulting image.
+</p>
+<div align="center">
+<img src="dens4.png"/>
+</div>
+
+<hr/>
+<h2>&bullet;Point labelling</h2>
+<p>This shows a plot of all the Messier objects on the sky,
+labelled with their Messier IDs.  This is achieved by filling in the
+<strong>Point Labels</strong> selector with the "NAME" column.
+This kind of labelling can be done in the other 2d and 3d scatter 
+plots as well.
+</p>
+<div align="center">
+<img src="figures/SphereWindow_labels.png"/>
+</div>
+
+<hr/>
+Back to <a href="index.html">TOPCAT page</a>.
+
+
+</body>
+</html>

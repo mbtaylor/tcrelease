@@ -1,0 +1,281 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE html [
+  <!ENTITY nbsp ' '>
+  <!ENTITY mbtwww "https://www.star.bristol.ac.uk/mbt/">
+  <!ENTITY bullet '<img src="images/tc_sok_24.png" alt="* "/>&nbsp;'>
+]>
+
+<html>
+<head>
+<title>TOPCAT Screenshots</title>
+<link rel="shortcut icon" href="tc_sok_16.ico"/>
+</head>
+
+<body bgcolor="white">
+<hr/>
+<h1 align="center">
+<img src="images/tc_sok.png" />&nbsp;&nbsp;TOPCAT Screenshots</h1>
+
+<hr/>
+
+<ul>
+<li><a href="#control">Control Window</a></li>
+<li><a href="#data">Data Window</a></li>
+<li><a href="#param">Parameters Window</a></li>
+<li><a href="#columns">Columns Window</a></li>
+<li><a href="#subsets">Subsets Window</a></li>
+<li><a href="#stats">Statistics Window</a></li>
+<li><a href="#plot">Plot Window</a></li>
+<li><a href="#histogram">Histogram Window</a></li>
+<li><a href="#plot3d">3D Plot Window</a></li>
+<li><a href="#sphere">Spherical Polar Plot Window</a></li>
+<li><a href="#lines">Stacked Line Plot Window</a></li>
+<li><a href="#density">Density Map Window</a></li>
+<li><a href="#match">Match Window</a></li>
+<li><a href="#func">Available Functions Window</a></li>
+<li><a href="#load">Load Dialogues</a></li>
+<li><a href="#activ">Activation</a></li>
+</ul>
+
+<hr/>
+<h2><a name="control"/>&bullet;Control Window</h2>
+
+<p>The main control window having loaded in some FITS and VOTable
+files.  The right hand panel describes the characteristics of the 
+current table, <code>SuperCOSMOS.FIT</code>.
+The buttons along the top allow launching of various other windows.
+</p>
+<div align="center">
+<img src="figures/ControlWindow.png" alt="Control Window"/>
+</div>
+
+<hr/>
+<h2><a name="data"/>&bullet;Data Window</h2>
+
+<p>The data window shows the cells which constitute the table's data.
+It's easy to scroll around the rows and columns rapidly, 
+even for very large tables.
+The rows displayed can be sorted, and some or all of the rows displayed.
+</p>
+<div align="center">
+<img src="figures/TableViewerWindow.png" alt="Data Window"/>
+</div>
+
+<hr/>
+<h2><a name="param"/>&bullet;Parameters Window</h2>
+
+<p>The parameters window displays some basic information about the 
+table as well as stored per-table metadata.  New parameters can be 
+defined and saved.
+</p>
+<div align="center">
+<img src="figures/ParameterWindow.png" alt="Parameter Window"/>
+</div>
+
+<hr/>
+<h2><a name="columns"/>&bullet;Columns Window</h2>
+
+<p>The columns window displays what is known about each column:
+name, units, type, shape, description UCD etc.
+Columns can be hidden/revealed, and new ones added.
+</p>
+<div align="center">
+<img src="figures/ColumnInfoWindow.png" alt="Columns Window"/>
+</div>
+
+<hr/>
+<h2><a name="subsets"/>&bullet;Subsets Window</h2>
+
+<p>The subsets window allows you to see all the row subsets which have been
+defined, and to define more.  Row subsets are selections of the rows in
+a table, and can be defined using a powerful algebraic expression language,
+or graphically from the plot window, or in other ways.
+</p>
+<div align="center">
+<img src="figures/SubsetWindow.png" alt="Subsets Window"/>
+</div>
+
+<hr/>
+<h2><a name="stats"/>&bullet;Statistics Window</h2>
+
+<p>The statistics window allows you to calculate statistics for all or
+a selection of rows in the table.  Various univariate quantities such
+as mean, variance, maximum, minimum, sum, number of good values etc 
+are calculated and displayed for each of the columns.
+</p>
+<div align="center">
+<img src="figures/StatsWindow.png" alt="Statistics Window"/>
+</div>
+
+<hr/>
+<h2><a name="plot"/>&bullet;2D Plot Window</h2>
+
+<p>The plot window allows you to plot pairs of columns from 
+one or more tables against each other.
+Points from different tables, columns or defined row subsets 
+can be plotted using different colours or symbols.
+The dialogues to the upper right shows how you can configure the 
+plot markers for the different datasets including symbol 
+colour, shape, transparency (very useful for very crowded plots).
+You can zoom in or out easily using by dragging the mouse or 
+by typing ranges into the dialogue shown at the lower right.
+</p>
+<div align="center">
+<img src="plotshot.png" alt="Plot Window"/>
+</div>
+
+<p>Within the plot window you can trace out a region with the mouse to
+define a new subset of points.  This can be used in other contexts in
+the program, for instance calculating statistics on that set, matching
+points against it, or saving a table containing only those rows.  
+This screenshot demonstrates tracing out a blob-shaped region 
+corresponding to one branch of a magnitude-magnitude scatter plot.
+</p>
+<div align="center">
+<img src="figures/PlotWindow_blob.png" alt="Plot Window with region selection"/>
+</div>
+
+<p>The other graphics windows, shown below, allow the same kinds of 
+configuration as the 2D scatter plot.
+</p>
+
+<hr/>
+<h2><a name="histogram"/>&bullet;Histogram Window</h2>
+
+<p>Plots 1-d hisgtograms.
+</p>
+<div align="center">
+<img src="figures/HistogramWindow.png" alt="Histogram Window"/>
+</div>
+
+<hr/>
+<h2><a name="plot3d"/>&bullet;3D Plot Window</h2>
+
+<p>Plots 3D scatter plots on Cartesian axes. 
+You can rotate the axes by dragging the mouse around on the window.
+</p>
+<div align="center">
+<img src="figures/Cartesian3DWindow.png" alt="3D Plot Window"/>
+</div>
+
+<hr/>
+<h2><a name="sphere"/>&bullet;Spherical Polar Plot Window</h2>
+
+<p>Plots 3D scatter plots on spherical polar axes.
+The radial coordinate is optional, so you can either plot points
+only on the surface of the sphere or on the interior.
+You can rotate the axes by dragging the mouse around on the window.
+</p>
+<div align="center">
+<img src="figures/SphereWindow.png" alt="Spherical Polar Plot Window"/>
+</div>
+
+<hr/>
+<h2><a name="lines"/>&bullet;Stacked Line Plot Window</h2>
+
+<p>Plots one or more X-Y line plots using the same X axis but different
+Y axes.  This can be particularly useful for visualising time-seres data.
+</p>
+<div align="center">
+<img src="figures/LinesWindow.png" alt="Stacked Line Plot Window"/>
+</div>
+
+<hr/>
+<h2><a name="density"/>&bullet;Density Map Window</h2>
+
+<p>Plots a density map or, to look at it another way, a histogram on
+a 2-dimensional grid.  The intensity of colour at each pixel reflects
+the number of points that fall within its bounds.  Pixel size can be
+changed, cut levels can be altered, and the result can be exported
+to a FITS array for further analysis.  This is very useful for
+analysis and visualisation of extremely crowded plots.
+</p>
+<div align="center">
+<img src="figures/DensityWindow.png" alt="Density Map Window"/>
+</div>
+
+<hr/>
+<h2><a name="match"/>&bullet;Match Window</h2>
+
+<p>The match window allows you to specify a match operation which will
+join two tables.  A wide range of multivariate matches is possible.
+</p>
+<div align="center">
+<img src="figures/MatchWindow.png" alt="MathchWindow.png"/>
+</div>
+
+<hr/>
+<h2><a name="func"/>&bullet;Available Functions Window</h2>
+
+<p>The available functions window displays the details of the 
+functions which can be used within the algebraic expression language
+used to define new columns and subsets.  The list of functions can
+be expanded at runtime with user-supplied java classes.
+</p>
+<div align="center">
+<img src="figures/MethodWindow.png" alt="Available Functions Window"/>
+</div>
+
+<hr/>
+<h2><a name="load"/>&bullet;Load Dialogues</h2>
+
+<p>You can load tables from a number of sources.  As well as a normal
+filesystem browser, there are facilities to acquire tables a number
+of other sources.
+</p>
+
+<p>The default file browser looks much like a standard one, but also permits
+you to log into remote MySpace or SRB servers to access files using
+those protocols:
+</p>
+<div align="center">
+<img src="figures/FilestoreTableLoadDialog.png" alt="Filestore Browser"/>
+</div>
+
+<p>This dialogue displays a number of cone search services available
+on the web (the list is obtained from a VO registry) and allows you to
+interrogate them to find a catalogue of objects in a given region
+of the sky:
+</p>
+<div align="center">
+<img src="figures/ConeSearchDialog.png" alt="Cone Search Dialogue"/>
+</div>
+
+<p>This one shows you a 
+"<a href="&mbtwww;treeview/">Treeview</a>"-like
+view of a filesystem, allowing you to poke around inside tar archives,
+FITS files and VOTable documents to find the table you're after:
+</p>
+<div align="center">
+<img src="figures/TreeTableLoadDialog.png" alt="Hierarchy Browser"/>
+</div>
+
+<p>This one allows you to acquire a table by executing an SQL query
+on a local or remote relational database:
+</p>
+<div align="center">
+<img src="figures/SQLTableLoadDialog.png" alt="SQL Query Table Load Dialogue"/>
+</div>
+
+<hr/>
+<h2><a name="activ"/>&bullet;Activation</h2>
+
+<p>You can 'activate' a row either by clicking on its row in the data
+window, or by clicking on its point in a plot.
+In this case the data window row will be highlighted and the 
+point will be marked with a visible cursor.
+Optionally, you can also configure some other action to take place when
+a point is activated, for instance display of a cutout from the sky
+corresponding to that row.  This screenshot shows that happening.
+</p>
+<div align="center">
+<img src="activshot.png" alt="Row activation"/>
+</div>
+
+<hr/>
+Back to <a href="index.html">TOPCAT page</a>.
+
+
+</body>
+</html>

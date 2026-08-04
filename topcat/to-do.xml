@@ -1,0 +1,1554 @@
+<?xml version="1.0"?>
+<!DOCTYPE list SYSTEM "to-do.dtd" [
+]>
+
+<list>
+
+  <list name="TOPCAT etc">
+
+    <item summary="Voronoi cells">
+      <detail>
+        Add capability to add column containing Voronoi cell area.
+        2d Cartesian and sphere surface at least.
+        Probably use calculator framework.
+      </detail>
+    </item>
+
+    <item summary="Pluggable object name resolution">
+      <detail>
+        Currently object name resolution is from SIMBAD.
+        Should be optionally NED
+        (or possibly NED->SIMBAD fallback or something).
+        See http://cdsweb.u-strasbg.fr/doc/sesame.htx - there is a
+        mirror at CfA http://vizier.cfa.harvard.edu/viz-bin/nph-sesame.
+      </detail>
+    </item>
+
+    <item summary="Tilepix">
+      <request person="avon"/>
+    </item>
+
+    <item summary="NED/SIMBAD object classification"/>
+
+    <item summary="Replace bad values">
+      <detail>
+         Button to replace bad values in a column; possibly automatically
+         identifying magic bad values (9999 etc).
+         Similar filter in STILTS.
+      </detail>
+    </item>
+
+    <item summary="Backpropagate streamableness">
+      <detail>
+        Some STILTS output modes/filters can cope with streamable input and
+        some need randomness.  At the moment, for instance, VOTable
+        reads random access (stores data internally) unless otherwise
+        instructed (stream=true), but might not need to.
+        If each filter/mode had a "needsRandom" flag, then this choice
+        could be applied automatically and allow streaming more often
+        without user intervention.
+        (I have a related note "fix sqlclient" - but don't know what for).
+      </detail>
+    </item>
+
+    <item summary="VOTable datatype='bit'">
+      <detail>
+        STIL should be able to write bit vectors in the BINARY/BINARY2 
+        serialization.  At present it just converts them to boolean arrays.
+      </detail>
+    </item>
+
+    <item summary="Calculator options in TOPCAT">
+      <detail>
+        Name resolution, Object classification, PixSample and other things 
+        should be applicable to table columns from TOPCAT GUI.
+        See uk.ac.starlink.ttools.calc framework, which needs improvement
+        if it's going to be used for anything serious.
+      </detail>
+    </item>
+
+    <item summary="Bulk name-resolution service">
+      <detail>
+        Upload a list of object names, get position information back
+        (extra cols).
+        This can be done using SIMBAD and TAP.
+        Add simbad example?
+        Instance of a more generalisable pattern?
+      </detail>
+      <request person="Amelia Bayo" date="ESAC Interop May 2014"/>
+    </item>
+
+    <item summary="TAP upload efficiency">
+      <detail>
+        There's no point uploading the whole of a wide table to a TAP service.
+        Only those columns which are required for whatever match is requested
+        need to go.  So the software should be able to extract only the
+        relevant columns, upload the stripped table, and join the results
+        back together for final output when it gets the answer.
+        Wait and see if upload/retrieval of wide tables is an actual
+        bottleneck before doing the implementation.
+
+        It's hard to do in general.  I have tapskymatch in STILTS which does
+        this (alongside blocking).  But I could add a tapskymatch GUI option
+        to the TAP window (probably alongside a cone option).
+        tapskymatch should also have a MAXREC option, to prevent truncation
+        within blocks.
+      </detail>
+      <request person="Stefan Jordan" date="29 Nov 2016"/>
+    </item>
+
+    <item summary="Scalable PLAF">
+      <detail>
+        The GUI Look and Feel looks and feels bad (text very tiny) on
+        high-resolution ("4k") displays.
+        Peter may have a solution to this based on Nimbus.
+        Take a look and maybe offer as an option.
+        It may be that this fixes itself at java 9 - at least some reports
+        confirm this.  At least write an FAQ entry.
+      </detail>
+      <request person="Peter Draper" date="12 Apr 2016, 16 May 2016"/>
+      <request person="Thomas Wigg" date="18 Feb 2015"/>
+      <request person="Lovro Palaversa" date="6 Mar 2017"/>
+      <request person="Efrain Gatuzz" date="22 Jan 2019"/>
+    </item>
+
+    <item summary="TAP upload sanitisation">
+      <detail>
+        TAP Uploads can fail if the remote service doesn't like the
+        submitted table for ingestion.
+        One way or another, this seems to happen quite often.
+        Likely things: ADQL-unfriendly column names, duplicated column names,
+        non-unique XML ID attributes etc.
+        Maybe I should sanitise tables prior to TAP upload.
+      </detail>
+    </item>
+
+    <item summary="TAP 1.1/ADQL 2.1 updates">
+      <detail>
+        Several things following from 2016+ TAP protocol stack upgrade:
+          - take note of table column restrictions for uploaded tables
+      </detail>
+    </item>
+
+    <item summary="TAP allow uploads by URL or job">
+      <detail>
+        Currently TAP uploads can only be from loaded tables.
+        You might want to do it from previous TAP results, or other
+        non-local tables, especially on a slow connection.
+        Could have a new tab in the TAP dialogue listing tokens
+        (TAP_UPLOAD.j1 ...) for previous job results, and
+        TAP_UPLOAD.u1 ... for URLs entered explicitly.
+        Similar thing in stilts: have urluploadN parameters alongside
+        uploadN parameters?
+      </detail>
+      <request person="Markus Demleitner" date="21 Nov 2013"/>
+      <request person="Markus Demleitner" date="9 Sep 2019"/>
+    </item>
+
+    <item summary="TAP execution time">
+      <detail>
+        UWS lets you post an adjusted value of the EXECUTIONDURATION
+        job parameter before job submission (maybe other job parameters too?).
+        Topcat doesn't provide a way to do this, Markus would like it to;
+        there is at least one real case where this would have been useful
+        (Rybizki).  Also at Gaia DR2 workshop Heidelberg (Gregory's service).
+        Where does it go in the UI?  It sort of looks like it would go
+        in the capabilities panel, but the rest of that panel applies to
+        all jobs, and this would just be async, so it's not a totally
+        obvious fit.  Could be enabled only when async is selected I suppose.
+      </detail>
+      <request person="Markus Demleitner" date="11 Mar 2016"/>
+      <request person="Jon Campillo" date="15 Feb 2019, 20 May 2021"/>
+    </item>
+
+    <item summary="FITS compression">
+      <detail>
+        Since 10 Jun 2016, tile-compressed tables are agreed to be part
+        of the FITS standard, see
+     http://sax.iasf-milano.inaf.it/~lucio/FITS/Conventions/compression-fin2.pdf
+        I ought to implement them, though fitsbits goes to some lengths
+        to persuade me that I don't have to.
+        However, hopefully I can steal the hard parts from nom.tam.fits.
+
+        I should maybe look at the implications of this for Gaia DR2
+        (and subsequent) catalogue downloads.  It could compress
+        the data by a lot.
+      </detail>
+    </item>
+
+    <item summary="Proper motion propagation window">
+      <detail>
+        There should be a proper window propagation window
+        alongside or instead of the New Sky Coordinate Columns window
+        in the TOPCAT Columns window.
+        You can do it using Gaia epochProp functions, but it requires
+        some expert knowledge.
+        See also COOSYS changes in VOTable 1.5.
+        The epochProp functions also don't cope well with blank input
+        values (e.g. blank PM gives blank propagated position).
+        You might want that, but sometimes it's a pain.
+        Maybe I should do something about that as well.
+      </detail>
+      <request person="Boris Gaensicke" date="20 Sep 2023"/>
+      <request person="Carlos Roman" date="20 Sep 2023"/>
+    </item>
+
+    <item summary="GUI memory leaks">
+      <detail>
+        Most/all TOPCAT windows cannot be garbage collected.
+        I think this is to do with listeners on the application wide lists of
+        tables, columns and row subsets, though there may be other things too.
+        There are serious consequences, for instance every time an
+        (old-style) plot window is created and disposed, the associated
+        cached data stays in the heap - ouch.  I've worked round this in
+        the new plot windows.
+        This will take quite a bit of fixing - either weak refs for
+        all the relevant listeners or careful removal of listeners at
+        window disposal.  Either way, it's very easy to miss something.
+        Use (java 6) jmap -dump:live,format=b,file=m.dump and jhat to
+        diagnose/fix.
+      </detail>
+    </item>
+
+    <item summary="votlint ref/id errors" type="bug">
+      <detail>
+        When a VOTable TABLE element has a ref attribute, it should be
+        interpreted as saying that the table has the same structure 
+        (FIELD list) as the referenced TABLE, see VOTable 1.2 sec 3.6
+        (I don't think this is a particularly sensible feature of the standard,
+        but it's there).
+        votlint does not respect this rule, it erroneously reports an error
+        (no columns).
+        Note the rest of STIL behaves correctly, it's just votlint that is
+        a problem.
+        Not easy to fix.
+
+        Example table:
+        <![CDATA[
+          <VOTABLE version="1.1" xmlns="http://www.ivoa.net/xml/VOTable/v1.1">
+            <RESOURCE>
+              <TABLE ID="t1">
+                <FIELD name="c" datatype="int"/>
+                <DATA>
+                  <TABLEDATA><TR><TD>1</TD></TR></TABLEDATA>
+                </DATA>
+              </TABLE>
+              <TABLE ref="t1">
+                <DATA>
+                  <TABLEDATA><TR><TD>2</TD></TR></TABLEDATA>
+                </DATA>
+              </TABLE>
+            </RESOURCE>
+          </VOTABLE>
+      ]]>
+      </detail>
+      <request person="Gilles Landais" date="14 Sep 2010, 30 Sep 2010"/>
+    </item>
+
+    <item summary="Sky position conversion extensions">
+      <detail>
+        Add more options to the sky position coordinate window in TOPCAT:
+        proper motion values (in and out),
+        position angle conversions.
+        Post Gaia-DR1 I should certainly add this.
+      </detail>
+      <request person="Leigh Smith" date="25 Feb 2015"/>
+      <request person="Benoit Carry" date="28 Jun 2017"/>
+    </item>
+
+    <item summary="Numeric format configuration">
+      <detail>
+        The output format (stringification) for numeric values is not
+        configurable.  This shows up in the display in the table viewer
+        in TOPCAT and in some ASCII output formats.
+        Could add some GUI/hook to change the output format (number of
+        sig figs/dec places).
+        Not sure if the two targets need a single configuration option or
+        different ones.
+        ValueInfo.formatValue() ought to be where this happens, but
+        I think there's something (I forget what) about the design of the 
+        ValueInfo/DefaultValueInfo/ColumnInfo classes that make this hard
+        to change.
+      </detail>
+      <request person="Enno Middelberg" date="4 Jan 2012"/>
+      <request person="Shawn Usman" date="10 Jan 2012"/>
+      <request person="Frederic Meynadier" date="19 Mar 2013"/>
+      <request person="Patrick Broos" date="24 Aug 2015"/>
+    </item>
+
+    <item summary="Delete columns">
+      <detail>
+        Allow to delete columns from a TOPCAT table permanently.
+      </detail>
+      <request person="Enno Middelberg" date="4 Jan 2012"/>
+    </item> 
+
+    <item summary="Reload table">
+      <detail>
+        Some button in TOPCAT to discard the current table and reload the
+        table from the same place that the first one came from.
+        Would be nice to keep all the subsets, added columns and parameters,
+        maybe plots, but that would be harder.
+        This would also make a good "Reload Table from URL" activation action
+        (could replace Plot Table).
+      </detail>
+      <request person="Jesus Varela" date="13 Sep 2010"/>
+      <request person="Hauke Worpel" date="12 Sep 2010?"/>
+      <request person="Jon Zwart" date="10 Sep 2010"/>
+      <request person="Jon Zwart" date="11 Jul 2014"/>
+      <request person="Alex Mayer" date="21 Jan 2016"/>
+      <request person="Benjamin Steltner" date="5 Mar 2020"/>
+    </item>
+
+    <item summary="VOSpace">
+      <detail>
+        Should have VOSpace access from TOPCAT GUI and possibly STILTS
+        command line (URL protocol handler?).
+        Markus suggested that Florian might be drafted in to do this.
+        
+        Christophe Arviset is keen on this for ESAC (ADASS Trieste 2016).
+        I said I'd look at it,
+        but have not promised (I wasn't very enthusiastic).
+        He suggests that ESAC may come up with a lib for ESAC (CAS)
+        authentication.
+        Brian Major says there is an OpenCADC library for VOSpace access.
+        But probably it comes entangled with a lot of the other OpenCADC libs.
+      </detail>
+      <request person="JJ Kavelaars" date="8 Dec 2011"/>
+      <request person="Christophe Arviset" date="Oct 2016"/>
+    </item>
+
+    <item summary="Stats functions in expression language">
+      <detail>
+        It would be useful sometimes to be able to write something like
+        "max(RMAG)" in the expression language to get the maximum value
+        over the whole RMAG column.  People see those functions in the
+        Arrays class and wonder why they don't work on columns.
+        This certainly doesn't fit well into the current architecture,
+        but probably I could shoe-horn it in if I really wanted to.
+
+        Maybe related: add an option for excluding outliers beyond
+        a given range of sigma from mean for a given column.
+        This could help to calculate sigma-clipped statistics.
+
+        Somewhat related: Lennart Lindegren asked for a rank(X) function
+        that gives you the row index number when the table is sorted
+        using column/expression X.
+      </detail>
+      <request person="Ken Mighell" date="21 Apr 2016"/>
+      <request person="??">I'm sure others have asked</request>
+      <request person="Zhiyuan Ma" date="27 Jul 2016"/>
+      <request person="Lennart Lindegren" date="4 Sep 2018"/>
+      <request person="Ming Yang, John Murrell" date="9 May 2020"/>
+      <request person="Robert Greimel" date="11 Dec 2022"/>
+    </item>
+
+    <item summary="Improved metadata for generated tables">
+      <detail>
+        Add match metadata (radius etc) to matched table result, maybe some
+        other things too.
+        Same applies to TAP, multi-cone search etc (even single cone search).
+      </detail>
+      <request person="Jon Zwart" date="1 Nov 2011"/>
+      <request person="Hristo Stoev" date="8 Aug 2012"/>
+      <request person="Bertrand Goldman" date="6 Jun 2019"/>
+      <request person="Juan Jose Downes" date="28 Apr 2022"
+               >not quite the same</request>
+    </item>
+
+    <item summary="Check xmatch column compatibility">
+      <detail>
+        You can specify an Exact match type in STILTS/TOPCAT crossmatching
+        with incompatible column types (e.g. Long vs. String).
+        No matches will be found, but there's no indication of this.
+        Less serious chance of something similar for other match types.
+        Would be nice if the user could get notified that they're doing
+        something stupid.
+      </detail>
+      <request person="Javier Blasco Herrera" date="26 Jan 2012"/>
+    </item>
+
+    <item summary="Extensibility Documentation">
+      <detail>
+        Should add a section to SUN/253 and SUN/256 gathering together
+        the options for user extensions of TOPCAT/STILTS.
+        Include discussion of how to invoke STILTS tasks programmatically.
+        See e.g. my mail to Michael Preciado 6 Feb 2012.
+        Also topcat -Dtopcat.exttools=uk.ac.starlink.topcat.DemoToolAction,
+        topcat -Dstartable.load.dialogs=uk.ac.starlink.topcat.DemoLoadDialog.
+      </detail>
+    </item>
+
+    <item summary="One-stop pluggable system property">
+      <detail>
+        Pluggability is all over stilts, and to some extent topcat.
+        In most cases, it takes the form of allowing options that can
+        be objects implementing a particular (usually quite specific)
+        interface, or a classname of such a class with a no-arg constructor.
+        I could have one single pluggability system property that
+        puts all such extensibility things into a big bag, and
+        then UI selectors look there when offering user options,
+        picking only those items of the type required in the given context.
+        Hmm, nice.
+      </detail>
+    </item>
+
+    <item summary="Expression language documentation">
+      <detail>
+        Should expand the section on the expression language a bit to cover
+        some of the things I declared out of scope about java syntax.
+        For instance: ternary conditional operator, single/double quotes.
+      </detail>
+      <request person="John Murrell" date="1 Mar 2022"/>
+    </item>
+
+    <item summary="STILTS quoting">
+      <detail>
+        Is horrible for strings.  I honestly haven't looked in the last
+        few years, it's possible I could improve matters with just a
+        few changes to the parsing code, either with or without
+        backwardly-incompatible changes to the current behaviour.
+      </detail>
+    </item>
+
+    <item summary="STILTS add column consistency">
+      <detail>
+        Since refactoring in Dec 2011 some STILTS filters
+        (addskycoords, addresolve)
+        could benefit from some capabilities that other column-adding
+        filters provide, like -before/-after flags
+        and use of JEL expressions rather than column IDs.
+      </detail>
+    </item>
+
+    <item summary="Prefix not suffix option for match tasks">
+      <detail>
+        tmatchn and other STILTS commands (and TOPCAT too) should have options
+        for prepending as an alternative to appending table ID
+        (suffixN parameter).  Maybe even more naming flexibility.
+      </detail>
+      <request person="Christoph Deil" date="10 Feb 2012"/>
+    </item>
+
+    <item summary="More tmatch options in topcat">
+      <detail>
+        You can do more in stilts than you can in topcat in terms of
+        local match options.
+      </detail>
+      <request person="Mattia Vaccari" date="27 Jun 2014"/>
+    </item>
+
+    <item summary="Density-sensitive matching">
+      <detail>
+        Likelihood-based matching?  If I was going to do this properly
+        I would try and read those papers by Budavari and Szalay and
+        my head would probably break.  But at least I could take account
+        of the local density of objects to work out the likelihood of a
+        match.
+        See e.g. MatchEx (Patrick Ogle, NED), ADASS 2014.
+        Also Naylor email 4 May 2016, arXiv:1206.5021 (Dobos et al).
+        Better start with F-X's paper 2017A&amp;A...597A..89P
+        (which claims Tamas is wrong anyway)
+      </detail>
+    </item>
+
+    <item summary="Fix -noserv">
+      <detail>
+        If -noserv is specified on the TOPCAT command line, some options
+        fail with stack dumps (they expect PLASTIC/SAMP),
+        which should be fixed.
+        Also, it starts up an HTTP server anyway for serving docs etc.
+        It maybe shouldn't do that.
+      </detail>
+    </item>
+
+  </list>
+
+  <item summary="To-do display">
+    <detail>
+      Write display stylesheet for this to-do list.
+    </detail>
+  </item>
+
+  <item summary="JSAMP Message GUI">
+    <detail>
+      JSAMP message display needs a couple of improvements.
+      It should be possible to purge the message display with a button.
+      It should also be possible to configure the auto-purge timeout.
+      And, it should be possible to configure it so that the details
+      of the most recently sent/received message are optionally shown
+      (rather than the one clicked on most recently).
+
+      Also, pending messages are too sticky (e.g. in the panel at the
+      bottom of the topcat control window).  They should disappear
+      when they are not really pending any more, e.g. when the
+      receiving client has unregistered.
+    </detail>
+  </item>
+
+  <item summary="MType restriction issues">
+    <detail>
+      Running calcstorm with the web profile doesn't work at JSAMP 1.3-4:
+
+         env SAMP_HUB=web-appname:bums jsamp calcstorm -nclient 2
+
+      This is because of web profile mtype restrictions.
+      Running the hub with -web:norestrictmtypes gets it working.
+      So far so good, but the failure is at 100% CPU in the client;
+      it should report an error instead.
+
+      Also: I should fix up the JSAMP client API to make it straightforward
+      to label subscriptions harmless.  I've tried out an overloaded method
+      Subscriptions.addMType(String,boolean)) which works for calcstorm,
+      but I'm not sure this covers all the invocations used by applications
+      to subscribe.
+    </detail>
+  </item>
+
+  <item summary="JSAMP system tray and Gnome">
+    <detail>
+      Seems like the java system tray doesn't work properly in Gnome,
+      which means you can't configure the JSAMP hub properly.
+      Add some command-line flag to run it out of the systray??
+      Looks different but not much better at Ubuntu 24.04.
+    </detail>
+    <request person="Ole Streicher" date="22 May 2017"/>
+  </item>
+
+  <item summary="Honour HTTP 503s and 429s">
+    <detail>
+      TOPCAT/STILTS should back off from making repeated HTTP requests
+      (essentially multi-cone etc) if they receive
+      HTTP 503 (Service Unavailable with Retry-After header) or
+      HTTP 429 (Too Many Requests).
+      This was in the context of abusive users.
+      I did say I'd do this, but I have already put in place a lot of
+      improvements to stop multi-cone running amok, so it's probably
+      not all that essential.
+      
+      See also 308 redirects (RFC 7538); changes required in UwsJob.
+    </detail>
+    <request person="Francois Ochsenbein" date="16 May 2013 (at Interop)"/>
+    <request person="Rick Ebert" date="19 May 2017 (at Shanghai Interop)"/>
+  </item>
+
+  <item summary="Infrequently-asked questions">
+    <detail>
+      Go through old emails and pick out ones that are informative or
+      may be of wider interest (especially if not on the mailing list),
+      and make a list of them on a web page.  Ask the correspondents first
+      if it's OK.
+
+      Where appropriate add code to ttools.example package.
+      
+      Examples: Egger 1 Jul 2013, Suveges 2 Jul 2013, Schmalz 20 Apr 2015
+    </detail>
+  </item>
+
+  <item summary="Tips">
+    <detail>
+      Add a "tip of the day"?
+      Or just give a list of tips?
+        - different zoom types
+        - mouse button modifiers
+        - plot xmatch
+        - conditional functions
+        - sketch and progress bar options in plot windows
+           ... lots of stuff
+      (go through version history to find some)
+      Advent of TOPCAT?
+    </detail>
+  </item>
+
+  <item summary="R/TOPCAT integration">
+    <detail>
+      Some communication between R and TOPCAT.
+      Tight integration is unlikely, but getting R to send a couple of SAMP
+      messages could go a reasonably long way.  Requirements on the R side:
+      HTTP library, XML parsing, VOTable output.  The VOTable can probably
+      be done with print statements and I'm sure there are libraries for
+      the rest.   The other way around, if it made sense, would require
+      an R HTTP server (apparently exists) and VOTable parser as well.
+      This requirement has come up quite a few times over the years,
+      though it's annoying hard to grep for.
+    </detail>
+    <request person="Eric Feigelson" date="ADASS 2012"/>
+    <request person="Aaron Robotham" date="11 Jun 2013"/>
+    <request person="Maria Suveges" date="2 Jul 2013"/>
+    <request person="Ben Maughan" date="Oct 2017"/>
+  </item>
+
+  <item summary="GGO bugs and miscellanea">
+    <detail>
+      - Add "Tips" tab to different plot types for non-obvious stuff.
+      - Each layer should have a transparency control.
+      - Sharpen option for density mode.  Shrink smoothing kernel if
+        density field is monotonic over its range.  KNN?
+      - "By Subset" shape option - not necessarily exactly like colours.
+      - Brushing/live subsets.  It's really lame not to have them.
+        See Henrik 27 May 2017 (Mondrian).
+      - Non-numeric (ordinal/cardinal) axes
+      - Draw/annotate axes at X/Y/Z=0 rather than edges of window in
+           2d (not too hard) and 3d (hard) plots - Evanthia (27/02/2014)
+      - Option for putting config panel to right of plot panel
+      - Add asterisk-like plot marker (Evanthia 5 Mar 2014)
+      - Add more options for pair link (arrow, triangle etc)
+      - Histogram layers side by side (Phil Evans 10 Mar 2014,
+           Vaccari 29 Oct 2014, Frank Primini 13 Apr 2015,
+           Wouter Vanhoutte 20 Apr 2016)
+      - Error bars in histograms (Andrii Elyiv 1 May 2014)
+      - Reinstate fog (Kristin Riebe 14 Aug 2014)
+      - Fix LayerTypeDoc plottype groupings per commit 340b658.
+      - Axis label alignment wrong?  OSX?  (Mayer 9 Aug 2014)
+      - Subset selection from histogram - choose by bars?
+           (Rybizki 11 Feb 2015, T.Cantat-Gaudet CU9 plenary Leiden 02/2018)
+      - Animation output (rotations) (Murrell 5 Aug 2016, probably earlier too)
+      - Auto-populate columns in new layer control if a new table with
+           compatible columns is filled in (Glass 24 Nov 2016)
+      - Auto-populate some items by UCD, e.g. pmra, pmdec for vectors,
+           errors for error bars
+    </detail>
+  </item>
+
+  <item summary="Plot annotation">
+    <detail>
+      Possibility to add text labels, and maybe other things, to the plot
+      separately from table data.
+    </detail>
+    <request person="Benoit Carry" date="24 Nov 2017"/>
+  </item>
+
+  <item summary="RGB plots">
+    <detail>
+      I probably need a whole new layer control with 3 sets of position
+      coordinates per layer, and then different forms (at least) Mark, Grid.
+      Conceptually not too hard, but probably quite a lot of work in the
+      detail.
+    </detail>
+  </item>
+
+  <item summary="healpix discussion">
+    <detail>
+      Add a section in SUN/25[36] with a general discussion of healpix and
+      tiling schemes?  Include references to the various healpix
+      functionality, where you get healpix maps, pixel count cribsheet etc.
+      Would reduce the various discussion that's currently scattered
+      around on the topic.
+
+      It looks like I haven't properly documented RING/NEST choice
+      everywhere either
+      (Jan Rybizki, 19 Nov 2018).
+    </detail>
+  </item>
+
+  <item summary="Improve plot documentation">
+    <detail>
+      - Autogenerate SUN/253 sections from plot type definitions,
+        at least to some extent.  I should be able to auto-generate
+        most or all ConfigSpecifier screenshots.
+        This will require a generalisation of the documentation,
+        since some of the ConfigMeta xmlDescriptions refer specifically
+        to the CLI rather than the GUI.
+    </detail>
+  </item>
+
+  <item summary="Unpick plot2 ShapeMode">
+    <detail>
+      The ShapeMode class is at time of writing a 1500 line monster
+      with 27 embedded classes nested up to 3 deep.
+      It is hard to add new related functionality.
+      I need to unpick it into a load of much smaller classes,
+      maybe even a package.
+
+      That would let me do several things, which are currently too painful
+      to look at:
+
+         - Optimise AuxShadingMode to do fast colour map rotation in some cases
+           (use a planned drawing as per comments in ShapeMode class)
+
+         - New shading modes:
+            - Colour pair links by angle/distance.
+
+         - New plotters:
+            - Old-style density map with R,G,B components - this is a single
+              opaque layer, with a custom layer control.
+              See plot2-density branch or adass2013/DensityGridPlotter.java.
+              Generalise this to a 2-d KDE, by adding a smoothing kernel
+              (F-X Pineau, 9 Mar 2015)
+    </detail>
+  </item>
+
+  <item summary="Text option for all plot2 config options">
+    <detail>
+      How about a microbutton alongside every config option and coordinate(?)
+      that gives you a JTextField to fill in instead of the Specifier component?
+    </detail>
+    <request person="Kristin Riebe" date="5 Feb 2015"/>
+  </item>
+
+  <item summary="Paper selector">
+    <detail>
+      Add a manual paper selector in the menu bar for plot2 windows.
+      Auto would be the default.  It would be intended for expert/experimental
+      use only.  As well as being useful for me (diagnostics, testing etc)
+      it would let you do things like manually configure for antialiasing
+      (only possible with PaintPaperType? not RgbPaperType anyway),
+      which some people might want (Kristin Riebe 27 Feb 2015)
+    </detail>
+  </item>
+
+  <item summary="More point fitting functions">
+    <detail>
+      I've done linear fitting and Gaussians.
+      Could add higher-order polynomials etc.
+    </detail>
+    <request person="Alexey Mints" date="9 Mar 2017"/>
+    <request person="Carme Jordi" date="Jun 2018 (Gaia DR2 ARI workshop)"/>
+    <request person="Markus Possel" date="15 Aug 2018"
+             >wants non-polynomial functions</request>
+    <request person="Annie Robin" date="7 Aug 2019"
+             >exp, log, low-order polynomials</request>
+  </item>
+
+  <item summary="Add copy layer control button">
+    <detail>
+      It would be nice to have a button to allow you to copy a layer
+      control so you could subsequently customise it (maybe best to
+      start it off deactivated, since initially it will produce
+      exactly the same output as the one it was copied from).
+      However, this is pretty tricky.  A ControlLayer.copy() method
+      really requires the existence of a LayerControlFactory for each
+      layer implementation with methods something like:
+      <![CDATA[
+
+          public interface LayerControlFactory<C extends LayerControl> {
+              C createLayerControl();
+              void configureLike( C template, C control );
+          }
+      ]]>
+
+      The create method would be OK, but the configureLike method would
+      have to be written by hand for each one.  Fiddly.
+    </detail>
+  </item>
+
+  <item summary="Correlated error ellipses">
+    <detail>
+      SkyCorr and XYCorr allow you to plot error ellipses.
+      But populating the relevant coordinate fields is boring,
+      even though gaia_source contains the relevant UCDs.
+      Pre-populating Extra coords is problematic though,
+      from both an implementation and (more importantly) a UI point of view.
+      Try to do something about this.
+
+      I think the answer has to do with setting up a preconfigured bundle
+      of SkyPosition characteristics and being able to select that for
+      ellipses etc.  Even more so for proper motions + errors propagated
+      in time (Gaia DR2).  This may relate to VO-DML too - had a discussion
+      with Gregory Dubois-Felsmann in Victoria 2018.
+
+      MANGO!
+    </detail>
+  </item>
+
+  <item summary="Contextualise GGO config keys">
+    <detail>
+      Add a context argument to ConfigKey getDefaultValue and stringToValue
+      methods, and setContext method to config.Specifier class.
+      Context object method has getTable method (possibly the context
+      could just be a StarTable, but I think the additional flexibility
+      is a good idea).  You wouldn't want to get table data, but you
+      might want table parameters, or row count, or maybe column names.
+
+      What for?
+
+      First, it would let you specify table parameters as config key values,
+      for instance in the spectrogram channel grid (CDFs).
+
+      Second, in stilts, an animate task could make use of it by adding a time
+      parameter to the context, which could then be referenced by
+      supplying expressions to stilts parameter values. (not needed post-tloop).
+
+      You could also have default marker size dependent on table row count.
+      Maybe fix the histogram thing where different bar sets have different
+      horizontal offsets.
+
+      But most config keys would have no context sensitivity.
+      Keys would be required to return a value even with a null context
+      (though it might be a boring value).
+
+      There would no longer be a fixed default value.  It would affect the
+      constructor, but otherwise, does it matter?
+    </detail>
+  </item>
+
+  <item summary="Extend xmatch result plots">
+    <detail>
+      When you complete a pairwise crossmatch, you now (Dec 2013) get a
+      button that gives you a plot.  But there are some circumstances when
+      this doesn't work (matched columns do not exist in output table),
+      and it also doesn't work for 1- or N-table matches or upload matches.
+      It is not straightforward to extend the funtionality for these cases,
+      since the result table does not contain the required information
+      (the pair links) required to display the real result of the match.
+      However, those links can in principle be made available so that a
+      "magic" (not reproducible from the GUI) plot could be generated.
+      This would be a reasonable second best.  There may be a problem though:
+      keeping the links around in case a plot is required might use
+      significant amounts of memory in some cases.
+    </detail>
+  </item>
+
+  <item summary="xmatch plot2 layer">
+    <detail>
+      It would be nice to have matching capability as a plot2 layer control
+      (a plot2.Plotter, or one for each match type).
+      This would allow the matching to be adjusted interactively to
+      plot different (pair) links etc.  Complement, or even replacement
+      for XMatch window?
+    </detail>
+  </item>
+
+  <item summary="Plot addLayer from SAMP">
+    <detail>
+      Now there is a plot addLayer method, it should be feasible to
+      provide a SAMP harness for it.  Documentation would be quite hard
+      (should be tied to STILTS), but an unstable/undocumented version
+      might not be too much work.
+    </detail>
+  </item>
+
+  <item summary="Conditional distributions">
+    <detail>
+      "Second, the 2-dimensional density this plots is essentially
+      proportional to the joint probability distribution function
+      for x and y.
+      The ability to plot a conditional probability is also useful.
+      This is done by producing the joint image as normal then
+      normalizing the rows (for x|y) or columns (for y|x)."
+      See Blanton et al., 2003ApJ...594..186B
+ 
+      Couple of other related things:
+       - non-tophat markers
+       - contours at fixed Gaussian-friendly levels
+    </detail>
+    <request person="Sean Lake" date="28 Aug 2013"/>
+  </item>
+
+  <item summary="External control of TOPCAT plots">
+    <detail>
+      Would like to be able to generate an interactive plot from outside of
+      topcat.  This falls into two categories: using STILTS API or UI, 
+      and actually forcing TOPCAT to pop up a plot.
+      Given current architecture it looks like similar infrastructure
+      (configmaps etc) is required for both options.
+      A lot of people would be really keen to see this;
+      in some cases not clear (to me or them) which would be the better
+      usage option.
+      As Paul points out it would also be possible to market it much
+      wider as a plot library.
+    </detail>
+    <request person="Omar Laurino" date="14 Jun 2013"/>
+    <request person="Renaud Savalle" date="Heidelberg interop"/>
+    <request person="Paul Harrison" date="Heidelberg interop etc"/>
+    <request person="Ivan Zolotukhin" date="Heidelberg interop?"/>
+    <request person="Laurent Borges" date="Heidelberg interop?"/>
+  </item>
+
+  <item summary="Import STILTS plot commands">
+    <detail>
+      Would like to be able to do the opposite of the stilts plot window:
+      persist the plot state using a stilts command.
+      Loads of people have asked for this, but I can't find it elsewhere
+      in this document.
+      Alternatively save plot session in some other format.
+      See also next item.
+    </detail>
+    <request person="Boris Gaensicke" date="25 Feb 2020"/>
+    <request person="Francisco Jiminez-Esteban" date="Heidelberg DR1 mtg?"/>
+    <request person="Guillaume Thomas" date="10 Mar 2020"
+             >Feedback from users at CADC workshop</request>
+    <request person="Laura Sparks" date="3 Apr 2020"/>
+    <request person="Nahuel Cabral" date="21 Apr 2020"/>
+    <request person="Jorn Wildering" date="11 Apr 2021"/>
+    <request person="Vincent Picouet" date="29 May 2022"/>
+    <request person="Philippe Pognonec" date="2 Dec 2022"/>
+    <request person="Stephane Erard" date="12 Dec 2022"/>
+    <request person="Carlo ?" date="30 Jan 2023"/>
+    <request person="Juan Miro" date="30 Jan 2023"/>
+    <request person="Boris Gaensicke (again)" date="30 Jan 2023"/>
+    <request person="Bertrand Goldman" date="28 Mar 2025"/>
+    <request person="Ming Yang" date="28 Mar 2025"/>
+    <request person="Claudio Pedrazzi" date="16 Apr 2025"/>
+  </item>
+
+  <item summary="TOPCAT session from STILTS">
+    <detail>
+      Some people would like to write/modify/fake a topcat session file
+      using stilts commands.
+      And maybe related plot-state serialization stuff: duplicate a
+      plot window or panel.  Etc.
+      Alexey and Sergei asked about duplicating a window.
+      See also previous item.
+    </detail>
+    <request person="Zhiyuan Ma" date="22 Jan 2019"/>
+    <request person="Gabriel Bihain" date="1 Dec 2021"/>
+    <request person="Baptiste Cecconi" date="27 Jan 2022"/>
+    <request person="Alexey Mints" date="April 2025 DPAC8"/>
+    <request person="Sergei Klioner" date="April 2025 DPAC8"/>
+  </item>
+
+  <item summary="Coverage functions">
+    <detail>
+      Add functions related to sky coverage.
+      Load/save/display/combine regions.
+      Calculate area.
+      Subsets.
+    </detail>
+    <request person="Jon Zwart" date="2 May 2014"/>
+  </item>
+
+  <item summary="Update large tables tips section">
+    <detail>
+      Update tips for large tables section, and add one to STILTS as well.
+      Something in the FAQ too?
+    </detail>
+  </item>
+
+  <item summary="Image pixel extraction">
+    <detail>
+      STILTS pixsample extracts nearest-point pixel values for HEALPix images.
+      From a functionality point of view, there's no reason it shouldn't
+      do it for FITS.  Obviously, the implementation is another matter.
+    </detail>
+    <request person="Seb Oliver" date="31 Oct 2013"/>
+    <request person="Mattia Vaccari" date="13 Apr 2015"/>
+  </item>
+
+  <item summary="type auto-widening for concatenation">
+    <detail>
+      In stilts tcat (etc) and topcat Concatenate Tables, it fails if
+      columns don't have identical data types (I think).  Widening
+      as required (e.g. to concatenate a float and a double column)
+      would be convenient.  I'm not sure it's always desirable though.
+      I seem to remember I've looked into this before, and found that
+      it's harder than you'd think, though I can't recall/find the details.
+    </detail>
+    <request person="Mattia Vaccari" date="18 Jan 2013"/>
+    <request person="Peter Draper" date="12 Nov 2013"/>
+    <request person="Gilles Duvert" date="23 Jan 2014"/>
+    <request person="Hauke Worpel" date="26 Mar 2015"/>
+    <request person="Jean-Baptiste Marquette" date="27 Mar 2019"/>
+    <request person="Heinz-Bernd Eggenstein" date="27 Mar 2019"/>
+  </item>
+
+  <item summary="2d polar plotting and axes">
+    <request person="Richard Lane" date="12 Feb 2014"/>
+  </item>
+
+  <item summary="Thread management">
+    <detail>
+      Thread interruption is handled all wrong in, at least, topcat
+      crossmatching (MatchWindow) and probably elsewhere.
+      Stopping the thread works OK while it's still scanning a table,
+      but when it gets to the parts where it's preparing the table it
+      does not respond to the stop button.  You can try it out e.g. with a
+      1-degree internal match using gums_smc (anything with large grid boxes).
+ 
+      The stop action ought to be interrupting the thread rather than
+      throwing an InterruptedException.   It should also use the Executor
+      framework.  Probably needs a major overhaul.
+    </detail>
+    <request person="Nigel Metcalfe" date="25 Feb 2014"/>
+  </item>
+
+  <item summary="Extend/reconsider DomainMapper">
+    <detail>
+      DomainMapper is in use for time coords, but I think it requires more
+      effort to make it work for Sky coords etc.  Or maybe it's just
+      not appropriate for that.
+      Either way, the application, rather than individual windows should
+      probably understand coordinates in the tables,
+      so the table description (ControlWindow display) should probably
+      have an indicator/selector for domain coordinate columns:
+      Sky or Time (or something else?)
+      If Pierre's (or Markus's) crusade on coordinates succeeds this
+      will make more sense.
+      (see SkyEntry, store UCDs/COORDSYS by default, etc).
+
+      The domain should also, maybe, be used to influence how values are
+      displayed, e.g. in the table browser.
+      See (e.g.) the CDF_EPOCH16 epoch column in
+      rbspa_l1_mscb1_20150127_v02.cdf.
+    </detail>
+  </item>
+
+  <item summary="Improve axis labelling">
+    <detail>
+      Parse strings according to VOUnit syntax to generate LaTeX axis labels?
+    </detail>
+  </item>
+
+  <item summary="Transpose in topcat">
+    <detail>
+      Provide action of stilts/transpose filter in topcat.
+    </detail>
+    <request person="Zhiyuan Ma" date="22 Apr 2014"/>
+    <request person="Bianca Garilli (deceased)" date="23 Apr 2014"/>
+  </item>
+
+  <item summary="Registry UI">
+    <detail>
+      The user interface for registry selection and resource search could
+      use some improvement.
+      In particular: makes sense to have one preferences window for registry
+      selection, rather than a reg selector in each VO window.
+      Other desiderata:
+         - should have line numbers
+         - scroll window position should reset for new search
+         - highlighted row should change properly when row order is changed
+    </detail>
+  </item>
+
+  <item summary="Upload xmatch best-remote bug">
+    <detail>
+      There's a bug associated with best-remote mode in
+      uk.ac.starlink.ttools.cone.BlockUploader.  Fix it.
+    </detail>
+  </item>
+
+  <item summary="CDS X-Match retry">
+    <detail>
+      Sometimes a CDS X-Match upload query block will fail
+      (network errors?  see discussions with Ricky Smart and F-X Pineau
+      in July 2016, especially 15 July with FX).
+      Maybe I should introduce re-try opions as for the multi-cone search.
+
+      Alexey Mints would also like to see a streaming mode, so that
+      if the thing fails half way through a long match, you don't
+      lose the blocks that have been done.
+
+      Petr Skoda wants it for multi-SSA (21 Nov 2018).
+    </detail>
+  </item>
+
+  <item summary="Preferences">
+    <detail>
+      There are a few things that would benefit from a preferences window.
+      The contents should be (probably) persisted - see next item.
+      Items are:
+        - colour selections (e.g. Buddelmeijer, Kounkel 21 Mar 2019)
+        - whether windows grab focus (also Buddelmeijer 8 Jun,
+             just call setAutoRequestFocus on AuxWindows at construction,
+             see also branch focus
+        - registry/GloTS endpoints
+        - STILTS export options
+        - name resolver (currently just SIMBAD, but should allow NED)
+          .. probably more
+        - default style for (e.g.) histogram shape (Alexey Mints 9 Mar 2017)
+        - JDBC connection credentials (Olivier Marchal 5 Dec 2017)
+        - all plot2.config options (Benjamin Steltner 3 Dec 2019)
+    </detail>
+    <request person="Christian Knigge" date="5 Jan 2020"/>
+  </item>
+
+  <item summary="Persistence">
+    <detail>
+      There is an argument for some persistent items.
+      All the Preferences items above, plus:
+       - recently-used services (e.g. TAP)
+       - recent TAP async jobs
+       - er, more?
+    </detail>
+    <request person="Mark Bentley" date="22 Sep 2022"/>
+  </item>
+
+  <item summary="Multi-match">
+    <detail>
+      For external service match functions (upload match, DAL multi-match)
+      Allow multiple external tables to match at once?
+      Probably not really necessary, especially now that
+      upload xmatch is present (and fast).
+    </detail>
+  </item>
+
+  <item summary="HDF5">
+    <detail>
+      Should I look at HDF5 support?
+      Although there didn't used to be, there is now a pure-Java HDF library
+      JHDF (https://github.com/jamesmudd/jhdf).
+      It doesn't look too hard to build an input handler on top of this;
+      the main thing is knowing what a table looks like.
+      I need somebody who has some HDF5 tables they want to use with topcat.
+      Andy Casey said it's probably not worth it (email 30 Jul 2025).
+      There's a paper on ARGOS (Paul Vauterin and Maarten Baes,
+      https://arxiv.org/abs/2607.29426, it claims it does better visual
+      analytics for topcat but it doesn't) which says GADGET and SWIFT
+      snapshot output is in HDF5, so I could take a look at some samples
+      of those.
+    </detail>
+    <request person="Batiste Rousseau" date="7 Feb 2019"
+             >for netCDF .. though I don't think the I/O he wants
+              would be feasible</request>
+  </item>
+
+  <item summary="FITS-plus FITS convention registry entry">
+    <detail>
+      I should write up the FITS-plus convention for submission to the registry
+      of FITS conventions at http://fits.gsfc.nasa.gov/fits_registry.html.
+      Bill Pence and Lucio Chiappetti say it's a good idea.
+      (I agreed in public to do it at ADASS 2016)
+
+      At the same time: there are some issues with the fits-plus reader,
+      in that the magic number is constrained more rigidly than you
+      would normally expect.
+      See https://github.com/astropy/astropy/issues/5883
+      (sequence of EXTEND keyword) and email exchange with Eva Verdugo
+      Sep 26 2018 (FitsPlusTableBuilder restriction:
+            byte[] headBuf = new byte[ 2880 ];
+      so adding COMMENT lines to PHDU making it longer than one block
+      causes the read to fail.
+    </detail>
+    <request person="Bill Pence" date="23 May 2014"/>
+    <request person="Lucio Chiapetti" date="ADASS FITS BoF 2016"/>
+  </item>
+
+  <item summary="activation">
+    <detail>
+      Various loose ends that I didn't include in the topcat v4.6
+      initial activation action overhaul.
+        - improve ShellActivationType GUI (quoted words)
+        - ObsCore link invocation
+        - Error reporting for RA/Dec expressions is overzealous
+        - Download action required: UrlInvoker?
+        - SODA invocation option
+        - UrlPanel should have its own top-level border in LinkRowPanel
+             (LinkRowPanel.placeUrlPanel)
+    </detail>
+  </item>
+
+  <item summary="ObsTAP Client">
+    <detail>
+      I should really have an ObsTAP-aware (non-ADQL) client
+      for locating observations from all over.
+    </detail>
+    <request person="Omar Laurino" date="June 2015 (Sesto Interop)"/>
+  </item>
+
+  <item summary="Time Plot">
+    <detail>
+      Finish/improve Time Plot window.
+      Annotate spectrogram vertical axis properly in topcat.
+      Audio for spectrograms!
+      Fold time axis for periodogram viewing; slider for period parameter
+      (Murrell 21 Mar 2019).
+      Vertical cursor that you can move left and right with the mouse
+      (across multiple zones).
+      Etc.
+
+      Some of this is done, currently on branch time.  Outstanding items:
+        - Setting range min/max doesn't work on multi-zone stacked time plots
+             (Rydberg 13 Apr 2016)
+        - Axis controller panels etc should be choosable:
+             either per-zone or global
+    </detail>
+  </item>
+
+  <item summary="Multi-Zone plots">
+    <detail>
+      Provide some kind of multi-zone/ganged plots in windows other than
+      the Time plot.  Most of the basic infrastructure is there,
+      but some things in the GUI need to be completed, and other things
+      need to be designed.
+    </detail>
+    <request person="Mara Salvato" date="27 Oct 2017"/>
+    <request person="Jon Zwart" date="27 Oct 2017"/>
+    <request person="Carlos Vasquez" date="20 Apr 2018"/>
+  </item>
+
+  <item summary="Surface plotting?">
+    <detail>
+      net.ericaro.surfaceplotter
+      http://code.google.com/p/surfaceplotter/
+    </detail>
+  </item>
+
+  <item summary="Search registry on rr.role_name">
+    <detail>
+      Would like to search for, e.g., science author of data
+      (identify ivo://nasa.heasarc/ascagps by keyword "Sugizaki",
+      currently only works searching on Description).
+      Advice from Markus 16 Mar 2015.
+      Could just search on ivo_hasword('sugizaki',role_name),
+      but it interacts badly with current base_role restrictions;
+      I'd have to remove those and increase the returned row count
+      by a factor of several.  Maybe it's not that bad, maybe I
+      just need special-casing.
+      Alternatively, rewrite registry query stuff to change UI
+      (more resource info, but acquired on demand), and the problem
+      might go away.
+    </detail>
+    <request person="Hendrik Heinl" date="12 Mar 2015"/>
+  </item>
+
+  <item summary="taplint enhancements">
+    <detail>
+      RegTAP stage.
+      ADQL standard functions.
+        (include polygon winding test (maybe)
+         see http://wiki.ivoa.net/internal/IVOA/InterOpMayy2018DAL/
+                   ivoa_201805_micol_polygons.pdf, e.g.
+            CONTAINS(POINT('', 5, 5), POLYGON('', 0,0, 0,10, 10,0))
+      VOSI1.1 detail=min/max.
+      Better queries.
+      Test tabledata/binary/binary2 output if provided - see
+      TAPRegExt 1.0 sec 2.4 (Tamara Civera email 23 Mar 2022).
+    </detail>
+  </item>
+
+  <item summary="votlint service descriptor validation">
+    <detail>
+      Datalinklint currently tests constraints on Service Descriptors
+      from DataLink 1.0 and 1.1, but votlint doesn't.  It should do.
+      Preferably without code repetition.
+    </detail>
+  </item>
+
+  <item summary="JIDE PLAF issues">
+    <detail>
+      -Dswing.defaultlaf=com.sun.java.swing.plaf.nimbus.NimbusLookAndFeel
+      gives you a NullPointerException in PLAF code related to absence
+      of Nimbus-friendly double slider UI delegates(?).
+      This is to do with the JIDE OSS that I use for double slider components.
+      I stripped the JIDE jar file, but I don't think that's the issue,
+      since running it with the unstripped one doesn't seem to fix it.
+      Maybe take a look, but I don't think it's high priority.
+    </detail>
+    <request person="Zhiyuan Ma" date="18 Nov 2015"/>
+  </item>
+
+  <item summary="Crossmatch algorithm analysis">
+    <detail>
+      Would be nice to analyse how the HashMap approach I use compares
+      to a k-d tree approach as used by e.g. F-X Pineau.
+      Talked to FX about it at ADASS 2016.  It would be publishable I think.
+      In principle agreed that we could get together to compare
+      performance etc, but we didn't really understand each other
+      about how that would work.  And he's busy.  Maybe one day.
+      Some progress on this Nov 2016.
+      See also k3match.
+    </detail>
+  </item>
+
+  <item summary="Crossmatch improvements">
+    <detail>
+      Possibilities:
+      specific match optimisations for
+      exact string matches, exact number matches, sky matches.
+    </detail>
+    <request person="Istvan Dekany"
+             date="Heidelberg Gaia DR1 workshop Nov 2016">
+      Is apparently matching 30x 1 million row catalogues.
+      Said he'd send me a sample.
+    </request>
+    <request person="Maciej Bilicki" date="24 Nov 2016">
+      Has apparently matched billion-row catalogues!
+      http://adsabs.harvard.edu/abs/2016ApJS..225....5B
+      Still needed a lot of memory though.
+    </request>
+    <request person="Alexey Mints" date="2 Mar 2018"/>
+    <request person="Benjamin Steltner" date="26 May 2021">
+      Better exact matching.
+    </request>
+    <request person="Alexey Mints" date="26 Oct 2021">
+      Exact match failure for large datasets
+      (AMBRE_HARPS_V1 from ESO TAP_CAT, column TARGNAME)
+    </request>
+  </item>
+
+  <item summary="Radian plots">
+    <detail>
+      Better option for plotting angular values specified in radians.
+      Used to be there, but in v4 plotting it's not.
+      Apparently radians are used as sky positions by gravitational wave
+      people.
+    </detail>
+    <request person="Reinhard Prix, Heinz-Bernd Eggenstein" date="23 Nov 2018"/>
+  </item>
+
+  <item summary="Choose all-sky plot center">
+    <detail>
+      For all-sky projections Car and Aitoff, should I provide the option
+      to change the central longitude?  And latitude?
+    </detail>
+    <request person="Bertrand Goldman" date="5 Feb 2019"/>
+    <request person="Batiste Rousseau" date="5 Feb 2019"
+             >(just 180deg lon)</request>
+  </item>
+
+  <item summary="Subset colour">
+    <detail>
+      How about allowing a preferred colour to be assigned to each RowSubset?
+      Then any time there is per-subset colour selection, it can default
+      to that.  Think it would be fairly easy and intuitive.
+      Improved colour sequences, colourblind-friendly.
+    </detail>
+    <request person="Markina Kounkel" date="21 Mar 2019"/>
+  </item>
+
+  <item summary="More space for columns">
+    <detail>
+      Editing expressions etc in columns window can be fiddly if they are long.
+      Maybe I should have a details panel in it like for the Parameters window.
+      GUI layout (how much space for multi-line fields) would probably be
+      a pain.
+    </detail>
+    <request person="Petr Skoda" date="3 Jun 2019"/>
+  </item>
+
+  <item summary="Duplicate column names">
+    <detail>
+      In case of columns with duplicate names, selecting one from a
+      combo box doesn't necessarily pick the one you think you're picking.
+      Detect duplicates and present as $IDs instead?  Though that might
+      confuse users too.
+    </detail>
+    <request person="Mischa Schirma" date="16 Jul 2019"/>
+  </item>
+
+  <item summary="projections">
+    <detail>
+      Batiste wants additional projections Mollweide and Robinson.
+      Useful for planet people apparently.
+    </detail>
+    <request person="Batiste Rousseau" date="5 Dec 2019"/>
+  </item>
+
+  <item summary="fix DataLink refs">
+    <detail>
+      This is a mess.  When tying service desriptors together with
+      results RESOURCEs, I do it using nesting within RESOURCE elements.
+      This is really an internal topcat thing, since you don't get
+      multiple results RESOURCEs returned from any known DAL services.
+      That nesting is not in the DataLink 1.0 standard; I requested it
+      to go in DataLink 1.1, but Markus pointed out it's not necessary
+      since you can use ref/ID relations to make the link
+      (https://github.com/ivoa-std/DataLink/pull/34).
+      So I should do that.  However, at the moment I don't do correct
+      management of ID strings, in that topcat can write a multi-table
+      VOTable document with the same ID string used in multiple tables.
+      Oh dear.  Probably wait until it actually causes anybody trouble
+      before attempting to fix it.
+    </detail>
+  </item>
+
+  <item summary="System Browser for plot file export">
+    <detail>
+      Saving a file gives you the option of using the system-specific
+      System Browser, but some other saves, e.g. plot export,
+      just gives you the FilestoreBrowser.  Maybe add system browser
+      option here too.
+    </detail>
+    <request person="John Murrell" date="17 Mar 2020"/>
+  </item>
+
+  <item summary="Scale bar for (sky)ellipse plotter">
+    <detail>
+      When plotting sky ellipses, if they represent something other than
+      the physical size (e.g. polarisation vectors) there's no way
+      to read off the quantitative value of the vector magnitudes.
+      It would be nice to have a scale bar like the sky scale bar.
+    </detail>
+    <request person="Antonio Magalhaes" date="16 May 2020"/>
+  </item>
+
+  <item summary="Reword match window fields">
+    <detail>
+      The Match window, and probably other places, says e.g. "RA column",
+      "Matched Value column".  It shouldn't say "column" there, since it
+      can be an expression.  Reword it.
+    </detail>
+    <request person="Miquel Colom I Bernadich" date="28 Sep 2020"/>
+  </item>
+
+  <item summary="CDS X-Match errors">
+    <detail>
+      The CDS X-Match service offers the option "By position including error",
+      but the topcat/stilts clients don't.  Why?
+    </detail>
+    <request person="Miquel Colom I Bernadich" date="28 Sep 2020"/>
+  </item>
+
+  <item summary="VOTable maximum array length specification">
+    <detail>
+      Would like to be able to specify e.g. arraysize="20*" rather than
+      just arraysize="*" for array-valued columns with known maximum size;
+      probably by specifying that information by hand, otherwise an
+      extra pass is required when writing.
+    </detail>
+    <request person="Vincenzo Forchi" date="16 Apr 2021"/>
+  </item>
+
+  <item summary="STILTS create table window in TOPCAT">
+    <detail>
+      Window in topcat that lets you create a new table from an existing
+      one by typing in filter commands.  I think it would work.
+      Not sure if this is what Rimoldini had in mind, which is maybe
+      modifying an existing table by adding filters that could be (much)
+      harder, e.g. if it modifies row count or sequence.
+    </detail>
+    <request person="Lorenzo Rimoldini" date="23 Sep 2021"/>
+  </item>
+
+  <item summary="Fix Range tab sliders">
+    <detail>
+      The sliders in the Range tabs of topcat plots don't reflect changes
+      made by mouse zooming; they are pretty useless actually.
+      It's hard to do, but might be possible using report keys.
+    </detail>
+    <request person="Markus Demleitner" date="5 Nov 2021">
+      See also my response on 8 Nov.
+    </request>
+  </item>
+
+  <item summary="Stilts plot point identification">
+    <detail>
+      Could stilts report the identity of a point that you click on in an
+      interactive plot?  Main problem is probably in working out what
+      identity is - row index isn't that helpful if you've filtered etc.
+      Could be better than nothing though.
+    </detail>
+    <request person="Gabriel Bihain" date="1 Dec 2021"/>
+    <request person="Alicia Simon-Petit" date="8 Dec 2021"/>
+  </item>
+
+  <item summary="Slow add column">
+    <detail>
+      There are a few things - add MOC from external URL,
+      add spectrum as array from external URL,
+      add NED/SIMBAD classifications (see arXiv:2206.13311)
+      that are slow and need to be done once and cached.
+      I wrote arrayjoin for spectrum as array, but maybe I need a
+      more general framework, in topcat and stilts.
+      Think up some more instances of this, then think about a UI.
+    </detail>
+  </item>
+
+  <item summary="Download URLs in Datalink files">
+    <detail>
+      There is an activation action for downloading URLs in topcat tables
+      with a programmatically assigned filename.
+      There is also an option (UrlOptions.createDownloadInvoker)
+      for downloading URLs in datalink files linked from topcat tables,
+      but in this case you have to manually enter a filename each time.
+      Which is a pain.  It would be nice to automate this.
+      Not so straightforward since the UrlInvokers mostly just post a
+      window, there's not an obvious place to configure parameters.
+      But the window could contain a field for entering a filename
+      expression and an auto-download switch or something.
+
+      Another way to approach the same thing would be a stilts command
+      that lets you join each row of an input file to an external table.
+      Like arrayjoin, but it gives you multiple output rows for each
+      input row.  Then you can construct a table which has all the
+      datalink files for a given input file and filter rows to get
+      the download URL you want.
+    </detail>
+    <request person="Chloe Azria" date="21 Sep 2023"/>
+  </item>
+
+  <item summary="Gaia DR4 examples">
+    <detail>
+      I should have some good examples to show off DR4.
+      Lennart says that goodness_of_fit_al(?) is a better stat than RUWE.
+      Try plotting plot_corrected_flux_excess vs. colour.
+      Do something with epoch data, which is the big new thing.
+        - what's the timestamp look like in DR4 epoch files?
+      See the review/overview of DR4 contents.
+      Fousenau at DPAC8 had some nice examples from DPACP203 (Mag. clouds)
+      (https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Tue_CU9-WP970-Code-to-data-platforms/Distances.ipynb)
+       - pmra vs pmdec near LMC: you can see the QSOs peeping out.
+       - BP-RP vs G of LMC and SMC is good
+      Try to find the Jao gap (PVP211,
+https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_AM/Sarro-PVP211-Plenary.pdf
+      NGC 2567 radius vs. V_E rotation, PVP 212
+https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_AM/fanders_pvp212_cambridge2025.pdf
+    </detail>
+  </item>
+
+  <item summary="Python integration">
+    <detail>
+      Can it be done?  Maybe Py4J.  This is how PySpark works, apparently.
+      I think there's an example in 
+      https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Tue_CU9-WP970-Code-to-data-platforms/Distances.ipynb
+    </detail>
+  </item>
+
+  <item summary="Help Browser">
+    <detail>
+      The help browser doesn't work very well.
+        - the Back button loses scroll bar position
+        - the current URL should be listed in the field at the bottom
+        - the horizontal scroll bar in the TOC panel should stay left
+    </detail>
+  </item>
+
+  <item summary="Tutorials">
+    <detail>
+      Many more video tutorials?
+      There are quite a view on youtube by the look of it,
+      just search for "topcat astronomy" or something.
+    </detail>
+  </item>
+
+  <item summary="Questionnaire">
+    <detail>
+      I should get a bit of customer feedback.
+        What do you like most about topcat?
+        What's the most annoying thing(s) about topcat?
+        Missing features? - what is your most missed feature
+        Do you ever use stilts?
+        What proportion of the features of topcat do you know about?
+           Know how to use?
+        Is the documentation complete?  Adequate?
+        Should topcat have LLM-related features?
+           What would these look like?
+        What do you do if you can't figure out how to do something?
+        Questions about use of other software (esp. astropy)
+        Do you use topcat/stilts for publication plots?
+        For these features (include fake ones?) have you heard of them?
+            Used them?  Would use them if you could figure out how?
+            (I could include links)
+    </detail>
+  </item>
+
+  <item summary="Breaking changes">
+    <detail>
+    There are a few things that have niggled me for a long time but
+    I'm reluctant to change because they are potentially unexpected
+    changes to behaviour.  I should do these all at once with at
+    least a minor version update.
+     - Make All the default match mode
+     - Fix the build system so you don't need to cd source before ant build
+     - Include parquet in all versions
+        - Or download parquet on demand?
+     - Don't throw exceptions in JEL functions
+     - Compress stilts error message (multiple entries per line)
+     - Sort out toggle buttons on MacOS
+     - Change name of main class to Topcat
+     - Sort out ControlWindow stuff?
+     - Move to openjdk (temurin) - plot2-examples output differs
+     - Investigate/fix broken URLs in docs (make build_check)
+     - Remove SecurityException handling
+     - Review util.Loader.checkJ2seVendor
+     - Look at whether I should target a later JRE version
+     - Delete AXIS, SOAP
+     - Delete PLASTIC, including updating generic interop docs
+     - Sort out MacOS bundled Java: Y rendering in plane plot and SVG export
+     - Rename some functions, e.g. Arrays.arrayFunc to map or something
+     - Reword match GUI - criterion is not an algorithm
+     - Categorise Activation Actions in manual. Other things in long lists too?
+     - Rationalise downloads at build time (see 34abd751572f)
+    </detail>
+  </item>
+</list>

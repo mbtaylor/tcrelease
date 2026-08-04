@@ -1,0 +1,6 @@
+Tip of the Day.
+
+ - Global variables
+ - You can log in to TAP services
+ - STILTS exists
+ - TOPCAT/STILTS interoperability

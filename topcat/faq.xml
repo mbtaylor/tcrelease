@@ -1,0 +1,2042 @@
+<?xml version='1.0'?>
+<!DOCTYPE faqdoc SYSTEM "faqdoc.dtd" [
+  <!ENTITY sun253 "the manual">
+  <!ENTITY sun252 "SUN/252">
+  <!ENTITY ADSURL "https://ui.adsabs.harvard.edu/abs/">
+  <!ENTITY mbtwww "https://www.star.bristol.ac.uk/mbt/">
+  <!ENTITY tcarchive "&mbtwww;releases/topcat/">
+  <!ENTITY javadocs "&mbtwww;stil/javadocs/">
+]>
+
+<faqdoc>
+<faqinfo>
+<title>TOPCAT</title>
+<authorlist>
+<author id="mbt"
+        email="m.b.taylor@bristol.ac.uk"
+        webpage="&mbtwww;"
+        affiliation="University of Bristol"
+        >Mark Taylor</author>
+</authorlist>
+<docversion>$Id: faq.xml,v 1.153 2026/06/29 15:57:54 mbt Exp $</docversion>
+<contactlist>
+<contact>TOPCAT web page:
+         <webref url="http://www.starlink.ac.uk/topcat/"/></contact>
+<contact>TOPCAT manual:
+         <webref url="sun253/index.html">SUN/253</webref></contact>
+<contact>TOPCAT mailing lists:
+         <webref url="&mbtwww;topcat-lists.html"
+                 >topcat-user@bristol.ac.uk,
+                  topcat-announce@bristol.ac.uk</webref></contact>
+<contact>Author email:
+         <webref url="mailto:m.b.taylor@bristol.ac.uk"
+                 >m.b.taylor@bristol.ac.uk</webref></contact>
+</contactlist>
+</faqinfo>
+
+<faqbody>
+
+<faqlist>
+<sect>
+<subhead><title>General</title></subhead>
+
+<question>
+<q>What is TOPCAT?</q>
+<a><p>TOPCAT is an interactive graphical tool for analysis and manipulation
+of tabular data.  Its manifesto is:
+<blockquote>
+<em>Does what you want with tables</em>
+</blockquote>
+</p></a>
+</question>
+
+<question>
+<q>What is a table?</q>
+<a><p>A table, for TOPCAT's purposes, is a data structure with columns,
+so that all the values in a given column are of the same kind.
+The types of value in each column are usually, but not necessarily,
+numbers, strings, or arrays of these.
+The most important example in astronomy of a table is an object or source
+catalogue.  Two- or multi-dimensional arrays, such as images or data cubes
+are not tables - TOPCAT will not be able to help you with these.
+</p></a>
+</question>
+
+<question>
+<q>What are TOPCAT's strengths?</q>
+<a><p>
+<dl>
+<dt>Scalability</dt>
+<dd><p>Considerable effort has been put into allowing TOPCAT to work with 
+    <docxref doc="sun253" loc="largeTables">fairly large datasets</docxref>,
+    even on modestly-specified machines.
+    It can usually cope well with Gigabyte-scale tables
+    (millions of rows and/or hundreds of columns).
+    </p></dd>
+<dt>Ease of Use</dt>
+<dd><p>Although full documentation is provided, it is hoped that users can
+    work out how to use a lot of the available functionality by playing 
+    around with the toolbar buttons and generally clicking things and seeing
+    what happens.
+    </p></dd>
+<dt>Crossmatching</dt>
+<dd><p>The crossmatching facilities are flexible and fairly fast.
+    They work well up to a few million rows,
+    depending on the details.
+    </p></dd>
+<dt>Interactive Graphics</dt>
+<dd><p>You can do a number of different 1-, 2- and 3-dimensional plots of
+    one or many data sets, and it's easy to see where single points or 
+    data selections in one plot appear in other plots.
+    </p></dd>
+<dt>Expression Language</dt>
+<dd><p>A powerful and flexible 
+    <docxref doc="sun253" loc="jel">expression language</docxref> 
+    allows calculations 
+    involving table values. 
+    A rich set of general and astronomical 
+    <docxref doc="sun253" loc="staticMethods">functions</docxref> is available.
+    This can be extended by the user (with a little bit of java programming)
+    if required.
+    </p></dd>
+</dl>
+</p></a>
+</question>
+
+<question>
+<q>What are its weaknesses?</q>
+<a><p>
+<ul>
+<li>It is not a programming language (unlike python, IDL, R)</li>
+<li>It does not provide sophisticated statistical functions (unlike R)</li>
+<li>It does not attempt to work with image data (unlike GAIA, Aladin, DS9)</li>
+<li>It will not cope well with <em>extremely</em> large (billion-row)
+    tables (unlike RDBMS)</li>
+</ul>
+</p>
+<p>Some of these capabilities (limited scriptability, large tables) are
+however provided by TOPCAT's sister package, 
+<webref url="http://www.starlink.ac.uk/stilts/">STILTS</webref>.
+</p>
+</a>
+</question>
+
+<question>
+<q>Is TOPCAT just for astronomy?</q>
+<a><p>The large majority of TOPCAT's user base is currently in astronomy.
+However many of its facilities are not astronomy-specific; it is quite
+suitable for use in other contexts, and has been so used.
+I'm very open to approaches from other scientific domains who are interested
+in using it, and possibly customising it accordingly, but the amount of
+effort to publicise the software effectively in another user community
+would be considerable, and I'm not currently doing that.
+</p></a>
+</question>
+
+<question>
+<q>Is TOPCAT just for the Virtual Observatory?</q>
+<a><p>No.  In many ways, TOPCAT is a traditional data analysis tool,
+in that it will perform most of its functions quite happily with no
+network connection.  It does however provide a number of VO-friendly
+facilities.
+</p></a>
+</question>
+
+<question>
+<q>Why is TOPCAT written in Java?</q>
+<a><p>Several reasons, some of the important ones being:
+<ul>
+<li>Platform independence - I can distribute one jar file which will run
+    on practically any machine.</li>
+<li>It is a powerful language with good standard support libraries and features
+    which lend themselves to avoiding certain kinds of bugs.
+    This makes development faster than it might be in some lower-level 
+    languages like C.</li>
+<li>Java is more or less a <em>de facto</em> standard for 
+    Virtual Observatory software, so communication with VO software and
+    services becomes somewhat easier.</li>
+</ul>
+</p></a>
+</question>
+
+<question>
+<q>But isn't Java slow?</q>
+<a><p>No.</p></a>
+</question>
+
+<question>
+<q>Gosh what a terrific bit of software.  How can I express my appreciation?</q>
+<a><p>Why thank you.
+The best thing you can do is to help publicise its use by telling
+your colleagues how you've found it useful.
+<ref id="acknowledgement">Acknowledging</ref> its use in published papers
+and talks is also very helpful.
+</p>
+<p>Feedback is also great.
+Telling me about your positive experiences with it can
+<em>(a)</em> give me a warm fuzzy feeling inside and 
+<em>(b)</em> come in useful when it comes to justifying development effort,
+e.g. to funding agencies.
+Telling me about your negative experiences with it
+can help me to make improvements.
+</p></a>
+</question>
+
+<question id="acknowledgement">
+<q>How should I acknowledge TOPCAT?</q>
+<a><p>It is much appreciated if you can acknowledge TOPCAT in your 
+publications and presentations.
+The preferred method is to cite one or both of these papers:
+<ul>
+<li><webref url="&ADSURL;2005ASPC..347...29T"
+                  ><code>2005ASPC..347...29T</code></webref> (TOPCAT)</li>
+<li><webref url="&ADSURL;2006ASPC..351..666T"
+                  ><code>2006ASPC..351..666T</code></webref> (STILTS)</li>
+</ul>
+though note that because the software continues to evolve,
+the papers do not document up to date versions.
+</p>
+<p>Alternatively, you can cite one or both of the following permanent URLs:
+<ul>
+<li><webref url="http://www.starlink.ac.uk/topcat/"/> (TOPCAT)</li>
+<li><webref url="http://www.starlink.ac.uk/stilts/"/> (STILTS)</li>
+</ul>
+</p>
+<p>I keep an eye on the ADS links above for citations of these papers.
+If you publish anything that cites or otherwise uses this software
+outside of the normal astronomy literature, I'd be most interested
+to hear about it.
+</p></a>
+</question>
+
+<question id="papers">
+<q>What other papers are there relating to TOPCAT?</q>
+<a><p>The following papers relate to TOPCAT and STILTS development
+and functionality:
+<dl>
+<dt><webref url="&ADSURL;2005ASPC..347...29T"
+                  ><code>2005ASPC..347...29T</code></webref>
+    TOPCAT &amp; STIL: Starlink Table/VOTable Processing Software</dt>
+<dd><p>Initial publication on TOPCAT; <em>preferred citation for TOPCAT</em>,
+    but content is quite outdated.
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2006ASPC..351..666T"
+                  ><code>2006ASPC..351..666T</code></webref>
+    STILTS - A Package for Command-Line Processing of Tabular Data</dt>
+<dd><p>Initial publication on STILTS; <em>preferred citation for STILTS</em>,
+    but content is quite outdated.
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2008ASPC..394..422T"
+                  ><code>2008ASPC..394..422T</code></webref>
+    Column-Oriented Table Access Using STIL:
+    Fast Analysis of Very Large Tables</dt>
+<dd><p>Discusses row vs. column-oriented table arrangements and memory mapping.
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2009ASPC..411..510T"
+                  ><code>2009ASPC..411..510T</code></webref>
+    STILTS Plotting Tools: Scriptable graphics generation
+    from small and large tables</dt>
+<dd><p>Discusses old-style STILTS plotting commands; mostly outdated.
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2014ASPC..485..257T"
+                  ><code>2014ASPC..485..257T</code></webref>
+    Visualising Large Datasets in TOPCAT v4</dt>
+<dd><p>New-style plots, including hybrid scatter plot/density map.
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2015ASPC..495..177T"
+                  ><code>2015ASPC..495..177T</code></webref>
+    External Use of TOPCAT's Plotting Library</dt>
+<dd><p>New-style STILTS plotting commands and use of STILTS plots from
+    external applications.
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2017ASPC..512..589T"
+                  ><code>2017ASPC..512..589T</code></webref>
+    TOPCAT's TAP Client</dt>
+<dd><p>TAP client, including service discovery and GUI.
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="https://www.mdpi.com/2227-9709/4/3/18"
+                  ><code>10.3390/informatics4030018</code></webref>
+    TOPCAT: Desktop Exploration of Tabular Data for Astronomy and Beyond</dt>
+<dd><p>Detailed discussion of TOPCAT as a tool for exploratory visualisation;
+    written for non-astronomy readers.
+    <em>(Refereed paper for Informatics journal, 18pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2020ASPC..522...67T"
+                  ><code>2020ASPC..522...67T</code></webref>
+    TOPCAT: Working with Data and Working with Users</dt>
+<dd><p>Overview of approach to the technical and human issues 
+    that have been tackled during TOPCAT development history.
+    <em>(Invited conference paper, 10pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2019ASPC..523...43T"
+                  ><code>2019ASPC..523...43T</code></webref>
+    TOPCAT and Gaia</dt>
+<dd><p>Discusses some of the features of TOPCAT introduced, or relevant,
+    for data from Gaia, especially DR2.
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2022ASPC..532....3T"
+                  ><code>2022ASPC..532....3T</code></webref>
+    TOPCAT Visualisation Over the Web</dt>
+<dd><p>Explains how to provide server-side TOPCAT-like interactive graphics
+    over HTML
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2024ASPC..535..389T"
+                  ><code>2024ASPC..535..389T</code></webref>
+    Taplint, the TAP Service Validator</dt>
+<dd><p>Presents
+    <docxref doc="sun256" loc="taplint"><code>taplint</code></docxref>
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2022arXiv221116913T"
+                  ><code>2022arXiv221116913T</code></webref>
+    Improving Performance in Java: TOPCAT and STILTS</dt>
+<dd><p>Presents performance improvement work between TOPCAT
+    versions 4.6-3 and 4.8-7
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2024arXiv240101156T"
+                  ><code>2024arXiv240101156T</code></webref>
+    TOPCAT Corner Plot</dt>
+<dd><p>Describes new Corner Plot functionality
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+<dt><webref url="&ADSURL;2025arXiv250103299T"
+                  ><code>2025arXiv250103299T</code></webref>
+    TOPCAT/STILTS Integration</dt>
+<dd><p>Describes TOPCAT features that make it easier to transition to
+    use of the STILTS command-line package
+    <em>(Conference paper, 4pp)</em>
+    </p></dd>
+
+</dl>
+</p></a>
+</question>
+
+<question>
+<q>Where can I find old/new versions?</q>
+<a><p>The most recent public release is available from the web page.
+Previous versions can be found in the 
+<webref url="&tcarchive;">release archive</webref>.
+New releases are notified on both the
+<webref url="&mbtwww;topcat-lists.html">mailing lists</webref>.
+</p>
+<p>There will sometimes be a bleeding-edge version in the 
+<webref url="&tcarchive;pre/">pre-release directory</webref> - 
+this may contain fixes and new features not yet available in the public
+release which you can experiment with at your own risk.
+</p></a>
+</question>
+
+<question id="sourceCode">
+<q>How do I get the source code to look at?</q>
+<a><p>The source code for TOPCAT and friends is available in the
+<webref url="https://github.com/Starlink/starjava">Starlink/starjava</webref>
+repository on Github.
+</p>
+<p>If you just want all the source code just to look at,
+an alternative may be to grab the 
+<webref url="topcat_src.zip">topcat_src.zip</webref> file from the web page,
+which contains all the java source code for TOPCAT, STILTS and the
+<code>uk.ac.starlink.*</code> classes it uses.
+Third party library code is not included.
+</p>
+<p>See also <ref id="compileFromSource"/>.
+</p></a>
+</question>
+
+<question id="compileFromSource">
+<q>How can I compile TOPCAT from source code?</q>
+<a><p>TOPCAT can be built from the sources at
+<webref url="https://github.com/Starlink/starjava/"/>.
+The <webref url="https://github.com/Starlink/starjava/blob/master/README.md"
+            >README.md</webref>
+file there explains how to go about it.
+The only requirement is a JDK &gt;=8 (currently tested for JDKs 7, 11 and 21).
+Note that considerable tidying up of the sources and build system
+were done in June 2024; prior to that there were various other requirements
+and pitfalls when attempting to build it.
+</p>
+<p>Since the standalone jar file
+<webref url="topcat-full.jar">topcat-full.jar</webref>
+contains all the library classes, a quick and dirty alternative
+is to compile from the sources in the 
+<webref url="topcat_src.zip">topcat_src.zip</webref> file from the web page
+by putting <code>topcat-full.jar</code> on your classpath at compile time.
+</p>
+<p>Note that most users will not need to do any compilation;
+the standalone jar files
+(<webref url="topcat-full.jar">topcat-full.jar</webref> etc)
+are platform-neutral and can be used with any compatible
+Java Runtime Environment (&gt;= version 8)
+</p>
+</a>
+</question>
+
+<question>
+<q>I think I've found a bug.</q>
+<a><p>If there's something wrong which is not noted in 
+<ref id="knownIssues"/>, please mail me and let me know.
+I may be able to give you a workaround or updated copy,
+and more importantly it gives me a chance to fix it in future versions.
+</p></a>
+</question>
+
+<question>
+<q>Why doesn't TOPCAT
+   display interactive sky images/show movies/speak my weight?</q>
+<a><p>I have a long list of features that I'd like to add eventually,
+some of which will probably get done and some of which will probably not.
+However, I'm always interested in new suggestions.  The existing feature set
+is very largely due to suggestions and requests from existing users.
+</p>
+<p>Having said that, there are some things which I am unlikely to add,
+in particular things which are not basically to do with manipulation of
+tables, and things which would require non-Java code to be introduced.
+</p></a>
+</question>
+
+<question>
+<q>How can I find out when new versions are released?</q>
+<a><p>Subscribe to the <code>topcat-announce</code> mailing list - see 
+<webref url="&mbtwww;topcat-lists.html">list information here</webref>.
+</p></a>
+</question>
+
+<question>
+<q>What license is TOPCAT released under?</q>
+<a><p>The application is released under the GNU General Public Licence 
+(<webref url="http://www.gnu.org/licenses/gpl.html">GPL</webref>).
+However, many of the underlying libraries are available under more
+permissive licenses such as the LGPL.  There is some more information
+in the STILTS <webref url="&mbtwww;stilts/LICENSE.txt">LICENSE.txt</webref>
+file.
+</p></a>
+</question>
+
+<question>
+<q>What related software is there?</q>
+<a><p>The following items are related to TOPCAT:
+<dl>
+<dt><webref url="http://www.starlink.ac.uk/stil/">STIL</webref></dt>
+<dd><p>The Starlink Tables Infrastructure Library is a public API which 
+    provides the table I/O, manipulation and crossmatching functions 
+    used by TOPCAT.  It is available for use by other software projects
+    which need to do table (including VOTable) manipulation.
+    </p></dd>
+<dt><webref url="http://www.starlink.ac.uk/stilts/">STILTS</webref></dt>
+<dd><p>The STIL Tool Set is a package of command-line utilities which
+    provides many of the same facilities as TOPCAT, but without a graphical
+    user interface.  It's suitable for server-side use, can be scripted,
+    and under certain circumstances can cope with larger tables than 
+    TOPCAT (since some operations can work in streaming mode).
+    </p></dd>
+</dl>
+</p></a>
+</question>
+
+<question>
+<q>Who has developed TOPCAT?</q>
+<a><p>Most of the code has been written by 
+<webref url="&mbtwww;">Mark Taylor</webref>.
+Much help has been supplied by other members of various user and developer
+communities, and some external libraries are used.
+More details are available in the 
+<docxref doc="sun253" loc="ack">Acknowledgements</docxref> section
+of &sun253;.
+</p></a>
+</question>
+
+<question id="funding">
+<q>What project(s) support(s) TOPCAT?</q>
+<a><p>TOPCAT has been supported by a number of grants and projects over its
+lifetime, nearly all ultimately funded by UK or European astronomy research 
+organisations.  In chronological order:
+<ul>
+<li>2003/01 - 2005/06: Starlink (funded by PPARC (or CCLRC?))</li>
+<li>2005/07 - 2006/06: PPARC grant PP/D002486/1</li>
+<li>2006/07 - 2007/12: VOTech (funded by EU FP6)</li>
+<li>2008/01 - 2009/06: AstroGrid (funded by PPARC/STFC)</li>
+<li>2009/06 - 2009/11: AIDA (funded by EU FP7)</li>
+<li>2009/12 - 2010/09: STFC grant ST/H008470/1</li>
+<li>2011/01 - 2011/06: GAVO (BMBF Bewilligungsnummer 05A08VHA)</li>
+<li>2011/07 - 2013/06: STFC grant ST/I00176X/1</li>
+<li>2013/07 - 2015/03: (50%) STFC grant ST/J001414/1</li>
+<li>2013/07 - 2013/12: (50%) ESA contract</li>
+<li>2014/01 - 2014/06: (50%) GENIUS 2 FP7-2013-Space grant</li>
+<li>2014/07 - 2017/03: (50%) STFC Gaia-CU9 grant ST/L002388/1</li>
+<li>2015/04 - 2017/03: (50%) STFC grant ST/M000907/1</li>
+<li>2017/04 - 2018/03: STFC grant ST/M000907/1</li>
+<li>2018/04 - 2019/03: STFC consolidated grant ST/R000700/1</li>
+<li>2019/04 - 2021/03: (50%) STFC grant ST/R000700/1</li>
+<li>2019/04 - 2021/12: (50%) STFC Gaia-CU9 grant ST/S001980/1</li>
+<li>2021/04 - 2021/06: (33%) EuroPlanet 2024 RI (H2020 grant 871149)</li>
+<li>2021/04 - 2024/09: (82%) STFC consolidated grant ST/V000454/1</li>
+<li>2024/04 - 2026/03: (50%) STFC Gaia-CU9 grant ST/X002969/1</li>
+<li>2024/04 - 2027/03: (66%) STFC small award grant ST/Y002032/1</li>
+</ul>
+(some of these grants cover projects additional to TOPCAT/STILTS/STIL,
+but included support for that work).
+</p>
+<p>The work has mostly been done in the 
+<webref url="http://www.bristol.ac.uk/physics/research/astrophysics/"
+           >Astrophysics Group</webref> of the 
+<webref url="http://www.bristol.ac.uk/physics/">School of Physics</webref>
+at the
+<webref url="http://www.bristol.ac.uk/">University of Bristol</webref>
+in the UK
+(though some was done in various senses at the 
+<webref url="http://www.ast.cam.ac.uk/">Institute of Astronomy</webref>
+in Cambridge and
+<webref url="http://www.ari.uni-heidelberg.de/">ARI</webref> in Heidelberg).
+</p>
+</a>
+</question>
+
+<question>
+<q>What are its future prospects?</q>
+<a><p>TOPCAT has no assured long term funding, but has managed for
+the last decade or two to hop from one funding source to another
+without falling between the cracks.
+At time of writing things are looking positive for the near future: 
+funding is secured until mid 2027 by grants from STFC,
+the UK's main funding body for astronomical research.
+</p>
+
+<p>If because of terminated funding or for some other reason 
+I cease work on it, another project or individual
+could take on some level of maintenance, support and/or development 
+in my absence.
+I like to think that the code is sufficiently well organised and 
+documented that this is a realistic possibility.
+Feel free to <ref id="sourceCode">take a look</ref> to see whether you agree.
+</p></a>
+</question>
+
+</sect>
+
+<sect>
+<subhead><title>Downloading and Starting TOPCAT</title></subhead>
+
+<question id="requisites">
+<q>What do I need to run TOPCAT?</q>
+<a><p>You need a Java SE (Java 2 Standard Edition) runtime environment 
+version 8 or above
+(see <ref id="jreVersion"/>) and, usually, one of the TOPCAT jar files
+(<webref url="topcat-full.jar">topcat-full.jar</webref> or
+ <webref url="topcat-extra.jar">topcat-extra.jar</webref>,
+though it's available in other forms too).
+Since Java is available for almost all modern machines, TOPCAT will
+run on almost any computer with a screen, for instance Linux, Solaris,
+Mac OSX and MS Windows.
+</p>
+<p>If you are using the MacOS <webref url="topcat-all.dmg">DMG</webref> file
+you don't need anything else, since that bundles its own Java runtime.
+</p>
+<p>TOPCAT will not run on a phone or iPad, or within a web browser.
+</p></a>
+</question>
+
+<question id="jreVersion">
+<q>What version of Java do I need?</q>
+
+<a><p>The short answer is, probably whatever version of Java you have
+installed is likely to be OK.
+</p>
+
+<p>Current versions of TOPCAT/STILTS require Java SE 8 or later.
+This Java version has been available since 2014, so it is likely to
+be installed already, and if not should be available, for any but
+the most ancient platforms.
+</p>
+
+<p>At time of writing the LTS (Long Term Support) versions of Java
+that have been tested are Java 8, 11, 17, 21, and 25.
+These all work OK <strong>except</strong> that Parquet I/O doesn't
+work with Java 25 - see <ref id="parquet25"/>.
+Oracle Java and various OpenJDK flavours should be OK,
+maybe others too.
+</p>
+
+<p>If you are unable or unwilling to upgrade your Java installation,
+you can use an older TOPCAT version:
+<webref url="&tcarchive;v4.6-3/">v4.6-3</webref> (2019)
+or earlier will run on Java 6,
+<webref url="&tcarchive;v4.3-2/">v4.3-2</webref> (2015)
+or earlier will run on Java 5, and
+<webref url="&tcarchive;v3.5-2/">v3.5-2</webref> (2010)
+or earlier will run on Java 4.
+</p>
+</a>
+</question>
+
+<question>
+<q>I get an error like "java.lang.UnsupportedClassVersionError"</q>
+
+<a><p>This means that the Java version you have installed is
+too old to run TOPCAT.
+Since TOPCAT v4.7 (STILTS v3.2) you will need at least Java 8
+(<ref id="requisites"/>).
+Upgrade your java to a more recent version <ref id="jreVersion"/>
+and try again.
+</p></a>
+</question>
+
+<question>
+<q>What's the best way to download and run TOPCAT?</q>
+<a><p>The recommended method is to grab one of the jar files
+from the 
+TOPCAT <webref url="http://www.starlink.ac.uk/topcat/">web page</webref>:
+if you may want to read/write parquet files then get
+<webref url="http://www.starlink.ac.uk/topcat/topcat-extra.jar"/>,
+otherwise the smaller
+<webref url="http://www.starlink.ac.uk/topcat/topcat-full.jar"/>
+will do.
+On a Un*x system you can also get (and <code>chmod +x</code>) the 
+<webref url="http://www.starlink.ac.uk/topcat/topcat"/>
+shell script and put it in the same directory.
+Then just invoke "<code>topcat</code>" (if you have the shell script)"
+or "<code>java -jar topcat-full.jar</code>" and you're off.
+</p>
+<p>If you have a Mac, you may prefer to get the 
+<webref url="http://www.starlink.ac.uk/topcat/topcat-all.dmg"
+                                             >topcat-all.dmg</webref>
+file instead
+(which bundles Java so does not need an existing Java installation),
+but note items <ref id="damaged-dmg-yeah-right"/> and <ref id="macFlags"/>
+in this case.
+With homebrew on a Mac, the following should do the trick:
+<verbatim>
+   brew install --cask topcat --no-quarantine
+</verbatim>
+</p>
+<p>If you are running an Ubuntu-derived Linux distribution,
+you can see the <ref id="debianAstro">question about Debian Astro</ref>
+for a packaged version.
+Another option, especially if you're having trouble with display
+configuration, is the
+<webref url="https://github.com/RedChaosWolf92/TOPCAT_RESOURCES"
+        >TOPCAT_RESOURCES</webref>
+page kindly provided by Gregory Oxley.
+</p></a>
+</question>
+
+<question id="debianAstro">
+<q>What about Debian Astro?</q>
+<a><p>Since 2017, the TOPCAT and STILTS packages have been
+included in the
+<webref url="https://wiki.debian.org/DebianAstro">Debian Astro</webref>
+suite
+(thanks to the hard work of
+<webref url="http://www.aip.de/Members/ostreicher">Ole Streicher</webref>).
+That means that those packages are available
+in Debian-derived Linux distributions such as Ubuntu
+(since Debian 10 and Ubuntu 17.10).
+In such distributions, you should be able to just do
+<verbatim>
+  % sudo apt install topcat stilts
+</verbatim>
+to get both packages.
+This is not however guaranteed to give you the most recent versions.
+</p>
+<p><strong>Note</strong> however that these versions
+are not identical to the "official" releases available from
+<webref url="http://www.starlink.ac.uk/topcat/"
+            >http://www.starlink.ac.uk/topcat/</webref>.
+They should work OK, but the version may lag behind the official release,
+some of the external library versions are a bit different,
+a few of the more obscure features may be missing, etc.
+At time of writing, the Debian version does not support Parquet I/O.
+Version skew apart,
+other differences in behaviour between the two are possible,
+but not expected to be significant.
+</p></a>
+</question>
+
+<question id="macFlags">
+<q>How do I set command-line flags from Mac OS X?</q>
+<a><p>If you have installed the <code>topcat-all.dmg</code> file
+using homebrew or from the web page,
+you will be able to run it in a
+Mac-like way by pointing and clicking.  However, this does not permit
+you to specify important command-line flags such as
+<code>-Xmx8192M</code>, not to mention specifying tables on the
+command line to load at startup etc
+(see <docxref doc="sun253" loc="topcatArgs">&sun253;</docxref> for
+more information on command-line arguments).
+</p>
+<p>To set command-line flags for use with the DMG file, since TOPCAT v4.9,
+you can edit the file
+<verbatim>
+    /Volumes/topcat/TOPCAT.app/Contents/vmoptions.txt
+</verbatim>
+Note that in earlier versions the advice was different
+(also more complicated and less reliable).
+</p>
+<p>Alternatively, run the program from the command line.
+If you have installed via homebrew, the <code>topcat</code>
+and <code>stilts</code> scripts should be on your path.
+If not, depending where you have installed the <code>.dmg</code> file,
+the <code>topcat</code> script should be present at a location like:
+<verbatim>
+   /Volumes/topcat/TOPCAT.app/Contents/Resources/app/topcat
+</verbatim>
+so invoking the script at that location or putting that directory
+on your path and invoking <code>topcat</code> with the relevant
+flags should do the trick.
+You can run STILTS in a similar way.
+</p>
+<p>Failing that, you should be able to find the <code>topcat-extra.jar</code>
+file somewhere.  In that case, something like this ought to work:
+<verbatim>
+   java -Xmx8192M -jar /Volumes/topcat/TOPCAT.app/Contents/Resources/app/topcat-extra.jar
+</verbatim>
+</p>
+<p>You don't have to use the DMG file of course;
+you can just download the
+<webref url="topcat-full.jar">topcat-full.jar</webref>
+(or <webref url="topcat-extra.jar">topcat-extra.jar</webref>) jar file
+and optionally the <webref url="topcat">topcat</webref> script directly
+and use them in <docxref doc="sun253" loc="invoke">the same way</docxref>
+that other Un*x users do.
+This may be a good idea if you have trouble getting the DMG file working.
+</p>
+<p><em>Thanks to Frank Primini, Juan de Dios Santander Vela,
+Klaus R&#xFC;bke, Nicholas Seymour and Ming Yang
+for help with this question.</em>
+</p></a>
+</question>
+
+<question id="macRetina">
+<q>I have a Retina hi-res display on my Mac and TOPCAT looks blurry</q>
+<a>
+<p><em>Thanks to Christophe Deil for supplying this answer.</em></p>
+
+<p>TOPCAT does work on Macbook Pro with Retina display, although some 
+plots are drawn as bitmaps by the application and then scaled by 2x
+by the java implementation before being rendered to the Retina screen,
+resulting in unsharp image and text. Everything else (text, buttons,
+other plots) will look Retina-sharp if you start TOPCAT in high-resolution
+mode.
+</p>
+
+<p>From the command line TOPCAT will start in high-resolution mode
+automatically. To  make TOPCAT start in high-resolution mode when
+double-clicked on the icon in Applications or the Dock, you have to manually
+declare TOPCAT to be high-resolution capable. 
+Add
+<verbatim><![CDATA[
+   <key>NSHighResolutionCapable</key>
+   <true/>
+]]></verbatim>
+toward the end of TOPCAT's <code>Info.plist</code> file with the text editor of
+your choice, right before the closing <code><![CDATA[</dict></plist>]]></code>
+lines.
+See <ref id="macFlags">the previous question</ref> more information
+about finding and editing the Info.plist.
+</p>
+
+<p>Finally you can check by right-clicking on TOPCAT and selecting "Get Info"
+in Applications, you should see the "Open in Low Resolution" checkbox
+disabled. A simpler check is to just start TOPCAT, if low-resolution mode is
+enabled you will see it right away because then everything in TOPCAT (text,
+buttons, plots) will look unsharp.
+</p>
+
+<p>I may decide to change the default in the future, but for now there
+seems a question about whether setting hi-res might cause problems.
+Any feedback about positive or negative experiences with this is very
+welcome.
+</p>
+</a>
+</question>
+
+<question id="msWindows">
+<q>How do I set up TOPCAT to run on Microsoft Windows?</q>
+<a>
+<p>The following instructions have kindly been supplied by Clive Page
+for use with Windows XP:
+<ol>
+<li>Download Java (the JRE) from Sun's website as explained 
+    <webref url="index.html#install">elsewhere</webref> in the 
+    TOPCAT instructions.
+    The remaining instructions assume that the java.exe file is installed as 
+    <code>C:\WINDOWS\System32\java.exe</code> 
+    and they should be modified in the obvious way if 
+    this is not the case.
+    </li>
+<li>Download either 
+    <webref url="topcat-extra.jar"><code>topcat-extra.jar</code></webref> or
+    <webref url="topcat-full.jar"><code>topcat-full.jar</code></webref>
+    to a suitable location; 
+    the following instructions assume <code>topcat-full.jar</code> 
+    and that you put it in your 
+    own "<code>My Documents</code>" folder, but any folder will do.
+    </li>
+<li>With the cursor in any blank area of your desktop,
+    right-click the mouse and 
+    select <label>New|Shortcut</label>.
+    A window appears asking for the location of this item:
+    what is needed is of the following form, assuming that you put the 
+    <code>topcat-full.jar</code> in your own "<code>My Documents</code>"
+    folder:
+    <verbatim>
+    C:\WINDOWS\System32\java.exe -jar "C:\Documents and Settings\your name\My Documents\topcat-full.jar"
+    </verbatim>
+    If you don't get this right first time it can be altered later,
+    using the <label>Properties</label> window as described below.  
+    Note that you need quotation marks around the string after the 
+    <code>-jar</code> switch if it contains spaces, as it does in the 
+    example above.
+    If you want to provide a switch for example to specify more memory,
+    such as <code>-Xmx100M</code> for 100 Megabytes, 
+    then this switch should be inserted before the <code>-jar</code> switch.
+    Click <label>NEXT</label>, 
+    then you get prompted for a name: enter "Topcat" or whatever seems 
+    appropriate.
+    Click <label>FINISH</label> and a new icon should appear on your 
+    desktop (with a Java logo).
+    </li>
+<li>Right click on this icon and select <label>Properties</label>.
+    You will see a box labelled <label>Start in</label>
+    which will be filled by default with the location of your 
+    <code>java.exe</code> file.
+    You will probably find it convenient to alter this to some other folder, 
+    such as the one where your FITS files are generally located, 
+    or where your browser downloads them from the web.  
+    After editing it, finish by clicking <label>Apply</label> 
+    and <label>OK</label>.
+    </li>
+</ol>
+When you click on the Topcat icon, it puts up first a text window, and then 
+after a short interval the usual main Topcat window appears on top.  You can 
+minimise this text window, but do not delete it as this also deletes the Topcat 
+window.
+</p>
+<p>Christopher Bishop adds some notes relating to Vista and Firefox downloads:
+<blockquote>
+If you are downloading Topcat using Firefox on Vista it is important that
+you make sure that you set the Firefox download to the folder you want to
+save it in. If you don't then  the topcat-full.jar will end up by default in
+a temporary file. 
+If you then follow steps 3 and 4 above a Topcat icon will be created,
+but  you may find Vista will have deleted your download in the temp file.
+At least it did in mine!
+The solution I found was  to go to Firefox Tools - Options - Main  and then
+look at the downloads window.    In the downloads window there is a box that
+enables you  to specify where you want the download to go.  So I put
+<code>C:\user\yourname\documents</code>
+(I would check in your documents folder that
+topcat-full.jar is really there and that Vista hasn't deleted it!)
+</blockquote>
+</p>
+</a>
+</question>
+
+<question id="webstart">
+<q>Can I run it using Java WebStart?</q>
+<a><p><webref url="http://java.sun.com/products/javawebstart/">WebStart</webref>
+is a Java technology which enables one-click download,
+installation, updating and invocation of Java applications over the web.
+It can be quite convenient, but it sometimes doesn't work properly
+and in more recent versions of Java it is
+deprecated (Java 9+) or no longer provided (Java 11+).
+</p>
+<p>From early versions of TOPCAT, it was possible to run it using
+WebStart, if you have WebStart installed, from a URL like
+<code>http://www.starlink.ac.uk/topcat/topcat-full.jnlp</code>.
+But newer Java installations don't support WebStart
+and enabling some functionality requires signing the topcat jar files,
+which is complicated and expensive.
+</p>
+<p>Therefore from TOPCAT 4.8-8 (April 2023)
+WebStart invocation was provisionally deprecated,
+and the JNLP files removed at v4.10 (August 2024).
+</p>
+<p>If people complain I may reinstate this for a while, but WebStart
+is on the way out, so it's likely to disappear eventually.
+</p>
+</a>
+</question>
+
+<question>
+<q>It doesn't seem to work!</q>
+<a><p>Installing a java application such as TOPCAT is usually pretty
+straightforward, and there's not too much that can go wrong - at least
+compared to applications written in compiled languages such as C.
+If it's not starting, or failing to complete even very simple actions,
+the most likely explanation is that the version of Java you are using
+is broken or incomplete.
+You should try to install or reinstall Java for your system;
+see <ref id="requisites"/> and <ref id="jreVersion"/>.
+</p>
+<p>If you have a <strong>Mac</strong>,
+see also <ref id="damaged-dmg-yeah-right"/>.
+</p>
+<p>If neither of those seems to be the problem, please mail me and ask for help.
+</p></a>
+</question>
+
+</sect>
+
+<sect>
+<subhead><title>Using TOPCAT</title></subhead>
+
+<question>
+<q>What table format should I use?</q>
+<a><p>The most efficient table format to use is FITS 
+(either basic or "FITS-plus" - see <ref id="fits-plus"/>)
+specifically FITS BINTABLE extensions in uncompressed files on disk.
+If your tables are large, using FITS rather than some other format
+will both save memory (enabling you to work with larger datasets)
+and speed up table loading.
+For very large, and especially very wide tables
+(bigger than available RAM),
+the <docxref doc="sun253" loc="inColfits">colfits</docxref>
+format may be a better choice.
+If your data is initially in some other
+format (e.g. an ASCII-based one) it is often a good idea to convert once
+to a FITS-based format and subsequently use the FITS file within TOPCAT.
+</p>
+<p>If your tables are small then the efficiency doesn't matter so much.
+VOTable and FITS-plus, and to a lesser extent basic FITS, 
+can store rich metadata (units, UCDs, column descriptions etc) 
+which may be something you want.
+</p>
+<p>If you want to do processing of a table in some other language
+such as Python, IDL or Perl, a number of other formats are available.
+<webref url="sun253/inEcsv.html">ECSV</webref>
+is good for interoperating with Python,
+<webref url="sun253/inFeather.html">Feather</webref>
+is efficient for interoperating with R,
+and
+<webref url="sun253/inCsv.html">CSV</webref> (Comma-Separated Values),
+while inefficient and having various problems,
+is generally a workable lowest-common-denominator solution.
+</p></a>
+</question>
+
+<question id="fits-plus">
+<q>What's FITS-plus?</q>
+<a><p>TOPCAT can read and write two variants of FITS binary tables,
+"FITS-basic" and "FITS-plus" (these are just terms
+used by STIL/TOPCAT to distinguish the two variants).
+Both of these are perfectly legal FITS tables, but TOPCAT squirrels
+away some extra metadata in the primary HDU when using FITS-plus.
+In most cases, TOPCAT writes FITS-plus by default, and reads either.
+Nearly all of the time, you shouldn't need to worry about the difference.
+</p>
+<p>There is more detailed information in 
+<docxref doc="sun253" loc="outFits">&sun253;</docxref>;
+see also
+<docxref doc="sun252" loc="fitsPlus">&sun252;</docxref>.
+</p></a>
+</question>
+
+<question>
+<q>How do I read Multi-Extension FITS files?</q>
+<a><p>If you load a FITS file, any table extensions it contains
+(BINTABLE or TABLE extensions) will be loaded as separate tables by default.
+</p>
+</a>
+</question>
+
+<question>
+<q>How do I read multi-table VOTable documents?</q>
+<a><p>If you load a VOTable document, any tables it contains 
+(&lt;TABLE&gt; elements) will be loaded as separate tables by default.
+</p>
+</a>
+</question>
+
+<question>
+<q>What size tables can TOPCAT cope with?</q>
+<a><p>This depends a bit on one thing and another, but as a rule of thumb
+a few million rows and a few tens of columns should be quite usable while
+maintaining quite good performance.
+If you're having trouble
+with much smaller tables than this, there is almost certainly 
+something you can do about it.  For more details see 
+<ref id="memory"/>.
+</p>
+<p>Larger tables are not out of the question;
+there are reports of interactive use with 300 million rows,
+and 20 thousand columns (not at the same time).
+</p></a>
+</question>
+
+<question id="memory">
+<q>Help!  I've run out of memory.</q>
+<a><p>A lot of effort has gone into making TOPCAT scalable.  Some data sets may 
+simply be too large to process, but up to a few million rows it should
+be possible to use the program with good performance and without 
+running out of resources.
+You may have to take some steps to ensure that this is so however.
+Some good tips are:
+<ul>
+<li>Use FITS files rather than other formats such as ASCII or VOTable
+    (this will also make loading large tables much faster).</li>
+<li>Allocate more heap memory to java.  You can do this using the
+    <code>-Xmx</code> flag.</li>
+<li>It used to be worth sometimes starting TOPCAT
+    with the <code>-disk</code> flag.
+    But since v3.5 TOPCAT uses an adaptive storage policy,
+    and now this is rarely necessary.</li>
+</ul>
+See <docxref doc="sun253" loc="largeTables">&sun253;</docxref> 
+for more discussion.
+</p>
+<p>Some operations which would run out of memory in TOPCAT can be done using
+<webref url="http://www.starlink.ac.uk/stilts/">STILTS</webref>,
+since it can <em>stream</em> data in some circumstances.
+</p></a>
+</question>
+
+<question>
+<q>Can I save a Row Subset?</q>
+<a><p>The <label>Session</label> save option
+in the <docxref doc="sun253" loc="SaveQueryWindow">Save Window</docxref>
+can be used to save your entire session (for some or all of the loaded
+tables).  Unlike the <label>Current Table</label> save option,
+this saves things like lists of subsets, hidden columns, etc, 
+in addition to the usual table data and metadata.
+It can be used to save a single table or several in the same file.
+To reload the session data, simply reload the saved file into TOPCAT
+like a normal table.
+</p>
+<p>An alternative way, for instance if you want to communicate the
+subset contents to a non-TOPCAT application, is to create
+a new boolean column representing the subset(s) to save, 
+and save the table with that column.
+You could create the new column from the 
+<docxref doc="sun253" loc="SubsetWindow">Subset Window</docxref>
+using the <label>Subsets|To Column</label> menu item or 
+equivalent toolbar button; this column then contained true/false according
+to whether each row is/is not in the subset in question.
+When the table was reloaded into TOPCAT, new subsets will be created
+for any such boolean columns.
+</p></a>
+</question>
+
+<question>
+<q>TOPCAT won't read my VOTable</q>
+<a><p>It is <em>possible</em> that there is a bug in TOPCAT, but it's
+<em>much</em> more likely that there is an error in the VOTable.
+The best thing to do in this case is to diagnose the problem by using
+the STILTS <docxref doc="sun256" loc="votlint"><code>votlint</code></docxref>
+tool.  Do not be afraid, this is very easy to do, something like:
+<verbatim>
+   % stilts votlint foo.xml
+</verbatim>
+or
+<verbatim>
+   % topcat -stilts votlint foo.xml
+</verbatim>
+This will print WARNING or ERROR messages to the terminal describing 
+questionable or illegal aspects of the file.  You may be able to see
+what's wrong, and possibly fix it with careful use of a text editor
+from this information.  Either way, if there are errors it would be
+a good idea to contact the originator of the VOTable with the 
+<code>votlint</code> output and tell them that they are generating
+broken VOTables.
+</p></a>
+</question>
+
+<question>
+<q>Where has my VOTable metadata gone?</q>
+<a><p>TOPCAT's data access is <em>format-neutral</em> -
+it has its own model of what constitutes table data and metadata
+rather than being tied to a particular data format.
+This is good in that it means it can work with tables in various 
+different formats.  However, it also means that data/metadata structure
+which is very specific to a particular data format may not be accommodated.
+Things like VOTable &lt;GROUP&gt; and &lt;RESOURCE&gt; elements fall
+into this category, except in some specific cases
+(e.g. where they related to TIMESYS/COOSYS elements).
+</p>
+<p>To put it another way, both load and save operations in TOPCAT
+result in a sort of format translation (to and from TOPCAT's internal
+data model).  Some things can get lost or changed in both of these stages, 
+so unfortunately loading a table into TOPCAT and saving it without
+making any explicit changes can result in loss of data.
+</p>
+<p>To put it a third way, TOPCAT is (amongst other things) a table editor,
+but if you think of it as a VOTable editor you may be disappointed.
+</p></a>
+</question>
+
+<question>
+<q>Can I indicate missing upper/lower limits when plotting error bars?</q>
+<a><p>There is no specific facility for displaying missing limits,
+but you can probably generate a plot that looks like you want it to.
+You can represent missing limits using the error bar style which resembles
+little arrow heads.  Set up two subsets in the plot, one for points with
+error limits and one for points without.
+You can set up two data sets in the plot with the same point data but 
+different error data, one containing the subset of points with limits
+and one containing the points without.
+For the points without limits, provide fake error values and use a 
+suitable error plotting style, such as the error bars with the little
+arrow heads.
+</p></a>
+</question>
+
+<question>
+<q>How can I join two tables with the same row numbers side by side?</q>
+<a><p>TOPCAT's crossmatching facilities are fairly smart and flexible.
+So much so that they can do stupid, easy things as well as clever, hard ones.
+If you have tables that want joining together without reordering the
+rows, choose the <label>Exact Value</label> algorithm and use the
+magic value "<code>$0</code>" for the <label>Matched Value Column</label>
+for each input table.  <code>$0</code> evaluates to the row index in 
+each case, so that all the row 1's will be joined together, as will all
+the row 2's etc.
+</p>
+<p>In STILTS it's easier, there is a command that does just this:
+<docxref doc="sun256" loc="tjoin"><code>tjoin</code></docxref>.
+</p></a>
+</question>
+
+<question id="xmatchIssues">
+<q>The crossmatching is giving the wrong results!</q>
+<a><p>The crossmatching code in TOPCAT/STILTS is quite well tested,
+and reports of actual bugs are rare.  However, I take the
+correctness seriously, and if you think you've found an anomaly, 
+please report it.
+</p>
+
+<p>The following bugs affecting correctness of crossmatching have been reported
+in recent years:
+<ol>
+<li>A bug was reported on 23 May 2011 by Yannick Roehlly concerning
+    sky matches near the line RA=0.
+    If all the points in one table are on one side of this line, but
+    some are within an error radius of it, the matcher may fail to 
+    identify the corresponding matches on the other side of the line.
+    A related bug means that matches may be missed if tables in a match 
+    do not use a single normalised range for RA (e.g. 0&lt;=RA&lt;=360).
+    This bug is fixed at TOPCAT v3.9 and STILTS v2.3-1.
+    </li>
+
+<li>A minor bug was reported by Martin Hennemann in Feb 2012
+    that could result in some unwanted single-table output rows in
+    multi-table group-mode matches; this was fairly harmless since
+    it was obvious from the output table what was wrong.
+    This bug was fixed at TOPCAT v4.0b and STILTS v2.5-1.
+    </li>
+
+<li>A more serious bug was reported by Grant Kennedy in Oct 2015.
+    This related to the way in which the matcher attempts to narrow
+    the overlap region between tables prior to doing the actual
+    crossmatching (so it can avoid doing unnecessary work that can't
+    lead to actual associations).  For match types that involved
+    per-row (rather than fixed) match errors, if the scale of
+    errors differed, especially differed significantly, between the
+    tables being matched, this could result in missed associations
+    near the edge of the coverage region of some tables (those with
+    smaller maximum errors).
+    It affected only these STILTS/TOPCAT matchers:
+    <ul>
+    <li><code>&lt;n&gt;d_err</code> / &lt;n&gt;-d Cartesian with Errors</li>
+    <li><code>skyerr</code> / Sky with Errors</li>
+    <li><code>2d_ellipse</code> / 2-d Cartesian Ellipses</li>
+    <li><code>skyellipse</code> / Sky Ellipse</li>
+    </ul>
+    This bug is fixed in TOPCAT v4.3-2 and STILTS v3.0-6.
+    </li>
+
+<li>In September 2017 Alexey Mints reported a bug in the
+    <code>healpixRingIndex</code> function, which resulted from a bug
+    in the <code>vect2pix_ring</code> function of the underlying
+    PixTools HEALPix library.
+    This function is used during sky crossmatching, so seems possible
+    that it could have resulted in some missed associations.
+    If so, the problems would have been for associations with a point on
+    each side of the longitude=0 line in the equatorial half of the
+    celestial sphere.  Tests have failed to show up any actual match
+    failures, so it looks like this did not affect match results,
+    but it's hard to say for sure that it could not have happened.
+    This bug is fixed in any case at TOPCAT v4.5 and STILTS v3.1-1.
+    </li>
+
+<li>In March 2023 Georgios Vasilopoulos identified instabilities
+    when using the (symmetric) Best pair matching mode;
+    it was not actually symmetric in the input tables,
+    so that STILTS v3.4-6/TOPCAT v4.8-6 and STILTS v3.4-7/TOPCAT v4.8-7
+    might have given different answers in crowded fields.
+    Using Best in crowded fields is a bad idea anyway, and it's not
+    obvious that either of the results it could give was better or
+    worse than the other, but this behaviour has been fixed
+    so that versions starting from STILTS v3.4-8/TOPCAT v4.8-8
+    will act in a more predictable way.
+    </li>
+
+<li>In August 2023, Claire Greenwell reported that the <code>match</code>
+    subset created in some matching modes by TOPCAT's Pair Match window
+    (the same issue affected the <code>match&lt;N&gt;</code> subsets
+    created by the Multiple Match window) contained completely the wrong rows.
+    This affected TOPCAT v4.8-4 to v4.8-8, but is fixed in later versions.
+    The rest of the matching was unaffected (the output tables contained
+    the right row and column content) and it did not affect STILTS.
+    </li>
+
+<!--
+<li>In September 2023, Bo Milvang-Jensen pointed out that
+    in STILTS versions between v3.2-1 and v3.4-3,
+    and TOPCAT versions v4.7-1 and v4.8-3,
+    the output table row sequence does not follow the sequence of the
+    input rows,
+    which it does in versions before and after that interval.
+    This is <em>not</em> a correctness bug, since output row sequence
+    is not a documented aspect of the matching behaviour,
+    but it may be worth being aware of if you are comparing results
+    from different versions.
+    </li>
+ !-->
+
+</ol>
+</p>
+
+<p>No other crossmatching correctness bug has been reported in recent years.
+</p>
+
+<p>One thing which can be confusing is matching objects in crowded regions,
+since in crowded regions (where the typical distance between positions is
+similar to or less than the match radius) the results depend strongly on the
+details of the matching criteria.
+</p>
+
+<p>Note in particular that TOPCAT's "Best Match Symmetric" mode
+is symmetric between tables.
+If you select "Best Match Symmetric" for the Match Selection toggle
+(or equivalently "<code>find=best</code>" in STILTS <code>tmatch*</code> 
+tasks), then each row from either table will only appear a maximum
+of once in the output table.  That means if object A in table 1 is a 
+match for object B in table 2, it cannot be a match for any other objects
+in table 2.  This may lead to fewer matches than you were expecting.
+</p>
+
+<p>If what you want to do is to find, for each object in table 1, the
+closest match in table 2, you should use one of the asymmetric options:
+"Best match for each Table 1 row" (or "Table 2 row") in TOPCAT's
+Match Selection chooser, or "<code>find=best1</code> (or "<code>best2</code>")
+in STILTS.
+Note that these options were only introduced in TOPCAT v3.9/STILTS v2.4,
+prior to that only symmetric best and all options were available.
+So, if you have an earlier version and want to do this, you should upgrade.
+</p>
+
+<p>If you've got doubts about the correctness of a crossmatch, it's
+a very good idea to plot the results to see whether it's doing what
+you think or hope it is.  Since v4.1 this is usually fairly easy;
+see <webref url="sun253/matchPlot.html">the manual</webref>.
+</p>
+
+</a>
+
+</question>
+
+<question>
+<q>Can I crossmatch more than 2 tables at once?</q>
+<a><p>Yes.  The multi-table crossmatch options are available from the
+<label>Joins</label> menu in the control menu.  They don't appear
+on the toolbar just because they would take up too much space.
+Currently a 4-way match is the most you can do at once.
+But that's only because nobody has asked me for more.  If you want the
+option to match more than that, let me know and I will add higher-numbered
+options.
+</p>
+<p>Somewhat more flexible multi-table crossmatches are available
+using the STILTS 
+<docxref doc="sun256" loc="tmatchn"><code>tmatchn</code></docxref> command.
+Equivalent functionality will be added to TOPCAT at some point.
+</p></a>
+</question>
+
+<question>
+<q>Can I concatenate more than 2 tables at once?</q>
+<a><p>No. You can do this using the STILTS 
+<docxref doc="sun256" loc="tcat"><code>tcat</code></docxref> or
+<docxref doc="sun256" loc="tcatn"><code>tcatn</code></docxref>
+commands however.
+</p></a>
+</question>
+
+<question>
+<q>Can TOPCAT read SExtractor output?</q>
+<a><p>It cannot read the ASCII files that SExtractor outputs by default.
+If you want to use TOPCAT with the output from SExtractor,
+set it to write its output as FITS tables.
+You can do this by setting SExtractor's CATALOG_TYPE parameter to "FITS_1.0".
+</p></a>
+</question>
+
+<question>
+<q>Can I script TOPCAT?</q>
+<a><p>No.  The only ways you can control TOPCAT itself are
+<ol>
+<li>by giving arguments (including tables to load at startup)
+    on the command line</li>
+<li>by pointing and clicking</li>
+<li>using SAMP (or PLASTIC) messages from other applications</li>
+</ol>
+</p>
+<p><strong>However</strong> TOPCAT's sister application
+<webref url="http://www.starlink.ac.uk/stilts/">STILTS</webref>
+is a set of command-line tools which provide much of the same 
+functionality as TOPCAT.  You can write scripts using these 
+applications if you want to automate the kind of table processing
+that TOPCAT can do.
+For generating STILTS plots corresponding to TOPCAT plots,
+the <docxref doc="sun253" loc="StiltsControl">Stilts Control</docxref>
+in TOPCAT's plot windows
+or the <docxref doc="sun253" loc="StiltsDialog">Stilts Window</docxref>
+available from some other windows may be useful.
+</p></a>
+</question>
+
+<question>
+<q>Can I save/restore the state of a TOPCAT session?</q>
+<a><p>Since version 3.6 (August 2010), yes you can.
+Use the <label>Session</label> option in the 
+<docxref doc="sun253" loc="SaveQueryWindow">Save Window</docxref>
+to save, and load the table that outputs in the normal way to restore.
+</p>
+<p>Note however that this saves (most of) per-table state, and not
+everything, so for instance currently displayed plots will be lost.
+This may be improved in a future release.
+</p></a>
+</question>
+
+<question>
+<q>Can I see a log of the actions TOPCAT has performed during a session?</q>
+<a><p>Not really.
+The <docxref doc="sun253" loc="LogWindow">Log Window</docxref>
+does give you some information about what's been done,
+in particular the details of contact to external services,
+but it's not a straightforward list of table operations.
+</p></a>
+</question>
+
+<question>
+<q>Can TOPCAT talk to other tools/processes?</q>
+<a><p>Yes, by using SAMP (or PLASTIC).
+</p></a>
+</question>
+
+<question id="plastic">
+<q>What's SAMP and/or PLASTIC all about then?</q>
+<a><p><webref url="http://www.ivoa.net/Documents/latest/SAMP.html">SAMP</webref>
+is the Simple Application Messaging Protocol.
+</p>
+<p>It allows different tools, usually running on the same desktop, to
+talk to each other, for instance by sending tables from one to another.
+This topic is discussed in more detail in 
+<docxref doc="sun253" loc="interop">&sun253;</docxref>.
+</p>
+<p>Briefly, if a SAMP "hub" is running then some of TOPCAT's controls
+allow you to send instructions or data to other tools.
+Usually these options are controlled from an <label>Interop</label>
+menu on the relevant window.
+</p>
+<p>A SAMP hub may already be running as part of another application
+(such as Aladin).  If it is not, TOPCAT usually starts
+one internally when it starts up.
+</p>
+<p><webref url="http://plastic.sourceforge.net/">PLASTIC</webref> 
+is the PLatform for AStronomical Tool InterConnection; it was
+an earlier protocol that did effectively the same thing as SAMP,
+but is now more or less obsolete.
+</p></a>
+</question>
+
+<question id="offset-match">
+<q>Can I calculate the difference between column values in adjacent rows?</q>
+<a><p>The <docxref doc="sun253" loc="jel">expression language</docxref> 
+used by TOPCAT works entirely within a single row, so doing things
+like adding a new column B whose value in row <m>n</m> is the difference
+between the values of another column A in row <m>n</m> and its value in
+row <m>n</m>+1 is not directly possible.
+</p>
+<p>There is a hack which you can use to achieve this however. 
+If you join (match) the table to itself so that the same column appears
+twice in the resulting table, but offset by one row, you can then
+do calculations involving both values.  The join can be done 
+in the <docxref doc="sun253" loc="MatchWindow">Pair Match Window</docxref>,
+by using the <label>Exact Value</label> match algorithm, 
+using the same table for both inputs, with the 
+<label>Matched Value Column</label>
+set to "<code>$index</code>" and "<code>$index+1</code>" respectively.
+The "<code>$index</code>" (or equivalently "<code>$0</code>") token is
+a magic column which evaluates to the row number in the table.
+You can then add a column B with an expression like "<code>A_2-A_1</code>"
+to get the difference.  If required, you could then match the part of the
+table containing the new column back to the original table.
+</p>
+<p>Yes this is a bit of an effort.
+Here is a STILTS command which effectively does what is described above:
+<verbatim>
+   stilts tmatch2 in1=table.fits in2=table.fits \
+                  matcher=exact values1='$index+1' values2='$index' join=1or2 \
+                  ocmd='addcol b a_2-a_1'
+</verbatim>
+</p></a>
+
+</question>
+
+</sect>
+
+
+<sect id="knownIssues">
+<subhead><title>Known Bugs and Issues (Current version)</title></subhead>
+
+<question id="catalina-permissions">
+<q>I can't see my Documents/Downloads/etc folders on MacOS Catalina+</q>
+<a><p>It seems that in Catalina (and later versions?) of MacOS,
+certain directories are effectively invisible from the various
+file choosers, e.g. the
+<docxref doc="sun253" loc="FilestoreTableLoadDialog">Filestore Browser</docxref>
+used in the
+<docxref doc="sun253" loc="LoadWindow">Load</docxref> and
+<docxref doc="sun253" loc="SaveQueryWindow">Save</docxref> windows.
+</p>
+
+<p>This seems to be related to new security restrictions introduced in this
+version of MacOS;
+I think it <em>might</em> be to do with the way that TOPCAT
+is launched from the .dmg file
+(further reading for enthusiasts
+<webref url="https://developer.apple.com/forums/thread/132986">here</webref>
+and
+<webref url="https://github.com/tofi86/universalJavaApplicationStub/issues/85"
+        >here</webref>).
+I currently can't work out how to solve it, but some workarounds are possible:
+from the Load and Save windows, there is the option to use the
+<docxref doc="sun253" loc="SystemTableLoadDialog">System Browser</docxref>
+as an alternative to the Filestore Browser.
+If you do that, you should get the standard MacOS Chooser,
+which ought to be able to see all the directories.
+Alternatively, if you start topcat using
+<verbatim>
+   java -jar topcat-full.jar
+</verbatim>
+rather than by clicking on the icon, it seems to work OK.
+</p>
+<p>Something else that might work is accessing
+System Preferences/Security &amp; Privacy/Privacy
+and giving topcat Full Disk Access.
+</p>
+<p>Apparently, if you use the System Browser to look at these folders
+once, then subsequent access with the Filestore Browser works as well,
+maybe even in different TOPCAT invocations; see
+<webref url="https://www.jiscmail.ac.uk/cgi-bin/wa-jisc.exe?A2=TOPCAT-USER;36177867.2006"
+        >this report</webref>.
+</p>
+<p>Thanks to Davide Lena (SRON) Marina Kounkel (U.Michigan),
+and Jarle Brinchmann (Leiden) for help investigating this.
+</p></a>
+</question>
+
+<question>
+<q>Overwriting mapped FITS file causes Java crash</q>
+<a><p>If a FITS file has been <em>mapped</em> for reading 
+(this is the normal way that uncompressed FITS files on disk are read)
+and it is overwritten, either by TOPCAT or by some other program,
+it can result in a crash of the Java Virtual Machine (ugly error message
+to the console and instant death of TOPCAT).
+TOPCAT will not normally perform such an overwrite, but it can't stop 
+you doing it from outside the program.
+</p>
+<p>The best thing is: don't overwrite FITS files currently in use.
+However, you can work around this by deleting the file before you overwrite it,
+or by loading it into TOPCAT using a <code>file:</code>-type URL, e.g
+"<code>file://localhost/foo/bar/cat.fits</code>" rather than
+"<code>/foo/bar/cat.fits</code>".  This will load without mapping
+(and as a result will be much slower for large files).
+</p></a>
+</question>
+
+<question>
+<q>Expressions containing self-references cause trouble</q>
+<a><p>If an algebraic expression for a synthetic column or row subset
+contains a reference to itself via a <code>$id</code> identifier,
+the program may hang.  It might recover - if you can edit the expression
+so it doesn't contain such a reference any more, do so.
+In version 4.6-3 and later, TOPCAT will usually prevent you from doing
+this.
+</p></a>
+</question>
+
+<question id="damaged-dmg-yeah-right">
+<q>On MacOS the .dmg file is reported "damaged" or
+   "can't be opened"</q>
+<a><p>On Mac OS X, attempting to install
+the topcat-all.dmg file apparently can result in the message:
+<blockquote>
+   "TOPCAT is damaged and can't be opened, you should eject the disk image"
+</blockquote>
+or maybe
+<blockquote>
+   "TOPCAT.app can't be opened because Apple can't check it for malicious software
+</blockquote>
+or
+<blockquote>
+   "TOPCAT can't be opened because it is from an unidentified developer"
+</blockquote>
+</p>
+
+<p>It seems that the security settings (a.k.a. GateKeeper)
+default to not letting you run
+anything from anywhere other than the Mac App Store or from signed
+applications.  Unfortunately, this results in it reporting java-based
+non-signed applications as "damaged".
+</p>
+
+<p>There are several workarounds for this
+(though that may be MacOS-version dependent).
+Try one of the following:
+<ul>
+<li>Download the .dmg file outside the browser, e.g.
+    "<code>curl -OL http://www.starlink.ac.uk/topcat/topcat-all.dmg</code>",
+    then install TOPCAT with the downloaded .dmg file
+    (this works because using curl instead of the browser bypasses
+    the MacOS Gatekeeper quarantine).
+    </li>
+<li>Open the file by using Ctrl-click rather than
+    double-click; this will allow you to add a security exception to
+    trust this file.  If you do this once, subsequent usage
+    should work in the usual way.</li>
+<li>Eliminate the quarantine flag for the file
+    from the command line by doing
+    "<code>xattr -d com.apple.quarantine /Applications/TOPCAT.app</code>"
+    and possibly
+    "<code>xattr -cr /Applications/TOPCAT.app</code>".
+    </li>
+<li>Change (perhaps temporarily) the security settings in one of two ways:
+    <ul>
+    <li>From the command line: <code>sudo spctl --master-disable</code>
+        </li>
+    <li>From the GUI: go to
+        <strong>Apple menu
+          | "System Preferences..."
+          | "Personal" section
+          | "Security &amp; Privacy"
+          | "General" pane'</strong>
+        and change the setting
+        <strong>Allow applications downloaded from:</strong>
+        to <strong>Anywhere</strong>
+        <em>Note: this may not be available in some MacOS versions
+            (Monterey and later?)</em>
+        </li>
+   </ul>
+   You can then run TOPCAT, and a dialog will be shown telling
+   you the application is not signed.
+   Once you accept it, you can revert, if you want, your security settings
+   to the default setting
+   (<code>sudo spctl --master-enable</code> on the command line, or
+    "Allow applications downloaded from:
+     Mac App Store and identified developers" in the GUI)
+   and the application should continue to run.
+   </li>
+</ul>
+</p>
+
+<p>I think the underlying problem is that I'm not a trusted Apple
+developer, because I'm not keen to pay the non-negligable amount of
+money that costs.  If anybody has other/better ways to fix it, advice
+is welcome.
+</p>
+
+<p><em>Thanks to various people who have helped with answering this question,
+including Juan de Dios Santander Vela, Jarle Brinchmann, Marina Kounkel,
+Alexander Mayer, Andy Lawrence and St&#xE9;phane Erard.
+</em></p>
+</a>
+</question>
+
+<question id="scrambleJTable">
+<q>Tables are scrambled when scrolling</q>
+<a><p>In some cases apparently the table viewer window and other JTables
+displayed can get their pixels scrambled when they are scrolled.
+This must be some kind of bug in Java or maybe some display drivers.
+It seems to have more than one possible cause.
+</p>
+
+<p>If the scrambling happens when you scroll to the right,
+the issue may be the one described
+<webref url="https://bugs.launchpad.net/ubuntu/+source/openjdk-6/+bug/1032936"
+        >here</webref>;
+to fix it try running with one or other of these 
+<docxref doc="sun253" loc="jvmProperties">system properties</docxref> set:
+<ul>
+<li><code>sun.java2d.xrender=true</code></li>
+<li><code>sun.java2d.opengl=true</code></li>
+</ul>
+</p>
+</a>
+</question>
+
+<question id="scaledLAF">
+<q>The text on my high-resolution screen is too small</q>
+<a>
+<p>Some users report that running TOPCAT on high-resolution
+(4k, HiDPI, ??) screens results in a GUI that comes out too small,
+e.g. including fonts that are hard to read.
+The details of this problem seem to depend on exactly what hardware
+and software you have.
+Here are some measures that might fix it:
+<ul>
+<li>On Linux, upgrade to Java 9 (a.k.a. 1.9) or greater
+    (you can find what version you're using by looking at the JVM item
+    in the Help|About TOPCAT menu item).
+    Apparently, from this version java respects the value of the
+    <code>GDK_SCALE</code> environment variable, which is set to
+    an integer scaling factor.
+    (Does this only work in Gnome?
+    If so, does setting <code>GDK_SCALE</code> by hand
+    in non-Gnome environments help?)
+    </li>
+<li>Use the system property <code>sun.java2d.uiScale</code>,
+    e.g. <code>java -Dsun.java2d.uiScale=2 -jar topcat-full.jar</code>
+    (see <docxref doc="sun253" loc="jvmProperties">system properties</docxref>).
+    <!-- Apparently works on Ubuntu 18, openjdk 10
+         on Mac (Keith Sloan 22 Feb 2019)
+         and, probably, not (Christian Knigge 26 Feb 2019) -->
+    In principle this might accept fractional values such as 1.5,
+    but at least in some (most?) cases it seems to be restricted to
+    integer values.
+    </li>
+</ul>
+<!--
+ ! other desperate possibilities:
+ !   -Dsun.java2d.dpiaware=true (or even false?)
+ !   -Dswing.defaultlaf=com.sun.java.swing.plaf.windows.WindowsLookAndFeel
+ !-->
+(references:
+ <webref url="https://wiki.archlinux.org/index.php/HiDPI#Java_applications"
+         >https://wiki.archlinux.org/index.php/HiDPI#Java_applications</webref>,
+ <webref url="https://developer.gnome.org/gtk3/stable/gtk-x11.html"
+             >https://developer.gnome.org/gtk3/stable/gtk-x11.html</webref>;
+ should the <code>GDK_DPI_SCALE</code> be set in some circumstances as well??
+)
+</p>
+<p>If you have any experience on what does and doesn't work in different
+environments, please 
+<webref url="mailto:m.b.taylor@bristol.ac.uk">get in touch</webref>
+so I can improve the advice here.
+</p>
+</a>
+</question>
+
+<question id="macBlackScreen">
+<q>The TOPCAT window is unexpectedly dark/black on my M1 Mac</q>
+<a>
+<p>Under some circumstances, the TOPCAT windows can go black or
+enter some kind of dark mode and make it hard to see what's
+going on, when running on a remote machine and displaying to a
+(Apple Silicon only?) Mac using the Xquartz X11 server software.
+</p>
+<p>My experience is:
+<ul>
+<li><em>Either</em> running TOPCAT with
+    "<code>-Dsun.java2d.xrender=false</code>"
+    on the remote host
+    <em>or</em> setting
+    "<code>defaults write org.xquartz.X11 enable_render_extension 0</code>"
+    on the Mac fixes the problem with the black display.
+    However it makes some things (including drawing plots) cripplingly slow.
+    </li>
+<li>To fix that performance problem, run TOPCAT with
+    <code>-Dsun.java2d.pmoffscreen=false</code> on the remote host.
+    </li>
+</ul>
+</p>
+<p>Some earlier similar advice predating my tests may help if the above
+does not:
+<ul>
+<li>Zooming the screen a small amount may do it:
+    <code>Apple Menu -> System Settings -> Accessibility -> Zoom</code>
+    </li>
+<li>Try running with the
+    <docxref doc="sun253" loc="jvmProperties">System Property</docxref>
+    "<code>-Dsun.java2d.xrender=false</code>", e.g.
+    "<code>java -Dsun.java2d.xrender=false /path/to/topcat-full.jar</code>".
+    Possibly "<code>-Dsun.java2d.pmoffscreen=false</code>" might help too?
+    </li>
+<li>If it's when running TOPCAT on a remote machine to display on
+    a local XQuartz display, execute the following in a local terminal
+    <em>before</em> connecting to the remote machine:
+    "<code>defaults write org.xquartz.X11 enable_render_extension 0</code>".
+    It may be necessary to uninstall XQuartz,
+    then issue this <code>defaults</code> command,
+    then reinstall XQuartz (e.g. v2.8.5) for this to take effect;
+    or maybe you just need to restart it, reports differ.
+    </li>
+<li>There is more discussion at
+    <webref url="https://github.com/XQuartz/XQuartz/issues/31"/>;
+    it's a Java-related issue rather than specific to TOPCAT.
+    </li>
+</ul>
+</p>
+<p>Thanks to Ben Maughan (Bristol) and Ariane Lan&#xe7;on (Strasbourg)
+for investigating this.
+If you have more/different/better information about what works,
+please get in touch.
+</p>
+</a>
+</question>
+
+<question id="applicationSupportsSecureRestorableState">
+<q>MacOS v14 reports a WARNING about Secure coding</q>
+<a><p>MacOS v14 (Sonoma), and possibly later versions,
+may issue the following warning when TOPCAT is started:
+<blockquote>
+<code>
+WARNING: Secure coding is not enabled for restorable state!
+Enable secure coding by implementing
+NSApplicationDelegate.applicationSupportsSecureRestorableState:
+and returning YES.
+</code>
+</blockquote>
+This has to do with a potential security vulnerability in
+application code related to save/restore of windows;
+<webref url="https://sector7.computest.nl/post/2022-08-process-injection-breaking-all-macos-security-layers-with-a-single-vulnerability/"
+>see here for more detail</webref>.
+It doesn't look to me like this is going to cause actual security
+problems to TOPCAT users, but I have to admit I don't understand the
+issue very well.  I believe that avoiding save/restore of TOPCAT windows
+(which I don't think will really work anyway) ought to avoid any
+potential vulnerability.
+</p>
+<p>The fix to this has to be done in the Java Runtime that TOPCAT
+executes in.
+I believe it has been fixed at OpenJDK 8u421, 11.0.24, 17.0.12 and 21.0.4
+(see issue <webref url="https://bugs.openjdk.org/browse/JDK-8318854"
+                                                       >JDK-8318854</webref>).
+If you are using a <code>topcat-all.dmg</code> file
+downloaded before 17 July 2024 you may see this message,
+but for downloads from
+<webref url="http://www.starlink.ac.uk/topcat/topcat-all.dmg"/>
+since 18 July 2024 (? or possibly 27 July 2024) it should go away,
+since the DMG file now bundles Corretto OpenJDK &gt;=11.0.24.
+</p>
+</a>
+</question>
+
+<question id="parquet25">
+<q>I get "java.lang.UnsupportedOperationException: getSubject is not supported"
+   when trying to do Parquet I/O</q>
+<a>
+<p>The Hadoop libraries underlying the Parquet I/O libraries use some
+code which has been removed in later versions of Java
+(Java 25 certainly; I think since Java 23) -
+see <webref url="https://issues.apache.org/jira/browse/HADOOP-19212"
+            >Hadoop bugtracking information</webref>.
+If you want to read or write Parquet files you'll have to make sure you're
+using an earlier version of Java, like Java 21 or Java 11.
+You can tell what Java version you're using by looking at the "JVM" entry
+in the <strong>Help-&gt;About TOPCAT</strong> menu item in TOPCAT,
+or with the <code>topcat</code>/<code>stilts</code>
+"<code>-version</code>" flag on the command line.
+</p>
+</a>
+</question>
+
+<question id="tilingwms">
+<q>Problems with tiling window managers</q>
+<a><p>Try setting the environment variable:
+<verbatim>
+   _JAVA_AWT_WM_NONREPARENTING=1
+</verbatim>
+This has been found to fix a problem where topcat menus
+appear in the wrong place when using the Sway compositor under Wayland.
+A <webref url="https://discourse.ubuntu.com/t/environment-variables-for-wayland-hackers/12750"
+          >description online</webref>
+suggests it might also help with unexpectedly blank windows
+with XWayland under some other circumstances
+related to non-reparenting WMs.
+I haven't tested this claim ... but if it sounds like it might apply
+to you it can't hurt to try.
+</p>
+<p>Thanks to Fergus Baker (Newcastle) for finding this.
+</p>
+</a>
+</question>
+
+<question id="sun.misc.Unsafe">
+<q>WARNING:
+   A terminally deprecated method in sun.misc.Unsafe has been called</q>
+<a><p>When reading large FITS files with STILTS, or occasionally TOPCAT,
+using Java 24 or later, the following message may be written to the console:
+<verbatim>
+   WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+   WARNING: sun.misc.Unsafe::invokeCleaner has been called by uk.ac.starlink.fits.Unmapper$UnsafeUnmapper (file:/usr/local/bin/stilts.jar)
+   WARNING: Please consider reporting this to the maintainers of class uk.ac.starlink.fits.Unmapper$UnsafeUnmapper
+   WARNING: sun.misc.Unsafe::invokeCleaner will be removed in a future release
+</verbatim>
+</p>
+<p>The short story is:
+<ol>
+<li>It is quite safe to ignore this warning.</li>
+<li>If you want to just suppress the warning, you can run java with the flag
+    <code>--sun-misc-unsafe-memory-access=allow</code>
+    (or equivalently the <code>stilts</code> or <code>topcat</code>
+    invocation script with
+    <code>-J--sun-misc-unsafe-memory-access=allow</code>).
+    Or run with a Java version &lt;24.</li>
+<li>If you want STILTS/TOPCAT to avoid the behaviour that provokes
+    this warning, you can run with the system property
+    <code>startable.unmap</code> set to "<code>none</code>",
+    i.e. use the flag <code>-Dstartable.unmap=none</code> on
+    the <code>java</code> command or
+    the <code>stilts</code> or <code>topcat</code> script.
+    You may or may not notice degraded performance in this case.</li>
+</ol>
+</p>
+<p>A more detailed explanation is as follows.
+When reading very large FITS files, STIL
+<webref url="https://en.wikipedia.org/wiki/Memory-mapped_file"
+        >memory maps</webref> them
+into multiple buffers, which is good for performance.
+However, since this mapped memory
+is outside of the Java heap, it may not be garbage collected in
+the same way as normal Java objects, and streaming through a FITS
+file that is larger than physical memory can result in large amounts of
+unused but unreclaimed memory which can lead to
+cache thrashing, system performance degradation, and even system crashes.
+The only(?) way to avoid this is to use an "Unsafe" Java class,
+which however is not guaranteed to be available at runtime.
+When working with large FITS files, by default STIL looks for
+this <code>sun.misc.Unsafe</code> class; if it finds it and it's
+allowed to use it, it does so with care.  If the class is not
+present, or if Java runtime configuration indicates that its
+use is blocked, STIL just doesn't do the unmapping, with possible
+consequences for system performance.
+So the WARNING above is saying: don't rely on these classes since
+they will go away in future Java versions, but STIL already has
+safe workarounds in place for the case in which they do go away.
+Investigating whether some better solution is possible is on the to-do list.
+</p>
+<p>For more background and detail see
+<webref url="&javadocs;uk/ac/starlink/fits/Unmapper.html"
+                      >uk.ac.starlink.fits.Unmapper</webref>,
+<webref url="https://openjdk.org/jeps/498">JEP 498</webref>,
+<webref url="https://bugs.java.com/bugdatabase/JDK-4724038"
+                                        >Java Bug #4724038</webref>.
+</p>
+<p>This advice is believed correct up to Java 25; it may be updated for
+Java 26 and later versions.
+</p>
+</a>
+</question>
+
+
+</sect>
+
+<sect id="knownIssuesOld">
+<subhead><title>Known Bugs and Issues (Older versions)</title></subhead>
+
+<question>
+<q>I can't find a resource in the NVO/VAO registry from the Cone/SIA/SSA/TAP
+   window</q>
+<a><p>Between mid-2010 and mid-2014 searching the NVO (a.k.a. VAO)
+registry at STScI did not work.
+This turned out to be the result of bugs in both TOPCAT and the STScI
+registry, as finally uncovered by the estimable Menelaus Perdikeas.
+In version 4.1 and later, these searches should work.
+In version 4.2 and later, the RegTAP protocol is used by default,
+and the problem ought not to arise.
+</p></a>
+</question>
+
+<question>
+<q>It crashes immediately on startup, or when I open the Load window</q>
+<a><p>There is a bug which may be seen by people who are set up to use
+Starlink applications as well as TOPCAT.
+It may provoke messages like:
+<verbatim>
+   no such constant AST__KYCIR
+</verbatim>
+or
+<verbatim>
+   #
+   # An unexpected error has been detected by HotSpot Virtual Machine:
+   #
+   #  SIGSEGV (0xb) at pc=0xf79af28b, pid=5153, tid=3888896928
+</verbatim>
+</p>
+<p>You should be able to fix it by unsetting the LD_LIBRARY_PATH environment
+variable, for instance if you use a C-like shell:
+<verbatim>
+   % unsetenv LD_LIBRARY_PATH
+</verbatim>
+or for bash/sh:
+<verbatim>
+   $ unset LD_LIBRARY_PATH
+   $ export LD_LIBRARY_PATH
+</verbatim>
+If you continue to have problems, please contact me and I'll try to 
+provide more help.
+</p></a>
+
+</question>
+
+<question>
+<q>3D error bars extending outside the box are invisible</q>
+<a><p>
+In the Cartesian/Spherical 3D plots, if an error bar would 
+extend outside of the box/sphere then it is simply not plotted,
+so that even the part which is within the box/sphere is not visible.
+</p></a>
+</question>
+
+<question>
+<q>Scisoft 7.0 invocation script broken</q>
+<a><p>TOPCAT is included in the ESO 
+<webref url="http://www.eso.org/sci/data-processing/software/scisoft7/"
+        >Scisoft</webref> software bundle.
+The "<code>topcat</code>" invocation script included with that bundle 
+does not have the same functionality as the one documented in
+<docxref doc="sun253" loc="invoke">&sun253;</docxref>, 
+so for instance command-line
+arguments cannot be supplied to it.
+If it's not doing what you want, you can run using 
+<code>java -jar topcat-full.jar</code>.
+</p>
+<p>This problem should be fixed in Scisoft releases after 7.0.
+</p></a>
+</question>
+
+<question id="SizingScrollPane">
+<q>I get an error about a SizingScrollPane on my Java 1.7 Mac</q>
+<a><p>On some Macs running java 1.7 (Mountain Lion??),
+doing things like trying to open the table or
+statistics windows can give you a stack trace like:
+<verbatim>
+   Exception in thread "AWT-EventQueue-0" java.lang.NullPointerException
+           at uk.ac.starlink.topcat.SizingScrollPane.getConfig(SizingScrollPane.java:81)
+           at uk.ac.starlink.topcat.SizingScrollPane.getPreferredSize(SizingScrollPane.java:40)
+           ...
+</verbatim>
+I can't tell if this is my fault or OSX's, but it is fixed in version 4.0
+and later.
+</p></a>
+</question>
+
+<question id="sdrawkcab">
+<q>My plot axis labels come out backwards on OS X!</q>
+<a><p>It seems that in recent versions (java 1.7?) of MacOS X,
+the text written sideways up the Y axis of plots sometimes
+comes out written backwards, e.g. it appears to read
+"<code>EDUTINGAM_B</code>" rather than "<code>B_MAGNITUDE</code>".
+In fact any text written non-horizontally is placed wrong
+(e.g. sky axis labels).
+I am pretty sure this is a Mac Java bug, which I hope will fix itself
+at some point (does anybody know how to report this kind of thing?).
+</p>
+
+<p>The new-style plotting windows in v4.1 can work around this issue
+(I believe) which seems to go away if you use antialiased text.
+As well as getting the text the right way round
+it does look a bit nicer like this, but it is also perceptibly slower.
+TOPCAT attempts to determine if its running in MacOS, and if so it
+sets antialiasing on by default.
+However at version 4.1, it doesn't always guess right.
+You can turn antialiasing on/off by using the <label>Antialias</label>
+checkbox in the <label>Grid</label> tab of the <label>Axes</label> control
+in the various plot windows, so try that if your labels are backwards.
+</p>
+
+<p>In version 4.2 and later,
+text antialiasing will be set using the <label>Antialias</label>
+text type in the <label>Font</label> selector instead.
+By then, it ought to be better at guessing OS, so you hopefully
+will not need to worry about it.
+</p>
+
+</a>
+</question>
+
+<question id="LDAC">
+<q>When I load an LDAC FITS file I can't see my data</q>
+<a><p>Files in the 
+<webref url="http://marvinweb.astro.uni-bonn.de/data_products/THELIWWW/LDAC/LDAC_concepts.html">LDAC</webref>
+FITS format are organised in an unusual way with the first
+(LDAC_IMHEAD) table extension containing a single-cell table where
+the cell's content is an array of FITS headers.
+This confuses TOPCAT into thinking that the file is in colfits format,
+which in turn means it ignores the second (LDAC_OBJECTS) table extension,
+and that's the one you probably want to look at.
+</p>
+<p>A hack is present in TOPCAT v4.2-2 and later to avoid this,
+but there are various ways to work around it anyway.
+One is to select "<code>FITS</code>" (rather than "<code>(auto)</code>")
+as the input file format.
+Another is to use the
+<docxref doc="sun253" loc="TreeTableLoadDialog">Hierarchy Browser</docxref>
+to examine the file and select the table you want.
+You can also select the correct table by name or HDU index as, e.g.,
+"<code>D1_r_sex.cat#LDAC_OBJECTS</code>" or 
+"<code>D1_r_sex.cat#2</code>", either on the command line or
+using the <label>Position in file</label> field at the bottom right of the
+<docxref doc="sun253" loc="FilestoreTableLoadDialog">Filestore Browser</docxref>
+window.
+</p></a>
+</question>
+
+</sect>
+
+<sect>
+<subhead><title>Last Resorts</title></subhead>
+
+<question>
+<q>I still don't know...</q>
+<a><p>Try consulting <docxref doc="sun253">&sun253;</docxref>.
+Or at least the relevant part - click the <label>Help</label> button
+in the window you're in for some context-specific documentation.
+The <label>Find</label> field in the
+<webref url="sun253/HelpWindow.html">Help Window</webref>
+is also good for locating the right part of the documentation.
+</p></a>
+</question>
+
+<question>
+<q>It's not in/I'm too lazy to read the manual.</q>
+<a><p>You can subscribe to, then send a message to,
+the <webref url="&mbtwww;topcat-lists.html">topcat-user</webref> mailing list,
+if it's a question you think others might be interested in too.
+Otherwise, or if you prefer not to use the mailing list for any reason,
+you can email the author at
+<webref url="mailto:m.b.taylor@bristol.ac.uk">m.b.taylor@bristol.ac.uk</webref>.
+Either way, you can usually expect a reply quite soon.
+</p>
+</a>
+</question>
+
+</sect>
+</faqlist>
+
+</faqbody>
+</faqdoc>

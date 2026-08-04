@@ -1,0 +1,17 @@
+<!ENTITY % text "#PCDATA">
+<!ELEMENT list ( detail?, ( item | list )* )>
+<!ATTLIST list id           ID     #IMPLIED
+               name         CDATA  #IMPLIED>
+<!ELEMENT item (detail?, progress?, (request | ref)*, list*)>
+<!ATTLIST item id           ID     #IMPLIED
+               summary      CDATA  #IMPLIED
+               type         ( bug | rfe )  #IMPLIED
+               desirability CDATA  #IMPLIED
+               effort       CDATA  #IMPLIED>
+<!ELEMENT detail ( %text; )>
+<!ELEMENT request ( %text; )>
+<!ATTLIST request person    CDATA  #REQUIRED
+                  date      CDATA  #IMPLIED>
+<!ELEMENT progress ( %text; )>
+<!ELEMENT ref ( %text; )>
+<!ATTLIST ref item   IDREF  #REQUIRED>
