@@ -8,11 +8,6 @@ XSLTPROC = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
 CHECK_LINKS = java8 -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
                                uk.ac.starlink.xdoc.LinkChecker
-# Note 1.8.0_25 apparently failed to sign my jars, don't know why
-JARSIGNER = jarsigner
-# TSA = http://sha256timestamp.ws.symantec.com/sha256/timestamp
-# TSA = http://timestamp.comodoca.com
-TSA = http://timestamp.sectigo.com
 
 LOCAL_WWW = starlinklogo3.png TopCat2.png tc3.png activshot.png plotshot.png \
             errs_sphere1.png aux_sphere2.png errs_2d3.png dens4.png \
@@ -56,27 +51,6 @@ install: build
 
 update: build
 	cp index.html faq.html $(WWW_DIR)
-
-# Note they need to be unsigned to start with, so do ant build-standalone
-# in /mbt/starjava/source/topcat, but *not* a subsequent ant install.
-signed-jars: $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
-             $(TOPCAT_SRC)/lib/topcat/topcat-extra.jar
-	$(JARSIGNER) \
-            -keystore $(MBT_DIR)/certs/sectigo-uob.p12 \
-            -storetype pkcs12 \
-            -tsa $(TSA) \
-            -signedjar topcat-full.jar \
-            $(TOPCAT_SRC)/lib/topcat/topcat-full.jar \
-            uob
-	$(JARSIGNER) \
-            -keystore $(MBT_DIR)/certs/sectigo-uob.p12 \
-            -storetype pkcs12 \
-            -tsa $(TSA) \
-            -signedjar topcat-extra.jar \
-            $(TOPCAT_SRC)/lib/topcat/topcat-extra.jar \
-            uob
-	$(JARSIGNER) -verify topcat-full.jar
-	$(JARSIGNER) -verify topcat-extra.jar
 
 test: build
 	xmllint -noout topcat.xhtml
