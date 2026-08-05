@@ -12,10 +12,10 @@
       </additionalLanguages>
     </languages>
     <variables>
-      <variable name="starjava" value="/mbt/starjava" overrideMacos="true" valueMacos="/Users/phmbt/starjava" />
+      <variable name="starjava" value="../starjava" />
       <variable name="topcatVersion" value="X.X" />
     </variables>
-    <codeSigning macEnabled="true" macPkcs12File="mac-developerid-cert.p12" macNotarize="true" macApiIssuer="69a6de73-6b0d-47e3-e053-5b8c7c11a4d1" macApiKey="A8SH5U5D36" macApiPrivateKey="AuthKey_A8SH5U5D36.p8">
+    <codeSigning macEnabled="true" macPkcs12File="certs/mac-developerid-cert.p12" macNotarize="true" macApiIssuer="69a6de73-6b0d-47e3-e053-5b8c7c11a4d1" macApiKey="A8SH5U5D36" macApiPrivateKey="certs/AuthKey_A8SH5U5D36.p8">
       <macSearchedJars>
         <entry>*</entry>
       </macSearchedJars>

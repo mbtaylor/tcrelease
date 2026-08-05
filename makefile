@@ -36,6 +36,9 @@ veryclean: clean clean-starjava
 
 build-starjava: $(STARJAVA_BUILT_FILES)
 
+build-dmg:
+	cd dmg; make dmg
+
 clean-starjava:
 	cd starjava/source
 	$(ANT) -f $(STARJAVA)/source/build.xml deinstall clean

@@ -58,8 +58,8 @@ test: build
 	$(CHECK_LINKS) faqToHTML.xslt faq.xml
 
 clean:
-	rm -rf $(COPIED_DOCS) $(COPIED_LIBS) $(COPIED_ARCHIVES) \
-               $(BUILT_ARCHIVES) $(COPIED_XDOC)
+	rm -rf $(COPIED_DOCS) $(COPIED_LIBS) $(COPIED_ARCHIVES)
+	rm -f $(BUILT_ARCHIVES) $(COPIED_XDOC)
 	rm -f $(BUILT_FILES)
 	rm -rf tmp topcat_src
 	rm -f version-string revision-string \
@@ -114,8 +114,6 @@ topcat: topcat-full.jar
 	chmod 755 topcat
 	touch topcat
 
-dmg: $(DMG_FILE)
-
 check-dmg-version: version-string revision-string \
                    dmg-version-string dmg-revision-string
 	diff version-string dmg-version-string
@@ -134,24 +132,12 @@ dmg-version-string dmg-revision-string: $(DMG_FILE)
 	rm -f dmg-topcat-extra.jar
 
 # The DMG file has to be build on MacOS using install4j.
-# If this makefile is running under MacOS, that's what happens.
-# Otherwise, a copy in the parent directory is required,
-# presumably copied from a MacOS build.
-#
-# The install4j invocation may need a github token for frequent use
-# since there's a limit on anonymous corretto downloads(?),
-# -Dinstall4j.githubToken=...,; but when the token expires the build
-# may fail in a non-obvious way.
-# install4jc -J-Dtopcat.githubToken=... or install4jc_dir/install4j.vmoptions
-$(DMG_FILE): topcat.install4j version-string
-	if uname | grep -q Darwin; \
-        then \
-	    install4jc -D topcatVersion=`cat version-string` \
-                       --mac-keystore-password=`cat keystore-password` \
-                       topcat.install4j; \
-        else \
-            cp ../$(DMG_FILE) ./; \
-        fi
+# This target copies it from the sibling dmg directory.
+# How it gets there is not automated: on MacOS you can use the
+# makefile target in that directory, on other platforms you'd have to
+# manually copy it in.
+$(DMG_FILE): ../dmg/$(DMG_FILE)
+	cp ../dmg/$@ ./
 
 topcat-status: version-string
 	rm -f $@
