@@ -17,6 +17,8 @@ ANT_TOP = $(ANT) -f $(STARJAVA)/source/build.xml
 ANT_STILTS = $(ANT) -f $(STARJAVA)/source/ttools/build.xml
 ANT_TOPCAT = $(ANT) -f $(STARJAVA)/source/topcat/build.xml
 
+WWW_DIR = /home/mbt/public_html
+
 build: build-starjava
 	cd stil; make build
 	cd stilts; make build
@@ -31,6 +33,13 @@ stage-www:
 	cd stil; make www
 	cd stilts; make www
 	cd topcat; make www
+
+install-www:
+	for p in stil stilts topcat; \
+        do \
+           rm -rf $(WWW_DIR)/$$p; \
+           cp www/$$p/* $(WWW_DIR)/; \
+        done
 
 clean: 
 	rm -rf www
