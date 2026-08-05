@@ -7,7 +7,7 @@ TTOOLS_DOC = $(STARJAVA)/docs/ttools
 STARJAVA_SRC = $(STARJAVA)/source
 STARJAVA_LIB = $(STARJAVA)/lib
 XDOC_ETC = $(STARJAVA)/etc/xdoc
-INSTALL_DIR = /home/mbt/public_html/$(PKG_NAME)
+WWW_DIR = ../www/$(PKG_NAME)
 IMAGES = stilts4.png stilts_mini.png starlinklogo3.png lionStilts.jpeg
 XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
@@ -117,13 +117,14 @@ test_examples:
         done && \
 	rm -rf tmp
 
-install: build
-	rm -rf $(INSTALL_DIR)/*
-	cp index.html $(IMAGES) $(INSTALL_DIR)/
+www: build
+	mkdir -p $(WWW_DIR)
+	rm -rf $(WWW_DIR)/*
+	cp index.html $(IMAGES) $(WWW_DIR)/
 	cp $(PKG_NAME).jar $(PKG_NAME)_jars.zip jystilts.jar \
            $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip $(LICENSE) \
-           $(PKG_NAME) $(INSTALL_DIR)/
-	cd $(INSTALL_DIR); jar xf $(PKG_NAME)_doc.zip
+           $(PKG_NAME) $(WWW_DIR)/
+	cd $(WWW_DIR); jar xf $(PKG_NAME)_doc.zip
 	mkdir -p $(PLOT2DATA_DEST)
 	java -classpath stilts.jar uk.ac.starlink.ttools.build.Plot2Example \
              -mode copydata \
@@ -131,7 +132,7 @@ install: build
              -dataDir $(PLOT2DATA_DEST)
 
 update: build
-	cp index.html $(INSTALL_DIR)
+	cp index.html $(WWW_DIR)
 
 plot2data: build
 	mkdir -p $(PLOT2DATA_DEST)

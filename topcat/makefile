@@ -1,8 +1,7 @@
 STARJAVA = ../starjava
 STARJAVA_SRC = $(STARJAVA)/source
 TOPCAT_SRC = $(STARJAVA)/source/topcat
-MBT_DIR = /home/mbt
-WWW_DIR = $(MBT_DIR)/public_html/topcat
+WWW_DIR = ../www/topcat
 DMG_FILE = topcat-all.dmg
 XSLTPROC = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
@@ -37,7 +36,8 @@ WWW_FILES = \
 
 build: $(WWW_FILES) check-dmg-version
 
-install: build
+www: build
+	mkdir -p $(WWW_DIR)
 	rm -rf $(WWW_DIR)/*
 	cp -r $(WWW_FILES) $(WWW_DIR)
 

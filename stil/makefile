@@ -20,7 +20,7 @@ STARJAVA_SRC = $(STARJAVA)/source
 STARJAVA_LIB = $(STARJAVA)/lib
 XDOC_LIB = $(STARJAVA)/lib/xdoc
 XDOC_ETC = $(STARJAVA)/etc/xdoc
-INSTALL_DIR = /home/mbt/public_html/$(PKG_NAME)
+WWW_DIR = ../www/$(PKG_NAME)
 COVERIMAGE = stil_arch
 STYLESHEET = sun-style.css
 IMAGES = stil_large.png stil_small.png starlinklogo3.png $(COVERIMAGE).svg
@@ -113,11 +113,12 @@ $(XDOC_ETC_FILES): $(XDOC_ETC)/$@
 
 build: $(BUILT_FILES) $(IMAGES)
 
-install: build
-	rm -rf $(INSTALL_DIR)/*
+www: build
+	mkdir -p $(WWW_DIR)
+	rm -rf $(WWW_DIR)/*
 	cp stil_doc.zip stil.jar stil_jars.zip stil_src.zip \
-           $(INSTALL_DIR)
-	cd $(INSTALL_DIR); jar xf stil_doc.zip
+           $(WWW_DIR)
+	cd $(WWW_DIR); jar xf stil_doc.zip
 
 
 # Uploads a bundle of artifacts to the Sonatype central repository ready

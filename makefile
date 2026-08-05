@@ -27,7 +27,13 @@ test: build-starjava
 	cd stilts; make test
 	cd topcat; make test
 
+stage-www:
+	cd stil; make www
+	cd stilts; make www
+	cd topcat; make www
+
 clean: 
+	rm -rf www
 	cd stil; make clean
 	cd stilts; make clean
 	cd topcat; make clean
