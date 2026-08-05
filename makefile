@@ -44,8 +44,7 @@ clean-starjava:
 	$(ANT) -f $(STARJAVA)/source/build.xml deinstall clean
 
 $(STARJAVA_BUILT_FILES):
-	$(ANT_TOP) deinstall clean export-full
-	$(ANT_TOP) deinstall clean build install test
+	$(ANT_TOP) deinstall clean build install export-full-built test
 	$(ANT_STILTS) docs-pdf build-standalone install
 	$(ANT_TOPCAT) docs-pdf build-standalone install
 
