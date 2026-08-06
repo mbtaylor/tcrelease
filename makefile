@@ -9,7 +9,6 @@ STARJAVA_BUILT_FILES = \
         $(STARJAVA)/lib/ttools/stilts-app.jar \
         $(STARJAVA)/lib/ttools/stilts.jar \
         $(STARJAVA)/lib/topcat/topcat-full.jar \
-        $(STARJAVA)/lib/topcat/topcat-extra.jar \
         $(STARJAVA)/source/starjava.zip \
 
 ANT = $(STARJAVA)/source/ant/bin/ant -Djava.awt.headless=true

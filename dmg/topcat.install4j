@@ -26,7 +26,7 @@
   <files missingFilesStrategy="error">
     <filesets>
       <fileset name="docs" id="53" />
-      <fileset name="topcat-extra" id="63" />
+      <fileset name="topcat-full" id="63" />
     </filesets>
     <roots>
       <root id="54" fileset="53" />
@@ -45,7 +45,7 @@
       <dirEntry mountPoint="55" file="${compiler:fullJar}/uk/ac/starlink/ttools/sun256" entryMode="subdir" subDirectory="sun256" />
       <dirEntry mountPoint="55" file="${compiler:fullJar}/uk/ac/starlink/topcat/images" entryMode="subdir" subDirectory="images" />
       <dirEntry mountPoint="55" file="${compiler:fullJar}/uk/ac/starlink/topcat/figures" entryMode="subdir" subDirectory="figures" />
-      <fileEntry mountPoint="67" file="topcat-extra.jar" />
+      <fileEntry mountPoint="67" file="topcat-full.jar" />
     </entries>
   </files>
   <launchers>
@@ -53,7 +53,7 @@
       <executable name="topcat" iconSet="true" stderrFile="topcat.log" executableMode="gui" />
       <java mainClass="uk.ac.starlink.topcat.Driver" vmParameters="-Duk.ac.starlink.topcat.cmdname=topcat -Dapple.laf.useScreenMenuBar=true">
         <classPath>
-          <archive location="topcat-extra.jar" />
+          <archive location="topcat-full.jar" />
         </classPath>
       </java>
       <infoPlist>&lt;key&gt;CFAppleHelpAnchor&lt;/key&gt;

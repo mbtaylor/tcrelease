@@ -33,7 +33,7 @@ Here is what I currently do.
 * Do the starjava build on Linux (this is somewhat time-consuming):
   * `make build-starjava`
 * Do the DMG build on Mac:
-   * copy `starjava/lib/topcat/topcat-extra.jar` just built on Linux
+   * copy `starjava/lib/topcat/topcat-full.jar` just built on Linux
      to the `dmg` directory on Mac
    * `make build-dmg`
 * Copy `dmg/topcat-all.dmg` just built on Mac to the `dmg` directory on Linux

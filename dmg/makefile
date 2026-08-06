@@ -1,5 +1,5 @@
 # This makefile pulls everything it needs from the supplied
-# topcat-extra.jar file to make a DMG.
+# topcat-full.jar file to make a DMG.
 
 DMG_FILE = topcat-all.dmg
 INSTALL4JC = /Applications/install4j.app/Contents/Resources/app/bin/install4jc
@@ -26,7 +26,7 @@ dmg: $(DMG_FILE)
 # -Dinstall4j.githubToken=...,; but when the token expires the build
 # may fail in a non-obvious way.
 # install4jc -J-Dtopcat.githubToken=... or install4jc_dir/install4j.vmoptions
-$(DMG_FILE): is-macos topcat.install4j topcat-extra.jar $(JAR_CONTENT_FILES)
+$(DMG_FILE): is-macos topcat.install4j topcat-full.jar $(JAR_CONTENT_FILES)
 	$(INSTALL4JC) -D topcatVersion=`cat $(VERSION_STRING)` \
                       --mac-keystore-password=`cat certs/keystore-password` \
                       topcat.install4j
@@ -38,10 +38,10 @@ $(DMG_FILE): is-macos topcat.install4j topcat-extra.jar $(JAR_CONTENT_FILES)
 is-macos:
 	uname | grep -q Darwin
 
-$(JAR_CONTENT_FILES) $(JARDIR): topcat-extra.jar
+$(JAR_CONTENT_FILES) $(JARDIR): topcat-full.jar
 	rm -rf $(JARDIR)
 	mkdir -p $(JARDIR)
 	cd $(JARDIR); \
         files=`echo $(JAR_CONTENT_FILES) | sed 's%$(JARDIR)/%%g'`; \
-        jar xf ../topcat-extra.jar $$files; \
+        jar xf ../topcat-full.jar $$files; \
         touch $$files

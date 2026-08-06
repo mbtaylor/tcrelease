@@ -4,7 +4,7 @@ TOPCAT_SRC = $(STARJAVA)/source/topcat
 WWW_PAGES_DIR = pages
 WWW_ARCHIVE_DIR = archive
 WWW_ARCHIVE_SUBDIR = archive/v`cat version-string`
-WWW_ARCHIVE_FILES = topcat-full.jar topcat-extra.jar topcat-all.dmg \
+WWW_ARCHIVE_FILES = topcat-full.jar topcat-all.dmg \
                     topcat topcat_src.zip starjava.zip \
                     sun253.pdf sun253.zip
 DMG_FILE = topcat-all.dmg
@@ -26,7 +26,7 @@ BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
               $(DMG_FILE)
 
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.png
-COPIED_LIBS = topcat-full.jar topcat-extra.jar
+COPIED_LIBS = topcat-full.jar
 COPIED_ARCHIVES = starjava.tar.gz
 BUILT_ARCHIVES = starjava.zip
 COPIED_XDOC = xhtml.xslt faqdoc.dtd faqToHTML.xslt
@@ -134,16 +134,16 @@ check-dmg-version: version-string revision-string \
 	diff revision-string dmg-revision-string
 
 dmg-version-string dmg-revision-string: $(DMG_FILE)
-	rm -f dmg-topcat-extra.jar
+	rm -f dmg-topcat-full.jar
 	7z x $(DMG_FILE) -so \
-             topcat/TOPCAT.app/Contents/Resources/app/topcat-extra.jar \
-             >dmg-topcat-extra.jar
-	unzip -p dmg-topcat-extra.jar uk/ac/starlink/topcat/version-string \
+             topcat/TOPCAT.app/Contents/Resources/app/topcat-full.jar \
+             >dmg-topcat-full.jar
+	unzip -p dmg-topcat-full.jar uk/ac/starlink/topcat/version-string \
              >dmg-version-string
-	unzip -p dmg-topcat-extra.jar uk/ac/starlink/topcat/revision-string \
+	unzip -p dmg-topcat-full.jar uk/ac/starlink/topcat/revision-string \
              >dmg-revision-string
 	echo >>dmg-revision-string
-	rm -f dmg-topcat-extra.jar
+	rm -f dmg-topcat-full.jar
 
 # The DMG file has to be build on MacOS using install4j.
 # This target copies it from the sibling dmg directory.
