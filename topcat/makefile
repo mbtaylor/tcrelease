@@ -1,7 +1,12 @@
 STARJAVA = ../starjava
 STARJAVA_SRC = $(STARJAVA)/source
 TOPCAT_SRC = $(STARJAVA)/source/topcat
-WWW_DIR = ../www/topcat
+WWW_PAGES_DIR = pages
+WWW_ARCHIVE_DIR = archive
+WWW_ARCHIVE_SUBDIR = archive/v`cat version-string`
+WWW_ARCHIVE_FILES = topcat-full.jar topcat-extra.jar topcat-all.dmg \
+                    topcat topcat_src.zip starjava.zip \
+                    sun253.pdf sun253.zip
 DMG_FILE = topcat-all.dmg
 XSLTPROC = java -classpath $(STARJAVA)/lib/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
@@ -36,10 +41,18 @@ WWW_FILES = \
 
 build: $(WWW_FILES) check-dmg-version
 
-www: build
-	mkdir -p $(WWW_DIR)
-	rm -rf $(WWW_DIR)/*
-	cp -r $(WWW_FILES) $(WWW_DIR)
+$(WWW_PAGES_DIR): $(WWW_FILES)
+	rm -rf $(WWW_PAGES_DIR)
+	mkdir -p $(WWW_PAGES_DIR)
+	cp -r $(WWW_FILES) $(WWW_PAGES_DIR)
+
+$(WWW_ARCHIVE_DIR): $(WWW_PAGES_DIR) version-string
+	rm -rf $(WWW_ARCHIVE_DIR)
+	mkdir -p $(WWW_ARCHIVE_SUBDIR)
+	for f in $(WWW_ARCHIVE_FILES); \
+	do \
+	   cp $(WWW_PAGES_DIR)/$$f $(WWW_ARCHIVE_SUBDIR)/; \
+	done
 
 update: build
 	cp index.html faq.html $(WWW_DIR)
@@ -59,6 +72,7 @@ test: build
 
 clean:
 	rm -rf $(COPIED_DOCS) $(COPIED_LIBS) $(COPIED_ARCHIVES)
+	rm -rf $(WWW_PAGES_DIR) $(WWW_ARCHIVE_DIR)
 	rm -f $(BUILT_ARCHIVES) $(COPIED_XDOC)
 	rm -f $(BUILT_FILES)
 	rm -rf tmp topcat_src
@@ -172,12 +186,7 @@ sun253.zip: sun253 figures images
 	jar cfM sun253.zip sun253 figures images
 
 version-string: topcat-full.jar
-	( rm -rf tmp; \
-	  mkdir tmp; \
-	  cd tmp; \
-          jar xf ../topcat-full.jar uk/ac/starlink/topcat/version-string; \
-	  cp uk/ac/starlink/topcat/version-string ../$@ )
-	rm -rf tmp
+	unzip -p topcat-full.jar uk/ac/starlink/topcat/version-string >$@
 
 revision-string: $(STARJAVA)/bin/gitversion
 	(cd $(STARJAVA)/source; ../bin/gitversion) >$@

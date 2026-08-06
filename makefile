@@ -16,8 +16,15 @@ ANT = $(STARJAVA)/source/ant/bin/ant
 ANT_TOP = $(ANT) -f $(STARJAVA)/source/build.xml
 ANT_STILTS = $(ANT) -f $(STARJAVA)/source/ttools/build.xml
 ANT_TOPCAT = $(ANT) -f $(STARJAVA)/source/topcat/build.xml
+RSYNC = rsync -aL --delete --info=COPY,DEL,NAME
 
-WWW_DIR = /home/mbt/public_html
+
+# Local
+# PAGES_DIR = /home/mbt/public_html/
+# ARCHIVE_DIR = /mbt/user/www/htdocs/releases
+
+PAGES_DIR = /mbt/scratch/release/pages
+ARCHIVE_DIR = /mbt/scratch/release/archive
 
 build: build-starjava
 	cd stil; make build
@@ -29,20 +36,39 @@ test: build-starjava
 	cd stilts; make test
 	cd topcat; make test
 
-stage-www:
-	cd stil; make www
-	cd stilts; make www
-	cd topcat; make www
+stage:
+	cd stil; make pages archive
+	cd stilts; make pages archive
+	cd topcat; make pages archive
+	rm -rf www/pages www/archive
+	for p in stil stilts topcat; \
+	do \
+           mkdir -p www/pages/$$p www/archive/$$p; \
+	   cp -a $$p/pages/* www/pages/$$p/; \
+	   cp -a $$p/archive/* www/archive/$$p/; \
+	done
 
-install-www:
+unstage:
+	rm -rf www/pages www/archive
+
+deploy-pages: stage $(PAGES_DIR)/stil $(PAGES_DIR)/stilts $(PAGES_DIR)/topcat
+	$(RSYNC) www/pages/stil $(PAGES_DIR)/
+	$(RSYNC) www/pages/stilts $(PAGES_DIR)/
+	$(RSYNC) www/pages/topcat $(PAGES_DIR)/
+
+# Deliberately fails if the versioned target directory already exists.
+# If you want to overwrite, it delete the target first.
+deploy-archive: stage $(ARCHIVE_DIR)
 	for p in stil stilts topcat; \
         do \
-           rm -rf $(WWW_DIR)/$$p; \
-           cp www/$$p/* $(WWW_DIR)/; \
+	   subdir=`cd www/archive/$$p && ls -1 | head -1`; \
+	   mkdir $(ARCHIVE_DIR)/$$p/$$subdir && \
+           echo "copy files to $(ARCHIVE_DIR)/$$p/$$subdir" && \
+           cp -r www/archive/$$p/$$subdir/* $(ARCHIVE_DIR)/$$p/$$subdir/; \
         done
 
 clean: 
-	rm -rf www
+	rm -rf www/pages www/archive
 	cd stil; make clean
 	cd stilts; make clean
 	cd topcat; make clean

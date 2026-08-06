@@ -7,7 +7,11 @@ TTOOLS_DOC = $(STARJAVA)/docs/ttools
 STARJAVA_SRC = $(STARJAVA)/source
 STARJAVA_LIB = $(STARJAVA)/lib
 XDOC_ETC = $(STARJAVA)/etc/xdoc
-WWW_DIR = ../www/$(PKG_NAME)
+WWW_PAGES_DIR = pages
+WWW_ARCHIVE_DIR = archive
+WWW_ARCHIVE_SUBDIR = $(WWW_ARCHIVE_DIR)/v`cat stilts.version`
+WWW_ARCHIVE_FILES = stilts.jar jystilts.jar stilts stilts_jars.zip \
+                    stilts_doc.zip stilts_src.zip LICENSE.txt
 IMAGES = stilts4.png stilts_mini.png starlinklogo3.png lionStilts.jpeg
 XSLTPROC = java -classpath $(STARJAVA_LIB)/xdoc/xdoc.jar \
                            uk.ac.starlink.xdoc.XalanProc
@@ -40,6 +44,9 @@ $(XDOC_ETC_FILES): $(XDOC_ETC)/$@
 
 xdoc.jar:
 	cp $(STARJAVA)/lib/xdoc/xdoc.jar ./
+
+stilts.version: stilts.jar
+	unzip -p stilts.jar uk/ac/starlink/ttools/stilts.version >$@
 
 $(PKG_NAME): $(PKG_NAME).jar
 	rm -f $(PKG_NAME)
@@ -81,6 +88,7 @@ $(PKG_NAME)_doc.zip: $(TTOOLS_DOC)/$(USER_DOC)/ \
 
 $(USER_DOC)/ $(USER_DOC).pdf: $(PKG_NAME)_doc.zip
 	jar xf $(PKG_NAME)_doc.zip $@
+	touch $@
 
 $(LICENSE): $(TTOOLS_DOC)/$(LICENSE)
 	cp $(TTOOLS_DOC)/$(LICENSE) ./
@@ -117,19 +125,27 @@ test_examples:
         done && \
 	rm -rf tmp
 
-www: build
-	mkdir -p $(WWW_DIR)
-	rm -rf $(WWW_DIR)/*
-	cp index.html $(IMAGES) $(WWW_DIR)/
+$(WWW_PAGES_DIR): $(BUILT_FILES) $(IMAGES)
+	rm -rf $(WWW_PAGES_DIR)
+	mkdir -p $(WWW_PAGES_DIR)
+	cp index.html $(IMAGES) $(WWW_PAGES_DIR)/
 	cp $(PKG_NAME).jar $(PKG_NAME)_jars.zip jystilts.jar \
            $(PKG_NAME)_doc.zip $(PKG_NAME)_src.zip $(LICENSE) \
-           $(PKG_NAME) $(WWW_DIR)/
-	cd $(WWW_DIR); jar xf $(PKG_NAME)_doc.zip
-	mkdir -p $(PLOT2DATA_DEST)
+           $(PKG_NAME) $(WWW_PAGES_DIR)/
+	cd $(WWW_PAGES_DIR); jar xf $(PKG_NAME)_doc.zip
+	mkdir -p $(WWW_PAGES_DIR)/plot2data
 	java -classpath stilts.jar uk.ac.starlink.ttools.build.Plot2Example \
              -mode copydata \
              -dataUrl file://localhost$(PLOT2DATA_SRC)/ \
-             -dataDir $(PLOT2DATA_DEST)
+             -dataDir $(WWW_PAGES_DIR)/plot2data
+
+$(WWW_ARCHIVE_DIR): $(WWW_PAGES_DIR) stilts.version
+	rm -rf $(WWW_ARCHIVE_DIR)
+	mkdir -p $(WWW_ARCHIVE_SUBDIR)
+	for f in $(WWW_ARCHIVE_FILES); \
+	do \
+           cp $(WWW_PAGES_DIR)/$$f $(WWW_ARCHIVE_SUBDIR)/; \
+        done
 
 update: build
 	cp index.html $(WWW_DIR)
@@ -144,10 +160,12 @@ plot2data: build
 clean:
 	rm -rf tmp
 	rm -rf $(BUILT_FILES)
+	rm -rf $(WWW_PAGES_DIR) $(WWW_ARCHIVE_DIR)
 	rm -f $(STIL_COPIED)
 	rm -f $(XDOC_ETC_FILES) xdoc.jar
 	rm -f $(SCRIPTS)
 	rm -f jystilts.jar
+	rm -f stilts.version
 
 index.html: stilts.xhtml xhtml.xslt $(USER_DOC).pdf \
             $(PKG_NAME).jar $(PKG_NAME)_jars.zip \

@@ -20,7 +20,10 @@ STARJAVA_SRC = $(STARJAVA)/source
 STARJAVA_LIB = $(STARJAVA)/lib
 XDOC_LIB = $(STARJAVA)/lib/xdoc
 XDOC_ETC = $(STARJAVA)/etc/xdoc
-WWW_DIR = ../www/$(PKG_NAME)
+WWW_PAGES_DIR = pages
+WWW_ARCHIVE_DIR = archive
+WWW_ARCHIVE_SUBDIR = $(WWW_ARCHIVE_DIR)/v$(PKG_VERS)
+WWW_ARCHIVE_FILES = stil.jar stil_jars.zip stil_doc.zip stil_src.zip
 COVERIMAGE = stil_arch
 STYLESHEET = sun-style.css
 IMAGES = stil_large.png stil_small.png starlinklogo3.png $(COVERIMAGE).svg
@@ -113,16 +116,23 @@ $(XDOC_ETC_FILES): $(XDOC_ETC)/$@
 
 build: $(BUILT_FILES) $(IMAGES)
 
-www: build
-	mkdir -p $(WWW_DIR)
-	rm -rf $(WWW_DIR)/*
-	cp stil_doc.zip stil.jar stil_jars.zip stil_src.zip \
-           $(WWW_DIR)
-	cd $(WWW_DIR); jar xf stil_doc.zip
+$(WWW_PAGES_DIR): $(BUILT_FILES)
+	rm -rf $(WWW_PAGES_DIR)
+	mkdir -p $(WWW_PAGES_DIR)
+	cp stil.jar stil_jars.zip stil_doc.zip stil_src.zip \
+           $(WWW_PAGES_DIR)
+	cd $(WWW_PAGES_DIR); jar xf stil_doc.zip
 
+$(WWW_ARCHIVE_DIR): $(WWW_PAGES_DIR)
+	rm -rf $(WWW_ARCHIVE_DIR)
+	mkdir -p $(WWW_ARCHIVE_SUBDIR)
+	for f in $(WWW_ARCHIVE_FILES); \
+        do \
+           cp $(WWW_PAGES_DIR)/$$f $(WWW_ARCHIVE_SUBDIR)/; \
+        done
 
 # Uploads a bundle of artifacts to the Sonatype central repository ready
-# for publication.  
+# for publication.
 # First you will be asked for GPG password (it's the same as andromeda login)
 # Sonatype username is mbtaylor.
 # See https://central.sonatype.org/publish/publish-portal-api/
@@ -180,6 +190,7 @@ test_links: toHTML1.xslt xhtml.xslt $(TEST_JAR)
 
 clean:
 	rm -rf javadocs sun252 stil_src tmp sun252.fo
+	rm -rf $(WWW_PAGES_DIR) $(WWW_ARCHIVE_DIR)
 	rm -f $(BUILT_FILES) $(HANDLER_DOCS) $(TABLE_DOCS) scheme-docs.xml
 	rm -f $(XDOC_ETC_FILES)
 	rm -f $(TEST_JAR)
