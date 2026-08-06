@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <install4j version="13.0.1" transformSequenceNumber="13">
-  <directoryPresets config="${compiler:starjava}/lib/topcat/topcat-extra.jar" />
+  <directoryPresets config="." />
   <application name="TOPCAT" applicationId="5652-3466-7516-4810" mediaDir="." mediaFilePattern="${compiler:sys.shortName}${compiler:topcatPackageVariant}" createChecksums="false" shortName="topcat" publisher="Mark Taylor, University of Bristol" publisherWeb="http://www.starlink.ac.uk/topcat/" version="${compiler:topcatVersion}" convertDotsToUnderscores="false" macVolumeId="ce55e5ac410fea4d" javaMinVersion="1.8">
     <languages skipLanguageSelection="true">
       <additionalLanguages>
@@ -15,7 +15,6 @@
     <variables>
       <variable name="topcatVersion" value="X.X" />
       <variable name="fullJar" value="./jar-contents" />
-      <variable name="starjava" value="../starjava" />
     </variables>
     <codeSigning macEnabled="true" macPkcs12File="certs/mac-developerid-cert.p12" macNotarize="true" macApiIssuer="69a6de73-6b0d-47e3-e053-5b8c7c11a4d1" macApiKey="A8SH5U5D36" macApiPrivateKey="certs/AuthKey_A8SH5U5D36.p8">
       <macSearchedJars>
@@ -50,7 +49,7 @@
     </entries>
   </files>
   <launchers>
-    <launcher name="topcat-all" id="70" icnsFile="${compiler:starjava}/source/topcat/src/lib/MacOS/Topcat.icns" addMacApplicationCategory="true" macApplicationCategory="public.app-category.education">
+    <launcher name="topcat-all" id="70" icnsFile="Topcat.icns" addMacApplicationCategory="true" macApplicationCategory="public.app-category.education">
       <executable name="topcat" iconSet="true" stderrFile="topcat.log" executableMode="gui" />
       <java mainClass="uk.ac.starlink.topcat.Driver" vmParameters="-Duk.ac.starlink.topcat.cmdname=topcat -Dapple.laf.useScreenMenuBar=true">
         <classPath>
@@ -59,9 +58,6 @@
       </java>
       <infoPlist>&lt;key&gt;CFAppleHelpAnchor&lt;/key&gt;
 &lt;string&gt;app/localdocs&lt;/string&gt;</infoPlist>
-      <iconImageFiles>
-        <file path="${compiler.starjava}/source/topcat/src/docs/tclogo.svg" />
-      </iconImageFiles>
     </launcher>
   </launchers>
   <installerGui>

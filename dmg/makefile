@@ -1,7 +1,5 @@
-# This makefile pulls almost everything it needs from the supplied
+# This makefile pulls everything it needs from the supplied
 # topcat-extra.jar file to make a DMG.
-# The only things it gets from ../starjava are application icons.
-# With a small amount of effort that could be rectified.
 
 DMG_FILE = topcat-all.dmg
 INSTALL4JC = /Applications/install4j.app/Contents/Resources/app/bin/install4jc
