@@ -84,6 +84,10 @@ clean-starjava:
 	cd starjava/source
 	$(ANT) -f $(STARJAVA)/source/build.xml deinstall clean
 
+# Note: the docs-pdf builds here are problematic; they cannot be done headless
+# (the forked Fop runs fail both with and without -Djava.awt.headless=true).
+# The PDF build is also very slow for reasons I don't understand well.
+# Since nobody reads the PDFs the docs-pdf targets could just be dispensed with.
 $(STARJAVA_BUILT_FILES):
 	$(ANT_TOP) deinstall clean build install export-full-built test
 	$(ANT_STILTS) docs-pdf build-standalone install
