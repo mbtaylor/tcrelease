@@ -39,6 +39,7 @@ Here is what I currently do.
 * Copy `dmg/topcat-all.dmg` just built on Mac to the `dmg` directory on Linux
 * Continue with the rest of the build on Linux:
   * `make build`
+  * `make test`
 
 If it becomes possible to build the whole thing on one platform
 then this can get much simpler.
