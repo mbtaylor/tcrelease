@@ -27,8 +27,7 @@ BUILT_FILES = index.html screenshots.html faq.html screenshots_v3.html \
 
 COPIED_DOCS = figures images sun253 sun253.pdf multishot.png
 COPIED_LIBS = topcat-full.jar
-COPIED_ARCHIVES = starjava.tar.gz
-BUILT_ARCHIVES = starjava.zip
+COPIED_ARCHIVES = starjava.zip
 COPIED_XDOC = xhtml.xslt faqdoc.dtd faqToHTML.xslt
 
 WWW_FILES = \
@@ -37,7 +36,6 @@ WWW_FILES = \
    $(COPIED_DOCS) \
    $(COPIED_LIBS) \
    $(COPIED_ARCHIVES) \
-   $(BUILT_ARCHIVES)
 
 build: $(WWW_FILES) check-dmg-version
 
@@ -73,7 +71,7 @@ test: build
 clean:
 	rm -rf $(COPIED_DOCS) $(COPIED_LIBS) $(COPIED_ARCHIVES)
 	rm -rf $(WWW_PAGES_DIR) $(WWW_ARCHIVE_DIR)
-	rm -f $(BUILT_ARCHIVES) $(COPIED_XDOC)
+	rm -f  $(COPIED_XDOC)
 	rm -f $(BUILT_FILES)
 	rm -rf tmp topcat_src
 	rm -f version-string revision-string \
@@ -89,20 +87,12 @@ $(COPIED_LIBS):
 $(COPIED_ARCHIVES):
 	cp $(STARJAVA)/source/$@ .
 
-starjava.zip: starjava.tar.gz
-	rm -rf tmp
-	mkdir tmp
-	( cd tmp; \
-          tar zxf ../starjava.tar.gz; \
-          zip -qr ../starjava.zip . )
-	rm -rf tmp
-
 $(COPIED_XDOC): $(STARJAVA)/etc/xdoc/$@
 	cp $(STARJAVA)/etc/xdoc/$@ .
 
 index.html: topcat.xhtml xhtml.xslt $(DMG_FILE) \
             $(COPIED_DOCS) $(COPIED_LIBS) $(PROC_JAR) \
-            $(COPIED_ARCHIVES) $(BUILT_ARCHIVES) sun253.zip
+            $(COPIED_ARCHIVES) sun253.zip
 	xmllint -noout topcat.xhtml
 	$(XSLTPROC) xhtml.xslt topcat.xhtml >$@
 
