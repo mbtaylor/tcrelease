@@ -12,7 +12,7 @@ STARJAVA_BUILT_FILES = \
         $(STARJAVA)/lib/topcat/topcat-extra.jar \
         $(STARJAVA)/source/starjava.zip \
 
-ANT = $(STARJAVA)/source/ant/bin/ant
+ANT = $(STARJAVA)/source/ant/bin/ant -Djava.awt.headless=true
 ANT_TOP = $(ANT) -f $(STARJAVA)/source/build.xml
 ANT_STILTS = $(ANT) -f $(STARJAVA)/source/ttools/build.xml
 ANT_TOPCAT = $(ANT) -f $(STARJAVA)/source/topcat/build.xml
