@@ -73,6 +73,7 @@ clean:
 	cd topcat; make clean
 
 veryclean: clean clean-starjava
+	cd dmg; make veryclean
 
 build-starjava: $(STARJAVA_BUILT_FILES)
 

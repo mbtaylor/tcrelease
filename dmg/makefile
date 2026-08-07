@@ -19,6 +19,9 @@ clean:
 	rm -rf $(JARDIR)
 	rm -f updates.xml output.txt
 
+veryclean: clean
+	rm -f topcat-full.jar
+
 dmg: $(DMG_FILE)
 
 # The install4j invocation may need a github token for frequent use
