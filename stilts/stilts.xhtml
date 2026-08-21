@@ -32,54 +32,29 @@
 <center>
   <h2>
     <font size="5">Latest</font>
-    <font size="3">(see <a href="sun256/versions.html#v3.5-5"
+    <font size="3">(see <a href="sun256/versions.html#v3.5-6"
                            >Version History</a>)</font>
   </h2>
-<!--
- !<div style="background-color: #cfc; border: 2px solid #0d0">
- !  <font size="6">
- !    <strong>
- !      <a href="../future.html">Funding: Good news!</a>
- !    </strong>
- !  </font>
- !</div>
- !<br />
- !-->
 </center>
 
 <center>
   <h3>
-  <u><strong>Version 3.5-5 released 14 May 2026</strong></u>
+  <u><strong>Version 3.5-6 released 21 Aug 2026</strong></u>
   </h3>
 </center>
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>Improved:</em>
-                Unicode and character I/O</strong></dt>
-    <dd><a href="sun256/inCsv.html">CSV</a>,
-        <a href="sun256/inAscii.html">ASCII</a>,
-        <a href="sun256/outIpac.html">IPAC</a>,
-        <a href="sun256/outText.html">Text</a>
-        I/O handlers now read and write non-ASCII Unicode properly.<br />
-        VOTable I/O supports Unicode-friendly draft v1.6 version.<br />
-        Significant I/O performance improvements for CSV, ASCII etc.
+    <dt><strong><em>New:</em> Parquet support now bundled</strong></dt>
+    <dd>The Parquet <a href="sun256/inParquet.html">input</a>
+                   and <a href="sun256/outParquet.html">output</a> handlers
+        now come by default as part of STILTS,
+        you don't need a special jar file.
         </dd>
-    <dt><strong><em>New:</em>
-                Vector field plotting</strong></dt>
-    <dd><a href="sun256/layer-skyvecfield.html"><code>skyvecfield</code></a> and
-        <a href="sun256/layer-vecfield.html"><code>vecfield</code></a>
-        plot layers for 2d vector fields from averaged vector quantities.
-        </dd>
-    <dt><strong><em>New:</em>
-                Document viewer command</strong></dt>
-    <dd><a href="sun256/doc.html"><code>doc</code></a> command
-        displays HTML user document from command line.
-        </dd>
-    <dt><strong><em>New:</em>
-                TMOC/STMOC output</strong></dt>
-    <dd><a href="sun256/mocshape.html"><code>mocshape</code></a>
-        can write time and space-time MOCs as well as space MOCs.
+    <dt><strong><em>Improved:</em> Java version support</strong></dt>
+    <dd>Various things (SVG output, FITS buffer unmapping, Parquet I/O)
+        now work better over a wider range of Java versions than
+        they used to.
         </dd>
     </dl>
   </div>
@@ -438,7 +413,7 @@ will install the <code>stilts</code> script along with the
 TOPCAT application.
 </p>
 
-<p>The current release of STILTS is v3.5-5, released 14 May 2026.
+<p>The current release of STILTS is v3.5-6, released 21 Aug 2026.
 The full <a href="sun256/versions.html">Version History</a> is 
 available in the user document.
 </p>

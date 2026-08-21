@@ -30,52 +30,37 @@
 <center>
   <h3>
     <font size="5">Latest</font>
-    <font size="3">(see <a href="sun253/versions.html#v4.10-6"
+    <font size="3">(see <a href="sun253/versions.html#v4.10-8"
                            >Version History</a> for details)</font>
   </h3>
-<!--
- !<div style="background-color: #cfc; border: 2px solid #0d0">
- !  <font size="6">
- !    <strong>
- !      <a href="../future.html">Funding: Good news!</a>
- !    </strong>
- !  </font>
- !</div>
- !<br />
- !-->
 </center>
 
 <center>
   <font size="+1">
     <div>
-      <u><strong>Version 4.10-7 released 18 May 2026</strong></u>
+      <u><strong>Version 4.10-8 released 21 August 2026</strong></u>
     </div>
   </font>
 </center>
 <font size="+0">
   <div>
     <dl>
-    <dt><strong><em>New:</em>
-                Autocomplete</strong></dt>
-    <dd>When typing column names into
-        <a href="sun253/columnSelector.html">column/expression selectors</a>
-        a drop-down list of matching column names now appears.
+    <dt><strong><em>Improved (MacOS):</em>
+        DMG file now signed and notarized</strong></dt>
+    <dd>MacOS homebrew install (<code>brew install --cask topcat</code>)
+        now works without gatekeeper complaints.
         </dd>
     <dt><strong><em>New:</em>
-                Vector field plotting</strong></dt>
-    <dd><a href="sun253/form-skyvecfield.html">SkyVecField</a> and
-        <a href="sun253/form-vecfield.html">VecField</a>
-        plot types for 2d vector fields from averaged vector quantities.
+                Parquet support now bundled by default</strong></dt>
+    <dd>The Parquet <a href="sun253/inParquet.html">input</a>
+                   and <a href="sun253/outParquet.html">output</a> handlers
+        now come by default as part of all distributed TOPCAT versions,
+        you don't need a special jar file.
         </dd>
-    <dt><strong><em>Improved:</em>
-                Unicode and character I/O</strong></dt>
-    <dd><a href="sun253/inCsv.html">CSV</a>,
-        <a href="sun253/inAscii.html">ASCII</a>,
-        <a href="sun253/outIpac.html">IPAC</a>,
-        <a href="sun253/outText.html">Text</a>
-        I/O handlers now read and write non-ASCII Unicode properly.<br />
-        VOTable I/O supports Unicode-friendly draft v1.6 version.<br />
-        Significant I/O performance improvements for CSV, ASCII etc.
+    <dt><strong><em>Improved:</em> Java version support</strong></dt>
+    <dd>Various things (SVG output, FITS buffer unmapping, Parquet I/O)
+        now work better over a wider range of Java versions than
+        they used to.
         </dd>
     </dl>
   </div>
@@ -98,7 +83,7 @@
     <li><a href="#starjava">Starjava</a></li>
 </ul>
 <li><a href="#versions">Version history</a>
-    &#8212; <i>Version 4.10-7 released 18 May 2026</i></li>
+    &#8212; <i>Version 4.10-8 released 21 August 2026</i></li>
 <li><a href="#further">Further information</a></li>
 </ul>
 
@@ -606,7 +591,7 @@ unpack the full starjava tree:
 <li><a href="starjava.zip" reportfilesize="true"
        >starjava zip archive</a></li>
 </ul>
-<p>These archives include related applications such as
+<p>This archive includes related applications such as
 <a href="http://www.starlink.ac.uk/splat/">SPLAT</a>,
 <a href="http://www.starlink.ac.uk/sog/">SoG</a> and
 <a href="&mbtwww;treeview/">Treeview</a>.
@@ -621,8 +606,8 @@ You can run TOPCAT using the <code>starjava/bin/topcat</code> script
 <hr/>
 <h2><a name="versions"/>&bullet;Version History</h2>
 
-<p>The most recent public release of TOPCAT is <strong>version 4.10-7</strong>, 
-released 18 May 2026.
+<p>The most recent public release of TOPCAT is <strong>version 4.10-8</strong>, 
+released 21 August 2026.
 </p>
 
 <p>For a detailed history of the changes in this and previous releases, see the
