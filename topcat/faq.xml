@@ -544,10 +544,9 @@ Feel free to <ref id="sourceCode">take a look</ref> to see whether you agree.
 <q>What do I need to run TOPCAT?</q>
 <a><p>You need a Java SE (Java 2 Standard Edition) runtime environment 
 version 8 or above
-(see <ref id="jreVersion"/>) and, usually, one of the TOPCAT jar files
-(<webref url="topcat-full.jar">topcat-full.jar</webref> or
- <webref url="topcat-extra.jar">topcat-extra.jar</webref>,
-though it's available in other forms too).
+(see <ref id="jreVersion"/>) and, usually, the TOPCAT jar file
+<webref url="topcat-full.jar">topcat-full.jar</webref>
+(though it's available in other forms too).
 Since Java is available for almost all modern machines, TOPCAT will
 run on almost any computer with a screen, for instance Linux, Solaris,
 Mac OSX and MS Windows.
@@ -574,8 +573,9 @@ the most ancient platforms.
 
 <p>At time of writing the LTS (Long Term Support) versions of Java
 that have been tested are Java 8, 11, 17, 21, and 25.
-These all work OK <strong>except</strong> that Parquet I/O doesn't
-work with Java 25 - see <ref id="parquet25"/>.
+These should all work OK with the most recent TOPCAT release
+(earlier TOPCAT versions had problems with Parquet files under
+Java &gt;21, see <ref id="parquet25"/>).
 Oracle Java and various OpenJDK flavours should be OK,
 maybe others too.
 </p>
@@ -606,14 +606,10 @@ and try again.
 
 <question>
 <q>What's the best way to download and run TOPCAT?</q>
-<a><p>The recommended method is to grab one of the jar files
+<a><p>The recommended method is to grab the jar file
 from the 
 TOPCAT <webref url="http://www.starlink.ac.uk/topcat/">web page</webref>:
-if you may want to read/write parquet files then get
-<webref url="http://www.starlink.ac.uk/topcat/topcat-extra.jar"/>,
-otherwise the smaller
-<webref url="http://www.starlink.ac.uk/topcat/topcat-full.jar"/>
-will do.
+<webref url="http://www.starlink.ac.uk/topcat/topcat-full.jar"/>.
 On a Un*x system you can also get (and <code>chmod +x</code>) the 
 <webref url="http://www.starlink.ac.uk/topcat/topcat"/>
 shell script and put it in the same directory.
@@ -625,11 +621,10 @@ or "<code>java -jar topcat-full.jar</code>" and you're off.
                                              >topcat-all.dmg</webref>
 file instead
 (which bundles Java so does not need an existing Java installation),
-but note items <ref id="damaged-dmg-yeah-right"/> and <ref id="macFlags"/>
-in this case.
+but note item <ref id="macFlags"/> in this case.
 With homebrew on a Mac, the following should do the trick:
 <verbatim>
-   brew install --cask topcat --no-quarantine
+   brew install --cask topcat
 </verbatim>
 </p>
 <p>If you are running an Ubuntu-derived Linux distribution,
@@ -690,7 +685,7 @@ more information on command-line arguments).
 <p>To set command-line flags for use with the DMG file, since TOPCAT v4.9,
 you can edit the file
 <verbatim>
-    /Volumes/topcat/TOPCAT.app/Contents/vmoptions.txt
+    /Applications/TOPCAT.app/Contents/vmoptions.txt
 </verbatim>
 Note that in earlier versions the advice was different
 (also more complicated and less reliable).
@@ -701,23 +696,22 @@ and <code>stilts</code> scripts should be on your path.
 If not, depending where you have installed the <code>.dmg</code> file,
 the <code>topcat</code> script should be present at a location like:
 <verbatim>
-   /Volumes/topcat/TOPCAT.app/Contents/Resources/app/topcat
+   /Applications/TOPCAT.app/Contents/Resources/app/topcat
 </verbatim>
 so invoking the script at that location or putting that directory
 on your path and invoking <code>topcat</code> with the relevant
 flags should do the trick.
 You can run STILTS in a similar way.
 </p>
-<p>Failing that, you should be able to find the <code>topcat-extra.jar</code>
+<p>Failing that, you should be able to find the <code>topcat-full.jar</code>
 file somewhere.  In that case, something like this ought to work:
 <verbatim>
-   java -Xmx8192M -jar /Volumes/topcat/TOPCAT.app/Contents/Resources/app/topcat-extra.jar
+   java -Xmx8192M -jar /Volumes/TOPCAT.app/Contents/Resources/app/topcat-full.jar
 </verbatim>
 </p>
 <p>You don't have to use the DMG file of course;
 you can just download the
-<webref url="topcat-full.jar">topcat-full.jar</webref>
-(or <webref url="topcat-extra.jar">topcat-extra.jar</webref>) jar file
+<webref url="topcat-full.jar">topcat-full.jar</webref> jar file
 and optionally the <webref url="topcat">topcat</webref> script directly
 and use them in <docxref doc="sun253" loc="invoke">the same way</docxref>
 that other Un*x users do.
@@ -787,12 +781,11 @@ for use with Windows XP:
     and they should be modified in the obvious way if 
     this is not the case.
     </li>
-<li>Download either 
-    <webref url="topcat-extra.jar"><code>topcat-extra.jar</code></webref> or
+<li>Download
     <webref url="topcat-full.jar"><code>topcat-full.jar</code></webref>
     to a suitable location; 
-    the following instructions assume <code>topcat-full.jar</code> 
-    and that you put it in your 
+    the following instructions assume
+    that you put it in your 
     own "<code>My Documents</code>" folder, but any folder will do.
     </li>
 <li>With the cursor in any blank area of your desktop,
@@ -1489,93 +1482,6 @@ this.
 </p></a>
 </question>
 
-<question id="damaged-dmg-yeah-right">
-<q>On MacOS the .dmg file is reported "damaged" or
-   "can't be opened"</q>
-<a><p>On Mac OS X, attempting to install
-the topcat-all.dmg file apparently can result in the message:
-<blockquote>
-   "TOPCAT is damaged and can't be opened, you should eject the disk image"
-</blockquote>
-or maybe
-<blockquote>
-   "TOPCAT.app can't be opened because Apple can't check it for malicious software
-</blockquote>
-or
-<blockquote>
-   "TOPCAT can't be opened because it is from an unidentified developer"
-</blockquote>
-</p>
-
-<p>It seems that the security settings (a.k.a. GateKeeper)
-default to not letting you run
-anything from anywhere other than the Mac App Store or from signed
-applications.  Unfortunately, this results in it reporting java-based
-non-signed applications as "damaged".
-</p>
-
-<p>There are several workarounds for this
-(though that may be MacOS-version dependent).
-Try one of the following:
-<ul>
-<li>Download the .dmg file outside the browser, e.g.
-    "<code>curl -OL http://www.starlink.ac.uk/topcat/topcat-all.dmg</code>",
-    then install TOPCAT with the downloaded .dmg file
-    (this works because using curl instead of the browser bypasses
-    the MacOS Gatekeeper quarantine).
-    </li>
-<li>Open the file by using Ctrl-click rather than
-    double-click; this will allow you to add a security exception to
-    trust this file.  If you do this once, subsequent usage
-    should work in the usual way.</li>
-<li>Eliminate the quarantine flag for the file
-    from the command line by doing
-    "<code>xattr -d com.apple.quarantine /Applications/TOPCAT.app</code>"
-    and possibly
-    "<code>xattr -cr /Applications/TOPCAT.app</code>".
-    </li>
-<li>Change (perhaps temporarily) the security settings in one of two ways:
-    <ul>
-    <li>From the command line: <code>sudo spctl --master-disable</code>
-        </li>
-    <li>From the GUI: go to
-        <strong>Apple menu
-          | "System Preferences..."
-          | "Personal" section
-          | "Security &amp; Privacy"
-          | "General" pane'</strong>
-        and change the setting
-        <strong>Allow applications downloaded from:</strong>
-        to <strong>Anywhere</strong>
-        <em>Note: this may not be available in some MacOS versions
-            (Monterey and later?)</em>
-        </li>
-   </ul>
-   You can then run TOPCAT, and a dialog will be shown telling
-   you the application is not signed.
-   Once you accept it, you can revert, if you want, your security settings
-   to the default setting
-   (<code>sudo spctl --master-enable</code> on the command line, or
-    "Allow applications downloaded from:
-     Mac App Store and identified developers" in the GUI)
-   and the application should continue to run.
-   </li>
-</ul>
-</p>
-
-<p>I think the underlying problem is that I'm not a trusted Apple
-developer, because I'm not keen to pay the non-negligable amount of
-money that costs.  If anybody has other/better ways to fix it, advice
-is welcome.
-</p>
-
-<p><em>Thanks to various people who have helped with answering this question,
-including Juan de Dios Santander Vela, Jarle Brinchmann, Marina Kounkel,
-Alexander Mayer, Andy Lawrence and St&#xE9;phane Erard.
-</em></p>
-</a>
-</question>
-
 <question id="scrambleJTable">
 <q>Tables are scrambled when scrolling</q>
 <a><p>In some cases apparently the table viewer window and other JTables
@@ -1740,26 +1646,7 @@ downloaded before 17 July 2024 you may see this message,
 but for downloads from
 <webref url="http://www.starlink.ac.uk/topcat/topcat-all.dmg"/>
 since 18 July 2024 (? or possibly 27 July 2024) it should go away,
-since the DMG file now bundles Corretto OpenJDK &gt;=11.0.24.
-</p>
-</a>
-</question>
-
-<question id="parquet25">
-<q>I get "java.lang.UnsupportedOperationException: getSubject is not supported"
-   when trying to do Parquet I/O</q>
-<a>
-<p>The Hadoop libraries underlying the Parquet I/O libraries use some
-code which has been removed in later versions of Java
-(Java 25 certainly; I think since Java 23) -
-see <webref url="https://issues.apache.org/jira/browse/HADOOP-19212"
-            >Hadoop bugtracking information</webref>.
-If you want to read or write Parquet files you'll have to make sure you're
-using an earlier version of Java, like Java 21 or Java 11.
-You can tell what Java version you're using by looking at the "JVM" entry
-in the <strong>Help-&gt;About TOPCAT</strong> menu item in TOPCAT,
-or with the <code>topcat</code>/<code>stilts</code>
-"<code>-version</code>" flag on the command line.
+since the DMG file now bundles Corretto OpenJDK &gt;=21.0.12.
 </p>
 </a>
 </question>
@@ -1785,11 +1672,178 @@ to you it can't hurt to try.
 </a>
 </question>
 
-<question id="sun.misc.Unsafe">
+<question id="parquet-warnings">
+<q>WARNINGs when working with Parquet files at Java versions &gt;21</q>
+<a>
+<p>When using TOPCAT/STILTS to do I/O on Parquet files at Java versions
+24 or later, you may see warnings like:
+<verbatim>
+   WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+   WARNING: sun.misc.Unsafe::invokeCleaner has been called by org.apache.parquet.hadoop.codec.CleanUtil (file:/usr/local/bin/stilts.jar)
+   WARNING: Please consider reporting this to the maintainers of class org.apache.parquet.hadoop.codec.CleanUtil
+   WARNING: sun.misc.Unsafe::invokeCleaner will be removed in a future release
+</verbatim>
+or
+<verbatim>
+   WARNING: A restricted method in java.lang.System has been called
+   WARNING: java.lang.System::loadLibrary has been called by org.apache.hadoop.util.NativeCodeLoader in an unnamed module (file:/usr/local/bin/stilts.jar)
+   WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+   WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+</verbatim>
+</p>
+<p>These warnings are generated by Parquet I/O libraries outside of
+the control of TOPCAT/STILTS, so there's not much they can do about it.
+I believe it is safe to ignore these, and if you want the warnings to
+go away you can specify one or both of the java flags:
+<verbatim>
+   --enable-native-access=ALL-UNNAMED
+   --sun-misc-unsafe-memory-access=allow
+</verbatim>
+(e.g. "<code>java --enable-native-access=ALL-UNNAMED
+                  --sun-misc-unsafe-memory-access=allow
+             stilts.jar ...</code>"
+or "<code>stilts --enable-native-access=ALL-UNNAMED
+                 --sun-misc-unsafe-memory-access=allow ...</code>").
+</p>
+<p>Alternatively, just run with an earlier Java version.
+</p>
+<p>It's possible that this problem might get worse with later Java
+versions in the future.
+</p>
+</a>
+</question>
+
+</sect>
+
+<sect id="knownIssuesOld">
+<subhead><title>Known Bugs and Issues (Older versions)</title></subhead>
+
+<question id="damaged-dmg-yeah-right">
+<q>On MacOS the .dmg file is reported "damaged" or
+   "can't be opened"</q>
+<a>
+<p>In TOPCAT versions 4.10-7 and earlier, attempting to install
+the <code>topcat-all.dmg</code> file could often result in the message:
+<blockquote>
+   "TOPCAT is damaged and can't be opened, you should eject the disk image"
+</blockquote>
+or maybe
+<blockquote>
+   "TOPCAT.app can't be opened because Apple can't check it for malicious software"
+</blockquote>
+or
+<blockquote>
+   "TOPCAT can't be opened because it is from an unidentified developer"
+</blockquote>
+</p>
+
+<p>This was because the DMG file was not signed and notarized according
+to the satisfaction of the MacOS Gatekeeper.
+<strong>This should be fixed at TOPCAT v4.10-8 so you should upgrade
+if you see this problem.</strong>
+</p>
+
+<p>The following information applies to earlier versions of the DMG file
+and is hopefully of historical interest only:
+</p>
+
+<p>There are several workarounds for this
+(though that may be MacOS-version dependent).
+Try one of the following:
+<ul>
+<li>Download the .dmg file outside the browser, e.g.
+    "<code>curl -OL http://www.starlink.ac.uk/topcat/topcat-all.dmg</code>",
+    then install TOPCAT with the downloaded .dmg file
+    (this works because using curl instead of the browser bypasses
+    the MacOS Gatekeeper quarantine).
+    </li>
+<li>Open the file by using Ctrl-click rather than
+    double-click; this will allow you to add a security exception to
+    trust this file.  If you do this once, subsequent usage
+    should work in the usual way.</li>
+<li>Eliminate the quarantine flag for the file
+    from the command line by doing
+    "<code>xattr -d com.apple.quarantine /Applications/TOPCAT.app</code>"
+    and possibly
+    "<code>xattr -cr /Applications/TOPCAT.app</code>".
+    </li>
+<li>Change (perhaps temporarily) the security settings in one of two ways:
+    <ul>
+    <li>From the command line: <code>sudo spctl --master-disable</code>
+        </li>
+    <li>From the GUI: go to
+        <strong>Apple menu
+          | "System Preferences..."
+          | "Personal" section
+          | "Security &amp; Privacy"
+          | "General" pane'</strong>
+        and change the setting
+        <strong>Allow applications downloaded from:</strong>
+        to <strong>Anywhere</strong>
+        <em>Note: this may not be available in some MacOS versions
+            (Monterey and later?)</em>
+        </li>
+   </ul>
+   You can then run TOPCAT, and a dialog will be shown telling
+   you the application is not signed.
+   Once you accept it, you can revert, if you want, your security settings
+   to the default setting
+   (<code>sudo spctl --master-enable</code> on the command line, or
+    "Allow applications downloaded from:
+     Mac App Store and identified developers" in the GUI)
+   and the application should continue to run.
+   </li>
+</ul>
+</p>
+
+<p>I think the underlying problem is that I'm not a trusted Apple
+developer, because I'm not keen to pay the non-negligable amount of
+money that costs.  If anybody has other/better ways to fix it, advice
+is welcome.
+</p>
+
+<p><em>Thanks to various people who have helped with answering this question,
+including Juan de Dios Santander Vela, Jarle Brinchmann, Marina Kounkel,
+Alexander Mayer, Andy Lawrence and St&#xE9;phane Erard.
+</em></p>
+</a>
+</question>
+
+
+<question id="parquet25">
+<q>I get "java.lang.UnsupportedOperationException: getSubject is not supported"
+   when trying to do Parquet I/O</q>
+<a>
+<p>The Hadoop libraries underlying the Parquet I/O libraries bundled with
+TOPCAT 4.10-7/STILTS 3.5-5 and earlier used some
+code which has been removed in later versions of Java
+(Java 25 certainly; I think since Java 23) -
+see <webref url="https://issues.apache.org/jira/browse/HADOOP-19212"
+            >Hadoop bugtracking information</webref>.
+</p>
+
+<p>TOPCAT v4.10-8/STILTS v3.5-6 bundles a later Hadoop version (3.4.3)
+which shouldn't have this problem, so you should upgrade if you see it.
+</p>
+
+<p>If for some reason you need to use an earlier TOPCAT version to work
+with Parquet files, you'll have to make sure you're
+using an earlier version of Java, like Java 21 or Java 11.
+You can tell what Java version you're using by looking at the "JVM" entry
+in the <strong>Help-&gt;About TOPCAT</strong> menu item in TOPCAT,
+or with the <code>topcat</code>/<code>stilts</code>
+"<code>-version</code>" flag on the command line.
+</p>
+</a>
+</question>
+
+<question id="sun.misc.Unsafe-fits">
 <q>WARNING:
-   A terminally deprecated method in sun.misc.Unsafe has been called</q>
-<a><p>When reading large FITS files with STILTS, or occasionally TOPCAT,
-using Java 24 or later, the following message may be written to the console:
+   A terminally deprecated method in sun.misc.Unsafe has been called
+   (FITS Unmapper)</q>
+<a><p>When reading large FITS files with earlier versions of STILTS,
+or occasionally TOPCAT, using Java 24 or later,
+the following message could be written to the console:
 <verbatim>
    WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
    WARNING: sun.misc.Unsafe::invokeCleaner has been called by uk.ac.starlink.fits.Unmapper$UnsafeUnmapper (file:/usr/local/bin/stilts.jar)
@@ -1797,7 +1851,14 @@ using Java 24 or later, the following message may be written to the console:
    WARNING: sun.misc.Unsafe::invokeCleaner will be removed in a future release
 </verbatim>
 </p>
-<p>The short story is:
+<p><strong>Note:</strong> this answer applies only where the message mentions
+<code>uk.ac.starlink.fits.Unmapper$UnsafeUnmapper</code>.
+For other similar messages see <ref id="parquet-warnings"/>.
+</p>
+
+<p>You can avoid this warning by upgrading to a more recent TOPCAT/STILTS
+version (TOPCAT v4.10-8/STILTS v3.5-6 or later).
+For earlier versions the short story is:
 <ol>
 <li>It is quite safe to ignore this warning.</li>
 <li>If you want to just suppress the warning, you can run java with the flag
@@ -1826,14 +1887,15 @@ the same way as normal Java objects, and streaming through a FITS
 file that is larger than physical memory can result in large amounts of
 unused but unreclaimed memory which can lead to
 cache thrashing, system performance degradation, and even system crashes.
-The only(?) way to avoid this is to use an "Unsafe" Java class,
+To avoid this, under some circumstances STIL uses an "Unsafe" Java class,
 which however is not guaranteed to be available at runtime.
 When working with large FITS files, by default STIL looks for
 this <code>sun.misc.Unsafe</code> class; if it finds it and it's
 allowed to use it, it does so with care.  If the class is not
 present, or if Java runtime configuration indicates that its
-use is blocked, STIL just doesn't do the unmapping, with possible
-consequences for system performance.
+use is blocked, earlier STIL versions just don't do the unmapping,
+with possible consequences for system performance
+(more recent STIL versions handle the unmapping in different ways).
 So the WARNING above is saying: don't rely on these classes since
 they will go away in future Java versions, but STIL already has
 safe workarounds in place for the case in which they do go away.
@@ -1846,17 +1908,10 @@ Investigating whether some better solution is possible is on the to-do list.
 <webref url="https://bugs.java.com/bugdatabase/JDK-4724038"
                                         >Java Bug #4724038</webref>.
 </p>
-<p>This advice is believed correct up to Java 25; it may be updated for
-Java 26 and later versions.
+<p>This advice is believed correct up to Java 25.
 </p>
 </a>
 </question>
-
-
-</sect>
-
-<sect id="knownIssuesOld">
-<subhead><title>Known Bugs and Issues (Older versions)</title></subhead>
 
 <question>
 <q>I can't find a resource in the NVO/VAO registry from the Cone/SIA/SSA/TAP

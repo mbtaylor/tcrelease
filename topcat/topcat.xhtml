@@ -138,7 +138,7 @@ in the VO world and beyond.
 </p>
 
 <p>The program is written in pure Java
-(except for optional Parquet I/O libraries)
+(except for a couple of Parquet I/O compression libraries)
 and available under the
 GNU <a href="http://www.gnu.org/copyleft/gpl.html">General Public Licence</a>,
 though some of the library code is LGPL.
@@ -478,21 +478,13 @@ or email <a href="mailto:m.b.taylor@bristol.ac.uk">me</a> if you prefer that.
 
 <p>TOPCAT is written in the Java language using the
 Java 2 Standard Edition version 8,
-and should run on any Java SE 8 and in general more recent systems
-(though there are known 
-<a href="faq.html#parquet25">problems with Parquet I/O beyond Java 21</a>).
+and should run on any Java SE 8 and in general more recent systems;
+it is tested on all Long Term Support Java versions at time of writing,
+namely 8, 11, 17, 21 and 25.
 This means it can be run on a wide range of platforms, without requiring
 any recompilation - you just need to ensure that you have a
 suitable Java Runtime Environment (JRE) - though that's not necessary
 for the MacOS DMG installation, see below.
-If you don't have Java installed, or have an unsuitable version, 
-you can obtain the Java SE for Linux, Mac OS X, MS Windows and Solaris from
-<a href="http://java.oracle.com/">Oracle's web site</a>
-(you only need the "JRE" rather than the "JDK" download,
-unless you will be doing development work).
-Java SE Runtime Enviroments (sometimes called JVMs or Java Virtual Machines)
-for other platforms may be available from operating system vendors.
-OpenJDK is also suitable.
 </p>
 
 <p>If starting TOPCAT fails with an error like
@@ -519,12 +511,15 @@ can be found in SUN/253's section on
 <p>The generally recommended form for intallation is to 
 pick up a single Jar file containing
 the required classes:
+</p>
 <ul>
-<li><a href="topcat-full.jar" reportfilesize="true">topcat-full.jar</a>
-    - standard version</li>
-<li><a href="topcat-extra.jar" reportfilesize="true">topcat-extra.jar</a>
-    - bloated version including Parquet file format support</li>
+<li><a href="topcat-full.jar" reportfilesize="true">topcat-full.jar</a></li>
 </ul>
+
+<p>In previous releases a <b><code>topcat-extra.jar</code></b> file
+was required for Parquet I/O support, but this is now withdrawn,
+since from v4.10-8 the required libraries are included in the standard
+<code>topcat-full.jar</code> file.
 </p>
 
 <p>On Unix-like operating systems, download one or other of these
@@ -536,7 +531,7 @@ and you can just run the command:
 </pre>
 On non-Unix systems the script won't work, and you can use a command like:
 <pre>
-   java -jar topcat-*.jar
+   java -jar topcat-full.jar
 </pre>
 or invoke it in some other system-dependent way such as by clicking on it.
 </p>
@@ -546,7 +541,7 @@ or invoke it in some other system-dependent way such as by clicking on it.
 <dd><p>If you have an Apple Mac with homebrew installed
     you can just do
     <pre>
-   brew install --cask topcat --no-quarantine
+   brew install --cask topcat
     </pre>
     which will install the TOPCAT application and the <code>stilts</code>
     and <code>topcat</code> scripts, along with all dependencies.
@@ -555,23 +550,17 @@ or invoke it in some other system-dependent way such as by clicking on it.
     Without homebrew, you can pick up the DMG file manually:
     <blockquote><a href="topcat-all.dmg"
                    reportfilesize="true">topcat-all.dmg</a></blockquote>
-    You are advised to download it using <code>curl</code>
-    (<code>curl -OL http://www.starlink.ac.uk/topcat/topcat-all.dmg</code>)
-    rather than the browser otherwise it will need to be unquarantined &#8212;
-    see the FAQ entry
-    <a href="faq.html#damaged-dmg-yeah-right"
-       >problem with "damaged" dmg file</a>.
     </p>
     <p>The application DMG file contains a bundled Java Runtime Environment,
     user manuals for TOPCAT and STILTS, and the
-    <a href="topcat-extra.jar">topcat-extra.jar</a> file (see above).
+    <a href="topcat-full.jar">topcat-full.jar</a> file (see above).
     The FAQ contains advice on
     <a href="faq.html#macFlags">how to set flags for memory usage etc</a>.
     It ought to work for both Intel and Apple Silicon hardware,
     and does not require an external Java installation.
     It is therefore quite large; if you want something more compact,
-    you can use an existing java installation with one of the
-    <code>topcat-*.jar</code> <strong>Standalone Jar Files</strong>
+    you can use an existing java installation with the
+    <code>topcat-full.jar</code> <strong>Standalone Jar File</strong>
     listed in the previous section.  The main disadvantage is that
     you don't get to click on a yellow cat to start it.
     </p>

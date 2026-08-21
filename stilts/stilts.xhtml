@@ -433,22 +433,9 @@ of the full Starjava set or of
 since the relevant classes are present in each case.
 </p>
 <p>If you have MacOS and homebrew, then installing TOPCAT with
-"<code>brew install --cask topcat --no-quarantine</code>"
+"<code>brew install --cask topcat</code>"
 will install the <code>stilts</code> script along with the
 TOPCAT application.
-</p>
-<p><strong>Note on Parquet:</strong>
-The <code>stilts.jar</code> file currently does not contain the
-classes required to work with parquet files (since they would triple the
-size of the jar file).  To use stilts with parquet, use the
-<a href="http://www.starlink.ac.uk/topcat/topcat-extra.jar"
-                                   ><code>topcat-extra.jar</code></a> file
-("<code>java -jar topcat-extra.jar -stilts</code>",
- or put the <a href="stilts"><code>stilts</code></a> script in
- the same directory).
-Note also that Parquet I/O may not work with Java versions later than
-Java 21 -
-see <a href="http://www.starlink.ac.uk/topcat/faq.html#parquet25">here</a>.
 </p>
 
 <p>The current release of STILTS is v3.5-5, released 14 May 2026.

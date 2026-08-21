@@ -6652,7 +6652,7 @@ Additionally, there are the following minor improvements and bugfixes:
     </ul>
     </p></dd>
 
-<dt id="latest">Next version</dt>
+<dt id="latest">Version 4.3-6 (21 August 2026)</dt>
 <dd><p>
     <ul>
     <li>Fix bug in parquet <code>boolean[]</code> array handling
@@ -6668,6 +6668,19 @@ Additionally, there are the following minor improvements and bugfixes:
         This is in violation of the ECSV 1.0 standard which mandates
         ASCII (still default for these reader/writers),
         but it works anyway.</li>
+    <li>Update FITS <ref id="property.unmap">buffer unmapping</ref>
+        to use classes available from Java 22.
+        This avoids some nasty warning messages at Java 24 and later.</li>
+    <li>Partial support for
+        <webref url="https://github.com/asgr/MAML-Format">MAML</webref>
+        metadata in <ref id="inParquet">parquet input</ref>
+        (not output).</li>
+    <li>Stop parquet output handler from writing annoying
+        <code>.x.parquet.crc</code> files every time it writes
+        <code>x.parquet</code>.</li>
+    <li>STIL is now believed to run and build
+        under all currently available Long Term Support versions of Java:
+        8, 11, 17, 21 and 25.</li>
     </ul>
     </p></dd>
 
