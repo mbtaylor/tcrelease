@@ -19,11 +19,8 @@ RSYNC = rsync -aL --delete --info=COPY,DEL,NAME
 
 
 # Local
-# PAGES_DIR = /home/mbt/public_html/
-# ARCHIVE_DIR = /mbt/user/www/htdocs/releases
-
-PAGES_DIR = /mbt/scratch/release/pages
-ARCHIVE_DIR = /mbt/scratch/release/archive
+PAGES_DIR = /home/mbt/public_html
+ARCHIVE_DIR = /mbt/user/www/htdocs/releases
 
 build: build-starjava
 	cd stil; make build
