@@ -1741,6 +1741,12 @@ or
 to the satisfaction of the MacOS Gatekeeper.
 <strong>This should be fixed at TOPCAT v4.10-8 so you should upgrade
 if you see this problem.</strong>
+If you're using homebrew, you can upgrade by doing
+"<code>brew upgrade topcat</code>".
+Some people have reported problems upgrading like this
+from pre-v4.10-8 versions, so if you still see similar errors try
+uninstalling and re-installing
+("<code>brew uninstall topcat; brew install --cask topcat</code>").
 </p>
 
 <p>The following information applies to earlier versions of the DMG file

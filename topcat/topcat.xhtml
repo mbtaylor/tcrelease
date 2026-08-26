@@ -524,21 +524,25 @@ or invoke it in some other system-dependent way such as by clicking on it.
 
 <dt><a name="osx"/><b><u>MacOS</u></b></dt>
 <dd><p>If you have an Apple Mac with homebrew installed
-    you can just do
+    you can just do:
     <pre>
    brew install --cask topcat
     </pre>
     which will install the TOPCAT application and the <code>stilts</code>
     and <code>topcat</code> scripts, along with all dependencies.
     Upgrading to new releases is then done using
-    "<code>brew upgrade topcat</code>".
+    "<code>brew upgrade topcat</code>"
+    (some people have reported issues when upgrading from older versions;
+    if that doesn't work try
+    "<code>brew uninstall topcat; brew install --cask topcat</code>").
     Without homebrew, you can pick up the DMG file manually:
     <blockquote><a href="topcat-all.dmg"
                    reportfilesize="true">topcat-all.dmg</a></blockquote>
     </p>
     <p>The application DMG file contains a bundled Java Runtime Environment,
-    user manuals for TOPCAT and STILTS, and the
-    <a href="topcat-full.jar">topcat-full.jar</a> file (see above).
+    user manuals for TOPCAT and STILTS, the
+    <a href="topcat-full.jar">topcat-full.jar</a> file (see above)
+    and <code>topcat</code> and <code>stilts</code> startup scripts.
     The FAQ contains advice on
     <a href="faq.html#macFlags">how to set flags for memory usage etc</a>.
     It ought to work for both Intel and Apple Silicon hardware,
