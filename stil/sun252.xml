@@ -6687,6 +6687,12 @@ Additionally, there are the following minor improvements and bugfixes:
 <dt>Next version</dt>
 <dd><p>
     <ul>
+    <li>The <ref id="inGbin">GBIN input handler</ref>
+        now reads multi-dimensional arrays as
+        flattened 1d arrays of primitives etc rather than
+        arrays of Java array objects, which are not generally
+        usable by STIL client applications and can't be
+        serialized to most output formats.</li>
     </ul>
     </p></dd>
 
