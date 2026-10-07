@@ -1551,6 +1551,7 @@ https://gaia.esac.esa.int/dpacsvn/DPAC/meetings/DPAC/Cambridge-2025/Mon_Plenary_
      - Rationalise downloads at build time (see 34abd751572f)
      - Rename "Table Access Protocol" to "TAP"
      - Think about truncation of long strings.  Maybe I just shouldn't.
+     - Rename Aitoff to Hammer
     </detail>
   </item>
 </list>
