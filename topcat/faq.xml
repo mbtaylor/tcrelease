@@ -494,8 +494,13 @@ organisations.  In chronological order:
 <li>2019/04 - 2021/12: (50%) STFC Gaia-CU9 grant ST/S001980/1</li>
 <li>2021/04 - 2021/06: (33%) EuroPlanet 2024 RI (H2020 grant 871149)</li>
 <li>2021/04 - 2024/09: (82%) STFC consolidated grant ST/V000454/1</li>
-<li>2024/04 - 2026/03: (50%) STFC Gaia-CU9 grant ST/X002969/1</li>
-<li>2024/04 - 2027/03: (66%) STFC small award grant ST/Y002032/1</li>
+<li>2024/04 - 2027/03: (50%) STFC Gaia-CU9 grant ST/X002969/1</li>
+<li>2024/09 - 2027/09: (66%) STFC small award grant ST/Y002032/1</li>
+    <!-- this was the top-ranked proposal in that round:
+         https://www.ukri.org/wp-content/uploads/2024/05/STFC-230524-RankingListAstronomySmallAwards2023.xlsx
+     !-->
+<li>2027/10 - 2030/09: STFC small award grant</li>
+
 </ul>
 (some of these grants cover projects additional to TOPCAT/STILTS/STIL,
 but included support for that work).
@@ -518,10 +523,10 @@ in Cambridge and
 <question>
 <q>What are its future prospects?</q>
 <a><p>TOPCAT has no assured long term funding, but has managed for
-the last decade or two to hop from one funding source to another
+the last couple of decades to hop from one funding source to another
 without falling between the cracks.
 At time of writing things are looking positive for the near future: 
-funding is secured until mid 2027 by grants from STFC,
+funding is secured until 2030 by grants from STFC,
 the UK's main funding body for astronomical research.
 </p>
 
