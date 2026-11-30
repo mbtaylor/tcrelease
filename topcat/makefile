@@ -53,9 +53,6 @@ $(WWW_ARCHIVE_DIR): $(WWW_PAGES_DIR) version-string
 	   cp $(WWW_PAGES_DIR)/$$f $(WWW_ARCHIVE_SUBDIR)/; \
 	done
 
-update: build
-	cp index.html faq.html $(WWW_DIR)
-
 test: build
 	xmllint -noout topcat.xhtml
 	xmllint -noout screenshots.xhtml

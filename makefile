@@ -52,6 +52,10 @@ deploy-pages: stage $(PAGES_DIR)/stil $(PAGES_DIR)/stilts $(PAGES_DIR)/topcat
 	$(RSYNC) www/pages/stilts $(PAGES_DIR)/
 	$(RSYNC) www/pages/topcat $(PAGES_DIR)/
 
+update-topcat:
+	cd topcat; make build
+	cp topcat/index.html topcat/faq.html $(PAGES_DIR)/topcat/
+
 # Deliberately fails if the versioned target directory already exists.
 # If you want to overwrite, it delete the target first.
 deploy-archive: stage $(ARCHIVE_DIR)
