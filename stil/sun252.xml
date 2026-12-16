@@ -6693,6 +6693,7 @@ Additionally, there are the following minor improvements and bugfixes:
         arrays of Java array objects, which are not generally
         usable by STIL client applications and can't be
         serialized to most output formats.</li>
+    <li>Fix HTTP redirection code to close a security hole.</li>
     </ul>
     </p></dd>
 
